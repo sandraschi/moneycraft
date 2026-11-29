@@ -2322,7 +2322,7 @@ impl eframe::App for MoneyCraftGui {
                 if quick_btn(
                     ui,
                     self.active_workspace == ActiveWorkspace::AiWorkflows,
-                    "🤖",
+                    "AI",
                     "AI Workflows",
                 ) {
                     self.active_workspace = ActiveWorkspace::AiWorkflows;
@@ -3257,7 +3257,7 @@ impl MoneyCraftGui {
                     ui.label("• Reset Account restores the €100,000 fantasy balance. Sandbox only - no orders ever leave this machine.");
                 });
 
-            egui::CollapsingHeader::new("🧠 AI workflows (4 modes)")
+            egui::CollapsingHeader::new("AI workflows (4 modes)")
                 .default_open(false)
                 .show(ui, |ui| {
                     ui.label("• STRATEGY_GEN: drafts a momentum + Bollinger mean-reversion ruleset for the current symbol.");
@@ -4581,7 +4581,7 @@ impl MoneyCraftGui {
                                     let (label, col) = if side == "SHORT_LIQ" {
                                         ("🔥 SHORT SQUEEZE", red)
                                     } else {
-                                        ("🩸 LONG FLUSH", green)
+                                        ("LONG FLUSH", green)
                                     };
 
                                     ui.label(format!("${p:.2}"));
@@ -4677,7 +4677,7 @@ impl MoneyCraftGui {
                         if ui
                             .selectable_label(
                                 self.paper_order_side == "LONG",
-                                egui::RichText::new("🟢 LONG / BUY").color(green),
+                                egui::RichText::new("LONG / BUY").color(green),
                             )
                             .clicked()
                         {
@@ -4820,7 +4820,7 @@ impl MoneyCraftGui {
         let cyan = theme_cyan(ui);
 
         ui.heading(
-            egui::RichText::new("🧠 AGENTIC AI QUANT WORKFLOWS (BLOOMBERG ASKB // BQUANT)")
+            egui::RichText::new("AGENTIC AI QUANT WORKFLOWS (BLOOMBERG ASKB // BQUANT)")
                 .color(amber),
         );
         ui.label("Execute institutional generative workflows grounded in sovereign real-time market data:");

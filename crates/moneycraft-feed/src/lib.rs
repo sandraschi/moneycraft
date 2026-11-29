@@ -1090,7 +1090,7 @@ impl MarketFeed {
                 Ok(candles) => FeedFetchResult {
                     symbol: symbol.to_string(),
                     source: meta,
-                    status_note: "🟢 Real-Time Public Binance Kline Feed Connected (<150ms)"
+                    status_note: "Real-Time Public Binance Kline Feed Connected (<150ms)"
                         .to_string(),
                     is_live: true,
                     candles,
@@ -1131,7 +1131,7 @@ impl MarketFeed {
                 Ok(candles) => FeedFetchResult {
                     symbol: symbol.to_string(),
                     source: meta,
-                    status_note: "🟢 Real-Time Hyperliquid L1 Mark Price Verified (<120ms)"
+                    status_note: "Real-Time Hyperliquid L1 Mark Price Verified (<120ms)"
                         .to_string(),
                     is_live: true,
                     candles,
