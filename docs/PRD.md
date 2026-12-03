@@ -1,6 +1,6 @@
 # MoneyCraft PRD (docs pointer)
 
-**Canonical spec:** [`../PRD.md`](../PRD.md) (v0.3.0)
+**Canonical spec:** [`../PRD.md`](../PRD.md) (workspace at v0.7.0; see `README.md` for shipped modules)
 **Companions:** [`../LIVE_TRADING_PLAN.md`](../LIVE_TRADING_PLAN.md),
 [`../PORTFOLIO_SPEC.md`](../PORTFOLIO_SPEC.md), [`../SPEC.md`](../SPEC.md),
 [`../HELP.md`](../HELP.md)
