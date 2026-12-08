@@ -16,8 +16,10 @@
 
 use databasecraft_store::DatabaseStore;
 use eframe::egui::{self, Color32, Pos2, Rect, Stroke, Vec2};
+#[cfg(not(target_arch = "wasm32"))]
+use moneycraft_core::dispatch;
 use moneycraft_core::{
-    compute_personal_wealth_projection, dispatch, Command, PersonalWealthConfig, CONTROL_PORT,
+    compute_personal_wealth_projection, Command, PersonalWealthConfig, CONTROL_PORT,
 };
 use serde_json::Value;
 use std::sync::Arc;
@@ -27,6 +29,7 @@ mod chat_dock;
 mod tofu_guard;
 pub use bridge::{Bridge, Reply};
 use chat_dock::{ChatContext, ChatDockState};
+#[cfg(not(target_arch = "wasm32"))]
 use tofu_guard::check_string_for_tofu;
 
 /// Default persistent SQLite path for MoneyCraft (`$MONEYCRAFT_DB` or
