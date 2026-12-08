@@ -1,5 +1,17 @@
 # MoneyCraft Product Requirements Document (PRD)
 
+## Part 1: What MoneyCraft Is (For Founders & Friends)
+
+Keeping track of personal or small-business finances, investments, cash reserves, and financial goals usually ends up scattered across three banking portals, a brokerage app, and an outdated spreadsheet.
+
+**MoneyCraft** is a private, local-first financial workstation that brings your accounts, budgets, portfolio tracking, and financial planning into one fast desktop app on your own computer. You stay in complete control of your sensitive financial records without handing your bank logins or net-worth history to a third-party cloud aggregator.
+
+**What MoneyCraft deliberately does not do:** It is not a licensed financial advisor and never executes live trades or bank transfers without your explicit, verified confirmation.
+
+---
+
+## Part 2: Engineering & Acceptance Specification
+
 **Title**: MoneyCraft Local-First Financial Intelligence & Algorithmic Terminal  
 **Version**: 0.3.0  
 **Target Architecture**: Native Rust, egui 0.37, DatabaseCraft SQLite Engine  
