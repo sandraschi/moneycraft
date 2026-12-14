@@ -15,3 +15,8 @@ HANDOVER_*.md
 
 # Fleet backup artifacts (BUG-097; see mcp-central-docs/standards/GIT_AND_GITHUB.md)
 *.bak.*
+
+# Local holdings ledger (real positions) and SQLite sidecar files, created in the working folder
+moneycraft-ledger.db*
+*.db-wal
+*.db-shm
