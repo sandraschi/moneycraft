@@ -6,10 +6,15 @@
 //!
 //! Differences from the desktop app:
 //! - commands run on the page's event loop, so data shows a frame or more after a click;
-//! - the SQLite store is sqlite-wasm in memory: nothing persists across reloads yet;
+//! - the SQLite store is sqlite-wasm in memory, snapshotted to IndexedDB every few seconds and
+//!   on page hide, then restored at startup (see `persist`); one tab at a time, the last
+//!   tab to save wins;
 //! - market feeds call the providers straight from the browser, so a provider that sends no
 //!   CORS headers fails and the app shows its offline fallback for that feed;
 //! - no `--control` port and no MCP server (browsers cannot listen on sockets).
+
+#[cfg(target_arch = "wasm32")]
+mod persist;
 
 #[cfg(target_arch = "wasm32")]
 fn main() {
@@ -39,13 +44,15 @@ fn main() {
             show_error("the page has no #moneycraft_canvas");
             return;
         };
-        let store = match databasecraft_store::DatabaseStore::open_in_memory() {
-            Ok(s) => Arc::new(s),
+        let (store, loaded) = match persist::open_store().await {
+            Ok(opened) => opened,
             Err(e) => {
                 show_error(&format!("the in-browser SQLite store did not open ({e})"));
                 return;
             }
         };
+        persist::request_persistent_storage();
+        persist::start_autosave(Arc::clone(&store), loaded);
 
         let result = eframe::WebRunner::new()
             .start(

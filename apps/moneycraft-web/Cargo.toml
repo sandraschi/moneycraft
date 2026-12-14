@@ -23,4 +23,7 @@ log = "0.4"
 sqlite-wasm-rs = { version = "0.6", default-features = false, features = ["wasm-bindgen"] }
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
-web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement"] }
+js-sys = "0.3"
+# IndexedDB, used to keep the in-browser store across reloads (see src/persist.rs).
+idb = "0.6"
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "Navigator", "StorageManager", "Event", "EventTarget"] }
