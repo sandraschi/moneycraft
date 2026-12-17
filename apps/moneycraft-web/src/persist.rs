@@ -144,8 +144,10 @@ pub fn start_autosave(store: Arc<DatabaseStore>, loaded: Vec<u8>) {
                 save();
             }
         });
-        let _ = document
-            .add_event_listener_with_callback("visibilitychange", on_visibility.as_ref().unchecked_ref());
+        let _ = document.add_event_listener_with_callback(
+            "visibilitychange",
+            on_visibility.as_ref().unchecked_ref(),
+        );
         on_visibility.forget();
     }
 }
