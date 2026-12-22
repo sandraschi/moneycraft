@@ -898,7 +898,6 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 name = "databasecraft-store"
 version = "0.8.0"
 dependencies = [
- "chrono",
  "postgres",
  "rusqlite",
  "serde",
