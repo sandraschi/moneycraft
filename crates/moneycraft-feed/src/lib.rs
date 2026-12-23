@@ -162,7 +162,7 @@ impl MarketFeed {
 
     /// Selectable single-name stocks (Yahoo tickers, 15-min delayed).
     /// Any other Yahoo ticker also works via the generic passthrough in
-    /// `fetch_yahoo` — this list is the curated quick-pick universe.
+    /// `fetch_yahoo` - this list is the curated quick-pick universe.
     #[must_use]
     pub fn stock_universe() -> Vec<(&'static str, &'static str, &'static str)> {
         vec![
@@ -254,7 +254,7 @@ impl MarketFeed {
     }
 
     /// True for forex pairs like `EUR/USD` (FROM/TO direction matters).
-    /// Both legs must be major currencies — this keeps `BTC/USD`, `ETH/USD`
+    /// Both legs must be major currencies - this keeps `BTC/USD`, `ETH/USD`
     /// and `XAU/USD` out (crypto/commodity crosses, not FX). Accepts both
     /// `EUR/USD` and Yahoo-style `EURUSD=X` spellings.
     #[must_use]
@@ -385,7 +385,7 @@ impl MarketFeed {
     #[must_use]
     pub fn mock_base_for_symbol(symbol: &str) -> (f64, f64) {
         let clean = symbol.trim().to_uppercase();
-        // Crypto first — these are NOT forex even when written `BTC/USD`.
+        // Crypto first - these are NOT forex even when written `BTC/USD`.
         match clean.as_str() {
             "BTC" | "BTC/USD" | "BTC-USD" | "BTCUSD=X" => return (96450.0, 480.0),
             "ETH" | "ETH/USD" | "ETH-USD" => return (3480.0, 24.0),
@@ -401,7 +401,7 @@ impl MarketFeed {
             "EUR/GBP" | "EURGBP" | "EURGBP=X" => return (0.8355, 0.0012),
             _ => {}
         }
-        // Generic FROM/TO cross via USD anchor — direction-aware, so JPY/EUR
+        // Generic FROM/TO cross via USD anchor - direction-aware, so JPY/EUR
         // prices near 0.006 while EUR/JPY prices near 165. Volatility scales
         // with price; explicit majors above keep their legacy values.
         if Self::is_forex_symbol(&clean) {
@@ -981,7 +981,7 @@ impl MarketFeed {
                 auth_type: "None (Public Web API)".to_string(),
                 is_payola: false,
                 supported_assets: vec!["10 global indices (DJIA..CAC40)".to_string(), "15 US/EU stocks (AAPL..ASML + any ticker)".to_string(), "Any FROM/TO forex cross of 20 majors".to_string(), "Gold (GC=F)".to_string(), "BTC/ETH/SOL".to_string()],
-                description: "Real-world global equity indices, single-name stocks, and any FROM/TO forex cross of the 20 majors. Standard 15-minute exchange delay — not real-time, not investment advice.".to_string(),
+                description: "Real-world global equity indices, single-name stocks, and any FROM/TO forex cross of the 20 majors. Standard 15-minute exchange delay - not real-time, not investment advice.".to_string(),
                 payola_breakdown: "Free for retail informational view. Under TradFi exchange regulations, 15-minute delayed data is legally exempt from commercial redistributor royalties.".to_string(),
             },
             DataSourceMetadata {
@@ -1100,7 +1100,7 @@ impl MarketFeed {
                     FeedFetchResult {
                         symbol: symbol.to_string(),
                         source: meta,
-                        status_note: format!("⚠️ Binance fallback ({e}) — loaded stochastic model"),
+                        status_note: format!("⚠️ Binance fallback ({e}) - loaded stochastic model"),
                         is_live: false,
                         candles: fallback,
                     }
@@ -1121,7 +1121,7 @@ impl MarketFeed {
                     FeedFetchResult {
                         symbol: symbol.to_string(),
                         source: meta,
-                        status_note: format!("⚠️ Yahoo fallback ({e}) — loaded stochastic model"),
+                        status_note: format!("⚠️ Yahoo fallback ({e}) - loaded stochastic model"),
                         is_live: false,
                         candles: fallback,
                     }
@@ -1142,7 +1142,7 @@ impl MarketFeed {
                         symbol: symbol.to_string(),
                         source: meta,
                         status_note: format!(
-                            "⚠️ Hyperliquid fallback ({e}) — loaded stochastic model"
+                            "⚠️ Hyperliquid fallback ({e}) - loaded stochastic model"
                         ),
                         is_live: false,
                         candles: fallback,
@@ -1176,7 +1176,7 @@ impl MarketFeed {
                     FeedFetchResult {
                         symbol: symbol.to_string(),
                         source: meta,
-                        status_note: format!("⚠️ ECB fallback ({e}) — loaded stochastic model"),
+                        status_note: format!("⚠️ ECB fallback ({e}) - loaded stochastic model"),
                         is_live: false,
                         candles: fallback,
                     }

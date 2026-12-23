@@ -1,5 +1,5 @@
 //! Personal holdings ledger: real transactions, FIFO lots, live valuation,
-//! Austrian KESt estimate. This module tracks things Joe actually owns —
+//! Austrian KESt estimate. This module tracks things Joe actually owns -
 //! Girokonto cash, Festgeld, ETFs, stocks, bonds. Paper money lives in the
 //! fantasy desk; crypto lives there too (refused here, see PORTFOLIO_SPEC).
 //!
@@ -44,7 +44,7 @@ const CRYPTO_SYMBOLS: [&str; 15] = [
     "BTCUSD", "ETHUSD", "SOLUSD", "BTCUSD=X", "ETHUSD=X", "SOLUSD=X",
 ];
 
-/// True for crypto — refused at booking, skipped at import.
+/// True for crypto - refused at booking, skipped at import.
 #[must_use]
 pub fn is_crypto_symbol(symbol: &str) -> bool {
     CRYPTO_SYMBOLS.contains(&symbol.trim().to_uppercase().as_str())
@@ -90,7 +90,7 @@ pub fn open_ledger_db(db_path: Option<&str>) -> Result<DatabaseStore, String> {
     }
 }
 
-/// FIFO positions with cost basis (no market prices — see `valuation`).
+/// FIFO positions with cost basis (no market prices - see `valuation`).
 pub fn holdings(store: &DatabaseStore) -> Result<Value, String> {
     let (positions, _) = fifo_positions(store)?;
     Ok(json!({
@@ -132,7 +132,7 @@ pub fn add_transaction(
     }
     if is_crypto_symbol(&sym) {
         return Err(format!(
-            "ledger add refused: {sym} is crypto — the real-asset ledger does not \
+            "ledger add refused: {sym} is crypto - the real-asset ledger does not \
              book it. Crypto lives in the fantasy paper-trading arena."
         ));
     }
@@ -142,7 +142,7 @@ pub fn add_transaction(
         .unwrap_or_else(|| infer_asset_class(&sym).to_string());
     if class == "CRYPTO" {
         return Err(format!(
-            "ledger add refused: asset class CRYPTO for {sym} — see above."
+            "ledger add refused: asset class CRYPTO for {sym} - see above."
         ));
     }
     let s = side.trim().to_uppercase();
@@ -396,7 +396,7 @@ pub async fn valuation(store: &DatabaseStore, source: Option<String>) -> Result<
                     if res.is_live {
                         res.status_note.clone()
                     } else {
-                        format!("{} — synthetic fallback, not a quote", res.status_note)
+                        format!("{} - synthetic fallback, not a quote", res.status_note)
                     },
                 ),
                 None => (None, false, "no candles returned".to_string()),
@@ -451,7 +451,7 @@ pub async fn valuation(store: &DatabaseStore, source: Option<String>) -> Result<
         "realized_ytd_by_currency": realized,
         "kest_by_currency": kest_json,
         "kest_rate": KEST_RATE,
-        "tax_disclaimer": "KESt estimate only (27.5% flat on realized YTD gains, no allowances, no loss carryforwards, crypto post-28.2.2021 nuance not modeled). Not tax advice — talk to a Steuerberater.",
+        "tax_disclaimer": "KESt estimate only (27.5% flat on realized YTD gains, no allowances, no loss carryforwards, crypto post-28.2.2021 nuance not modeled). Not tax advice - talk to a Steuerberater.",
     }))
 }
 
@@ -462,7 +462,7 @@ pub async fn valuation(store: &DatabaseStore, source: Option<String>) -> Result<
 /// Windows-1252 bytes 0x80–0x9F (0x81/8D/8F/90/9D undefined → U+FFFD).
 const CP1252_EXTRA: [char; 32] = [
     '€', '\u{FFFD}', '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', '\u{FFFD}', 'Ž',
-    '\u{FFFD}', '\u{FFFD}', '‘', '’', '“', '”', '•', '–', '—', '˜', '™', 'š', '›', 'œ', '\u{FFFD}',
+    '\u{FFFD}', '\u{FFFD}', '‘', '’', '“', '”', '•', '–', '\u{2014}', '˜', '™', 'š', '›', 'œ', '\u{FFFD}',
     'ž', 'Ÿ',
 ];
 
@@ -707,7 +707,7 @@ pub fn import_csv(store: &DatabaseStore, path: &str, venue_default: &str) -> Res
         }
         if is_crypto_symbol(sym) {
             skipped.push(json!({"row": row_no, "symbol": sym,
-                "reason": "crypto refused — real-asset ledger only (fantasy desk handles it)"}));
+                "reason": "crypto refused - real-asset ledger only (fantasy desk handles it)"}));
             continue;
         }
         let qty_parsed = parse_number_eu(qty_raw, comma_decimal);
@@ -808,6 +808,6 @@ pub fn import_csv(store: &DatabaseStore, path: &str, venue_default: &str) -> Res
         "imported": imported,
         "skipped": skipped,
         "skipped_count": skipped.len(),
-        "note": "SELL rows exceeding FIFO lots are refused — book the opening BUY first.",
+        "note": "SELL rows exceeding FIFO lots are refused - book the opening BUY first.",
     }))
 }

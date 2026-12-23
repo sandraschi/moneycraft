@@ -1439,7 +1439,7 @@ impl MoneyCraftGui {
                                     HelpTab::PlannedExtensions => {
                                         ui.heading("Planned Extensions (LIVE_TRADING_PLAN.md)");
                                         for item in [
-                                            "• Feature-Gated Broker Adapters: broker-oanda (OANDA v20 FX), broker-alpaca (US equities), broker-ibkr (IBKR Client Portal Gateway for stocks, FX, and sovereign bonds), and broker-kraken / Hyperliquid — disabled in default builds.",
+                                            "• Feature-Gated Broker Adapters: broker-oanda (OANDA v20 FX), broker-alpaca (US equities), broker-ibkr (IBKR Client Portal Gateway for stocks, FX, and sovereign bonds), and broker-kraken / Hyperliquid - disabled in default builds.",
                                             "• Ledger Deduplication: Optional import-hash / idempotency tracking for repeated CSV/OFX statements.",
                                             "• Layout Persistence: Saving panel/dock visibility preferences across sessions.",
                                         ] {

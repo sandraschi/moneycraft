@@ -18,7 +18,7 @@ use tokio::runtime::Runtime;
 
 #[derive(Parser)]
 #[command(name = "moneycraft-cli")]
-#[command(about = "MoneyCraft: Local-First Financial Intelligence terminal (paper-trading only — no live orders, no real funds)", version = APP_VERSION)]
+#[command(about = "MoneyCraft: Local-First Financial Intelligence terminal (paper-trading only - no live orders, no real funds)", version = APP_VERSION)]
 struct Cli {
     #[command(subcommand)]
     command: Option<Commands>,
@@ -115,7 +115,7 @@ enum Commands {
     },
     /// Show the fantasy paper-trading account (demo positions, no real funds)
     PaperAccount,
-    /// Open a fantasy paper position (1x-50x, sandbox only — never a real order)
+    /// Open a fantasy paper position (1x-50x, sandbox only - never a real order)
     PaperOpen {
         #[arg(default_value = "BTC/USD")]
         symbol: String,
@@ -148,7 +148,7 @@ enum Commands {
         #[arg(long)]
         price: Option<f64>,
     },
-    /// Book a real holding into the personal ledger (stocks, ETFs, bonds, cash — no crypto)
+    /// Book a real holding into the personal ledger (stocks, ETFs, bonds, cash - no crypto)
     LedgerAdd {
         symbol: String,
         #[arg(long, default_value = "BUY")]
@@ -756,7 +756,7 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                         },
                         {
                             "name": "finance_ai_workflow",
-                            "description": "Run an agentic quant workflow: STRATEGY_GEN, STRESS_TEST, SENTIMENT_ALPHA or EXECUTION_ROUTER. Illustrative templates only — EXECUTION_ROUTER plans, never executes.",
+                            "description": "Run an agentic quant workflow: STRATEGY_GEN, STRESS_TEST, SENTIMENT_ALPHA or EXECUTION_ROUTER. Illustrative templates only - EXECUTION_ROUTER plans, never executes.",
                             "inputSchema": {
                                 "type": "object",
                                 "properties": {
@@ -774,7 +774,7 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                         },
                         {
                             "name": "finance_paper_open",
-                            "description": "Open a fantasy paper position, 1x-50x leverage. Sandbox only — never a real order, nothing leaves this machine.",
+                            "description": "Open a fantasy paper position, 1x-50x leverage. Sandbox only - never a real order, nothing leaves this machine.",
                             "inputSchema": {
                                 "type": "object",
                                 "properties": {
@@ -790,7 +790,7 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                         },
                         {
                             "name": "finance_paper_close",
-                            "description": "Close a fantasy paper position by id. Stateless demo close — no ledger, no real funds moved.",
+                            "description": "Close a fantasy paper position by id. Stateless demo close - no ledger, no real funds moved.",
                             "inputSchema": {
                                 "type": "object",
                                 "properties": {
@@ -825,7 +825,7 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                         },
                         {
                             "name": "finance_ledger_add",
-                            "description": "Book a real holding into the personal ledger (stocks, ETFs, bonds, cash). Crypto is refused — it belongs in the fantasy desk.",
+                            "description": "Book a real holding into the personal ledger (stocks, ETFs, bonds, cash). Crypto is refused - it belongs in the fantasy desk.",
                             "inputSchema": {
                                 "type": "object",
                                 "properties": {
@@ -846,7 +846,7 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                         },
                         {
                             "name": "finance_ledger_holdings",
-                            "description": "FIFO holdings with cost basis per symbol (no market prices — see finance_ledger_valuation).",
+                            "description": "FIFO holdings with cost basis per symbol (no market prices - see finance_ledger_valuation).",
                             "inputSchema": {
                                 "type": "object",
                                 "properties": {
@@ -1277,7 +1277,7 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                                     "role": "user",
                                     "content": {
                                         "type": "text",
-                                        "text": "MoneyCraft is a paper-trading terminal. No tool here moves real money — finance_place_order always refuses. Start with finance_universe to discover tickers (indices, 15 stocks, any FROM/TO forex cross of 20 majors, BTC/ETH/SOL quotes). Prices: finance_ticker (yahoo = 15-min delayed default, binance/hyperliquid = live crypto, ecb = daily fixing, synthetic = offline model). Compare baskets with finance_compare, derivatives with finance_derivatives, wire with finance_news. Fantasy desk: finance_paper_account/open/close/reset are stateless demo calls. Real books: finance_ledger_add/holdings/transactions/import/valuation backed by moneycraft-ledger.db (FIFO lots, SELL without lots refused, crypto refused, KESt 27.5% estimate labeled estimate). finance_fx_convert is offline indicative math. finance_universe lists everything queryable. Brokers: finance_brokers shows compiled venues (paper only — this binary cannot send real orders); finance_broker_place validates against venue limits and fills against the synthetic reference or dry-runs. Delays are labeled on every response; synthetic fallbacks say so. Never present delayed, synthetic, or demo numbers as live tradable quotes."
+                                        "text": "MoneyCraft is a paper-trading terminal. No tool here moves real money - finance_place_order always refuses. Start with finance_universe to discover tickers (indices, 15 stocks, any FROM/TO forex cross of 20 majors, BTC/ETH/SOL quotes). Prices: finance_ticker (yahoo = 15-min delayed default, binance/hyperliquid = live crypto, ecb = daily fixing, synthetic = offline model). Compare baskets with finance_compare, derivatives with finance_derivatives, wire with finance_news. Fantasy desk: finance_paper_account/open/close/reset are stateless demo calls. Real books: finance_ledger_add/holdings/transactions/import/valuation backed by moneycraft-ledger.db (FIFO lots, SELL without lots refused, crypto refused, KESt 27.5% estimate labeled estimate). finance_fx_convert is offline indicative math. finance_universe lists everything queryable. Brokers: finance_brokers shows compiled venues (paper only - this binary cannot send real orders); finance_broker_place validates against venue limits and fills against the synthetic reference or dry-runs. Delays are labeled on every response; synthetic fallbacks say so. Never present delayed, synthetic, or demo numbers as live tradable quotes."
                                     }
                                 }
                             ]

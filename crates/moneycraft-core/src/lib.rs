@@ -588,7 +588,7 @@ pub async fn dispatch(cmd: Command, _store: &DatabaseStore) -> Value {
                 "closed_position_id": position_id,
                 "message": format!("Fantasy position {position_id} closed at mark price"),
                 "pnl_realized_usd": 0.0,
-                "note": "Stateless demo close — no ledger, no real funds moved."
+                "note": "Stateless demo close - no ledger, no real funds moved."
             })
         }
         Command::PaperResetAccount { initial_balance } => {
@@ -734,7 +734,7 @@ pub async fn dispatch(cmd: Command, _store: &DatabaseStore) -> Value {
             let _ = (symbol, side, quantity, price);
             json!({
                 "success": false,
-                "error": "Live order routing is not implemented — MoneyCraft is paper-trading only. Use PaperOpenPosition for the fantasy desk. See README 'Going live' for the extension path.",
+                "error": "Live order routing is not implemented - MoneyCraft is paper-trading only. Use PaperOpenPosition for the fantasy desk. See README 'Going live' for the extension path.",
                 "hint": "Paper* commands simulate fills against synthetic feeds; nothing leaves this machine."
             })
         }
@@ -844,7 +844,7 @@ pub async fn dispatch(cmd: Command, _store: &DatabaseStore) -> Value {
                         "success": true,
                         "amount": amount, "from": f, "to": t,
                         "rate": rate, "converted": amount * rate,
-                        "basis": "indicative synthetic cross via USD anchor — not a tradable quote.",
+                        "basis": "indicative synthetic cross via USD anchor - not a tradable quote.",
                     })
                 }
                 _ => json!({

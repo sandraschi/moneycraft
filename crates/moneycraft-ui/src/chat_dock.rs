@@ -257,7 +257,7 @@ impl ChatDockState {
         } else if q.contains("skill") {
             let list: Vec<String> = SKILLS
                 .iter()
-                .map(|s| format!("• {} ({}) — {}", s.name, s.uri, s.description))
+                .map(|s| format!("• {} ({}) - {}", s.name, s.uri, s.description))
                 .collect();
             let preview = skill_read("moneycraft-workflow")
                 .ok()
@@ -288,7 +288,7 @@ impl ChatDockState {
         } else {
             self.push_assistant_reply(
                 format!(
-                    "Active context: {} | Symbol: {} | Feed: {} | Locale: {}.\nTry asking about: status, universe, sources, ledger, panics, skills, or pitfalls — or open Help -> Project Files & Docs... for the full manual.",
+                    "Active context: {} | Symbol: {} | Feed: {} | Locale: {}.\nTry asking about: status, universe, sources, ledger, panics, skills, or pitfalls - or open Help -> Project Files & Docs... for the full manual.",
                     ctx_info.workspace, ctx_info.symbol, ctx_info.data_source, ctx_info.locale,
                 ),
                 None,

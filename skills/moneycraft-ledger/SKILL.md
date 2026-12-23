@@ -11,7 +11,7 @@ Use this skill when recording real-world holdings (stocks, ETFs, bonds, cash, co
 
 - **Default database**: `moneycraft-ledger.db` (DatabaseCraft/SQLite) in the working directory, overridable via `db` / `--db`.
 - **Empty ledger = empty portfolio**: `finance_portfolio` and `finance_ledger_valuation` never fabricate demo holdings.
-- **Crypto is refused**: Real ledger bookings and CSV imports refuse crypto symbols (`BTC`, `ETH`, `SOL`, `BTC/USD`, etc.) — keep crypto experiments in the fantasy paper desk (`finance_paper_open`).
+- **Crypto is refused**: Real ledger bookings and CSV imports refuse crypto symbols (`BTC`, `ETH`, `SOL`, `BTC/USD`, etc.) - keep crypto experiments in the fantasy paper desk (`finance_paper_open`).
 - **Insufficient FIFO lots**: `SELL` orders exceeding held quantity are refused, never auto-invented.
 - **Backup before bulk edits or imports**: Copy `moneycraft-ledger.db` (e.g. `moneycraft-ledger.db.bak`) before importing large CSVs or re-booking historical lots.
 - **KESt estimate disclaimer**: Austrian Kapitalertragsteuer (`27.5%` flat on realized YTD gains) is an **estimate only**, not tax advice.

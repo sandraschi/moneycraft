@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>MoneyCraft v0.7.0 — Technical Brochure &amp; Operator Handbook</title>
+  <title>MoneyCraft v0.7.0 - Technical Brochure &amp; Operator Handbook</title>
   <meta name="author" content="Sandra Schipal" />
   <style>
     @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
@@ -221,7 +221,7 @@
 └────────────────────────────────────────────────────────────────────────┘
 </pre>
 <h2 class="section-title">Is this real trading? No. (Read this first)</h2>
-<p>If you installed this from the repo hoping to trade: <strong>MoneyCraft cannot move real money.</strong> There is no broker connection, no exchange account, no order routing. The trading desk is a <strong>fantasy/paper sandbox</strong> — it simulates fills against delayed or synthetic feeds so you can learn, test ideas, and bankrupt yourself with day trading only *in your imagination* (dark joke, real warning: the habits transfer, the profits don&#39;t).</p>
+<p>If you installed this from the repo hoping to trade: <strong>MoneyCraft cannot move real money.</strong> There is no broker connection, no exchange account, no order routing. The trading desk is a <strong>fantasy/paper sandbox</strong> - it simulates fills against delayed or synthetic feeds so you can learn, test ideas, and bankrupt yourself with day trading only *in your imagination* (dark joke, real warning: the habits transfer, the profits don&#39;t).</p>
 <p>Concretely: <code>PaperOpen</code>/<code>PaperClose</code> never touch a venue, <code>PlaceOrder</code> refuses instead of faking a fill, and every live-data pipe in the building is read-only (Yahoo 15-min delayed, Binance/Hyperledger public klines, ECB daily fixing).</p>
 <p><strong>Going live is a defined, small job, not a rewrite.</strong> The seams already exist: one <code>Command</code> enum, one <code>MarketFeed</code> abstraction, one set of <code>Paper*</code> arms that a broker adapter can replace 1:1. With an hour of Opus or Argon, a forker can wire a real venue behind each asset class and own a genuine little Bloomberg desk. See <strong>LIVE_TRADING_PLAN.md</strong> for the venue-by-venue scaffold (stocks, forex, sovereign bonds, crypto), the safety rails it demands, and what to wire first.</p>
 <h2 class="section-title">Key Modules &amp; Capabilities</h2>
@@ -300,17 +300,17 @@ cargo test --workspace
 </pre>
 <h2 class="section-title">Standard Port</h2>
 <p>Assigned port: <strong>14117</strong> (registered in <code>mcp-central-docs/operations/WEBAPP_PORTS.md</code>).</p>
-<h2 class="section-title">Status — does today / next week / non-goals</h2>
+<h2 class="section-title">Status - does today / next week / non-goals</h2>
 <p><strong>Does today:</strong> 4-crate Rust workspace (core/feed/mcp/app) + root</p>
 <p>PRD/SPEC/HELP; feed ingest + backtest verbs declared; historical</p>
 <p>deep-archive to 1720/1850 with panic annotations; 2 test fns.</p>
 <p><strong>Next week:</strong> paper-only safety rule enforced in code + credential</p>
 <p>redaction; backtest fixture tests (known series → known numbers, no</p>
 <p>lookahead); first democraft recipe on fixtures.</p>
-<p><strong>Non-goals:</strong> not financial advice; no live-money trading — paper-only by</p>
+<p><strong>Non-goals:</strong> not financial advice; no live-money trading - paper-only by</p>
 <p>default, no exceptions.</p>
-<h2 class="section-title">Lineage — the Storytold craft-app pattern</h2>
-<p>Storytold ArtCraft (storytold/artcraft — &quot;the IDE for artists&quot;) was the starting point. The 16 craft apps in the Storytold stable each ship one binary that is both the human CLI and the agent MCP server (stdio), headless-first, with <code>run.json</code> + report artifacts. That modus operandi and harness is what this repo implements; the code here is independent, the pattern is shared.</p>
+<h2 class="section-title">Lineage - the Storytold craft-app pattern</h2>
+<p>Storytold ArtCraft (storytold/artcraft - &quot;the IDE for artists&quot;) was the starting point. The 16 craft apps in the Storytold stable each ship one binary that is both the human CLI and the agent MCP server (stdio), headless-first, with <code>run.json</code> + report artifacts. That modus operandi and harness is what this repo implements; the code here is independent, the pattern is shared.</p>
 
   <div class="page-break"></div><h2 class="section-title">Product Requirements &amp; Architecture Specification</h2><p><strong>Canonical spec:</strong> <code>../PRD.md</code> (v0.3.0)</p>
 <p><strong>Companions:</strong> <code>../LIVE_TRADING_PLAN.md</code>,</p>
