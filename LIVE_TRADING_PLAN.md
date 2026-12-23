@@ -1,14 +1,14 @@
-# LIVE_TRADING_PLAN — from paper Bloomberg to real Bloomberg desk
+# LIVE_TRADING_PLAN - from paper Bloomberg to real Bloomberg desk
 
-Status: **plan only — nothing here is wired yet.** MoneyCraft today is a
+Status: **plan only - nothing here is wired yet.** MoneyCraft today is a
 paper-trading terminal: simulated fills, delayed or synthetic feeds, zero broker
 connections. This document is the scaffold a forker follows to connect real
-trading accounts across four rails — **stocks, forex, sovereign bonds, crypto** —
+trading accounts across four rails - **stocks, forex, sovereign bonds, crypto** -
 without rewriting the terminal.
 
 > Dark joke, real warning: the point of this plan is a working desk, not a
 > working fortune. Real levers, real losses. The safety rails in §5 are not
-> optional — a desk without them is how a forker bankrupts himself with day
+> optional - a desk without them is how a forker bankrupts himself with day
 > trading, efficiently, before lunch.
 
 ## 1. What already exists (the seams)
@@ -21,7 +21,7 @@ without rewriting the terminal.
   replaces the math with a venue call and keeps the shape.
 - **Honest refusals as precedent**: `PlaceOrder` refuses instead of faking a
   fill; `PaperClosePosition` reports 0.0 instead of a fabricated PnL. Live
-  verbs follow the same rule in reverse — never report what the venue didn't
+  verbs follow the same rule in reverse - never report what the venue didn't
   confirm.
 - **Feed abstraction** (`moneycraft-feed::MarketFeed`): live *quotes* already
   flow for crypto (Binance/Hyperliquid), delayed for everything else. Orders
@@ -49,9 +49,9 @@ pub trait Broker {
   (validate + return the would-be order, send nothing).
 - `dispatch()` gains `BrokerAccount/BrokerPositions/BrokerPlace/BrokerCancel`
   variants that take a `broker: Option<String>` venue selector and fall back
-  to the paper desk when absent — so CLI/MCP/UI keep working with zero flags.
+  to the paper desk when absent - so CLI/MCP/UI keep working with zero flags.
 - Secrets: env vars only (`OANDA_API_KEY`, `ALPACA_KEY_ID`, …), same rule as
-  the Stripe module — status reports show test/live, never the key.
+  the Stripe module - status reports show test/live, never the key.
 
 ## 3. Venue matrix (one rail at a time)
 
@@ -84,7 +84,7 @@ broker).
    a forker brings a venue with an API.
 
 Rough sizing per the repo owner's rule of thumb: step 1–2 is the "hour of
-Opus or Argon" once this plan is the prompt — one focused agent, one venue,
+Opus or Argon" once this plan is the prompt - one focused agent, one venue,
 practice endpoint, dry-run first. Steps 3–6 repeat the template.
 
 ## 5. Safety rails (mandatory, not decorative)
@@ -100,7 +100,7 @@ practice endpoint, dry-run first. Steps 3–6 repeat the template.
 - **Audit log**: every order *intent*, venue ack, fill, cancel, and refusal
   appended to a local append-only log (databasecraft store). The ledger the
   tax page reads must reconcile with this log.
-- **Fixture-recorded tests**: same honesty pattern as the Stripe module —
+- **Fixture-recorded tests**: same honesty pattern as the Stripe module -
   recorded venue responses in `tests/fixtures/broker/<venue>/`, replayed in
   CI. No live keys in CI, ever.
 - **Key hygiene**: env-only, `.env.example` documents names, status commands

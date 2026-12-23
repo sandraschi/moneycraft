@@ -1,4 +1,4 @@
-# MoneyCraft — User Guide & Reference Manual
+# MoneyCraft - User Guide & Reference Manual
 
 **MoneyCraft Local-First Financial Intelligence & Quantitative Terminal**  
 **Version**: `0.7.0` • **Control Port**: `14117` • **Safety**: Pure Safe Rust (`0 unsafe` in workspace) • **Trading Posture**: Paper-only (`live_armed: false`)
@@ -90,7 +90,7 @@ Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 ## 5. Common Pitfalls & Safety
 
 - **Ledger Reconciliation & Insufficient FIFO Lots**: `moneycraft-core::ledger` enforces strict FIFO lot accounting. A `SELL` whose quantity exceeds held lots is **refused** rather than fabricating negative inventory. Always reconcile partial fills and splits before booking sells.
-- **Currency & Floating-Point Rounding**: `ledger` stores prices and quantities as SQLite `REAL` (`f64`) and aggregates `totals_by_currency` separately per currency (`EUR`, `USD`, etc.) without silently mixing currencies. Use `finance_fx_convert` only for indicative math — it is not a tradable FX quote.
+- **Currency & Floating-Point Rounding**: `ledger` stores prices and quantities as SQLite `REAL` (`f64`) and aggregates `totals_by_currency` separately per currency (`EUR`, `USD`, etc.) without silently mixing currencies. Use `finance_fx_convert` only for indicative math - it is not a tradable FX quote.
 - **CSV Import Duplicates & Encoding**: `finance_ledger_import` supports `;`/`,` and UTF-8/`cp1252` with German/English headers, and skips malformed or crypto rows cleanly. However, **re-importing the same CSV file does not deduplicate previously booked rows**. Always check `finance_ledger_transactions` first to avoid double-counting.
 - **Backup Before Bulk Edits or Imports**: Before running `finance_ledger_import` on a large broker export or modifying historical lots, copy `moneycraft-ledger.db` to `moneycraft-ledger.db.bak`.
 - **Crypto Refused in Real Ledger**: `finance_ledger_add` and `finance_ledger_import` refuse crypto symbols (`BTC`, `ETH`, `SOL`, `BTC/USD`, etc.). Keep crypto simulations in the Fantasy Paper Trading desk (`finance_paper_open`).
@@ -102,7 +102,7 @@ Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 ## 6. Planned Extensions
 
 Per `LIVE_TRADING_PLAN.md`, the `moneycraft-broker` trait seam is in place (`PaperBroker` only). Planned extensions include:
-- **Feature-Gated Live Broker Adapters**: `broker-oanda` (OANDA v20 FX practice -> live), `broker-alpaca` (US equities), `broker-ibkr` (IBKR Client Portal Gateway for EU/US stocks, FX, and sovereign bonds), and `broker-kraken` / Hyperliquid perps — all disabled in default builds and gated behind explicit `dry_run` + confirmation rails.
+- **Feature-Gated Live Broker Adapters**: `broker-oanda` (OANDA v20 FX practice -> live), `broker-alpaca` (US equities), `broker-ibkr` (IBKR Client Portal Gateway for EU/US stocks, FX, and sovereign bonds), and `broker-kraken` / Hyperliquid perps - all disabled in default builds and gated behind explicit `dry_run` + confirmation rails.
 - **Enhanced Ledger Deduplication & Reconciliation**: Optional idempotency keys / import-hash tracking for repeated CSV/OFX statements.
 - **Interactive Multi-Panel Layout Persistence**: Saving custom dock/panel visibility across sessions.
 

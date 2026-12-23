@@ -131,4 +131,4 @@ Storytold ArtCraft ([storytold/artcraft](https://github.com/storytold/artcraft) 
 
 ## Product Requirements
 
-- [Product Requirements Document (PRD)](PRD.md) — plain-language overview (Part 1) and engineering specification (Part 2).
+- [Product Requirements Document (PRD)](PRD.md) - plain-language overview (Part 1) and engineering specification (Part 2).

@@ -6,7 +6,7 @@
 //! Every order carries `dry_run`: validate-and-report without sending anything.
 //!
 //! Safety model (see LIVE_TRADING_PLAN.md §5): paper default, explicit venue,
-//! [`BrokerLimits`] enforced inside [`Broker::check_order`] — never in the UI.
+//! [`BrokerLimits`] enforced inside [`Broker::check_order`] - never in the UI.
 
 #![deny(clippy::unwrap_used)]
 #![deny(clippy::expect_used)]
@@ -156,7 +156,7 @@ pub trait Broker: Send + Sync {
     fn cancel(&self, venue_order_id: &str) -> Result<bool, BrokerError>;
 }
 
-/// Last close of the synthetic series — the simulator's "mark price".
+/// Last close of the synthetic series - the simulator's "mark price".
 /// Live adapters replace this with the venue's quote; the math stays.
 #[must_use]
 pub fn reference_price(symbol: &str) -> Option<f64> {
@@ -183,7 +183,7 @@ pub fn size_position(fill_price: f64, quantity: f64, leverage: f64, long: bool) 
     (margin, liq)
 }
 
-/// In-memory simulator. Holds its own book for the process lifetime —
+/// In-memory simulator. Holds its own book for the process lifetime -
 /// a fresh instance starts empty, exactly like the legacy fantasy desk.
 pub struct PaperBroker {
     limits: BrokerLimits,
