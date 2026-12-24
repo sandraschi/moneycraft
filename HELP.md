@@ -65,6 +65,11 @@ cargo run -p moneycraft-mcp --bin moneycraft-cli -- simulate-wealth --income 250
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- ledger-add SAP.DE --side BUY --quantity 10 --price 228 --venue flatex
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- ledger-holdings
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- ledger-valuation --source yahoo
+
+# Stripe billing mirror: read only, offline with recorded files or live with STRIPE_SECRET_KEY
+cargo run -p moneycraft-mcp --bin moneycraft-cli -- stripe-status
+cargo run -p moneycraft-mcp --bin moneycraft-cli -- stripe-sync --db billing.db --fixtures crates/moneycraft-core/tests/fixtures/stripe
+cargo run -p moneycraft-mcp --bin moneycraft-cli -- stripe-reconcile --db billing.db --fixtures crates/moneycraft-core/tests/fixtures/stripe
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- broker-place --broker paper AAPL --dry-run
 ```
 
@@ -73,6 +78,7 @@ Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 - **Discovery & Market Tools**: `finance_status`, `finance_universe`, `finance_list_data_sources`, `finance_ticker`, `finance_compare`, `finance_derivatives`, `finance_news`, `finance_historic_panics`, `finance_historic_instruments`, `finance_fx_convert`.
 - **Analysis & Sandbox Tools**: `finance_simulate_personal_wealth`, `finance_backtest`, `finance_ai_workflow`, `finance_audit_contract`, `finance_brokers`, `finance_broker_place`, `finance_paper_account`, `finance_paper_open`, `finance_paper_close`, `finance_paper_reset`, `finance_place_order`.
 - **Ledger Tools**: `finance_ledger_add`, `finance_ledger_holdings`, `finance_ledger_transactions`, `finance_ledger_import`, `finance_ledger_valuation`, `finance_portfolio`.
+- **Stripe Tools** (read only): `finance_stripe_status`, `finance_stripe_sync`, `finance_stripe_subscriptions`, `finance_stripe_reconcile`.
 - **Bundled Skills**: `moneycraft_skill_read` tool plus `resources/list` and `resources/read` (`skill://moneycraft-workflow/SKILL.md`, `skill://moneycraft-ledger/SKILL.md`).
 
 ---

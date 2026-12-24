@@ -88,6 +88,9 @@ Concretely: `PaperOpen`/`PaperClose` never touch a venue, `PlaceOrder` refuses i
    - Local private SQLite database (backed by **DatabaseCraft** B-Trees).
    - Real-time FIFO/LIFO capital gains tax accounting.
 
+8. **Stripe Billing Mirror (read only)**:
+   `stripe-sync` copies customers, products, prices, subscriptions and invoices into local SQLite tables, `stripe-subscriptions` lists them, and `stripe-reconcile` reports what is missing or has drifted. It reads a live account with your own `STRIPE_SECRET_KEY`, or recorded JSON files offline (`--fixtures`). It never charges, refunds or cancels anything. CLI and MCP only, not in the browser build. The live path is tested against a local stand-in server, not yet against a real Stripe account.
+
 ## Architecture
 
 - `crates/moneycraft-feed`: Market feeds, stochastic drift generator, technical indicators, and sandbox EVM.

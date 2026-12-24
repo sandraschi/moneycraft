@@ -16,6 +16,8 @@ pub mod history;
 pub mod i18n;
 pub mod ledger;
 pub mod skills;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod stripe;
 
 use databasecraft_store::DatabaseStore;
 use moneycraft_broker::Broker;
@@ -191,6 +193,21 @@ pub enum Command {
     LedgerValuation {
         source: Option<String>,
         db_path: Option<String>,
+    },
+    StripeStatus,
+    StripeSync {
+        resource: Option<String>,
+        db_path: Option<String>,
+        fixtures_dir: Option<String>,
+    },
+    StripeSubscriptions {
+        db_path: Option<String>,
+        fixtures_dir: Option<String>,
+    },
+    StripeReconcile {
+        db_path: Option<String>,
+        fixtures_dir: Option<String>,
+        fixtures_base: Option<String>,
     },
     Universe,
     FxConvert {
@@ -865,6 +882,33 @@ pub async fn dispatch(cmd: Command, _store: &DatabaseStore) -> Value {
                 "note": "Paper venue only. Live adapters arrive as cargo features; this binary cannot send real orders.",
             })
         }
+        #[cfg(not(target_arch = "wasm32"))]
+        Command::StripeStatus => stripe::status_from_env(),
+        #[cfg(not(target_arch = "wasm32"))]
+        Command::StripeSync {
+            resource,
+            db_path,
+            fixtures_dir,
+        } => stripe::sync_command(resource, db_path, fixtures_dir).await,
+        #[cfg(not(target_arch = "wasm32"))]
+        Command::StripeSubscriptions {
+            db_path,
+            fixtures_dir,
+        } => stripe::subscriptions_command(db_path, fixtures_dir).await,
+        #[cfg(not(target_arch = "wasm32"))]
+        Command::StripeReconcile {
+            db_path,
+            fixtures_dir,
+            fixtures_base,
+        } => stripe::reconcile_command(db_path, fixtures_dir, fixtures_base).await,
+        #[cfg(target_arch = "wasm32")]
+        Command::StripeStatus
+        | Command::StripeSync { .. }
+        | Command::StripeSubscriptions { .. }
+        | Command::StripeReconcile { .. } => json!({
+            "success": false,
+            "error": "The Stripe billing mirror is not part of the browser build. Use the desktop CLI.",
+        }),
         Command::BrokerPlace {
             broker,
             symbol,

@@ -462,8 +462,8 @@ pub async fn valuation(store: &DatabaseStore, source: Option<String>) -> Result<
 /// Windows-1252 bytes 0x80–0x9F (0x81/8D/8F/90/9D undefined → U+FFFD).
 const CP1252_EXTRA: [char; 32] = [
     '€', '\u{FFFD}', '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', '\u{FFFD}', 'Ž',
-    '\u{FFFD}', '\u{FFFD}', '‘', '’', '“', '”', '•', '–', '\u{2014}', '˜', '™', 'š', '›', 'œ', '\u{FFFD}',
-    'ž', 'Ÿ',
+    '\u{FFFD}', '\u{FFFD}', '‘', '’', '“', '”', '•', '–', '\u{2014}', '˜', '™', 'š', '›', 'œ',
+    '\u{FFFD}', 'ž', 'Ÿ',
 ];
 
 fn decode_bytes(raw: &[u8]) -> String {
