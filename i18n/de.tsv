@@ -121,7 +121,7 @@
 @id	dialog.about.database	Datenbank: DatabaseCraft Sovereign SQLite Engine (FIFO/LIFO-Einstandswert)
 @id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
 @id	dialog.about.safety	Sicherheit: 0 unsafe-Blöcke • 0 Panics • 0 Tofus
-@id	dialog.about.tagline	Finanzanalyse auf Bloomberg-Niveau & algorithmisches Terminal in reinem Safe Rust
+@id	dialog.about.tagline	Persönliche Finanzplanung und Marktterminal in reinem Safe Rust
 @id	dialog.about.title	Über MoneyCraft
 @id	dialog.help.craft_calendarcraft	Lokale Kalender-Workstation für Steuertermine, Festgeld-Fälligkeiten und Erinnerungen.
 @id	dialog.help.craft_codercraft	Studio für Codebasis-Engineering & Audit; verändert nie die Upstream-Referenz-Repos von Storytold.
@@ -132,7 +132,7 @@
 @id	dialog.help.doc_help	Vollständiges Workstation-Handbuch (unten eingebettet)
 @id	dialog.help.doc_live_plan	Broker-Trait-Schnittstelle, Handelsplatz-Matrix und Kapital-Sicherheitsschranken
 @id	dialog.help.doc_portfolio_spec	Souveränes FIFO-Hauptbuch, KESt-Schätzung und DatabaseCraft-Schema
-@id	dialog.help.doc_prd	Produktanforderungsdokument und Spezifikationen auf Bloomberg-Niveau
+@id	dialog.help.doc_prd	Produktanforderungen und Spezifikationen
 @id	dialog.help.doc_readme	Schnellstart, Workspace-Überblick und Paper-Trading-Ausrichtung
 @id	dialog.help.doc_spec	Quantitative Mathematik, stochastische Volatilität und technische Overlays
 @id	dialog.help.embedded_help	Eingebettete HELP.md
@@ -254,7 +254,7 @@
 @id	dialog.palette.nav_paper_desc	Paper-Trading-Sandbox für gehebelte Futures und Spot
 @id	dialog.palette.nav_sources	Navigation: Datenquellen & Payola-Matrix
 @id	dialog.palette.nav_sources_desc	Börsendaten-Stufen, Gebühren und Payola-Matrix
-@id	dialog.palette.nav_terminal	Navigation: Bloomberg-Chart-Ansicht
+@id	dialog.palette.nav_terminal	Navigation: Chart-Ansicht
 @id	dialog.palette.nav_terminal_desc	Hauptansicht des Finanz-Zeitreihen-Charts öffnen
 @id	dialog.palette.nav_wealth	Navigation: Simulator für persönliches Vermögen
 @id	dialog.palette.nav_wealth_desc	Spar- und Inflationssimulator für Einsteiger
@@ -281,7 +281,7 @@
 @id	dialog.prefs.monthly_income	Monatliches Nettoeinkommen (€):
 @id	dialog.prefs.recalculate	Vermögenssimulation neu berechnen
 @id	dialog.prefs.theme	Design der Oberfläche:
-@id	dialog.prefs.theme_dark	Dunkel (Bloomberg Obsidian)
+@id	dialog.prefs.theme_dark	Dunkel
 @id	dialog.prefs.theme_light	Hell
 @id	dialog.prefs.title	Workstation-Einstellungen
 @id	dialog.prefs.wealth_defaults	Standardparameter für Persönliches Vermögen:
@@ -392,7 +392,7 @@
 @id	menu.view.style_heikin_ashi	Heikin-Ashi
 @id	menu.view.style_mountain	Flächenchart
 @id	menu.view.theme	Design der Oberfläche
-@id	menu.view.theme_dark	Dunkel (Bloomberg Obsidian)
+@id	menu.view.theme_dark	Dunkel
 @id	menu.view.theme_light	Hell
 @id	menu.view.ticker_ribbon	Ticker-Band
 @id	menu.view.title	Ansicht
@@ -458,7 +458,7 @@
 @id	ui.shell.auth.prompt	Zugangsdaten für institutionelle Ausführungsrechte eingeben:
 @id	ui.shell.auth.title	🔑 Authentifizierung für souveräne Trader
 @id	ui.shell.auth.username	Benutzername:
-@id	ui.shell.banner	BLOOMBERG // MONEYCRAFT SOVEREIGN TERMINAL
+@id	ui.shell.banner	MONEYCRAFT // TERMINAL FÜR PERSÖNLICHE FINANZEN
 @id	ui.shell.chat_toggle	Chat (Ctrl+J)
 @id	ui.shell.chat_toggle_tip	Lokales KI-Chat-Dock umschalten (Ctrl+J)
 @id	ui.shell.command_prompt	TERMINAL-BEFEHL:
@@ -525,7 +525,7 @@
 @id	ui.ai.prompt_label	Agenten-Prompt / Szenario-Eingabe:
 @id	ui.ai.results_title	WORKFLOW-TELEMETRIE & ERGEBNISSE
 @id	ui.ai.target_symbol	Zielsymbol:
-@id	ui.ai.title	AGENTISCHE KI-QUANT-WORKFLOWS (BLOOMBERG ASKB // BQUANT)
+@id	ui.ai.title	AGENTISCHE KI-QUANT-WORKFLOWS
 @id	ui.auditor.blockchain	Blockchain:
 @id	ui.auditor.buy_tax	Kaufsteuer: {pct}%
 @id	ui.auditor.can_blacklist	Kann Wallets sperren: {value}
@@ -602,7 +602,7 @@
 @id	ui.sources.guide_monopoly_body	Nach US-amerikanischem und europäischem Recht besitzen traditionelle Börsen das Urheberrecht an den Geld-/Briefkursen, die von den Marktteilnehmern erzeugt werden. Sie bündeln diese Daten in privaten Feeds (z. B. NASDAQ TotalView, NYSE OpenBook) und verlangen von jedem Softwareanbieter, Broker und Trader monatliche Weiterverbreitungsgebühren.
 @id	ui.sources.guide_monopoly_head	1. Das TradFi-Börsenmonopol (NYSE, NASDAQ, CME Group, Deutsche Börse):
 @id	ui.sources.guide_quants_body	Professionelle private Quants kombinieren: (a) Hyperliquid/Binance für Krypto-Perps in Echtzeit ($0), (b) Yahoo Finance & ECB als Makro-Referenz ($0) und (c) Interactive Brokers Gateway für TradFi in Echtzeit - bezahlt wird nur die reine durchgereichte Börsengebühr ({opra_fee}/Monat für OPRA US Equity Options, {network_fee}/Monat für Network A/B) über den lokalen Port {port}, eine Ersparnis von 99% gegenüber institutionellen Wall-Street-Lizenzen.
-@id	ui.sources.guide_quants_head	4. Wie souveräne Quants das {cost}-Bloomberg-Kartell schlagen:
+@id	ui.sources.guide_quants_head	4. Wie unabhängige Quants ohne ein {cost}-Terminal arbeiten:
 @id	ui.sources.guide_title	📖 DAS BÖRSENDATEN-MONOPOL ERKLÄRT (WARUM MARKTDATEN GELD KOSTEN)
 @id	ui.sources.intro	Souveräne Finanztransparenz: zwischen simulierten Modellen und realen öffentlichen Feeds wechseln, Latenzverzögerungen prüfen und die Bezahlschranken der Wall-Street-Börsenweiterverbreiter umgehen.
 @id	ui.sources.mode_delayed	MODUS: Öffentliche verzögerte TradFi-Daten (15 Minuten Verzögerung, reale Welt)
@@ -751,3 +751,219 @@
 @id	ui.shell.language	Sprache der Oberfläche
 @id	ui.shell.language_auto	Automatisch (System)
 @id	menu.view.skin	Skin
+@id	ui.nav.planner	Finanzplaner
+@id	ui.shell.desk.planner	Finanzplaner
+@id	ui.plan.title	Persönlicher Finanzplaner
+@id	ui.plan.subtitle	Wohin das Geld fließt, was nach Steuern und Inflation bleibt und was als Nächstes zu tun ist.
+@id	ui.plan.country	Land:
+@id	ui.plan.country.at	Österreich (EUR)
+@id	ui.plan.country.us	USA (USD)
+@id	ui.plan.tax_year	Steuerjahr:
+@id	ui.plan.estimate_note	Schätzung nach den veröffentlichten Regeln für {year}. Keine Steuerberatung.
+@id	ui.plan.sources_title	Regeln für {year}: offizielle Quellen
+@id	ui.plan.sources_file	Jeder Wert ist mit Quelle und Zitat in docs/TAX_SOURCES_AT.md und docs/TAX_SOURCES_US.md aufgeführt.
+@id	ui.plan.no_rules	Für {year} gibt es keine Regeltabelle. Bitte ein anderes Steuerjahr wählen.
+@id	ui.plan.save_failed	Der Plan konnte nicht gespeichert werden: {error}
+@id	ui.plan.example_note	Die Zahlen am Anfang sind ein Rechenbeispiel. Bitte durch die eigenen ersetzen; sie werden nur auf diesem Computer gespeichert.
+@id	ui.plan.tab.overview	Überblick
+@id	ui.plan.tab.income	Einkommen
+@id	ui.plan.tab.budget	Budget
+@id	ui.plan.tab.safety	Sicherheit
+@id	ui.plan.tab.net_worth	Nettovermögen
+@id	ui.plan.tab.goals	Ziele
+@id	ui.plan.tab.savings	Sparen
+@id	ui.plan.tab.retirement	Ruhestand
+@id	ui.plan.age	Alter
+@id	ui.plan.years	Jahre
+@id	ui.plan.months	{months} Monate
+@id	ui.plan.years_months	{years} J. {months} Mon.
+@id	ui.plan.never	Nie
+@id	ui.plan.return	Erwartete Rendite pro Jahr
+@id	ui.plan.inflation	Erwartete Inflation pro Jahr
+@id	ui.plan.remove	Entfernen
+@id	ui.plan.add_row	Zeile hinzufügen
+@id	ui.plan.seed.cash	Bargeld und Konten
+@id	ui.plan.seed.investments	Wertpapiere
+@id	ui.plan.seed.car_loan	Autokredit
+@id	ui.plan.tile.net_pay	Nettogehalt pro Monat
+@id	ui.plan.tile.leftover	Bleibt pro Monat übrig
+@id	ui.plan.tile.emergency	Notgroschen
+@id	ui.plan.tile.emergency_value	{have} von {want} Monaten
+@id	ui.plan.tile.net_worth	Nettovermögen
+@id	ui.plan.tile.debt_free	Schuldenfrei in
+@id	ui.plan.tile.no_debt	Keine Schulden
+@id	ui.plan.tile.pension_at	Pension pro Monat (brutto)
+@id	ui.plan.tile.pension_us	Einkommen im Ruhestand pro Monat
+@id	ui.plan.next.title	Was als Nächstes zu tun ist
+@id	ui.plan.next.overspent	Die Ausgaben liegen pro Monat um {amount} über den Einnahmen. Zuerst diese Lücke schließen.
+@id	ui.plan.next.emergency	Vor dem Investieren den Notgroschen auf mindestens 3 Monate der Kosten aufbauen.
+@id	ui.plan.next.debt	Schulden mit mehr als 8 % Zinsen zuerst tilgen. Keine Geldanlage bringt verlässlich mehr ein, als diese Schulden kosten.
+@id	ui.plan.next.save_more	Gespart werden {rate} des Einkommens. Ein übliches Ziel sind 10 bis 20 %.
+@id	ui.plan.next.all_good	Die Grundlagen stehen. Als Nächstes lohnt ein Blick auf langfristiges Sparen und den Ruhestand.
+@id	ui.plan.next.order	Die übliche Reihenfolge: weniger ausgeben als einnehmen, Notgroschen, teure Schulden, dann langfristiges Sparen.
+@id	ui.plan.income.result	Was übrig bleibt
+@id	ui.plan.income.net_year	Netto pro Jahr
+@id	ui.plan.income.gross_year	Brutto pro Jahr
+@id	ui.plan.income.effective	Anteil des Bruttos für Steuer und Beiträge
+@id	ui.plan.income.use_in_budget	Dieses Nettoeinkommen im Budget verwenden
+@id	ui.plan.income.col.payment	Zahlung
+@id	ui.plan.income.col.gross	Brutto
+@id	ui.plan.income.col.insurance	Sozialversicherung
+@id	ui.plan.income.col.tax	Lohnsteuer
+@id	ui.plan.income.col.net	Netto
+@id	ui.plan.income.at.inputs	Gehalt (unselbständig beschäftigt)
+@id	ui.plan.income.at.gross	Bruttogehalt pro Monat
+@id	ui.plan.income.at.vienna	Der Arbeitsplatz ist in Wien
+@id	ui.plan.income.at.job_existed	Das Dienstverhältnis bestand schon Ende 2026
+@id	ui.plan.income.at.fourteen	In Österreich wird das Gehalt 14-mal im Jahr ausgezahlt. Das 13. und 14. Gehalt (Urlaubs- und Weihnachtsgeld) werden niedriger besteuert.
+@id	ui.plan.income.at.payslips	Die drei Arten der Abrechnung
+@id	ui.plan.income.at.regular	Normaler Monat
+@id	ui.plan.income.at.thirteenth	13. Gehalt
+@id	ui.plan.income.at.fourteenth	14. Gehalt
+@id	ui.plan.income.at.net_regular	Netto in einem normalen Monat
+@id	ui.plan.income.at.net_average	Netto pro Monat, 13. und 14. Gehalt auf das Jahr verteilt
+@id	ui.plan.income.at.insurance_year	Sozialversicherung pro Jahr
+@id	ui.plan.income.at.tax_year	Lohnsteuer pro Jahr
+@id	ui.plan.income.at.employer_bv	Einzahlung des Arbeitgebers in die Abfertigungskasse pro Jahr
+@id	ui.plan.income.at.marginal	Dieses Entgelt liegt an oder unter der Geringfügigkeitsgrenze: keine Abzüge, aber aus dieser Beschäftigung allein auch keine Pensions- und Krankenversicherung.
+@id	ui.plan.income.at.scope	Gilt für unselbständig Beschäftigte ohne Kinder, ohne Pendlerpauschale und ohne weitere Einkünfte. Familienbonus, Pendlerpauschale und Sonderausgaben senken die Steuer weiter.
+@id	ui.plan.income.us.inputs	Gehalt (angestellt, W-2)
+@id	ui.plan.income.us.gross	Bruttogehalt pro Jahr
+@id	ui.plan.income.us.status	Veranlagungsstatus (Filing Status)
+@id	ui.plan.income.us.k401	Beitrag zum klassischen 401(k) pro Jahr
+@id	ui.plan.income.us.k401_limit	Die gesetzliche Höchstgrenze für dieses Alter beträgt {limit} pro Jahr.
+@id	ui.plan.income.us.net_month	Netto pro Monat
+@id	ui.plan.income.us.taxable	Zu versteuerndes Einkommen
+@id	ui.plan.income.us.federal	Bundeseinkommensteuer
+@id	ui.plan.income.us.social_security	Social-Security-Abgabe
+@id	ui.plan.income.us.medicare	Medicare-Abgabe
+@id	ui.plan.income.us.k401_counted	Berücksichtigter 401(k)-Beitrag
+@id	ui.plan.income.us.marginal	Steuersatz auf den nächsten Dollar
+@id	ui.plan.income.us.capped	Der geplante 401(k)-Beitrag liegt über der gesetzlichen Höchstgrenze und wurde auf diese gekürzt.
+@id	ui.plan.income.us.scope	Nur Bundessteuer mit dem Standardabzug (Standard Deduction). Einkommensteuern der Bundesstaaten und Gemeinden, Steuergutschriften und Krankenversicherungsprämien sind nicht enthalten.
+@id	ui.plan.us.status.single	Alleinstehend (Single)
+@id	ui.plan.us.status.married	Verheiratet, gemeinsame Veranlagung
+@id	ui.plan.us.status.head	Haushaltsvorstand (Head of Household)
+@id	ui.plan.budget.inputs	Der Monat
+@id	ui.plan.budget.income	Nettoeinkommen pro Monat
+@id	ui.plan.budget.needs	Notwendiges
+@id	ui.plan.budget.wants	Wünsche
+@id	ui.plan.budget.saving	Sparen
+@id	ui.plan.budget.needs_hint	Notwendiges: Miete, Energie, Lebensmittel, Versicherungen, Verkehr, Mindestraten für Schulden. Wünsche: alles frei Gewählte. Sparen: Erspartes, Geldanlagen, zusätzliche Tilgung.
+@id	ui.plan.budget.take_income	{amount} aus dem Reiter Einkommen übernehmen
+@id	ui.plan.budget.result	Wohin es fließt
+@id	ui.plan.budget.leftover	Noch nicht zugeteilt
+@id	ui.plan.budget.overspent	Der Plan gibt mehr aus, als hereinkommt. Einen Teil senken oder das Einkommen erhöhen.
+@id	ui.plan.budget.share	{name}: {amount} ({share} des Einkommens; Richtwert {guide} = {guide_amount})
+@id	ui.plan.budget.rule	Der 50/30/20-Richtwert (Notwendiges, Wünsche, Sparen) ist ein Ausgangspunkt, keine Regel. Hohe Mieten treiben das Notwendige oft über 50 %.
+@id	ui.plan.emergency.title	Notgroschen
+@id	ui.plan.emergency.costs	Unverzichtbare Kosten pro Monat
+@id	ui.plan.emergency.months	Abzudeckende Monate
+@id	ui.plan.emergency.cash	Heute verfügbares Geld
+@id	ui.plan.emergency.saving	Zuwachs pro Monat
+@id	ui.plan.emergency.covered	Heute abgedeckt
+@id	ui.plan.emergency.target	Ziel
+@id	ui.plan.emergency.gap	Fehlt noch
+@id	ui.plan.emergency.when	Ziel erreicht in
+@id	ui.plan.emergency.reached	Erreicht
+@id	ui.plan.emergency.hint_at	Üblicher Rat: 3 bis 6 Monate der unverzichtbaren Kosten auf einem täglich verfügbaren Konto (Tagesgeld). Bankzinsen werden mit 25 % KESt besteuert.
+@id	ui.plan.emergency.hint_us	Üblicher Rat: 3 bis 6 Monate der unverzichtbaren Kosten auf einem gut verzinsten Sparkonto. Zinsen werden wie gewöhnliches Einkommen besteuert.
+@id	ui.plan.debt.title	Schuldentilgung
+@id	ui.plan.debt.col.name	Schuld
+@id	ui.plan.debt.col.balance	Offener Betrag
+@id	ui.plan.debt.col.rate	Zinsen pro Jahr
+@id	ui.plan.debt.col.minimum	Mindestrate pro Monat
+@id	ui.plan.debt.add	Schuld hinzufügen
+@id	ui.plan.debt.new_name	Neue Schuld
+@id	ui.plan.debt.extra	Zusätzliche Tilgung pro Monat
+@id	ui.plan.debt.avalanche	Höchste Zinsen zuerst (am wenigsten Zinsen gezahlt)
+@id	ui.plan.debt.snowball	Kleinster Betrag zuerst (erste Schuld am schnellsten getilgt)
+@id	ui.plan.debt.never	Die Zahlungen decken die Zinsen nicht. Es sind mindestens {amount} mehr pro Monat nötig.
+@id	ui.plan.debt.interest	Zinsen, die anfallen werden
+@id	ui.plan.debt.payment	Zahlung pro Monat
+@id	ui.plan.debt.order	Reihenfolge der Tilgung
+@id	ui.plan.debt.hint	Ist eine Schuld getilgt, geht ihre Rate auf die nächste über. So bleibt die monatliche Summe gleich, bis alles bezahlt ist.
+@id	ui.plan.worth.assets	Vermögen
+@id	ui.plan.worth.debts	Schulden
+@id	ui.plan.worth.new_asset	Neuer Vermögenswert
+@id	ui.plan.worth.new_debt	Neue Schuld
+@id	ui.plan.worth.assets_hint	Den heutigen Wert verwenden: Kontostände, den Kurswert von Wertpapieren, eine vorsichtige Schätzung für Wohnung, Haus oder Auto.
+@id	ui.plan.worth.result	Nettovermögen
+@id	ui.plan.worth.hint	Das Nettovermögen ist das Vermögen abzüglich der Schulden. Seine Entwicklung über die Jahre zählt mehr als die heutige Zahl.
+@id	ui.plan.goal.inputs	Das Ziel
+@id	ui.plan.goal.target	Kosten in heutiger Kaufkraft
+@id	ui.plan.goal.months	Monate, bis das Geld gebraucht wird
+@id	ui.plan.goal.start	Dafür bereits gespart
+@id	ui.plan.goal.hint	Für Ziele unter 5 Jahren eine niedrige Rendite ansetzen: Geld, das bald gebraucht wird, gehört nicht in Aktien.
+@id	ui.plan.goal.result	Was dafür nötig ist
+@id	ui.plan.goal.monthly	Pro Monat zu sparen
+@id	ui.plan.goal.due	Der Zieltermin ist jetzt: Das ist der gesamte Betrag, der noch fehlt.
+@id	ui.plan.goal.nominal	Kosten zum Zieltermin, mit Inflation
+@id	ui.plan.goal.start_grows	Das bereits Gesparte wächst auf
+@id	ui.plan.savings.inputs	Langfristiges Sparen
+@id	ui.plan.savings.start	Startbetrag
+@id	ui.plan.savings.monthly	Sparbetrag pro Monat
+@id	ui.plan.savings.tax	Steuer auf Erträge
+@id	ui.plan.savings.hint_at	Österreich: Kursgewinne und Dividenden aus Wertpapieren werden mit 27.5 % KESt besteuert, Bankzinsen mit 25 %. Der Plan besteuert die Erträge jedes Jahr; das ist eine vorsichtige Vereinfachung.
+@id	ui.plan.savings.hint_us	USA: Langfristige Kursgewinne werden je nach Einkommen mit 0, 15 oder 20 % besteuert. In einem 401(k) oder IRA wird der Zuwachs nicht jährlich besteuert: Dort die Steuer auf 0 setzen.
+@id	ui.plan.savings.result	Nach Steuern und Inflation
+@id	ui.plan.savings.real	Wert in heutiger Kaufkraft
+@id	ui.plan.savings.nominal	Stand laut Kontoauszug
+@id	ui.plan.savings.paid_in	Eingezahlt
+@id	ui.plan.savings.gains	Erträge nach Steuern
+@id	ui.plan.savings.tax_paid	Gezahlte Steuer
+@id	ui.plan.savings.legend_nominal	Balken links: Stand laut Kontoauszug
+@id	ui.plan.savings.legend_real	Balken rechts: Wert in heutiger Kaufkraft
+@id	ui.plan.savings.caveat	Eine gleichmäßige Rendite ist eine Annahme. Echte Märkte fallen in manchen Jahren; niemand kann eine Rendite versprechen.
+@id	ui.plan.retire.inputs	Person und Plan
+@id	ui.plan.retire.age	Alter bei Ruhestandsbeginn
+@id	ui.plan.retire.result	Bei Ruhestandsbeginn
+@id	ui.plan.retire.years_to_go	Jahre bis dahin
+@id	ui.plan.retire.today_money	Alle Beträge sind in heutiger Kaufkraft angegeben: was man heute dafür bekäme.
+@id	ui.plan.retire.at.credit	Gesamtgutschrift auf dem Pensionskonto
+@id	ui.plan.retire.at.credit_hint	Die Gesamtgutschrift steht in der Pensionskontomitteilung (neuespensionskonto.at, Anmeldung mit ID Austria). Ist sie nicht bekannt, 0 eingeben.
+@id	ui.plan.retire.at.bv	Guthaben in der Abfertigungskasse (Abfertigung neu)
+@id	ui.plan.retire.at.bv_return	Rendite der Abfertigungskasse über der Inflation
+@id	ui.plan.retire.at.pension	Gesetzliche Pension pro Auszahlung, brutto (14-mal im Jahr)
+@id	ui.plan.retire.at.yearly	Gesetzliche Pension pro Jahr, brutto
+@id	ui.plan.retire.at.replacement	Anteil am heutigen Bruttogehalt
+@id	ui.plan.retire.at.yearly_credit	Gutschrift pro Arbeitsjahr
+@id	ui.plan.retire.at.adjustment	Abschlag oder Zuschlag für das Antrittsalter
+@id	ui.plan.retire.at.bv_then	Abfertigungskasse bei Pensionsantritt
+@id	ui.plan.retire.at.bv_net	Abfertigung als Einmalzahlung, nach 6 % Steuer
+@id	ui.plan.retire.at.gross_note	Die angezeigte Pension ist brutto. Krankenversicherung und Lohnsteuer werden noch abgezogen; der Nettobetrag wird hier nicht berechnet.
+@id	ui.plan.retire.us.balance	Guthaben in 401(k) und IRA heute
+@id	ui.plan.retire.us.contribution	Eigener 401(k)-Beitrag pro Jahr
+@id	ui.plan.retire.us.match	Zuschuss des Arbeitgebers pro Jahr
+@id	ui.plan.retire.us.claim_age	Alter beim Antrag auf Social Security
+@id	ui.plan.retire.us.match_hint	Bezuschusst der Arbeitgeber die Beiträge, mindestens so viel einzahlen, dass der volle Zuschuss fließt: Er ist Teil des Gehalts.
+@id	ui.plan.retire.us.income	Einkommen pro Monat im Ruhestand, vor Steuern
+@id	ui.plan.retire.us.social_security	Social Security pro Monat
+@id	ui.plan.retire.us.from_savings	Aus dem Ersparten pro Monat (4 % pro Jahr)
+@id	ui.plan.retire.us.balance_real	Erspartes bei Ruhestandsbeginn, heutige Kaufkraft
+@id	ui.plan.retire.us.balance_nominal	Erspartes bei Ruhestandsbeginn, laut Kontoauszug
+@id	ui.plan.retire.us.full_amount	Social Security im regulären Rentenalter (Full Retirement Age)
+@id	ui.plan.retire.us.claim_factor	Anteil des vollen Betrags im gewählten Antragsalter
+@id	ui.plan.retire.us.capped	Der Beitrag liegt über der gesetzlichen Höchstgrenze; gerechnet wurde mit {limit} pro Jahr.
+@id	ui.plan.retire.us.assumptions	Für Social Security werden 35 Arbeitsjahre zum heutigen Gehalt angenommen. Der Auszug auf ssa.gov nennt den Wert aus dem tatsächlichen Versicherungsverlauf. Die Entnahme von 4 % ist eine Faustregel, keine Garantie.
+@id	menu.help.welcome	Willkommensbildschirm...
+@id	ui.welcome.identity	Geld planen, Vermögen erfassen und die Märkte beobachten, für Österreich und die USA.
+@id	ui.welcome.version	Version {version}
+@id	ui.welcome.plan.title	Finanzen planen
+@id	ui.welcome.plan.text	Nettogehalt, Budget, Notgroschen, Schulden und Ruhestand. Schätzungen nach den veröffentlichten Steuerregeln, keine Steuerberatung.
+@id	ui.welcome.plan.button	Finanzplaner öffnen
+@id	ui.welcome.track.title	Bestände erfassen
+@id	ui.welcome.track.text	Festhalten, was vorhanden ist und was dafür bezahlt wurde, und sehen, was es heute wert ist. Die Bestände werden selbst eingetragen.
+@id	ui.welcome.track.button	Portfolio öffnen
+@id	ui.welcome.markets.title	Märkte erkunden
+@id	ui.welcome.markets.text	Charts und Nachrichten zu Indizes, Aktien und Krypto. Kostenlose Kurse sind um etwa 15 Minuten verzögert.
+@id	ui.welcome.markets.button	Terminal öffnen
+@id	ui.welcome.pill.rules_ok	Steuerregeln für {year}: geladen
+@id	ui.welcome.pill.rules_old	Noch keine Steuerregeln für {year}: verwendet wird {used}
+@id	ui.welcome.pill.feed_ok	Marktdaten: geladen
+@id	ui.welcome.pill.feed_missing	Marktdaten: noch nichts geladen
+@id	ui.welcome.pill.plan_saved	Eigener Plan: auf diesem Computer gespeichert
+@id	ui.welcome.pill.plan_example	Eigener Plan: noch nicht begonnen, ein Rechenbeispiel wird angezeigt
+@id	ui.welcome.show_on_startup	Diesen Willkommensbildschirm beim Start anzeigen
+@id	ui.welcome.help	Hilfe
+@id	ui.welcome.enter	MoneyCraft öffnen

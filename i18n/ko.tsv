@@ -121,7 +121,7 @@
 @id	dialog.about.database	데이터베이스: DatabaseCraft Sovereign SQLite Engine (FIFO/LIFO 취득원가)
 @id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
 @id	dialog.about.safety	안전성: unsafe 블록 0개 • 패닉 0건 • tofu 0개
-@id	dialog.about.tagline	순수 Safe Rust로 만든 Bloomberg급 금융 인텔리전스 및 알고리즘 터미널
+@id	dialog.about.tagline	순수 Safe Rust로 만든 개인 재무 계획 및 시장 터미널
 @id	dialog.about.title	MoneyCraft 정보
 @id	dialog.help.craft_calendarcraft	세금 기한, Festgeld 만기일, 알림을 위한 로컬 캘린더 워크스테이션.
 @id	dialog.help.craft_codercraft	코드베이스 엔지니어링 및 감사 스튜디오. 업스트림 Storytold 참조 저장소는 절대 수정하지 않습니다.
@@ -132,7 +132,7 @@
 @id	dialog.help.doc_help	전체 워크스테이션 매뉴얼 (아래에 내장)
 @id	dialog.help.doc_live_plan	브로커 트레이트 경계, 거래처 매트릭스, 자본 안전 장치
 @id	dialog.help.doc_portfolio_spec	소버린 FIFO 원장, KESt 추정, DatabaseCraft 스키마
-@id	dialog.help.doc_prd	제품 요구 사항 문서 및 Bloomberg급 사양
+@id	dialog.help.doc_prd	제품 요구 사항 및 사양
 @id	dialog.help.doc_readme	빠른 시작, 워크스페이스 개요, 모의 거래 방침
 @id	dialog.help.doc_spec	계량 수학, 확률적 변동성, 기술적 오버레이
 @id	dialog.help.embedded_help	내장 HELP.md
@@ -254,7 +254,7 @@
 @id	dialog.palette.nav_paper_desc	레버리지 선물 및 현물 모의 거래 샌드박스
 @id	dialog.palette.nav_sources	탐색: 데이터 소스 및 유료 데이터 매트릭스
 @id	dialog.palette.nav_sources_desc	거래소 데이터 등급, 수수료, 유료 데이터 매트릭스
-@id	dialog.palette.nav_terminal	탐색: Bloomberg 차트 뷰포트
+@id	dialog.palette.nav_terminal	탐색: 차트 뷰포트
 @id	dialog.palette.nav_terminal_desc	주 금융 시계열 차트 뷰포트 열기
 @id	dialog.palette.nav_wealth	탐색: 개인 자산 시뮬레이터
 @id	dialog.palette.nav_wealth_desc	초보자용 개인 저축 및 인플레이션 시뮬레이터
@@ -281,7 +281,7 @@
 @id	dialog.prefs.monthly_income	월 순소득 (€):
 @id	dialog.prefs.recalculate	자산 시뮬레이션 재계산
 @id	dialog.prefs.theme	인터페이스 테마:
-@id	dialog.prefs.theme_dark	다크 (Bloomberg Obsidian)
+@id	dialog.prefs.theme_dark	다크
 @id	dialog.prefs.theme_light	라이트
 @id	dialog.prefs.title	워크스테이션 환경설정
 @id	dialog.prefs.wealth_defaults	개인 자산 기본 매개변수:
@@ -392,7 +392,7 @@
 @id	menu.view.style_heikin_ashi	하이킨 아시
 @id	menu.view.style_mountain	마운틴 영역
 @id	menu.view.theme	인터페이스 테마
-@id	menu.view.theme_dark	다크 (Bloomberg Obsidian)
+@id	menu.view.theme_dark	다크
 @id	menu.view.theme_light	라이트
 @id	menu.view.ticker_ribbon	티커 리본
 @id	menu.view.title	보기
@@ -458,7 +458,7 @@
 @id	ui.shell.auth.prompt	기관 실행 권한을 위한 자격 증명을 입력하세요:
 @id	ui.shell.auth.title	🔑 소버린 트레이더 인증
 @id	ui.shell.auth.username	사용자 이름:
-@id	ui.shell.banner	BLOOMBERG // MONEYCRAFT 소버린 터미널
+@id	ui.shell.banner	MONEYCRAFT // 개인 재무 터미널
 @id	ui.shell.chat_toggle	채팅 (Ctrl+J)
 @id	ui.shell.chat_toggle_tip	로컬 AI 채팅 독 전환 (Ctrl+J)
 @id	ui.shell.command_prompt	터미널 명령:
@@ -525,7 +525,7 @@
 @id	ui.ai.prompt_label	에이전트 프롬프트 / 시나리오 입력:
 @id	ui.ai.results_title	워크플로 텔레메트리 및 결과
 @id	ui.ai.target_symbol	대상 심볼:
-@id	ui.ai.title	에이전틱 AI 퀀트 워크플로 (BLOOMBERG ASKB // BQUANT)
+@id	ui.ai.title	에이전틱 AI 퀀트 워크플로
 @id	ui.auditor.blockchain	블록체인:
 @id	ui.auditor.buy_tax	매수 세금: {pct}%
 @id	ui.auditor.can_blacklist	지갑 블랙리스트 가능: {value}
@@ -602,7 +602,7 @@
 @id	ui.sources.guide_monopoly_body	미국과 유럽 법률에 따라 전통 거래소는 시장 참여자가 만들어 내는 매수/매도 호가에 대한 독점 저작권을 가집니다. 거래소는 이 데이터를 비공개 피드 (예: NASDAQ TotalView, NYSE OpenBook)로 묶어 모든 소프트웨어 공급업체, 브로커, 트레이더에게 월간 재배포 수수료를 부과합니다.
 @id	ui.sources.guide_monopoly_head	1. 전통 금융 거래소의 독점 (NYSE, NASDAQ, CME Group, Deutsche Börse):
 @id	ui.sources.guide_quants_body	전문 개인 퀀트는 다음을 조합합니다: (a) 실시간 암호화폐 무기한 선물용 Hyperliquid/Binance ($0), (b) 거시 기준 데이터용 Yahoo Finance 및 ECB ($0), (c) 실시간 전통 금융용 Interactive Brokers Gateway - 로컬 포트 {port}를 통해 거래소 원가 수수료 (OPRA US Equity Options {opra_fee}/월, Network A/B {network_fee}/월)만 지불하여 월가 기관 라이선스 대비 99%를 절감합니다.
-@id	ui.sources.guide_quants_head	4. 소버린 퀀트가 {cost} Bloomberg 카르텔을 이기는 방법:
+@id	ui.sources.guide_quants_head	4. 독립 퀀트가 {cost} 터미널 없이 일하는 방법:
 @id	ui.sources.guide_title	📖 거래소 데이터 독점 해설 (시장 데이터에 비용이 드는 이유)
 @id	ui.sources.intro	소버린 금융 투명성: 시뮬레이션 모델과 실제 공개 피드를 전환하고, 지연 시간을 점검하며, 월가 거래소 재배포 유료 장벽을 우회합니다.
 @id	ui.sources.mode_delayed	모드: 공개 지연 전통 금융 (15분 지연, 실제 시장)
@@ -752,3 +752,219 @@
 @id	ui.shell.language	인터페이스 언어
 @id	ui.shell.language_auto	자동 (시스템)
 @id	menu.view.skin	스킨
+@id	ui.nav.planner	플래너
+@id	ui.shell.desk.planner	플래너
+@id	ui.plan.title	개인 재무 플래너
+@id	ui.plan.subtitle	돈이 어디로 가는지, 세금과 물가 상승 후 얼마가 남는지, 다음에 무엇을 할지 보여 줍니다.
+@id	ui.plan.country	국가:
+@id	ui.plan.country.at	오스트리아 (EUR)
+@id	ui.plan.country.us	미국 (USD)
+@id	ui.plan.tax_year	과세 연도:
+@id	ui.plan.estimate_note	{year}년에 공표된 규정에 따른 추정치입니다. 세무 자문이 아닙니다.
+@id	ui.plan.sources_title	{year}년 규정: 공식 출처
+@id	ui.plan.sources_file	모든 수치는 출처 및 인용문과 함께 docs/TAX_SOURCES_AT.md 및 docs/TAX_SOURCES_US.md에 정리되어 있습니다.
+@id	ui.plan.no_rules	{year}년 규정 표가 없습니다. 다른 과세 연도를 선택하세요.
+@id	ui.plan.save_failed	계획을 저장하지 못했습니다: {error}
+@id	ui.plan.example_note	처음에 보이는 숫자는 계산 예시입니다. 본인의 숫자로 바꾸세요. 숫자는 이 컴퓨터에만 저장됩니다.
+@id	ui.plan.tab.overview	개요
+@id	ui.plan.tab.income	소득
+@id	ui.plan.tab.budget	예산
+@id	ui.plan.tab.safety	안전망
+@id	ui.plan.tab.net_worth	순자산
+@id	ui.plan.tab.goals	목표
+@id	ui.plan.tab.savings	저축
+@id	ui.plan.tab.retirement	은퇴
+@id	ui.plan.age	나이
+@id	ui.plan.years	년
+@id	ui.plan.months	{months}개월
+@id	ui.plan.years_months	{years}년 {months}개월
+@id	ui.plan.never	불가능
+@id	ui.plan.return	연간 기대 수익률
+@id	ui.plan.inflation	연간 예상 물가 상승률
+@id	ui.plan.remove	삭제
+@id	ui.plan.add_row	행 추가
+@id	ui.plan.seed.cash	현금
+@id	ui.plan.seed.investments	투자 자산
+@id	ui.plan.seed.car_loan	자동차 대출
+@id	ui.plan.tile.net_pay	월 실수령액
+@id	ui.plan.tile.leftover	매달 남는 금액
+@id	ui.plan.tile.emergency	비상 자금
+@id	ui.plan.tile.emergency_value	{want}개월 중 {have}개월
+@id	ui.plan.tile.net_worth	순자산
+@id	ui.plan.tile.debt_free	부채 상환 완료까지
+@id	ui.plan.tile.no_debt	부채 없음
+@id	ui.plan.tile.pension_at	월 연금 (세전)
+@id	ui.plan.tile.pension_us	월 은퇴 소득
+@id	ui.plan.next.title	다음에 할 일
+@id	ui.plan.next.overspent	매달 버는 것보다 {amount} 더 쓰고 있습니다. 이 차이부터 줄이세요.
+@id	ui.plan.next.emergency	투자하기 전에 비상 자금을 최소 3개월 치 생활비까지 마련하세요.
+@id	ui.plan.next.debt	이자율이 8 %를 넘는 부채부터 갚으세요. 그 부채의 비용보다 확실하게 더 버는 투자는 없습니다.
+@id	ui.plan.next.save_more	소득의 {rate}를 저축하고 있습니다. 흔히 10~20 %를 목표로 삼습니다.
+@id	ui.plan.next.all_good	기본은 갖추어졌습니다. 다음으로 장기 저축과 은퇴를 살펴보세요.
+@id	ui.plan.next.order	일반적인 순서: 버는 것보다 적게 쓰기, 비상 자금, 이자가 비싼 부채, 그다음 장기 저축.
+@id	ui.plan.income.result	실제로 남는 금액
+@id	ui.plan.income.net_year	연간 실수령액
+@id	ui.plan.income.gross_year	연간 세전 금액
+@id	ui.plan.income.effective	세전 금액 중 세금과 보험료로 나가는 비율
+@id	ui.plan.income.use_in_budget	이 실수령액을 예산에 사용
+@id	ui.plan.income.col.payment	지급
+@id	ui.plan.income.col.gross	세전
+@id	ui.plan.income.col.insurance	사회보험
+@id	ui.plan.income.col.tax	근로소득세
+@id	ui.plan.income.col.net	실수령
+@id	ui.plan.income.at.inputs	내 급여 (근로자)
+@id	ui.plan.income.at.gross	월 세전 급여
+@id	ui.plan.income.at.vienna	직장이 빈에 있음
+@id	ui.plan.income.at.job_existed	2026년 말에 이미 이 직장에 다니고 있었음
+@id	ui.plan.income.at.fourteen	오스트리아에서는 급여를 1년에 14번 지급합니다. 13번째와 14번째 급여(휴가비와 크리스마스 상여)에는 더 낮은 세율이 적용됩니다.
+@id	ui.plan.income.at.payslips	세 가지 급여 명세서
+@id	ui.plan.income.at.regular	일반 월
+@id	ui.plan.income.at.thirteenth	13번째 급여
+@id	ui.plan.income.at.fourteenth	14번째 급여
+@id	ui.plan.income.at.net_regular	일반 월 실수령액
+@id	ui.plan.income.at.net_average	월 실수령액, 13번째와 14번째 급여를 1년에 나눈 값
+@id	ui.plan.income.at.insurance_year	연간 사회보험료
+@id	ui.plan.income.at.tax_year	연간 근로소득세
+@id	ui.plan.income.at.employer_bv	고용주가 내 퇴직금 기금에 연간 납입하는 금액
+@id	ui.plan.income.at.marginal	이 급여는 소액 고용 한도 이하입니다. 공제는 없지만, 이 일자리만으로는 연금이나 건강보험 혜택도 없습니다.
+@id	ui.plan.income.at.scope	자녀, 통근 공제, 다른 소득이 없는 근로자 기준입니다. 가족 보너스, 통근 공제, 특별 지출 공제가 있으면 세금이 더 줄어듭니다.
+@id	ui.plan.income.us.inputs	내 급여 (근로자, W-2)
+@id	ui.plan.income.us.gross	연간 세전 급여
+@id	ui.plan.income.us.status	납세자 신고 유형
+@id	ui.plan.income.us.k401	연간 전통형 401(k) 납입액
+@id	ui.plan.income.us.k401_limit	내 나이에 적용되는 법정 한도는 연 {limit}입니다.
+@id	ui.plan.income.us.net_month	월 실수령액
+@id	ui.plan.income.us.taxable	과세 소득
+@id	ui.plan.income.us.federal	연방 소득세
+@id	ui.plan.income.us.social_security	Social Security 세금
+@id	ui.plan.income.us.medicare	Medicare 세금
+@id	ui.plan.income.us.k401_counted	반영된 401(k) 납입액
+@id	ui.plan.income.us.marginal	다음 1달러에 적용되는 세율
+@id	ui.plan.income.us.capped	계획한 401(k) 납입액이 법정 한도를 넘어 한도에 맞게 줄였습니다.
+@id	ui.plan.income.us.scope	표준 공제만 적용한 연방세입니다. 주 및 지방 소득세, 세액 공제, 건강보험료는 포함되지 않습니다.
+@id	ui.plan.us.status.single	독신
+@id	ui.plan.us.status.married	부부 공동 신고
+@id	ui.plan.us.status.head	세대주
+@id	ui.plan.budget.inputs	나의 한 달
+@id	ui.plan.budget.income	월 순소득
+@id	ui.plan.budget.needs	필수 지출
+@id	ui.plan.budget.wants	선택 지출
+@id	ui.plan.budget.saving	저축
+@id	ui.plan.budget.needs_hint	필수 지출: 집세, 에너지, 식비, 보험, 교통, 부채 최소 상환액. 선택 지출: 스스로 선택하는 모든 지출. 저축: 예금, 투자, 부채 추가 상환.
+@id	ui.plan.budget.take_income	소득 탭에서 {amount} 가져오기
+@id	ui.plan.budget.result	돈이 가는 곳
+@id	ui.plan.budget.leftover	아직 배정되지 않음
+@id	ui.plan.budget.overspent	계획상 지출이 수입보다 많습니다. 한 항목을 줄이거나 소득을 늘리세요.
+@id	ui.plan.budget.share	{name}: {amount} (소득의 {share}; 기준 {guide} = {guide_amount})
+@id	ui.plan.budget.rule	50/30/20 기준(필수 지출, 선택 지출, 저축)은 출발점일 뿐 규칙이 아닙니다. 집세가 높으면 필수 지출이 50 %를 넘는 경우가 많습니다.
+@id	ui.plan.emergency.title	비상 자금
+@id	ui.plan.emergency.costs	월 필수 생활비
+@id	ui.plan.emergency.months	대비할 개월 수
+@id	ui.plan.emergency.cash	오늘 바로 쓸 수 있는 현금
+@id	ui.plan.emergency.saving	매달 추가하는 금액
+@id	ui.plan.emergency.covered	현재 대비된 기간
+@id	ui.plan.emergency.target	목표
+@id	ui.plan.emergency.gap	아직 부족한 금액
+@id	ui.plan.emergency.when	목표 도달까지
+@id	ui.plan.emergency.reached	도달함
+@id	ui.plan.emergency.hint_at	일반적인 조언: 3~6개월 치 필수 생활비를 수시 입출금 계좌(Tagesgeld)에 두세요. 은행 이자에는 25 % KESt가 부과됩니다.
+@id	ui.plan.emergency.hint_us	일반적인 조언: 3~6개월 치 필수 생활비를 고금리 저축 계좌에 두세요. 이자는 일반 소득으로 과세됩니다.
+@id	ui.plan.debt.title	부채 상환
+@id	ui.plan.debt.col.name	부채
+@id	ui.plan.debt.col.balance	잔액
+@id	ui.plan.debt.col.rate	연 이자율
+@id	ui.plan.debt.col.minimum	월 최소 상환액
+@id	ui.plan.debt.add	부채 추가
+@id	ui.plan.debt.new_name	새 부채
+@id	ui.plan.debt.extra	월 추가 상환액
+@id	ui.plan.debt.avalanche	이자율이 가장 높은 것부터 (이자를 가장 적게 냄)
+@id	ui.plan.debt.snowball	잔액이 가장 적은 것부터 (첫 부채가 가장 빨리 없어짐)
+@id	ui.plan.debt.never	상환액이 이자에도 미치지 못합니다. 매달 최소 {amount} 더 필요합니다.
+@id	ui.plan.debt.interest	내게 될 이자
+@id	ui.plan.debt.payment	월 상환액
+@id	ui.plan.debt.order	상환 순서
+@id	ui.plan.debt.hint	한 부채를 다 갚으면 그 상환액이 다음 부채로 넘어가므로, 모두 갚을 때까지 월 합계는 그대로입니다.
+@id	ui.plan.worth.assets	가진 것
+@id	ui.plan.worth.debts	갚을 것
+@id	ui.plan.worth.new_asset	새 자산
+@id	ui.plan.worth.new_debt	새 부채
+@id	ui.plan.worth.assets_hint	오늘의 가치를 입력하세요: 계좌 잔액, 투자 자산의 시가, 집이나 자동차는 신중하게 추정한 값.
+@id	ui.plan.worth.result	순자산
+@id	ui.plan.worth.hint	순자산은 가진 것에서 갚을 것을 뺀 값입니다. 오늘의 숫자보다 여러 해에 걸친 방향이 더 중요합니다.
+@id	ui.plan.goal.inputs	나의 목표
+@id	ui.plan.goal.target	현재 화폐 가치 기준 비용
+@id	ui.plan.goal.months	필요한 시점까지 남은 개월 수
+@id	ui.plan.goal.start	이미 모아 둔 금액
+@id	ui.plan.goal.hint	5년 미만의 목표에는 낮은 수익률을 사용하세요. 곧 써야 할 돈은 주식에 넣을 돈이 아닙니다.
+@id	ui.plan.goal.result	필요한 것
+@id	ui.plan.goal.monthly	매달 저축할 금액
+@id	ui.plan.goal.due	목표 시점이 지금입니다. 이것이 아직 부족한 전체 금액입니다.
+@id	ui.plan.goal.nominal	목표 시점의 비용, 물가 상승 반영
+@id	ui.plan.goal.start_grows	이미 모아 둔 금액이 불어난 값
+@id	ui.plan.savings.inputs	장기 저축
+@id	ui.plan.savings.start	시작 금액
+@id	ui.plan.savings.monthly	월 저축액
+@id	ui.plan.savings.tax	수익에 대한 세금
+@id	ui.plan.savings.hint_at	오스트리아: 증권의 수익과 배당에는 27.5 % KESt가, 은행 이자에는 25 %가 부과됩니다. 이 계획은 수익에 매년 세금을 매기며, 이는 보수적으로 단순화한 것입니다.
+@id	ui.plan.savings.hint_us	미국: 장기 수익에는 소득에 따라 0, 15 또는 20 %의 세금이 부과됩니다. 401(k)나 IRA 안에서는 불어난 금액에 매년 세금이 붙지 않습니다. 그 경우 세금을 0으로 설정하세요.
+@id	ui.plan.savings.result	세금과 물가 상승 반영 후
+@id	ui.plan.savings.real	현재 화폐 가치로 환산한 값
+@id	ui.plan.savings.nominal	명세서상 잔액
+@id	ui.plan.savings.paid_in	납입한 금액
+@id	ui.plan.savings.gains	세후 수익
+@id	ui.plan.savings.tax_paid	낸 세금
+@id	ui.plan.savings.legend_nominal	막대, 왼쪽: 명세서상 잔액
+@id	ui.plan.savings.legend_real	막대, 오른쪽: 현재 화폐 가치로 환산한 값
+@id	ui.plan.savings.caveat	일정한 수익률은 가정입니다. 실제 시장은 떨어지는 해도 있으며, 누구도 수익을 약속할 수 없습니다.
+@id	ui.plan.retire.inputs	나와 나의 계획
+@id	ui.plan.retire.age	은퇴 나이
+@id	ui.plan.retire.result	은퇴 시점
+@id	ui.plan.retire.years_to_go	그때까지 남은 햇수
+@id	ui.plan.retire.today_money	모든 금액은 현재 화폐 가치 기준입니다. 즉 지금 그 돈으로 살 수 있는 만큼입니다.
+@id	ui.plan.retire.at.credit	연금 계좌의 총 적립액 (Gesamtgutschrift)
+@id	ui.plan.retire.at.credit_hint	총 적립액은 연금 계좌 명세서에 나와 있습니다 (neuespensionskonto.at, ID Austria로 로그인). 모르면 0을 입력하세요.
+@id	ui.plan.retire.at.bv	퇴직금 기금 잔액 (Abfertigung neu)
+@id	ui.plan.retire.at.bv_return	물가 상승률을 넘는 퇴직금 기금 수익률
+@id	ui.plan.retire.at.pension	1회 지급당 공적 연금, 세전 (연 14회)
+@id	ui.plan.retire.at.yearly	연간 공적 연금, 세전
+@id	ui.plan.retire.at.replacement	현재 세전 급여 대비 비율
+@id	ui.plan.retire.at.yearly_credit	근무 1년당 쌓이는 적립액
+@id	ui.plan.retire.at.adjustment	은퇴 나이에 따른 감액 또는 가산
+@id	ui.plan.retire.at.bv_then	은퇴 시점의 퇴직금 기금
+@id	ui.plan.retire.at.bv_net	일시금으로 받는 퇴직금, 6 % 세금 공제 후
+@id	ui.plan.retire.at.gross_note	표시된 연금은 세전 금액입니다. 건강보험료와 근로소득세가 더 빠지며, 실수령액은 여기서 계산하지 않습니다.
+@id	ui.plan.retire.us.balance	현재 401(k) 및 IRA 잔액
+@id	ui.plan.retire.us.contribution	나의 연간 401(k) 납입액
+@id	ui.plan.retire.us.match	연간 고용주 매칭 금액
+@id	ui.plan.retire.us.claim_age	Social Security를 신청하는 나이
+@id	ui.plan.retire.us.match_hint	고용주가 납입액을 매칭해 준다면 매칭을 전부 받을 수 있을 만큼은 납입하세요. 매칭은 급여의 일부입니다.
+@id	ui.plan.retire.us.income	은퇴 후 월 소득, 세전
+@id	ui.plan.retire.us.social_security	월 Social Security
+@id	ui.plan.retire.us.from_savings	저축에서 나오는 월 금액 (연 4 %)
+@id	ui.plan.retire.us.balance_real	은퇴 시점의 저축, 현재 화폐 가치
+@id	ui.plan.retire.us.balance_nominal	은퇴 시점의 저축, 명세서상 금액
+@id	ui.plan.retire.us.full_amount	완전 은퇴 연령의 Social Security
+@id	ui.plan.retire.us.claim_factor	신청 나이에 받는 전액 대비 비율
+@id	ui.plan.retire.us.capped	납입액이 법정 한도를 넘어 연 {limit}로 계산했습니다.
+@id	ui.plan.retire.us.assumptions	Social Security는 현재 급여로 35년 근무한다고 가정합니다. 실제 기록에 따른 수치는 ssa.gov의 명세서에 있습니다. 4 % 인출은 경험칙일 뿐 보장이 아닙니다.
+@id	menu.help.welcome	시작 화면...
+@id	ui.welcome.identity	오스트리아와 미국 기준으로 돈을 계획하고, 가진 자산을 기록하고, 시장을 살펴보세요.
+@id	ui.welcome.version	버전 {version}
+@id	ui.welcome.plan.title	재무 계획 세우기
+@id	ui.welcome.plan.text	실수령액, 예산, 비상 자금, 부채, 은퇴. 공표된 세금 규정에 따른 추정치이며 세무 자문이 아닙니다.
+@id	ui.welcome.plan.button	플래너 열기
+@id	ui.welcome.track.title	보유 자산 기록하기
+@id	ui.welcome.track.text	가진 자산과 지불한 금액을 기록하고 오늘의 가치를 확인하세요. 보유 자산은 직접 입력합니다.
+@id	ui.welcome.track.button	포트폴리오 열기
+@id	ui.welcome.markets.title	시장 살펴보기
+@id	ui.welcome.markets.text	지수, 주식, 암호화폐의 차트와 뉴스. 무료 시세는 약 15분 지연됩니다.
+@id	ui.welcome.markets.button	터미널 열기
+@id	ui.welcome.pill.rules_ok	{year}년 세금 규정: 불러옴
+@id	ui.welcome.pill.rules_old	{year}년 세금 규정이 아직 없음: {used}년 사용 중
+@id	ui.welcome.pill.feed_ok	시장 데이터: 불러옴
+@id	ui.welcome.pill.feed_missing	시장 데이터: 아직 불러온 것 없음
+@id	ui.welcome.pill.plan_saved	내 계획: 이 컴퓨터에 저장됨
+@id	ui.welcome.pill.plan_example	내 계획: 시작 전, 계산 예시가 표시됨
+@id	ui.welcome.show_on_startup	시작할 때 이 시작 화면 표시
+@id	ui.welcome.help	도움말
+@id	ui.welcome.enter	MoneyCraft 시작

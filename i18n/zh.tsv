@@ -121,7 +121,7 @@
 @id	dialog.about.database	数据库: DatabaseCraft Sovereign SQLite Engine (FIFO/LIFO 成本基础)
 @id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
 @id	dialog.about.safety	安全性: 0 个 unsafe 块 • 0 次 panic • 0 个豆腐块
-@id	dialog.about.tagline	以纯安全 Rust 打造的 Bloomberg 级金融情报与算法终端
+@id	dialog.about.tagline	以纯安全 Rust 打造的个人理财规划与市场终端
 @id	dialog.about.title	关于 MoneyCraft
 @id	dialog.help.craft_calendarcraft	本地日历工作站，用于管理报税截止日、Festgeld 到期日和提醒事项。
 @id	dialog.help.craft_codercraft	代码库工程与审计工作室；绝不修改上游 Storytold 参考仓库。
@@ -132,7 +132,7 @@
 @id	dialog.help.doc_help	完整的工作站手册 (内嵌于下方)
 @id	dialog.help.doc_live_plan	Broker trait 接口、交易场所矩阵与资金安全护栏
 @id	dialog.help.doc_portfolio_spec	自主 FIFO 账本、KESt 估算与 DatabaseCraft 数据结构
-@id	dialog.help.doc_prd	产品需求文档与 Bloomberg 级规格
+@id	dialog.help.doc_prd	产品需求与规格
 @id	dialog.help.doc_readme	快速入门、工作区概览与模拟交易定位
 @id	dialog.help.doc_spec	量化数学、随机波动率与技术叠加指标
 @id	dialog.help.embedded_help	内嵌的 HELP.md
@@ -254,7 +254,7 @@
 @id	dialog.palette.nav_paper_desc	杠杆期货与现货模拟交易沙盒
 @id	dialog.palette.nav_sources	导航: 数据源与付费矩阵
 @id	dialog.palette.nav_sources_desc	交易所数据层级、费用与付费矩阵
-@id	dialog.palette.nav_terminal	导航: Bloomberg 图表视口
+@id	dialog.palette.nav_terminal	导航: 图表视口
 @id	dialog.palette.nav_terminal_desc	打开主金融时间序列图表视口
 @id	dialog.palette.nav_wealth	导航: 个人财富模拟器
 @id	dialog.palette.nav_wealth_desc	面向新手的个人储蓄与通胀模拟器
@@ -281,7 +281,7 @@
 @id	dialog.prefs.monthly_income	每月净收入 (€):
 @id	dialog.prefs.recalculate	重新计算财富模拟
 @id	dialog.prefs.theme	界面主题:
-@id	dialog.prefs.theme_dark	深色 (Bloomberg Obsidian)
+@id	dialog.prefs.theme_dark	深色
 @id	dialog.prefs.theme_light	浅色
 @id	dialog.prefs.title	工作站偏好设置
 @id	dialog.prefs.wealth_defaults	个人财富默认参数:
@@ -392,7 +392,7 @@
 @id	menu.view.style_heikin_ashi	Heikin-Ashi
 @id	menu.view.style_mountain	山形面积图
 @id	menu.view.theme	界面主题
-@id	menu.view.theme_dark	深色 (Bloomberg Obsidian)
+@id	menu.view.theme_dark	深色
 @id	menu.view.theme_light	浅色
 @id	menu.view.ticker_ribbon	行情滚动条
 @id	menu.view.title	视图
@@ -458,7 +458,7 @@
 @id	ui.shell.auth.prompt	请输入凭据以获取机构级执行权限:
 @id	ui.shell.auth.title	🔑 自主交易员身份验证
 @id	ui.shell.auth.username	用户名:
-@id	ui.shell.banner	BLOOMBERG // MONEYCRAFT 自主终端
+@id	ui.shell.banner	MONEYCRAFT // 个人理财终端
 @id	ui.shell.chat_toggle	聊天 (Ctrl+J)
 @id	ui.shell.chat_toggle_tip	切换本地 AI 聊天面板 (Ctrl+J)
 @id	ui.shell.command_prompt	终端命令:
@@ -525,7 +525,7 @@
 @id	ui.ai.prompt_label	智能体提示 / 情景输入:
 @id	ui.ai.results_title	工作流遥测与结果
 @id	ui.ai.target_symbol	目标标的:
-@id	ui.ai.title	智能体 AI 量化工作流 (BLOOMBERG ASKB // BQUANT)
+@id	ui.ai.title	智能体 AI 量化工作流
 @id	ui.auditor.blockchain	区块链:
 @id	ui.auditor.buy_tax	买入税: {pct}%
 @id	ui.auditor.can_blacklist	可将钱包列入黑名单: {value}
@@ -602,7 +602,7 @@
 @id	ui.sources.guide_monopoly_body	根据美国和欧洲法律，传统交易所对市场参与者产生的买卖报价拥有专有版权。它们把这些数据打包成专有行情 (例如 NASDAQ TotalView、NYSE OpenBook)，并向每一家软件供应商、经纪商和交易者收取月度转发费。
 @id	ui.sources.guide_monopoly_head	1. 传统金融交易所的垄断 (NYSE、NASDAQ、CME Group、Deutsche Börse):
 @id	ui.sources.guide_quants_body	专业的个人量化交易者会组合使用：(a) Hyperliquid/Binance 获取实时加密永续合约 ($0)，(b) Yahoo Finance 和 ECB 作为宏观参考 ($0)，以及 (c) Interactive Brokers Gateway 获取实时传统金融行情 - 只需通过本地端口 {port} 支付交易所原价转收费用 (OPRA US Equity Options 为 {opra_fee}/月，Network A/B 为 {network_fee}/月)，与华尔街机构许可相比节省 99%。
-@id	ui.sources.guide_quants_head	4. 自主量化交易者如何打败 {cost} 的 Bloomberg 垄断联盟:
+@id	ui.sources.guide_quants_head	4. 独立量化交易者如何在没有 {cost} 终端的情况下工作:
 @id	ui.sources.guide_title	📖 交易所数据垄断详解 (为什么行情数据要花钱)
 @id	ui.sources.intro	自主的金融透明度：在模拟模型和真实公开行情之间切换，审计延迟，并绕开华尔街交易所转发商的付费墙。
 @id	ui.sources.mode_delayed	模式: 公开延迟的传统金融行情 (延迟 15 分钟，真实市场)
@@ -751,3 +751,219 @@
 @id	ui.shell.language	界面语言
 @id	ui.shell.language_auto	自动 (跟随系统)
 @id	menu.view.skin	皮肤
+@id	ui.nav.planner	理财规划
+@id	ui.shell.desk.planner	理财规划
+@id	ui.plan.title	个人理财规划
+@id	ui.plan.subtitle	你的钱花在哪里，扣除税和通胀后还剩多少，以及下一步该做什么。
+@id	ui.plan.country	国家:
+@id	ui.plan.country.at	奥地利 (EUR)
+@id	ui.plan.country.us	美国 (USD)
+@id	ui.plan.tax_year	纳税年度:
+@id	ui.plan.estimate_note	根据 {year} 年已公布的规则估算。不构成税务建议。
+@id	ui.plan.sources_title	{year} 年规则：官方来源
+@id	ui.plan.sources_file	每个数字及其来源和引文都列在 docs/TAX_SOURCES_AT.md 和 docs/TAX_SOURCES_US.md 中。
+@id	ui.plan.no_rules	没有 {year} 年的规则表。请选择其他纳税年度。
+@id	ui.plan.save_failed	无法保存规划：{error}
+@id	ui.plan.example_note	一开始看到的数字是一个示例。请换成你自己的数字；它们只保存在这台电脑上。
+@id	ui.plan.tab.overview	概览
+@id	ui.plan.tab.income	收入
+@id	ui.plan.tab.budget	预算
+@id	ui.plan.tab.safety	保障
+@id	ui.plan.tab.net_worth	净资产
+@id	ui.plan.tab.goals	目标
+@id	ui.plan.tab.savings	储蓄
+@id	ui.plan.tab.retirement	退休
+@id	ui.plan.age	年龄
+@id	ui.plan.years	年数
+@id	ui.plan.months	{months} 个月
+@id	ui.plan.years_months	{years} 年 {months} 个月
+@id	ui.plan.never	永远无法
+@id	ui.plan.return	预期年回报率
+@id	ui.plan.inflation	预期年通胀率
+@id	ui.plan.remove	移除
+@id	ui.plan.add_row	添加一行
+@id	ui.plan.seed.cash	现金
+@id	ui.plan.seed.investments	投资
+@id	ui.plan.seed.car_loan	车贷
+@id	ui.plan.tile.net_pay	每月净收入
+@id	ui.plan.tile.leftover	每月结余
+@id	ui.plan.tile.emergency	应急资金
+@id	ui.plan.tile.emergency_value	{have} / {want} 个月
+@id	ui.plan.tile.net_worth	净资产
+@id	ui.plan.tile.debt_free	还清债务还需
+@id	ui.plan.tile.no_debt	无债务
+@id	ui.plan.tile.pension_at	每月养老金 (税前)
+@id	ui.plan.tile.pension_us	每月退休收入
+@id	ui.plan.next.title	下一步该做什么
+@id	ui.plan.next.overspent	你每月的支出比收入多 {amount}。请先补上这个缺口。
+@id	ui.plan.next.emergency	在投资之前，先把应急资金攒到至少 3 个月的开支。
+@id	ui.plan.next.debt	先还清利率高于 8 % 的债务。没有哪种投资能稳定地赚到比这类债务成本更高的收益。
+@id	ui.plan.next.save_more	你把收入的 {rate} 存了下来。常见的目标是 10 到 20 %。
+@id	ui.plan.next.all_good	基础已经打好。接下来可以看看长期储蓄和退休。
+@id	ui.plan.next.order	通常的顺序：支出少于收入，应急资金，高息债务，然后是长期储蓄。
+@id	ui.plan.income.result	你实际到手的钱
+@id	ui.plan.income.net_year	每年净收入
+@id	ui.plan.income.gross_year	每年税前收入
+@id	ui.plan.income.effective	税前收入中用于缴税和社保的比例
+@id	ui.plan.income.use_in_budget	在预算中使用这一净收入
+@id	ui.plan.income.col.payment	发放项
+@id	ui.plan.income.col.gross	税前
+@id	ui.plan.income.col.insurance	社会保险
+@id	ui.plan.income.col.tax	工资税
+@id	ui.plan.income.col.net	净额
+@id	ui.plan.income.at.inputs	你的工资 (雇员)
+@id	ui.plan.income.at.gross	每月税前工资
+@id	ui.plan.income.at.vienna	工作地点在维也纳
+@id	ui.plan.income.at.job_existed	这份工作在 2026 年底时已经存在
+@id	ui.plan.income.at.fourteen	奥地利的工资每年发放 14 次。第 13 和第 14 个月工资 (假期津贴和圣诞津贴) 按较低的税率计税。
+@id	ui.plan.income.at.payslips	三种工资单
+@id	ui.plan.income.at.regular	普通月份
+@id	ui.plan.income.at.thirteenth	第 13 个月工资
+@id	ui.plan.income.at.fourteenth	第 14 个月工资
+@id	ui.plan.income.at.net_regular	普通月份的净收入
+@id	ui.plan.income.at.net_average	每月净收入，第 13 和第 14 个月工资摊到全年
+@id	ui.plan.income.at.insurance_year	每年社会保险
+@id	ui.plan.income.at.tax_year	每年工资税
+@id	ui.plan.income.at.employer_bv	雇主每年存入你的离职金基金的金额
+@id	ui.plan.income.at.marginal	这份工资不超过低额就业收入上限：没有扣款，但仅凭这份工作也没有养老保险和医疗保险。
+@id	ui.plan.income.at.scope	适用于没有子女、没有通勤补贴、没有其他收入的雇员。家庭奖励金、通勤补贴和特殊支出会进一步降低税额。
+@id	ui.plan.income.us.inputs	你的工资 (雇员，W-2)
+@id	ui.plan.income.us.gross	每年税前工资
+@id	ui.plan.income.us.status	报税身份
+@id	ui.plan.income.us.k401	每年传统 401(k) 供款
+@id	ui.plan.income.us.k401_limit	你这个年龄的法定上限是每年 {limit}。
+@id	ui.plan.income.us.net_month	每月净收入
+@id	ui.plan.income.us.taxable	应税收入
+@id	ui.plan.income.us.federal	联邦所得税
+@id	ui.plan.income.us.social_security	社会保障税 (Social Security)
+@id	ui.plan.income.us.medicare	联邦医疗保险税 (Medicare)
+@id	ui.plan.income.us.k401_counted	计入的 401(k) 供款
+@id	ui.plan.income.us.marginal	你下一美元收入的税率
+@id	ui.plan.income.us.capped	你计划的 401(k) 供款高于法定上限，已下调到上限。
+@id	ui.plan.income.us.scope	仅计算采用标准扣除额的联邦税。不包括州和地方所得税、税收抵免和医疗保险费。
+@id	ui.plan.us.status.single	单身
+@id	ui.plan.us.status.married	已婚合并申报
+@id	ui.plan.us.status.head	户主
+@id	ui.plan.budget.inputs	你的一个月
+@id	ui.plan.budget.income	每月净收入
+@id	ui.plan.budget.needs	必需
+@id	ui.plan.budget.wants	想要
+@id	ui.plan.budget.saving	储蓄
+@id	ui.plan.budget.needs_hint	必需：房租、能源、食品、保险、交通、债务最低还款。想要：一切由你自己选择的开销。储蓄：存款、投资、额外还债。
+@id	ui.plan.budget.take_income	从“收入”标签页取用 {amount}
+@id	ui.plan.budget.result	钱的去向
+@id	ui.plan.budget.leftover	尚未分配
+@id	ui.plan.budget.overspent	规划中的支出超过了收入。请降低某一部分或提高收入。
+@id	ui.plan.budget.share	{name}：{amount} (占收入的 {share}；参考值 {guide} = {guide_amount})
+@id	ui.plan.budget.rule	50/30/20 参考比例 (必需、想要、储蓄) 只是一个起点，不是规则。高房租常常使必需开支超过 50 %。
+@id	ui.plan.emergency.title	应急资金
+@id	ui.plan.emergency.costs	每月基本开支
+@id	ui.plan.emergency.months	要覆盖的月数
+@id	ui.plan.emergency.cash	今天就能动用的现金
+@id	ui.plan.emergency.saving	每月存入
+@id	ui.plan.emergency.covered	目前已覆盖
+@id	ui.plan.emergency.target	目标
+@id	ui.plan.emergency.gap	还差
+@id	ui.plan.emergency.when	达到目标还需
+@id	ui.plan.emergency.reached	已达到
+@id	ui.plan.emergency.hint_at	常见建议：把 3 到 6 个月的基本开支放在可随时支取的账户 (Tagesgeld) 里。银行利息按 25 % 缴纳 KESt。
+@id	ui.plan.emergency.hint_us	常见建议：把 3 到 6 个月的基本开支放在高收益储蓄账户里。利息按普通收入计税。
+@id	ui.plan.debt.title	还清债务
+@id	ui.plan.debt.col.name	债务
+@id	ui.plan.debt.col.balance	余额
+@id	ui.plan.debt.col.rate	年利率
+@id	ui.plan.debt.col.minimum	每月最低还款
+@id	ui.plan.debt.add	添加一笔债务
+@id	ui.plan.debt.new_name	新债务
+@id	ui.plan.debt.extra	每月额外还款
+@id	ui.plan.debt.avalanche	先还利率最高的 (支付的利息最少)
+@id	ui.plan.debt.snowball	先还余额最小的 (最快还清第一笔债务)
+@id	ui.plan.debt.never	还款额不足以支付利息。每月至少还需要多还 {amount}。
+@id	ui.plan.debt.interest	你将支付的利息
+@id	ui.plan.debt.payment	每月还款
+@id	ui.plan.debt.order	还款顺序
+@id	ui.plan.debt.hint	一笔债务还清后，它的还款额会转到下一笔，所以在全部还清之前，每月还款总额保持不变。
+@id	ui.plan.worth.assets	你拥有的
+@id	ui.plan.worth.debts	你欠下的
+@id	ui.plan.worth.new_asset	新资产
+@id	ui.plan.worth.new_debt	新债务
+@id	ui.plan.worth.assets_hint	请使用今天的价值：账户余额、投资的市值，以及对房屋或汽车的谨慎估价。
+@id	ui.plan.worth.result	净资产
+@id	ui.plan.worth.hint	净资产是你拥有的减去你欠下的。多年来的变化方向比今天的数字更重要。
+@id	ui.plan.goal.inputs	你的目标
+@id	ui.plan.goal.target	按今天币值计算的费用
+@id	ui.plan.goal.months	距离需要用钱的月数
+@id	ui.plan.goal.start	已为此存下
+@id	ui.plan.goal.hint	5 年以内的目标请使用较低的回报率：很快要用的钱不应放在股票里。
+@id	ui.plan.goal.result	需要做到什么
+@id	ui.plan.goal.monthly	每月需要存
+@id	ui.plan.goal.due	目标日期就是现在：这是还差的全部金额。
+@id	ui.plan.goal.nominal	目标日期时的费用，含通胀
+@id	ui.plan.goal.start_grows	已存下的钱将增长到
+@id	ui.plan.savings.inputs	长期储蓄
+@id	ui.plan.savings.start	起始金额
+@id	ui.plan.savings.monthly	每月存入
+@id	ui.plan.savings.tax	收益税
+@id	ui.plan.savings.hint_at	奥地利：证券的收益和股息按 27.5 % 缴纳 KESt，银行利息按 25 %。本规划每年都对收益计税，这是一种谨慎的简化。
+@id	ui.plan.savings.hint_us	美国：长期收益根据收入按 0、15 或 20 % 计税。在 401(k) 或 IRA 内，增值部分不会每年计税：这种情况请把税率设为 0。
+@id	ui.plan.savings.result	扣除税和通胀后
+@id	ui.plan.savings.real	按今天币值计算的价值
+@id	ui.plan.savings.nominal	对账单上的余额
+@id	ui.plan.savings.paid_in	已存入
+@id	ui.plan.savings.gains	税后收益
+@id	ui.plan.savings.tax_paid	已缴税款
+@id	ui.plan.savings.legend_nominal	柱形，左：对账单上的余额
+@id	ui.plan.savings.legend_real	柱形，右：按今天币值计算的价值
+@id	ui.plan.savings.caveat	稳定的回报只是一个假设。真实的市场在某些年份会下跌；没有人能保证回报。
+@id	ui.plan.retire.inputs	你和你的规划
+@id	ui.plan.retire.age	退休年龄
+@id	ui.plan.retire.result	退休时
+@id	ui.plan.retire.years_to_go	距离退休的年数
+@id	ui.plan.retire.today_money	所有金额都按今天的币值计算：即它们现在能买到多少东西。
+@id	ui.plan.retire.at.credit	养老金账户上的总记入额 (Gesamtgutschrift)
+@id	ui.plan.retire.at.credit_hint	总记入额见你的养老金账户对账单 (neuespensionskonto.at，使用 ID Austria 登录)。如果不知道，请输入 0。
+@id	ui.plan.retire.at.bv	离职金基金余额 (Abfertigung neu)
+@id	ui.plan.retire.at.bv_return	离职金基金高于通胀的回报率
+@id	ui.plan.retire.at.pension	每次发放的公共养老金，税前 (每年 14 次)
+@id	ui.plan.retire.at.yearly	每年公共养老金，税前
+@id	ui.plan.retire.at.replacement	占目前税前工资的比例
+@id	ui.plan.retire.at.yearly_credit	每工作一年获得的记入额
+@id	ui.plan.retire.at.adjustment	因退休年龄而产生的扣减或奖励
+@id	ui.plan.retire.at.bv_then	退休时的离职金基金
+@id	ui.plan.retire.at.bv_net	离职金一次性领取，扣除 6 % 税后
+@id	ui.plan.retire.at.gross_note	显示的养老金为税前金额。还要扣除医疗保险和工资税；这里不计算净额。
+@id	ui.plan.retire.us.balance	目前的 401(k) 和 IRA 余额
+@id	ui.plan.retire.us.contribution	你每年的 401(k) 供款
+@id	ui.plan.retire.us.match	雇主每年的匹配供款
+@id	ui.plan.retire.us.claim_age	开始领取社会保障金 (Social Security) 的年龄
+@id	ui.plan.retire.us.match_hint	如果雇主提供匹配供款，你的供款至少要足以拿到全部匹配：这是你薪酬的一部分。
+@id	ui.plan.retire.us.income	退休后每月收入，税前
+@id	ui.plan.retire.us.social_security	每月社会保障金 (Social Security)
+@id	ui.plan.retire.us.from_savings	每月来自储蓄 (每年 4 %)
+@id	ui.plan.retire.us.balance_real	退休时的储蓄，按今天的币值
+@id	ui.plan.retire.us.balance_nominal	退休时的储蓄，对账单上的金额
+@id	ui.plan.retire.us.full_amount	达到完全退休年龄时的社会保障金 (Social Security)
+@id	ui.plan.retire.us.claim_factor	在你的领取年龄可拿到全额的比例
+@id	ui.plan.retire.us.capped	你的供款高于法定上限；已按每年 {limit} 计算。
+@id	ui.plan.retire.us.assumptions	社会保障金 (Social Security) 按照以目前工资工作 35 年来假设。你在 ssa.gov 上的对账单有根据你真实记录得出的数字。4 % 的提取比例是一条经验法则，不是保证。
+@id	menu.help.welcome	欢迎界面...
+@id	ui.welcome.identity	规划你的资金，记录你拥有的资产，关注市场行情，适用于奥地利和美国。
+@id	ui.welcome.version	版本 {version}
+@id	ui.welcome.plan.title	规划我的财务
+@id	ui.welcome.plan.text	净收入、预算、应急资金、债务和退休。根据已公布的税务规则估算，不构成税务建议。
+@id	ui.welcome.plan.button	打开理财规划
+@id	ui.welcome.track.title	记录我的持仓
+@id	ui.welcome.track.text	记录你拥有什么、买入时花了多少，并查看它今天值多少。持仓由你自己录入。
+@id	ui.welcome.track.button	打开投资组合
+@id	ui.welcome.markets.title	探索市场
+@id	ui.welcome.markets.text	指数、股票和加密货币的图表与新闻。免费行情延迟约 15 分钟。
+@id	ui.welcome.markets.button	打开终端
+@id	ui.welcome.pill.rules_ok	{year} 年税务规则：已加载
+@id	ui.welcome.pill.rules_old	尚无 {year} 年税务规则：使用 {used}
+@id	ui.welcome.pill.feed_ok	市场数据：已加载
+@id	ui.welcome.pill.feed_missing	市场数据：尚未加载
+@id	ui.welcome.pill.plan_saved	你的规划：已保存在这台电脑上
+@id	ui.welcome.pill.plan_example	你的规划：尚未开始，显示的是示例
+@id	ui.welcome.show_on_startup	启动时显示此欢迎界面
+@id	ui.welcome.help	帮助
+@id	ui.welcome.enter	进入 MoneyCraft

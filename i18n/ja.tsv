@@ -121,7 +121,7 @@
 @id	dialog.about.database	データベース: DatabaseCraft Sovereign SQLite Engine（FIFO/LIFO 取得原価）
 @id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
 @id	dialog.about.safety	安全性: unsafe ブロック 0 • パニック 0 • 豆腐文字 0
-@id	dialog.about.tagline	純粋な Safe Rust による Bloomberg 級の金融インテリジェンス & アルゴリズムターミナル
+@id	dialog.about.tagline	純粋な Safe Rust による個人向け資金計画とマーケットターミナル
 @id	dialog.about.title	MoneyCraft について
 @id	dialog.help.craft_calendarcraft	納税期限、Festgeld の満期日、リマインダーのためのローカルカレンダーワークステーション。
 @id	dialog.help.craft_codercraft	コードベースのエンジニアリングと監査のスタジオ。上流の Storytold 参照リポジトリは決して変更しません。
@@ -132,7 +132,7 @@
 @id	dialog.help.doc_help	ワークステーションの完全なマニュアル（下に組み込み）
 @id	dialog.help.doc_live_plan	Broker トレイトの接合部、取引先マトリクス、資金保護の安全柵
 @id	dialog.help.doc_portfolio_spec	ソブリンFIFO台帳、KESt の概算、DatabaseCraft のスキーマ
-@id	dialog.help.doc_prd	製品要求仕様書と Bloomberg 級の仕様
+@id	dialog.help.doc_prd	製品の要求事項と仕様
 @id	dialog.help.doc_readme	クイックスタート、ワークスペースの概要、ペーパートレードの方針
 @id	dialog.help.doc_spec	数理ファイナンス、確率的ボラティリティ、テクニカルオーバーレイ
 @id	dialog.help.embedded_help	組み込みの HELP.md
@@ -254,7 +254,7 @@
 @id	dialog.palette.nav_paper_desc	レバレッジ先物と現物のペーパートレード・サンドボックス
 @id	dialog.palette.nav_sources	ナビゲーション: データソースと課金マトリクス
 @id	dialog.palette.nav_sources_desc	取引所データのティア、手数料、課金マトリクス
-@id	dialog.palette.nav_terminal	ナビゲーション: Bloomberg チャートビューポート
+@id	dialog.palette.nav_terminal	ナビゲーション: チャートビューポート
 @id	dialog.palette.nav_terminal_desc	メインの金融時系列チャートビューポートを開きます
 @id	dialog.palette.nav_wealth	ナビゲーション: 個人資産シミュレーター
 @id	dialog.palette.nav_wealth_desc	初心者向けの個人貯蓄・インフレシミュレーター
@@ -281,7 +281,7 @@
 @id	dialog.prefs.monthly_income	毎月の手取り収入 (€):
 @id	dialog.prefs.recalculate	資産シミュレーションを再計算
 @id	dialog.prefs.theme	インターフェーステーマ:
-@id	dialog.prefs.theme_dark	ダーク (Bloomberg Obsidian)
+@id	dialog.prefs.theme_dark	ダーク
 @id	dialog.prefs.theme_light	ライト
 @id	dialog.prefs.title	ワークステーション設定
 @id	dialog.prefs.wealth_defaults	個人資産の既定パラメーター:
@@ -392,7 +392,7 @@
 @id	menu.view.style_heikin_ashi	平均足
 @id	menu.view.style_mountain	マウンテンエリア
 @id	menu.view.theme	インターフェーステーマ
-@id	menu.view.theme_dark	ダーク (Bloomberg Obsidian)
+@id	menu.view.theme_dark	ダーク
 @id	menu.view.theme_light	ライト
 @id	menu.view.ticker_ribbon	ティッカーリボン
 @id	menu.view.title	表示
@@ -458,7 +458,7 @@
 @id	ui.shell.auth.prompt	機関投資家向け執行権限の認証情報を入力してください:
 @id	ui.shell.auth.title	🔑 ソブリントレーダー認証
 @id	ui.shell.auth.username	ユーザー名:
-@id	ui.shell.banner	BLOOMBERG // MONEYCRAFT ソブリンターミナル
+@id	ui.shell.banner	MONEYCRAFT // 個人向け資金ターミナル
 @id	ui.shell.chat_toggle	チャット (Ctrl+J)
 @id	ui.shell.chat_toggle_tip	ローカルAIチャットドックの切り替え (Ctrl+J)
 @id	ui.shell.command_prompt	ターミナルコマンド:
@@ -525,7 +525,7 @@
 @id	ui.ai.prompt_label	エージェントプロンプト / シナリオ入力:
 @id	ui.ai.results_title	ワークフローのテレメトリと結果
 @id	ui.ai.target_symbol	対象銘柄:
-@id	ui.ai.title	エージェント型AIクオンツワークフロー (BLOOMBERG ASKB // BQUANT)
+@id	ui.ai.title	エージェント型AIクオンツワークフロー
 @id	ui.auditor.blockchain	ブロックチェーン:
 @id	ui.auditor.buy_tax	購入税: {pct}%
 @id	ui.auditor.can_blacklist	ウォレットのブラックリスト登録が可能: {value}
@@ -602,7 +602,7 @@
 @id	ui.sources.guide_monopoly_body	米国法および欧州法の下では、伝統的な取引所が、市場参加者の生み出す買い気配/売り気配の価格に対する独占的な著作権を保有しています。取引所はこのデータを専用フィード（例: NASDAQ TotalView、NYSE OpenBook）にまとめ、すべてのソフトウェアベンダー、ブローカー、トレーダーに月額の再配信料を課しています。
 @id	ui.sources.guide_monopoly_head	1. TradFi 取引所の独占（NYSE、NASDAQ、CME Group、Deutsche Börse）:
 @id	ui.sources.guide_quants_body	プロ級の個人クオンツは次を組み合わせます: (a) リアルタイムの暗号資産無期限先物に Hyperliquid/Binance（$0）、(b) マクロの参照値に Yahoo Finance と ECB（$0）、(c) リアルタイムの TradFi に Interactive Brokers Gateway - ローカルポート {port} 経由で、取引所手数料の実費（OPRA 米国株式オプションに月額 {opra_fee}、Network A/B に月額 {network_fee}）のみを支払い、ウォール街の機関投資家向けライセンスと比べて99%を節約します。
-@id	ui.sources.guide_quants_head	4. ソブリンなクオンツが {cost} の Bloomberg カルテルに勝つ方法:
+@id	ui.sources.guide_quants_head	4. 独立系クオンツが {cost} のターミナルなしで仕事をする方法:
 @id	ui.sources.guide_title	📖 取引所データ独占の解説（市場データが有料である理由）
 @id	ui.sources.intro	ソブリンな金融の透明性: シミュレーションモデルと現実の公開フィードを切り替え、遅延を監査し、ウォール街の取引所再配信ペイウォールを回避します。
 @id	ui.sources.mode_delayed	モード: 公開遅延 TradFi（15分遅れ、実データ）
@@ -751,3 +751,219 @@
 @id	ui.shell.language	表示言語
 @id	ui.shell.language_auto	自動（システム）
 @id	menu.view.skin	スキン
+@id	ui.nav.planner	プランナー
+@id	ui.shell.desk.planner	プランナー
+@id	ui.plan.title	個人向け資金プランナー
+@id	ui.plan.subtitle	お金の行き先、税金とインフレの後に残る額、そして次にすべきこと。
+@id	ui.plan.country	国:
+@id	ui.plan.country.at	オーストリア (EUR)
+@id	ui.plan.country.us	米国 (USD)
+@id	ui.plan.tax_year	課税年度:
+@id	ui.plan.estimate_note	{year} 年の公表済みルールに基づく概算です。税務アドバイスではありません。
+@id	ui.plan.sources_title	{year} 年のルール: 公式の出典
+@id	ui.plan.sources_file	すべての数値は、出典と引用とともに docs/TAX_SOURCES_AT.md と docs/TAX_SOURCES_US.md に記載されています。
+@id	ui.plan.no_rules	{year} 年のルール表はありません。別の課税年度を選んでください。
+@id	ui.plan.save_failed	プランを保存できませんでした: {error}
+@id	ui.plan.example_note	最初に表示される数値は計算例です。ご自身の数値に置き換えてください。数値はこのコンピューターにのみ保存されます。
+@id	ui.plan.tab.overview	概要
+@id	ui.plan.tab.income	収入
+@id	ui.plan.tab.budget	予算
+@id	ui.plan.tab.safety	備え
+@id	ui.plan.tab.net_worth	純資産
+@id	ui.plan.tab.goals	目標
+@id	ui.plan.tab.savings	貯蓄
+@id	ui.plan.tab.retirement	老後
+@id	ui.plan.age	年齢
+@id	ui.plan.years	年数
+@id	ui.plan.months	{months}か月
+@id	ui.plan.years_months	{years}年{months}か月
+@id	ui.plan.never	到達しません
+@id	ui.plan.return	想定利回り（年）
+@id	ui.plan.inflation	想定インフレ率（年）
+@id	ui.plan.remove	削除
+@id	ui.plan.add_row	行を追加
+@id	ui.plan.seed.cash	現金
+@id	ui.plan.seed.investments	投資
+@id	ui.plan.seed.car_loan	自動車ローン
+@id	ui.plan.tile.net_pay	手取り（月額）
+@id	ui.plan.tile.leftover	毎月の残り
+@id	ui.plan.tile.emergency	緊急予備資金
+@id	ui.plan.tile.emergency_value	{want}か月分のうち{have}か月分
+@id	ui.plan.tile.net_worth	純資産
+@id	ui.plan.tile.debt_free	完済まで
+@id	ui.plan.tile.no_debt	借入なし
+@id	ui.plan.tile.pension_at	年金（月額、額面）
+@id	ui.plan.tile.pension_us	老後の収入（月額）
+@id	ui.plan.next.title	次にすべきこと
+@id	ui.plan.next.overspent	毎月、収入より {amount} 多く使っています。まずこの差を埋めてください。
+@id	ui.plan.next.emergency	投資を始める前に、緊急予備資金を少なくとも生活費の3か月分まで積み立ててください。
+@id	ui.plan.next.debt	金利が 8 % を超える借入を先に返済してください。その借入のコストを確実に上回る投資はありません。
+@id	ui.plan.next.save_more	収入の {rate} を貯蓄しています。一般的な目安は 10 から 20 % です。
+@id	ui.plan.next.all_good	基本は整っています。次は長期の貯蓄と老後の備えを見てみましょう。
+@id	ui.plan.next.order	一般的な順序: 収入より少なく使う、緊急予備資金、金利の高い借入、その後に長期の貯蓄。
+@id	ui.plan.income.result	手元に残る額
+@id	ui.plan.income.net_year	手取り（年額）
+@id	ui.plan.income.gross_year	額面（年額）
+@id	ui.plan.income.effective	額面のうち税金と保険料に充てられる割合
+@id	ui.plan.income.use_in_budget	この手取り収入を予算で使う
+@id	ui.plan.income.col.payment	支給
+@id	ui.plan.income.col.gross	額面
+@id	ui.plan.income.col.insurance	社会保険料
+@id	ui.plan.income.col.tax	賃金税
+@id	ui.plan.income.col.net	手取り
+@id	ui.plan.income.at.inputs	あなたの給与（被用者）
+@id	ui.plan.income.at.gross	額面給与（月額）
+@id	ui.plan.income.at.vienna	勤務地はウィーン
+@id	ui.plan.income.at.job_existed	この雇用は 2026 年末の時点ですでに存在していた
+@id	ui.plan.income.at.fourteen	オーストリアの給与は年 14 回支払われます。13 回目と 14 回目の給与（休暇手当とクリスマス手当）には低い税率が適用されます。
+@id	ui.plan.income.at.payslips	3 種類の給与明細
+@id	ui.plan.income.at.regular	通常の月
+@id	ui.plan.income.at.thirteenth	13 回目の給与
+@id	ui.plan.income.at.fourteenth	14 回目の給与
+@id	ui.plan.income.at.net_regular	通常の月の手取り
+@id	ui.plan.income.at.net_average	手取り（月額）、13 回目と 14 回目を年間に均した場合
+@id	ui.plan.income.at.insurance_year	社会保険料（年額）
+@id	ui.plan.income.at.tax_year	賃金税（年額）
+@id	ui.plan.income.at.employer_bv	雇用主があなたの退職金基金に払い込む額（年額）
+@id	ui.plan.income.at.marginal	この給与は僅少雇用の上限額以下です。控除はありませんが、この仕事だけでは年金保険も健康保険も適用されません。
+@id	ui.plan.income.at.scope	子どもがなく、通勤者控除もほかの収入もない被用者が対象です。家族ボーナス、通勤者控除、特別支出があれば、税額はさらに下がります。
+@id	ui.plan.income.us.inputs	あなたの給与（被用者、W-2）
+@id	ui.plan.income.us.gross	額面給与（年額）
+@id	ui.plan.income.us.status	申告資格
+@id	ui.plan.income.us.k401	従来型 401(k) の拠出額（年額）
+@id	ui.plan.income.us.k401_limit	あなたの年齢での法定上限は年 {limit} です。
+@id	ui.plan.income.us.net_month	手取り（月額）
+@id	ui.plan.income.us.taxable	課税所得
+@id	ui.plan.income.us.federal	連邦所得税
+@id	ui.plan.income.us.social_security	社会保障税（Social Security）
+@id	ui.plan.income.us.medicare	メディケア税（Medicare）
+@id	ui.plan.income.us.k401_counted	計算に入れた 401(k) 拠出額
+@id	ui.plan.income.us.marginal	次の 1 ドルにかかる税率
+@id	ui.plan.income.us.capped	予定している 401(k) 拠出額が法定上限を超えているため、上限額に引き下げました。
+@id	ui.plan.income.us.scope	標準控除のみを適用した連邦税です。州と地方の所得税、税額控除、健康保険料は含まれていません。
+@id	ui.plan.us.status.single	独身
+@id	ui.plan.us.status.married	夫婦合算申告
+@id	ui.plan.us.status.head	世帯主
+@id	ui.plan.budget.inputs	あなたの 1 か月
+@id	ui.plan.budget.income	手取り収入（月額）
+@id	ui.plan.budget.needs	必要な支出
+@id	ui.plan.budget.wants	欲しいもの
+@id	ui.plan.budget.saving	貯蓄
+@id	ui.plan.budget.needs_hint	必要な支出: 家賃、光熱費、食費、保険、交通費、借入の最低返済額。欲しいもの: 自分で選んで使うものすべて。貯蓄: 預貯金、投資、借入の追加返済。
+@id	ui.plan.budget.take_income	「収入」タブから {amount} を取り込む
+@id	ui.plan.budget.result	お金の行き先
+@id	ui.plan.budget.leftover	未割り当て
+@id	ui.plan.budget.overspent	このプランでは支出が収入を上回っています。いずれかの項目を減らすか、収入を増やしてください。
+@id	ui.plan.budget.share	{name}: {amount}（収入の {share}、目安 {guide} = {guide_amount}）
+@id	ui.plan.budget.rule	50/30/20 の目安（必要な支出、欲しいもの、貯蓄）は出発点であり、決まりではありません。家賃が高いと、必要な支出が 50 % を超えることはよくあります。
+@id	ui.plan.emergency.title	緊急予備資金
+@id	ui.plan.emergency.costs	欠かせない生活費（月額）
+@id	ui.plan.emergency.months	備える月数
+@id	ui.plan.emergency.cash	今日すぐ使える現金
+@id	ui.plan.emergency.saving	毎月の積立額
+@id	ui.plan.emergency.covered	現在まかなえる期間
+@id	ui.plan.emergency.target	目標
+@id	ui.plan.emergency.gap	不足額
+@id	ui.plan.emergency.when	目標達成まで
+@id	ui.plan.emergency.reached	達成済み
+@id	ui.plan.emergency.hint_at	一般的な助言: 欠かせない生活費の 3 から 6 か月分を、いつでも引き出せる口座（Tagesgeld）に置きます。銀行の利息には 25 % の KESt が課税されます。
+@id	ui.plan.emergency.hint_us	一般的な助言: 欠かせない生活費の 3 から 6 か月分を、高金利の普通預金口座に置きます。利息は通常の所得として課税されます。
+@id	ui.plan.debt.title	借入の返済
+@id	ui.plan.debt.col.name	借入
+@id	ui.plan.debt.col.balance	残高
+@id	ui.plan.debt.col.rate	金利（年）
+@id	ui.plan.debt.col.minimum	最低返済額（月額）
+@id	ui.plan.debt.add	借入を追加
+@id	ui.plan.debt.new_name	新しい借入
+@id	ui.plan.debt.extra	追加返済額（月額）
+@id	ui.plan.debt.avalanche	金利の高い順（支払う利息が最も少ない）
+@id	ui.plan.debt.snowball	残高の少ない順（最初の借入が最も早くなくなる）
+@id	ui.plan.debt.never	この返済額では利息をまかなえません。少なくとも毎月 {amount} の上乗せが必要です。
+@id	ui.plan.debt.interest	支払うことになる利息
+@id	ui.plan.debt.payment	返済額（月額）
+@id	ui.plan.debt.order	返済の順序
+@id	ui.plan.debt.hint	1 つの借入を完済すると、その返済額が次の借入に回ります。そのため、すべてを完済するまで毎月の合計額は変わりません。
+@id	ui.plan.worth.assets	持っているもの
+@id	ui.plan.worth.debts	借りているもの
+@id	ui.plan.worth.new_asset	新しい資産
+@id	ui.plan.worth.new_debt	新しい借入
+@id	ui.plan.worth.assets_hint	現在の価値を使ってください: 口座の残高、投資の時価、住宅や車は控えめな見積もり。
+@id	ui.plan.worth.result	純資産
+@id	ui.plan.worth.hint	純資産は、持っているものから借りているものを引いた額です。今日の数字よりも、年月を通じた増減の方向のほうが重要です。
+@id	ui.plan.goal.inputs	あなたの目標
+@id	ui.plan.goal.target	現在のお金の価値での費用
+@id	ui.plan.goal.months	必要になるまでの月数
+@id	ui.plan.goal.start	すでに貯めた額
+@id	ui.plan.goal.hint	5 年未満の目標には低い利回りを使ってください。近いうちに必要なお金は株式に向きません。
+@id	ui.plan.goal.result	必要なこと
+@id	ui.plan.goal.monthly	毎月貯める額
+@id	ui.plan.goal.due	目標の期日は今です。これは、まだ不足している全額です。
+@id	ui.plan.goal.nominal	目標の期日での費用（インフレ込み）
+@id	ui.plan.goal.start_grows	すでに貯めた額の将来の金額
+@id	ui.plan.savings.inputs	長期の貯蓄
+@id	ui.plan.savings.start	開始時の金額
+@id	ui.plan.savings.monthly	毎月の貯蓄額
+@id	ui.plan.savings.tax	運用益への税
+@id	ui.plan.savings.hint_at	オーストリア: 有価証券の値上がり益と配当には 27.5 % の KESt、銀行の利息には 25 % が課税されます。このプランでは運用益に毎年課税します。これは慎重な側に寄せた簡略化です。
+@id	ui.plan.savings.hint_us	米国: 長期の値上がり益には、所得に応じて 0、15 または 20 % が課税されます。401(k) や IRA の中では、増えた分に毎年は課税されません。その場合は税を 0 に設定してください。
+@id	ui.plan.savings.result	税金とインフレを引いた後
+@id	ui.plan.savings.real	現在のお金の価値での金額
+@id	ui.plan.savings.nominal	明細書上の残高
+@id	ui.plan.savings.paid_in	払い込んだ額
+@id	ui.plan.savings.gains	税引き後の運用益
+@id	ui.plan.savings.tax_paid	支払った税
+@id	ui.plan.savings.legend_nominal	棒（左）: 明細書上の残高
+@id	ui.plan.savings.legend_real	棒（右）: 現在のお金の価値での金額
+@id	ui.plan.savings.caveat	一定の利回りは仮定です。実際の市場は下がる年もあり、利回りを約束できる人はいません。
+@id	ui.plan.retire.inputs	あなたとプラン
+@id	ui.plan.retire.age	退職年齢
+@id	ui.plan.retire.result	退職時
+@id	ui.plan.retire.years_to_go	それまでの年数
+@id	ui.plan.retire.today_money	金額はすべて現在のお金の価値です。つまり、今それで買えるものに相当します。
+@id	ui.plan.retire.at.credit	年金口座の総クレジット（Gesamtgutschrift）
+@id	ui.plan.retire.at.credit_hint	総クレジットは年金口座の明細に記載されています（neuespensionskonto.at、ID Austria でログイン）。分からない場合は 0 を入力してください。
+@id	ui.plan.retire.at.bv	退職金基金の残高（Abfertigung neu）
+@id	ui.plan.retire.at.bv_return	退職金基金のインフレを上回る利回り
+@id	ui.plan.retire.at.pension	公的年金、1 回の支給あたり、額面（年 14 回）
+@id	ui.plan.retire.at.yearly	公的年金（年額、額面）
+@id	ui.plan.retire.at.replacement	現在の額面給与に対する割合
+@id	ui.plan.retire.at.yearly_credit	就労 1 年あたりに得られるクレジット
+@id	ui.plan.retire.at.adjustment	退職年齢による減額または増額
+@id	ui.plan.retire.at.bv_then	退職時の退職金基金
+@id	ui.plan.retire.at.bv_net	退職金を一括で受け取る場合、6 % の税引き後
+@id	ui.plan.retire.at.gross_note	表示している年金は額面です。ここからさらに健康保険料と賃金税が引かれます。手取り額はここでは計算していません。
+@id	ui.plan.retire.us.balance	401(k) と IRA の現在の残高
+@id	ui.plan.retire.us.contribution	あなたの 401(k) 拠出額（年額）
+@id	ui.plan.retire.us.match	雇用主のマッチング拠出（年額）
+@id	ui.plan.retire.us.claim_age	Social Security の受給を始める年齢
+@id	ui.plan.retire.us.match_hint	雇用主が拠出に上乗せ（マッチング）する場合は、少なくとも満額の上乗せを受けられるだけ拠出してください。これは給与の一部です。
+@id	ui.plan.retire.us.income	老後の収入（月額、税引き前）
+@id	ui.plan.retire.us.social_security	Social Security（月額）
+@id	ui.plan.retire.us.from_savings	貯蓄から（月額、年 4 %）
+@id	ui.plan.retire.us.balance_real	退職時の貯蓄、現在のお金の価値
+@id	ui.plan.retire.us.balance_nominal	退職時の貯蓄、明細書上の金額
+@id	ui.plan.retire.us.full_amount	満額受給年齢での Social Security
+@id	ui.plan.retire.us.claim_factor	受給開始年齢での満額に対する割合
+@id	ui.plan.retire.us.capped	拠出額が法定上限を超えているため、年 {limit} で計算しました。
+@id	ui.plan.retire.us.assumptions	Social Security は、現在の給与で 35 年間働くと仮定しています。ssa.gov の明細には、実際の記録に基づく金額が記載されています。4 % の取り崩しは経験則であり、保証ではありません。
+@id	menu.help.welcome	ようこそ画面...
+@id	ui.welcome.identity	お金の計画を立て、持っている資産を記録し、市場を見守る。オーストリアと米国に対応。
+@id	ui.welcome.version	バージョン {version}
+@id	ui.welcome.plan.title	お金の計画を立てる
+@id	ui.welcome.plan.text	手取り、予算、緊急予備資金、借入、老後の備え。公表済みの税務ルールに基づく概算であり、税務アドバイスではありません。
+@id	ui.welcome.plan.button	プランナーを開く
+@id	ui.welcome.track.title	保有資産を記録する
+@id	ui.welcome.track.text	持っているものと支払った額を記録し、現在の価値を確認できます。保有資産はご自身で入力します。
+@id	ui.welcome.track.button	ポートフォリオを開く
+@id	ui.welcome.markets.title	市場を見る
+@id	ui.welcome.markets.text	指数、株式、暗号資産のチャートとニュース。無料の相場情報は約 15 分遅れです。
+@id	ui.welcome.markets.button	ターミナルを開く
+@id	ui.welcome.pill.rules_ok	{year} 年の税務ルール: 読み込み済み
+@id	ui.welcome.pill.rules_old	{year} 年の税務ルールはまだありません: {used} を使用中
+@id	ui.welcome.pill.feed_ok	市場データ: 読み込み済み
+@id	ui.welcome.pill.feed_missing	市場データ: まだ何も読み込まれていません
+@id	ui.welcome.pill.plan_saved	あなたのプラン: このコンピューターに保存済み
+@id	ui.welcome.pill.plan_example	あなたのプラン: 未開始、計算例を表示中
+@id	ui.welcome.show_on_startup	起動時にこのようこそ画面を表示する
+@id	ui.welcome.help	ヘルプ
+@id	ui.welcome.enter	MoneyCraft を開始

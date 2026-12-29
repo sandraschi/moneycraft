@@ -121,7 +121,7 @@
 @id	dialog.about.database	Base de datos: motor SQLite soberano DatabaseCraft (base de coste FIFO/LIFO)
 @id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
 @id	dialog.about.safety	Seguridad: 0 bloques unsafe • 0 panics • 0 tofus
-@id	dialog.about.tagline	Inteligencia financiera de nivel Bloomberg y terminal algorítmico en Rust puro y seguro
+@id	dialog.about.tagline	Planificación de finanzas personales y terminal de mercados en Rust puro y seguro
 @id	dialog.about.title	Acerca de MoneyCraft
 @id	dialog.help.craft_calendarcraft	Estación de calendario local para plazos fiscales, vencimientos de Festgeld y recordatorios.
 @id	dialog.help.craft_codercraft	Estudio de ingeniería y auditoría de código; nunca modifica los repositorios de referencia upstream de Storytold.
@@ -132,7 +132,7 @@
 @id	dialog.help.doc_help	Manual completo de la estación de trabajo (integrado abajo)
 @id	dialog.help.doc_live_plan	Interfaz de trait Broker, matriz de mercados y barreras de seguridad del capital
 @id	dialog.help.doc_portfolio_spec	Libro mayor FIFO soberano, estimación de KESt y esquema de DatabaseCraft
-@id	dialog.help.doc_prd	Documento de requisitos del producto y especificaciones de nivel Bloomberg
+@id	dialog.help.doc_prd	Requisitos y especificaciones del producto
 @id	dialog.help.doc_readme	Inicio rápido, visión general del espacio de trabajo y enfoque de trading simulado
 @id	dialog.help.doc_spec	Matemáticas cuantitativas, volatilidad estocástica y superposiciones técnicas
 @id	dialog.help.embedded_help	HELP.md integrado
@@ -254,7 +254,7 @@
 @id	dialog.palette.nav_paper_desc	Sandbox de trading simulado de futuros apalancados y spot
 @id	dialog.palette.nav_sources	Navegación: Fuentes de datos y matriz de payola
 @id	dialog.palette.nav_sources_desc	Niveles de datos de bolsa, tarifas y matriz de payola
-@id	dialog.palette.nav_terminal	Navegación: Vista de gráfico Bloomberg
+@id	dialog.palette.nav_terminal	Navegación: Vista de gráfico
 @id	dialog.palette.nav_terminal_desc	Abrir la vista principal del gráfico de series temporales financieras
 @id	dialog.palette.nav_wealth	Navegación: Simulador de patrimonio personal
 @id	dialog.palette.nav_wealth_desc	Simulador de ahorro personal e inflación para principiantes
@@ -281,7 +281,7 @@
 @id	dialog.prefs.monthly_income	Ingresos netos mensuales (€):
 @id	dialog.prefs.recalculate	Recalcular simulación de patrimonio
 @id	dialog.prefs.theme	Tema de la interfaz:
-@id	dialog.prefs.theme_dark	Oscuro (Bloomberg Obsidian)
+@id	dialog.prefs.theme_dark	Oscuro
 @id	dialog.prefs.theme_light	Claro
 @id	dialog.prefs.title	Preferencias de la estación de trabajo
 @id	dialog.prefs.wealth_defaults	Parámetros predeterminados de Patrimonio personal:
@@ -392,7 +392,7 @@
 @id	menu.view.style_heikin_ashi	Heikin-Ashi
 @id	menu.view.style_mountain	Área de montaña
 @id	menu.view.theme	Tema de la interfaz
-@id	menu.view.theme_dark	Oscuro (Bloomberg Obsidian)
+@id	menu.view.theme_dark	Oscuro
 @id	menu.view.theme_light	Claro
 @id	menu.view.ticker_ribbon	Cinta de cotizaciones
 @id	menu.view.title	Ver
@@ -458,7 +458,7 @@
 @id	ui.shell.auth.prompt	Introduzca las credenciales para los derechos de ejecución institucional:
 @id	ui.shell.auth.title	🔑 Autenticación de trader soberano
 @id	ui.shell.auth.username	Usuario:
-@id	ui.shell.banner	BLOOMBERG // MONEYCRAFT SOVEREIGN TERMINAL
+@id	ui.shell.banner	MONEYCRAFT // TERMINAL DE FINANZAS PERSONALES
 @id	ui.shell.chat_toggle	Chat (Ctrl+J)
 @id	ui.shell.chat_toggle_tip	Mostrar/ocultar panel de chat de IA local (Ctrl+J)
 @id	ui.shell.command_prompt	CMD TERMINAL:
@@ -525,7 +525,7 @@
 @id	ui.ai.prompt_label	Prompt del agente / Escenario de entrada:
 @id	ui.ai.results_title	TELEMETRÍA Y RESULTADOS DEL FLUJO
 @id	ui.ai.target_symbol	Símbolo objetivo:
-@id	ui.ai.title	FLUJOS CUANTITATIVOS DE IA AGÉNTICA (BLOOMBERG ASKB // BQUANT)
+@id	ui.ai.title	FLUJOS CUANTITATIVOS DE IA AGÉNTICA
 @id	ui.auditor.blockchain	Blockchain:
 @id	ui.auditor.buy_tax	Impuesto de compra: {pct}%
 @id	ui.auditor.can_blacklist	Puede poner carteras en lista negra: {value}
@@ -602,7 +602,7 @@
 @id	ui.sources.guide_monopoly_body	Según la legislación estadounidense y europea, las bolsas tradicionales poseen derechos de autor exclusivos sobre los precios de compra/venta que generan los participantes del mercado. Empaquetan estos datos en canales privados (p. ej., NASDAQ TotalView, NYSE OpenBook) y cobran tarifas mensuales de redistribución a cada proveedor de software, broker y trader.
 @id	ui.sources.guide_monopoly_head	1. El monopolio de las bolsas TradFi (NYSE, NASDAQ, CME Group, Deutsche Börse):
 @id	ui.sources.guide_quants_body	Los quants minoristas profesionales combinan: (a) Hyperliquid/Binance para perpetuos cripto en tiempo real ($0), (b) Yahoo Finance y ECB para referencia macro ($0), y (c) Interactive Brokers Gateway para TradFi en tiempo real - pagando solo la tarifa de bolsa repercutida sin recargo ({opra_fee}/mes por OPRA US Equity Options, {network_fee}/mes por Network A/B) a través del puerto local {port}, con un ahorro del 99% frente a las licencias institucionales de Wall Street.
-@id	ui.sources.guide_quants_head	4. Cómo los quants soberanos vencen al cártel Bloomberg de {cost}:
+@id	ui.sources.guide_quants_head	4. Cómo trabajan los quants independientes sin un terminal de {cost}:
 @id	ui.sources.guide_title	📖 EL MONOPOLIO DE LOS DATOS DE BOLSA, EXPLICADO (POR QUÉ LOS DATOS DE MERCADO CUESTAN DINERO)
 @id	ui.sources.intro	Transparencia financiera soberana: alterne entre modelos simulados y fuentes públicas del mundo real, audite los retrasos de latencia y esquive los muros de pago de los redistribuidores de las bolsas de Wall Street.
 @id	ui.sources.mode_delayed	MODO: TradFi público con retraso (15 min de retraso, mundo real)
@@ -752,3 +752,219 @@
 @id	ui.shell.language	Idioma de la interfaz
 @id	ui.shell.language_auto	Automático (sistema)
 @id	menu.view.skin	Apariencia
+@id	ui.nav.planner	Planificador
+@id	ui.shell.desk.planner	Planificador
+@id	ui.plan.title	Planificador de finanzas personales
+@id	ui.plan.subtitle	Adónde va su dinero, qué queda después de impuestos e inflación y qué hacer a continuación.
+@id	ui.plan.country	País:
+@id	ui.plan.country.at	Austria (EUR)
+@id	ui.plan.country.us	EE. UU. (USD)
+@id	ui.plan.tax_year	Año fiscal:
+@id	ui.plan.estimate_note	Estimación según las normas publicadas para {year}. No es asesoramiento fiscal.
+@id	ui.plan.sources_title	Normas para {year}: fuentes oficiales
+@id	ui.plan.sources_file	Cada cifra, con su fuente y su cita, figura en docs/TAX_SOURCES_AT.md y docs/TAX_SOURCES_US.md.
+@id	ui.plan.no_rules	No hay tabla de normas para {year}. Elija otro año fiscal.
+@id	ui.plan.save_failed	No se pudo guardar el plan: {error}
+@id	ui.plan.example_note	Las cifras que ve al principio son un ejemplo práctico. Sustitúyalas por las suyas; solo se guardan en este equipo.
+@id	ui.plan.tab.overview	Resumen
+@id	ui.plan.tab.income	Ingresos
+@id	ui.plan.tab.budget	Presupuesto
+@id	ui.plan.tab.safety	Seguridad
+@id	ui.plan.tab.net_worth	Patrimonio neto
+@id	ui.plan.tab.goals	Objetivos
+@id	ui.plan.tab.savings	Ahorro
+@id	ui.plan.tab.retirement	Jubilación
+@id	ui.plan.age	Edad
+@id	ui.plan.years	Años
+@id	ui.plan.months	{months} meses
+@id	ui.plan.years_months	{years} a {months} m
+@id	ui.plan.never	Nunca
+@id	ui.plan.return	Rentabilidad esperada al año
+@id	ui.plan.inflation	Inflación esperada al año
+@id	ui.plan.remove	Quitar
+@id	ui.plan.add_row	Añadir una fila
+@id	ui.plan.seed.cash	Efectivo
+@id	ui.plan.seed.investments	Inversiones
+@id	ui.plan.seed.car_loan	Préstamo del coche
+@id	ui.plan.tile.net_pay	Salario neto al mes
+@id	ui.plan.tile.leftover	Sobrante cada mes
+@id	ui.plan.tile.emergency	Fondo de emergencia
+@id	ui.plan.tile.emergency_value	{have} de {want} meses
+@id	ui.plan.tile.net_worth	Patrimonio neto
+@id	ui.plan.tile.debt_free	Sin deudas en
+@id	ui.plan.tile.no_debt	Sin deudas
+@id	ui.plan.tile.pension_at	Pensión al mes (bruta)
+@id	ui.plan.tile.pension_us	Ingresos de jubilación al mes
+@id	ui.plan.next.title	Qué hacer a continuación
+@id	ui.plan.next.overspent	Gasta {amount} más al mes de lo que gana. Cierre primero esa brecha.
+@id	ui.plan.next.emergency	Reúna un fondo de emergencia de al menos 3 meses de gastos antes de invertir.
+@id	ui.plan.next.debt	Pague primero las deudas con más del 8 % de interés. Ninguna inversión rinde de forma fiable más de lo que cuesta esa deuda.
+@id	ui.plan.next.save_more	Ahorra el {rate} de sus ingresos. Un objetivo habitual es del 10 al 20 %.
+@id	ui.plan.next.all_good	Lo básico está en orden. Ocúpese ahora del ahorro a largo plazo y de la jubilación.
+@id	ui.plan.next.order	El orden habitual: gastar menos de lo que se gana, fondo de emergencia, deudas caras y, después, ahorro a largo plazo.
+@id	ui.plan.income.result	Lo que le queda
+@id	ui.plan.income.net_year	Neto al año
+@id	ui.plan.income.gross_year	Bruto al año
+@id	ui.plan.income.effective	Parte del bruto que se va en impuestos y cotizaciones
+@id	ui.plan.income.use_in_budget	Usar este ingreso neto en el presupuesto
+@id	ui.plan.income.col.payment	Pago
+@id	ui.plan.income.col.gross	Bruto
+@id	ui.plan.income.col.insurance	Seguridad social
+@id	ui.plan.income.col.tax	Impuesto sobre el salario
+@id	ui.plan.income.col.net	Neto
+@id	ui.plan.income.at.inputs	Su salario (empleado)
+@id	ui.plan.income.at.gross	Salario bruto al mes
+@id	ui.plan.income.at.vienna	El puesto de trabajo está en Viena
+@id	ui.plan.income.at.job_existed	El puesto de trabajo ya existía a finales de 2026
+@id	ui.plan.income.at.fourteen	En Austria el salario se paga 14 veces al año. Las pagas 13.ª y 14.ª (paga de vacaciones y de Navidad) tributan a un tipo más bajo.
+@id	ui.plan.income.at.payslips	Los tres tipos de nómina
+@id	ui.plan.income.at.regular	Mes normal
+@id	ui.plan.income.at.thirteenth	13.ª paga
+@id	ui.plan.income.at.fourteenth	14.ª paga
+@id	ui.plan.income.at.net_regular	Neto en un mes normal
+@id	ui.plan.income.at.net_average	Neto al mes, con las pagas 13.ª y 14.ª repartidas en el año
+@id	ui.plan.income.at.insurance_year	Seguridad social al año
+@id	ui.plan.income.at.tax_year	Impuesto sobre el salario al año
+@id	ui.plan.income.at.employer_bv	Aportación anual de la empresa a su fondo de indemnización
+@id	ui.plan.income.at.marginal	Este salario no supera el límite de empleo marginal: no hay deducciones, pero tampoco cobertura de pensión ni de salud solo con este empleo.
+@id	ui.plan.income.at.scope	Válido para un empleado sin hijos, sin deducción por desplazamiento al trabajo y sin otros ingresos. El bono familiar, la deducción por desplazamiento y los gastos especiales reducen aún más el impuesto.
+@id	ui.plan.income.us.inputs	Su salario (empleado, W-2)
+@id	ui.plan.income.us.gross	Salario bruto al año
+@id	ui.plan.income.us.status	Estado civil para la declaración
+@id	ui.plan.income.us.k401	Aportación al 401(k) tradicional al año
+@id	ui.plan.income.us.k401_limit	El límite legal para su edad es de {limit} al año.
+@id	ui.plan.income.us.net_month	Neto al mes
+@id	ui.plan.income.us.taxable	Ingresos imponibles
+@id	ui.plan.income.us.federal	Impuesto federal sobre la renta
+@id	ui.plan.income.us.social_security	Impuesto de Social Security
+@id	ui.plan.income.us.medicare	Impuesto de Medicare
+@id	ui.plan.income.us.k401_counted	Aportación al 401(k) computada
+@id	ui.plan.income.us.marginal	Tipo impositivo sobre su próximo dólar
+@id	ui.plan.income.us.capped	Su aportación prevista al 401(k) supera el límite legal y se ha reducido a ese límite.
+@id	ui.plan.income.us.scope	Solo impuesto federal con la deducción estándar. No se incluyen los impuestos estatales y locales sobre la renta, los créditos fiscales ni las primas de salud.
+@id	ui.plan.us.status.single	Soltero/a
+@id	ui.plan.us.status.married	Casados, declaración conjunta
+@id	ui.plan.us.status.head	Cabeza de familia
+@id	ui.plan.budget.inputs	Su mes
+@id	ui.plan.budget.income	Ingreso neto al mes
+@id	ui.plan.budget.needs	Necesidades
+@id	ui.plan.budget.wants	Deseos
+@id	ui.plan.budget.saving	Ahorro
+@id	ui.plan.budget.needs_hint	Necesidades: alquiler, energía, comida, seguros, transporte, pagos mínimos de deudas. Deseos: todo lo que usted elige. Ahorro: ahorros, inversiones, pagos extra de deudas.
+@id	ui.plan.budget.take_income	Tomar {amount} de la pestaña Ingresos
+@id	ui.plan.budget.result	Adónde va
+@id	ui.plan.budget.leftover	Aún sin asignar
+@id	ui.plan.budget.overspent	El plan gasta más de lo que entra. Reduzca una partida o aumente los ingresos.
+@id	ui.plan.budget.share	{name}: {amount} ({share} de los ingresos; guía {guide} = {guide_amount})
+@id	ui.plan.budget.rule	La guía 50/30/20 (necesidades, deseos, ahorro) es un punto de partida, no una regla. Los alquileres altos suelen llevar las necesidades por encima del 50 %.
+@id	ui.plan.emergency.title	Fondo de emergencia
+@id	ui.plan.emergency.costs	Gastos esenciales al mes
+@id	ui.plan.emergency.months	Meses a cubrir
+@id	ui.plan.emergency.cash	Efectivo disponible hoy
+@id	ui.plan.emergency.saving	Aportado al mes
+@id	ui.plan.emergency.covered	Cubierto hoy
+@id	ui.plan.emergency.target	Objetivo
+@id	ui.plan.emergency.gap	Aún falta
+@id	ui.plan.emergency.when	Objetivo alcanzado en
+@id	ui.plan.emergency.reached	Alcanzado
+@id	ui.plan.emergency.hint_at	Consejo habitual: de 3 a 6 meses de gastos esenciales en una cuenta de disponibilidad inmediata (Tagesgeld). Los intereses bancarios tributan al 25 % de KESt.
+@id	ui.plan.emergency.hint_us	Consejo habitual: de 3 a 6 meses de gastos esenciales en una cuenta de ahorro de alta rentabilidad. Los intereses tributan como ingresos ordinarios.
+@id	ui.plan.debt.title	Pago de deudas
+@id	ui.plan.debt.col.name	Deuda
+@id	ui.plan.debt.col.balance	Saldo
+@id	ui.plan.debt.col.rate	Interés al año
+@id	ui.plan.debt.col.minimum	Mínimo al mes
+@id	ui.plan.debt.add	Añadir una deuda
+@id	ui.plan.debt.new_name	Nueva deuda
+@id	ui.plan.debt.extra	Pago extra al mes
+@id	ui.plan.debt.avalanche	Primero el interés más alto (se pagan menos intereses)
+@id	ui.plan.debt.snowball	Primero el saldo más pequeño (la primera deuda desaparece antes)
+@id	ui.plan.debt.never	Los pagos no cubren los intereses. Hacen falta al menos {amount} más al mes.
+@id	ui.plan.debt.interest	Intereses que pagará
+@id	ui.plan.debt.payment	Pagado al mes
+@id	ui.plan.debt.order	Orden de ataque
+@id	ui.plan.debt.hint	Cuando una deuda queda saldada, su pago pasa a la siguiente, de modo que el total mensual no cambia hasta que todas estén pagadas.
+@id	ui.plan.worth.assets	Lo que tiene
+@id	ui.plan.worth.debts	Lo que debe
+@id	ui.plan.worth.new_asset	Nuevo activo
+@id	ui.plan.worth.new_debt	Nueva deuda
+@id	ui.plan.worth.assets_hint	Use el valor de hoy: saldos de cuentas, el valor de mercado de las inversiones, una estimación prudente para una vivienda o un coche.
+@id	ui.plan.worth.result	Patrimonio neto
+@id	ui.plan.worth.hint	El patrimonio neto es lo que tiene menos lo que debe. Su evolución a lo largo de los años importa más que la cifra de hoy.
+@id	ui.plan.goal.inputs	Su objetivo
+@id	ui.plan.goal.target	Coste en dinero de hoy
+@id	ui.plan.goal.months	Meses hasta que lo necesite
+@id	ui.plan.goal.start	Ya ahorrado para ello
+@id	ui.plan.goal.hint	Para objetivos a menos de 5 años use una rentabilidad baja: el dinero que necesita pronto no debe estar en acciones.
+@id	ui.plan.goal.result	Lo que hace falta
+@id	ui.plan.goal.monthly	A ahorrar al mes
+@id	ui.plan.goal.due	La fecha del objetivo es ahora: este es el importe total que aún falta.
+@id	ui.plan.goal.nominal	Coste en la fecha del objetivo, con inflación
+@id	ui.plan.goal.start_grows	Lo ya ahorrado crece hasta
+@id	ui.plan.savings.inputs	Ahorro a largo plazo
+@id	ui.plan.savings.start	Importe inicial
+@id	ui.plan.savings.monthly	Ahorrado al mes
+@id	ui.plan.savings.tax	Impuesto sobre las ganancias
+@id	ui.plan.savings.hint_at	Austria: las ganancias y los dividendos de valores tributan al 27.5 % de KESt, los intereses bancarios al 25 %. El plan grava las ganancias cada año, lo que es una simplificación prudente.
+@id	ui.plan.savings.hint_us	EE. UU.: las ganancias a largo plazo tributan al 0, 15 o 20 % según los ingresos. Dentro de un 401(k) o una IRA el crecimiento no tributa cada año: ponga ahí el impuesto en 0.
+@id	ui.plan.savings.result	Después de impuestos e inflación
+@id	ui.plan.savings.real	Valor en dinero de hoy
+@id	ui.plan.savings.nominal	Saldo en el extracto
+@id	ui.plan.savings.paid_in	Aportado
+@id	ui.plan.savings.gains	Ganancias después de impuestos
+@id	ui.plan.savings.tax_paid	Impuestos pagados
+@id	ui.plan.savings.legend_nominal	Barras, izquierda: saldo en el extracto
+@id	ui.plan.savings.legend_real	Barras, derecha: valor en dinero de hoy
+@id	ui.plan.savings.caveat	Una rentabilidad constante es una suposición. Los mercados reales caen algunos años; nadie puede prometer una rentabilidad.
+@id	ui.plan.retire.inputs	Usted y su plan
+@id	ui.plan.retire.age	Edad de jubilación
+@id	ui.plan.retire.result	Al jubilarse
+@id	ui.plan.retire.years_to_go	Años hasta entonces
+@id	ui.plan.retire.today_money	Todos los importes están en dinero de hoy: lo que permitirían comprar ahora.
+@id	ui.plan.retire.at.credit	Crédito total en la cuenta de pensión (Gesamtgutschrift)
+@id	ui.plan.retire.at.credit_hint	El crédito total figura en el extracto de su cuenta de pensión (neuespensionskonto.at, acceso con ID Austria). Introduzca 0 si no lo conoce.
+@id	ui.plan.retire.at.bv	Saldo del fondo de indemnización (Abfertigung neu)
+@id	ui.plan.retire.at.bv_return	Rentabilidad del fondo de indemnización por encima de la inflación
+@id	ui.plan.retire.at.pension	Pensión pública por pago, bruta (14 al año)
+@id	ui.plan.retire.at.yearly	Pensión pública al año, bruta
+@id	ui.plan.retire.at.replacement	Parte del salario bruto actual
+@id	ui.plan.retire.at.yearly_credit	Crédito obtenido por año de trabajo
+@id	ui.plan.retire.at.adjustment	Reducción o bonificación por la edad de jubilación
+@id	ui.plan.retire.at.bv_then	Fondo de indemnización al jubilarse
+@id	ui.plan.retire.at.bv_net	Indemnización cobrada de una vez, tras el 6 % de impuesto
+@id	ui.plan.retire.at.gross_note	La pensión mostrada es bruta. Aún se descuentan el seguro de salud y el impuesto sobre el salario; aquí no se calcula el importe neto.
+@id	ui.plan.retire.us.balance	Saldo actual de 401(k) e IRA
+@id	ui.plan.retire.us.contribution	Su aportación al 401(k) al año
+@id	ui.plan.retire.us.match	Aportación equivalente de la empresa al año
+@id	ui.plan.retire.us.claim_age	Edad a la que solicita Social Security
+@id	ui.plan.retire.us.match_hint	Si su empresa iguala las aportaciones, aporte al menos lo necesario para obtener toda la aportación de la empresa: forma parte de su salario.
+@id	ui.plan.retire.us.income	Ingresos al mes en la jubilación, antes de impuestos
+@id	ui.plan.retire.us.social_security	Social Security al mes
+@id	ui.plan.retire.us.from_savings	De los ahorros al mes (4 % al año)
+@id	ui.plan.retire.us.balance_real	Ahorros al jubilarse, en dinero de hoy
+@id	ui.plan.retire.us.balance_nominal	Ahorros al jubilarse, en el extracto
+@id	ui.plan.retire.us.full_amount	Social Security a la edad plena de jubilación
+@id	ui.plan.retire.us.claim_factor	Parte del importe completo a su edad de solicitud
+@id	ui.plan.retire.us.capped	Su aportación supera el límite legal; se han usado {limit} al año.
+@id	ui.plan.retire.us.assumptions	Social Security supone 35 años de trabajo con el salario de hoy. Su extracto en ssa.gov tiene la cifra de su historial real. La retirada del 4 % es una regla general, no una garantía.
+@id	menu.help.welcome	Pantalla de bienvenida...
+@id	ui.welcome.identity	Planifique su dinero, lleve el control de lo que tiene y siga los mercados, para Austria y EE. UU.
+@id	ui.welcome.version	Versión {version}
+@id	ui.welcome.plan.title	Planificar mis finanzas
+@id	ui.welcome.plan.text	Salario neto, presupuesto, fondo de emergencia, deudas y jubilación. Estimaciones según las normas fiscales publicadas, no es asesoramiento fiscal.
+@id	ui.welcome.plan.button	Abrir el planificador
+@id	ui.welcome.track.title	Seguir mis posiciones
+@id	ui.welcome.track.text	Registre lo que tiene y lo que pagó, y vea cuánto vale hoy. Las posiciones las introduce usted.
+@id	ui.welcome.track.button	Abrir la cartera
+@id	ui.welcome.markets.title	Explorar los mercados
+@id	ui.welcome.markets.text	Gráficos y noticias de índices, acciones y cripto. Las cotizaciones gratuitas llevan unos 15 minutos de retraso.
+@id	ui.welcome.markets.button	Abrir el terminal
+@id	ui.welcome.pill.rules_ok	Normas fiscales para {year}: cargadas
+@id	ui.welcome.pill.rules_old	Aún no hay normas fiscales para {year}: se usan las de {used}
+@id	ui.welcome.pill.feed_ok	Datos de mercado: cargados
+@id	ui.welcome.pill.feed_missing	Datos de mercado: aún no hay nada cargado
+@id	ui.welcome.pill.plan_saved	Su plan: guardado en este equipo
+@id	ui.welcome.pill.plan_example	Su plan: sin empezar, se muestra un ejemplo práctico
+@id	ui.welcome.show_on_startup	Mostrar esta pantalla de bienvenida al iniciar
+@id	ui.welcome.help	Ayuda
+@id	ui.welcome.enter	Entrar en MoneyCraft
