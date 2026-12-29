@@ -750,3 +750,4 @@
 @id	ui.wealth.warning_losing_power	INFLATIONSWARNUNG: Das Kapital verliert {rate}% Kaufkraft pro Jahr.
 @id	ui.shell.language	Sprache der Oberfläche
 @id	ui.shell.language_auto	Automatisch (System)
+@id	menu.view.skin	Skin

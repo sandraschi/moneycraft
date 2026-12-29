@@ -751,3 +751,4 @@
 # Language picker
 @id	ui.shell.language	인터페이스 언어
 @id	ui.shell.language_auto	자동 (시스템)
+@id	menu.view.skin	스킨

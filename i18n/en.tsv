@@ -752,3 +752,4 @@
 # Language picker
 @id	ui.shell.language	Interface language
 @id	ui.shell.language_auto	Auto (system)
+@id	menu.view.skin	Skin

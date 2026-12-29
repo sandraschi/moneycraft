@@ -750,3 +750,4 @@
 @id	ui.wealth.warning_losing_power	通胀警告：你的资本正以每年 {rate}% 的速度丧失购买力。
 @id	ui.shell.language	界面语言
 @id	ui.shell.language_auto	自动 (跟随系统)
+@id	menu.view.skin	皮肤

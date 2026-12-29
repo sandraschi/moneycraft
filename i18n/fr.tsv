@@ -750,3 +750,4 @@
 @id	ui.wealth.warning_losing_power	ALERTE INFLATION : votre capital perd du pouvoir d'achat au rythme de {rate}% par an.
 @id	ui.shell.language	Langue de l'interface
 @id	ui.shell.language_auto	Auto (système)
+@id	menu.view.skin	Habillage

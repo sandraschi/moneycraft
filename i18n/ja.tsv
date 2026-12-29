@@ -750,3 +750,4 @@
 @id	ui.wealth.warning_losing_power	インフレ警告: あなたの資本は年 {rate}% のペースで購買力を失っています。
 @id	ui.shell.language	表示言語
 @id	ui.shell.language_auto	自動（システム）
+@id	menu.view.skin	スキン

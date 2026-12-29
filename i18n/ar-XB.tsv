@@ -744,3 +744,4 @@
 @id	ui.wealth.warning_losing_power	[RTL INFLATION WARNING: Your capital is losing purchasing power at {rate}% per year.]
 @id	ui.shell.language	[RTL Interface language]
 @id	ui.shell.language_auto	[RTL Auto (system)]
+@id	menu.view.skin	[RTL Skin]

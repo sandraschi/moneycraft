@@ -751,3 +751,4 @@
 # Language picker
 @id	ui.shell.language	Idioma de la interfaz
 @id	ui.shell.language_auto	Automático (sistema)
+@id	menu.view.skin	Apariencia
