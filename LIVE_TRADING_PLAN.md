@@ -17,7 +17,7 @@ without rewriting the terminal.
   `Command` variant handled by one `dispatch()` fn. Live trading = new
   `Broker*` variants + arms. No UI rewrite.
 - **Paper desk that computes like a broker**: `PaperOpenPosition` already does
-  margin, leverage clamp (1–50x), and liquidation-price math. A broker adapter
+  margin, leverage clamp (1-50x), and liquidation-price math. A broker adapter
   replaces the math with a venue call and keeps the shape.
 - **Honest refusals as precedent**: `PlaceOrder` refuses instead of faking a
   fill; `PaperClosePosition` reports 0.0 instead of a fabricated PnL. Live
@@ -83,9 +83,9 @@ broker).
 6. **Sovereign bonds live** via IBKR; EU retail bond UX stays indicative until
    a forker brings a venue with an API.
 
-Rough sizing per the repo owner's rule of thumb: step 1–2 is the "hour of
+Rough sizing per the repo owner's rule of thumb: step 1-2 is the "hour of
 Opus or Argon" once this plan is the prompt - one focused agent, one venue,
-practice endpoint, dry-run first. Steps 3–6 repeat the template.
+practice endpoint, dry-run first. Steps 3-6 repeat the template.
 
 ## 5. Safety rails (mandatory, not decorative)
 

@@ -39,7 +39,7 @@ Use this skill when exploring markets, comparing assets, running personal wealth
   - CLI: `moneycraft-cli compare "DJIA,SPX,KOSPI" --bars 60`
 - Check breaking news sentiment and crypto derivatives funding/liquidation levels:
   - MCP: `finance_news`, `finance_derivatives` (`symbol`)
-- Explore historical deep-archive instruments and 19 systemic panics (1720–2022):
+- Explore historical deep-archive instruments and 19 systemic panics (1720-2022):
   - MCP: `finance_historic_instruments`, `finance_historic_panics`
 
 ## 4. Personal Wealth, Backtesting & Auditing
@@ -58,6 +58,6 @@ Use this skill when exploring markets, comparing assets, running personal wealth
 - Inspect compiled broker venues and risk limits: `finance_brokers`
 - Validate or paper-fill via broker trait (`dry_run: true` validates without booking):
   - MCP: `finance_broker_place` (`broker: "paper"`, `symbol`, `side`, `order_type`, `quantity`, `leverage`, `dry_run: true`)
-- Stateless fantasy derivatives desk (1x–50x):
+- Stateless fantasy derivatives desk (1x-50x):
   - `finance_paper_account`, `finance_paper_open`, `finance_paper_close`, `finance_paper_reset`
 - Read any bundled skill on demand via `moneycraft_skill_read` or `resources/read`.

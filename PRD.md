@@ -20,7 +20,7 @@ Keeping track of personal or small-business finances, investments, cash reserves
 ---
 
 ## 1. Problem Statement
-Commercial financial terminals (Bloomberg, Refinitiv) demand prohibitive annual fees (\$24,000–\$32,000/yr), whereas consumer platforms (TradingView, SeekingAlpha) aggressively monetize user telemetry and gate basic indicators behind subscription paywalls. Furthermore, decentralized finance is rife with predatory honeypot tokens and hidden fee traps.
+Commercial financial terminals (Bloomberg, Refinitiv) demand prohibitive annual fees (\$24,000-\$32,000/yr), whereas consumer platforms (TradingView, SeekingAlpha) aggressively monetize user telemetry and gate basic indicators behind subscription paywalls. Furthermore, decentralized finance is rife with predatory honeypot tokens and hidden fee traps.
 
 ## 2. Product Objectives
 - **Zero SaaS Cost**: 100% free, local-first, and self-hosted on local hardware.
