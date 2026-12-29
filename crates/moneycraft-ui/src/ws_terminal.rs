@@ -12,7 +12,7 @@ impl MoneyCraftGui {
         let pal = crate::skin::palette(ui.ctx());
 
         // Top Toolbar: Data Feed Source Selector & Real/Delayed Status
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             ui.label(
                 egui::RichText::new(tl!("ui.terminal.feed_source"))
                     .color(amber)
@@ -149,7 +149,7 @@ impl MoneyCraftGui {
         ui.separator();
 
         // Sub-toolbar: Date Ranges, Timeframes, Chart Styles & Overlays
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             ui.label(
                 egui::RichText::new(tl!("ui.terminal.chart_range"))
                     .color(amber)

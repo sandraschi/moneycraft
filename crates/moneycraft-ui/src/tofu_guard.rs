@@ -29,7 +29,7 @@ mod tests {
         let labels = [
             "MoneyCraft Sovereign Terminal v0.7.0",
             "100% Safe Rust • 0 Sockets • Zero Tofu",
-            "BLOOMBERG // MONEYCRAFT SOVEREIGN TERMINAL",
+            "MONEYCRAFT // PERSONAL FINANCE TERMINAL",
             // Universal 8-Menu Bar
             "File",
             "Edit",

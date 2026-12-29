@@ -666,7 +666,7 @@ impl eframe::App for MoneyCraftGui {
                 if quick_btn(
                     ui,
                     self.active_workspace == ActiveWorkspace::AiWorkflows,
-                    "AI",
+                    "\u{2726}",
                     tl!("ui.shell.desk.ai"),
                 ) {
                     self.active_workspace = ActiveWorkspace::AiWorkflows;
@@ -742,9 +742,7 @@ impl eframe::App for MoneyCraftGui {
                                     .color(if change_pct >= 0.0 { green } else { red }),
                             );
 
-                            let sign = if change_pct >= 0.0 { "+" } else { "" };
-                            let change_txt =
-                                format!("{sign}{change_usd:+.2} ({sign}{change_pct:.2}%)");
+                            let change_txt = format!("{change_usd:+.2} ({change_pct:+.2}%)");
                             ui.colored_label(
                                 if change_pct >= 0.0 { green } else { red },
                                 change_txt,
@@ -826,16 +824,11 @@ impl eframe::App for MoneyCraftGui {
         // 3. Bloomberg Bottom Command & Status Bar
         if self.show_status_bar {
             egui::Panel::bottom("finance_bottom_bar").show(ui, |ui| {
-                ui.horizontal(|ui| {
-                    ui.label(egui::RichText::new(&self.status_message).weak().monospace());
-                    ui.separator();
-                    ui.label(
-                        egui::RichText::new(tl!("ui.shell.kernel_active"))
-                            .color(green)
-                            .monospace(),
-                    );
-
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                // The command box is laid out first, from the right; the
+                // status text takes what is left and is cut with an ellipsis,
+                // so the two never draw over each other.
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    {
                         if ui.button(tl!("ui.shell.go")).clicked() {
                             let cmd_str = self.command_input.trim().to_uppercase();
                             if !cmd_str.is_empty() {
@@ -845,11 +838,29 @@ impl eframe::App for MoneyCraftGui {
                                 self.command_input.clear();
                             }
                         }
-                        ui.text_edit_singleline(&mut self.command_input);
+                        ui.add(
+                            egui::TextEdit::singleline(&mut self.command_input)
+                                .desired_width(220.0),
+                        );
                         ui.label(
                             egui::RichText::new(tl!("ui.shell.command_prompt"))
                                 .color(amber)
                                 .monospace(),
+                        );
+                        ui.separator();
+                    }
+                    ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                        ui.label(
+                            egui::RichText::new(tl!("ui.shell.kernel_active"))
+                                .color(green)
+                                .monospace(),
+                        );
+                        ui.separator();
+                        ui.add(
+                            egui::Label::new(
+                                egui::RichText::new(&self.status_message).weak().monospace(),
+                            )
+                            .truncate(),
                         );
                     });
                 });

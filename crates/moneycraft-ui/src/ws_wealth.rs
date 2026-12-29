@@ -20,7 +20,7 @@ impl MoneyCraftGui {
             ui.columns(3, |cols| {
                 // Column 1: Monthly Cashflow
                 cols[0].label(egui::RichText::new(tl!("ui.wealth.section_cashflow")).strong());
-                cols[0].horizontal(|ui| {
+                cols[0].horizontal_wrapped(|ui| {
                     ui.label(tl!("ui.wealth.monthly_income"));
                     if ui
                         .add(
@@ -34,7 +34,7 @@ impl MoneyCraftGui {
                         recompute = true;
                     }
                 });
-                cols[0].horizontal(|ui| {
+                cols[0].horizontal_wrapped(|ui| {
                     ui.label(tl!("ui.wealth.living_expenses"));
                     if ui
                         .add(
@@ -48,7 +48,7 @@ impl MoneyCraftGui {
                         recompute = true;
                     }
                 });
-                cols[0].horizontal(|ui| {
+                cols[0].horizontal_wrapped(|ui| {
                     ui.label(tl!("ui.wealth.checking_balance"));
                     if ui
                         .add(
@@ -65,7 +65,7 @@ impl MoneyCraftGui {
 
                 // Column 2: Fixed Income & Bausparer
                 cols[1].label(egui::RichText::new(tl!("ui.wealth.section_savings")).strong());
-                cols[1].horizontal(|ui| {
+                cols[1].horizontal_wrapped(|ui| {
                     ui.label(tl!("ui.wealth.festgeld_principal"));
                     if ui
                         .add(
@@ -79,7 +79,7 @@ impl MoneyCraftGui {
                         recompute = true;
                     }
                 });
-                cols[1].horizontal(|ui| {
+                cols[1].horizontal_wrapped(|ui| {
                     ui.label(tl!("ui.wealth.festgeld_rate_term"));
                     if ui
                         .add(
@@ -107,7 +107,7 @@ impl MoneyCraftGui {
                         recompute = true;
                     }
                 });
-                cols[1].horizontal(|ui| {
+                cols[1].horizontal_wrapped(|ui| {
                     ui.label(tl!("ui.wealth.bausparer_deposit"));
                     if ui
                         .add(
@@ -123,7 +123,7 @@ impl MoneyCraftGui {
                         recompute = true;
                     }
                 });
-                cols[1].horizontal(|ui| {
+                cols[1].horizontal_wrapped(|ui| {
                     ui.label(tl!("ui.wealth.bausparer_balance"));
                     if ui
                         .add(
@@ -140,7 +140,7 @@ impl MoneyCraftGui {
 
                 // Column 3: The Inflation Monster
                 cols[2].label(egui::RichText::new(tl!("ui.wealth.section_inflation")).strong());
-                cols[2].horizontal(|ui| {
+                cols[2].horizontal_wrapped(|ui| {
                     ui.label(tl!("ui.wealth.inflation_rate"));
                     if ui
                         .add(
@@ -154,7 +154,7 @@ impl MoneyCraftGui {
                         recompute = true;
                     }
                 });
-                cols[2].horizontal(|ui| {
+                cols[2].horizontal_wrapped(|ui| {
                     ui.label(tl!("ui.wealth.simulate_forward"));
                     if ui
                         .add(
@@ -189,7 +189,7 @@ impl MoneyCraftGui {
 
             // 2. Big Numbers Diagnostic HUD
             egui::Frame::group(ui.style()).show(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.horizontal_wrapped(|ui| {
                     ui.label(
                         egui::RichText::new(tlf!(
                             "ui.wealth.hud_current_savings",
