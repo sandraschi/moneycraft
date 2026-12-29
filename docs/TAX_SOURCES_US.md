@@ -1,0 +1,306 @@
+# US federal tax and Social Security figures, tax years 2026 and 2027 - sources
+
+Read on: 2026-12-29
+
+Every value below was read on that date from the official page named in its row. Nothing is carried
+forward from one year to the next and nothing is written from memory. Quotes are short verbatim
+fragments so a reviewer can find the number on the page. Where a table cell in a PDF was split over
+several lines, the quote is the table row as extracted.
+
+Source documents (short names used in the tables):
+
+| Short name | Document | URL |
+|---|---|---|
+| RP-2026 | IRS revenue procedure with the 2026 inflation adjustments (Rev. Proc. 2025-32), as printed in Internal Revenue Bulletin 2025-45 | https://www.irs.gov/irb/2025-45_IRB |
+| RP-2027 | IRS Rev. Proc. 2026-35, 2027 inflation adjustments | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf |
+| IR-2027 | IRS news release IR-2026-133, Nov. 5, 2026 | https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts |
+| N-2026 | IRS Notice 2025-67, 2026 retirement plan amounts | https://www.irs.gov/pub/irs-drop/n-25-67.pdf |
+| N-2027 | IRS Notice 2026-66, 2027 retirement plan amounts | https://www.irs.gov/pub/irs-drop/n-26-66.pdf |
+| HSA-2026 | IRS Rev. Proc. 2025-19, 2026 HSA amounts | https://www.irs.gov/pub/irs-drop/rp-25-19.pdf |
+| HSA-2027 | IRS Rev. Proc. 2026-24, 2027 HSA amounts | https://www.irs.gov/pub/irs-drop/rp-26-24.pdf |
+| FS-SENIOR | IRS fact sheet FS-2025-03, deductions for working Americans and seniors | https://www.irs.gov/newsroom/working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors |
+| TC559 | IRS Topic no. 559, Net investment income tax | https://www.irs.gov/taxtopics/tc559 |
+| TC560 | IRS Topic no. 560, Additional Medicare tax | https://www.irs.gov/taxtopics/tc560 |
+| P969 | IRS Publication 969 (2025 edition) | https://www.irs.gov/publications/p969 |
+| RMD-FAQ | IRS required minimum distributions FAQs | https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs |
+| SSA-FS27 | SSA 2027 COLA fact sheet (has a 2026 and a 2027 column) | https://www.ssa.gov/news/en/cola/factsheets/2027.html |
+| SSA-CBB | SSA Contribution and Benefit Base | https://www.ssa.gov/oact/cola/cbb.html |
+| SSA-BEND | SSA Benefit Formula Bend Points | https://www.ssa.gov/oact/cola/bendpoints.html |
+| SSA-PIA | SSA Primary Insurance Amount | https://www.ssa.gov/oact/cola/piaformula.html |
+| SSA-AWI | SSA National Average Wage Index | https://www.ssa.gov/oact/cola/AWI.html |
+| SSA-BEN | SSA Social Security Benefit Amounts | https://www.ssa.gov/oact/cola/Benefits.html |
+| SSA-EARLY | SSA Starting Your Retirement Benefits Early | https://www.ssa.gov/benefits/retirement/planner/agereduction.html |
+| SSA-EARLY2 | SSA Benefit Reduction for Early Retirement (actuarial page) | https://www.ssa.gov/oact/quickcalc/earlyretire.html |
+| SSA-DRC | SSA Delayed Retirement Credits | https://www.ssa.gov/benefits/retirement/planner/delayret.html |
+
+## 1. Federal income tax brackets
+
+Thresholds are taxable income in USD. "over" is exclusive, "up to" is inclusive ("Over X but not over Y").
+The quote column gives the row of the official table that fixes the "over" value of that bracket.
+
+### Tax year 2026 - Single (unmarried individuals)
+
+| Item | Tax year | Filing status | Value (rate / over / up to) | Source URL | Quote |
+|---|---|---|---|---|---|
+| Bracket 1 | 2026 | Single | 10% / 0 / 12,400 | https://www.irs.gov/irb/2025-45_IRB | "Not over $12,400 10% of the taxable income" |
+| Bracket 2 | 2026 | Single | 12% / 12,400 / 50,400 | https://www.irs.gov/irb/2025-45_IRB | "Over $12,400 but not over $50,400" |
+| Bracket 3 | 2026 | Single | 22% / 50,400 / 105,700 | https://www.irs.gov/irb/2025-45_IRB | "Over $50,400 but not over $105,700" |
+| Bracket 4 | 2026 | Single | 24% / 105,700 / 201,775 | https://www.irs.gov/irb/2025-45_IRB | "Over $105,700 but not over $201,775" |
+| Bracket 5 | 2026 | Single | 32% / 201,775 / 256,225 | https://www.irs.gov/irb/2025-45_IRB | "Over $201,775 but not over $256,225" |
+| Bracket 6 | 2026 | Single | 35% / 256,225 / 640,600 | https://www.irs.gov/irb/2025-45_IRB | "Over $256,225 but not over $640,600" |
+| Bracket 7 | 2026 | Single | 37% / 640,600 / no limit | https://www.irs.gov/irb/2025-45_IRB | "$192,979.25 plus 37% of the excess over $640,600" |
+
+### Tax year 2026 - Married Filing Jointly
+
+| Item | Tax year | Filing status | Value (rate / over / up to) | Source URL | Quote |
+|---|---|---|---|---|---|
+| Bracket 1 | 2026 | MFJ | 10% / 0 / 24,800 | https://www.irs.gov/irb/2025-45_IRB | "Not over $24,800 10% of the taxable income" |
+| Bracket 2 | 2026 | MFJ | 12% / 24,800 / 100,800 | https://www.irs.gov/irb/2025-45_IRB | "Over $24,800 but not over $100,800" |
+| Bracket 3 | 2026 | MFJ | 22% / 100,800 / 211,400 | https://www.irs.gov/irb/2025-45_IRB | "Over $100,800 but not over $211,400" |
+| Bracket 4 | 2026 | MFJ | 24% / 211,400 / 403,550 | https://www.irs.gov/irb/2025-45_IRB | "Over $211,400 but not over $403,550" |
+| Bracket 5 | 2026 | MFJ | 32% / 403,550 / 512,450 | https://www.irs.gov/irb/2025-45_IRB | "Over $403,550 but not over $512,450" |
+| Bracket 6 | 2026 | MFJ | 35% / 512,450 / 768,700 | https://www.irs.gov/irb/2025-45_IRB | "Over $512,450 but not over $768,700" |
+| Bracket 7 | 2026 | MFJ | 37% / 768,700 / no limit | https://www.irs.gov/irb/2025-45_IRB | "$206,583.50 plus 37% of the excess over $768,700" |
+
+### Tax year 2026 - Head of Household
+
+| Item | Tax year | Filing status | Value (rate / over / up to) | Source URL | Quote |
+|---|---|---|---|---|---|
+| Bracket 1 | 2026 | HoH | 10% / 0 / 17,700 | https://www.irs.gov/irb/2025-45_IRB | "Not over $17,700 10% of the taxable income" |
+| Bracket 2 | 2026 | HoH | 12% / 17,700 / 67,450 | https://www.irs.gov/irb/2025-45_IRB | "Over $17,700 but not over $67,450" |
+| Bracket 3 | 2026 | HoH | 22% / 67,450 / 105,700 | https://www.irs.gov/irb/2025-45_IRB | "Over $67,450 but not over $105,700" |
+| Bracket 4 | 2026 | HoH | 24% / 105,700 / 201,750 | https://www.irs.gov/irb/2025-45_IRB | "Over $105,700 but not over $201,750" |
+| Bracket 5 | 2026 | HoH | 32% / 201,750 / 256,200 | https://www.irs.gov/irb/2025-45_IRB | "Over $201,750 but not over $256,200" |
+| Bracket 6 | 2026 | HoH | 35% / 256,200 / 640,600 | https://www.irs.gov/irb/2025-45_IRB | "Over $256,200 but not over $640,600" |
+| Bracket 7 | 2026 | HoH | 37% / 640,600 / no limit | https://www.irs.gov/irb/2025-45_IRB | "$191,171 plus 37% of the excess over $640,600" |
+
+### Tax year 2027 - Single (unmarried individuals)
+
+RP-2027 Table 3. The rate thresholds for Single and MFJ are repeated in IR-2027 and agree.
+
+| Item | Tax year | Filing status | Value (rate / over / up to) | Source URL | Quote |
+|---|---|---|---|---|---|
+| Bracket 1 | 2027 | Single | 10% / 0 / 12,800 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Not over $12,800 10% of the taxable income" |
+| Bracket 2 | 2027 | Single | 12% / 12,800 / 52,025 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $12,800 but not over $52,025" |
+| Bracket 3 | 2027 | Single | 22% / 52,025 / 109,125 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $52,025 but not over $109,125" |
+| Bracket 4 | 2027 | Single | 24% / 109,125 / 208,325 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $109,125 but not over $208,325" |
+| Bracket 5 | 2027 | Single | 32% / 208,325 / 264,550 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $208,325 but not over $264,550" |
+| Bracket 6 | 2027 | Single | 35% / 264,550 / 661,375 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $264,550 but not over $661,375" |
+| Bracket 7 | 2027 | Single | 37% / 661,375 / no limit | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $661,375 $199,237.75 plus 37% of" |
+
+### Tax year 2027 - Married Filing Jointly
+
+| Item | Tax year | Filing status | Value (rate / over / up to) | Source URL | Quote |
+|---|---|---|---|---|---|
+| Bracket 1 | 2027 | MFJ | 10% / 0 / 25,600 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Not over $25,600 10% of the taxable income" |
+| Bracket 2 | 2027 | MFJ | 12% / 25,600 / 104,050 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $25,600 but not over $104,050" |
+| Bracket 3 | 2027 | MFJ | 22% / 104,050 / 218,250 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $104,050 but not over $218,250" |
+| Bracket 4 | 2027 | MFJ | 24% / 218,250 / 416,650 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $218,250 but not over $416,650" |
+| Bracket 5 | 2027 | MFJ | 32% / 416,650 / 529,100 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $416,650 but not over $529,100" |
+| Bracket 6 | 2027 | MFJ | 35% / 529,100 / 793,650 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $529,100 but not over $793,650" |
+| Bracket 7 | 2027 | MFJ | 37% / 793,650 / no limit | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $793,650 $213,290.50 plus 37% of" |
+
+### Tax year 2027 - Head of Household
+
+| Item | Tax year | Filing status | Value (rate / over / up to) | Source URL | Quote |
+|---|---|---|---|---|---|
+| Bracket 1 | 2027 | HoH | 10% / 0 / 18,250 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Not over $18,250 10% of the taxable income" |
+| Bracket 2 | 2027 | HoH | 12% / 18,250 / 69,650 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $18,250 but not over $69,650" |
+| Bracket 3 | 2027 | HoH | 22% / 69,650 / 109,100 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $69,650 but not over $109,100" |
+| Bracket 4 | 2027 | HoH | 24% / 109,100 / 208,300 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $109,100 but not over $208,300" |
+| Bracket 5 | 2027 | HoH | 32% / 208,300 / 264,550 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $208,300 but not over $264,550" |
+| Bracket 6 | 2027 | HoH | 35% / 264,550 / 661,350 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $264,550 but not over $661,350" |
+| Bracket 7 | 2027 | HoH | 37% / 661,350 / no limit | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Over $661,350 $197,360.00 plus 37% of" |
+
+## 2. Standard deduction
+
+| Item | Tax year | Filing status | Value | Source URL | Quote |
+|---|---|---|---|---|---|
+| Standard deduction | 2026 | Single | $16,100 | https://www.irs.gov/irb/2025-45_IRB | "Unmarried Individuals (other than Surviving Spouses and Heads of Households) ... $16,100" |
+| Standard deduction | 2026 | MFJ | $32,200 | https://www.irs.gov/irb/2025-45_IRB | "Married Individuals Filing Joint Returns and Surviving Spouses ... $32,200" |
+| Standard deduction | 2026 | HoH | $24,150 | https://www.irs.gov/irb/2025-45_IRB | "Heads of Households ... $24,150" |
+| Standard deduction | 2027 | Single | $16,600 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Households) (section 1(j)(2)(C)) $16,600" (also IR-2027: "rises to $16,600 for tax year 2027") |
+| Standard deduction | 2027 | MFJ | $33,200 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "increases to $33,200 for married couples filing jointly" (IR-2027 wording) |
+| Standard deduction | 2027 | HoH | $24,925 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Heads of Households (section 1(j)(2)(B)) $24,925" |
+| Additional standard deduction, age 65 or blind | 2026 | All | $1,650 per condition; $2,050 if unmarried and not a surviving spouse | https://www.irs.gov/irb/2025-45_IRB | "for the aged or the blind is $1,650" / "is increased to $2,050" |
+| Additional standard deduction, age 65 or blind | 2027 | All | $1,700 per condition; $2,100 if unmarried and not a surviving spouse | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "for the aged or the blind is $1,700" / "is increased to $2,100" |
+| Senior deduction (new, on top of the additional standard deduction) | 2025 through 2028, so both 2026 and 2027 | All | $6,000 per person aged 65 by year end ($12,000 if both spouses qualify); phases out above MAGI $75,000 ($150,000 joint); itemizers and non-itemizers; SSN on return; married must file jointly | https://www.irs.gov/newsroom/working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors | "age 65 and older may claim an additional deduction of $6,000" |
+
+Note on quotes: in the PDF the section sign is printed where this file writes "section"; in the
+bulletin page the filing status and the amount are in two table cells (shown here with "...").
+
+## 3. Long-term capital gains and Net Investment Income Tax
+
+The 0 percent rate applies to taxable income up to the "maximum zero rate amount", 15 percent up to
+the "maximum 15% rate amount", 20 percent above it.
+
+| Item | Tax year | Filing status | Value | Source URL | Quote |
+|---|---|---|---|---|---|
+| 0% rate up to | 2026 | Single | $49,450 | https://www.irs.gov/irb/2025-45_IRB | "All Other Individuals $49,450 $545,500" |
+| 15% rate up to (20% above) | 2026 | Single | $545,500 | https://www.irs.gov/irb/2025-45_IRB | "All Other Individuals $49,450 $545,500" |
+| 0% rate up to | 2026 | MFJ | $98,900 | https://www.irs.gov/irb/2025-45_IRB | "Joint Returns and Surviving Spouse $98,900 $613,700" |
+| 15% rate up to (20% above) | 2026 | MFJ | $613,700 | https://www.irs.gov/irb/2025-45_IRB | "Joint Returns and Surviving Spouse $98,900 $613,700" |
+| 0% rate up to | 2026 | HoH | $66,200 | https://www.irs.gov/irb/2025-45_IRB | "Heads of Household $66,200 $579,600" |
+| 15% rate up to (20% above) | 2026 | HoH | $579,600 | https://www.irs.gov/irb/2025-45_IRB | "Heads of Household $66,200 $579,600" |
+| 0% rate up to | 2027 | Single | $51,050 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "All Other Individuals $51,050 $563,200" |
+| 15% rate up to (20% above) | 2027 | Single | $563,200 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "All Other Individuals $51,050 $563,200" |
+| 0% rate up to | 2027 | MFJ | $102,100 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Surviving Spouse $102,100 $633,600" |
+| 15% rate up to (20% above) | 2027 | MFJ | $633,600 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Surviving Spouse $102,100 $633,600" |
+| 0% rate up to | 2027 | HoH | $68,350 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Heads of Households $68,350 $598,400" |
+| 15% rate up to (20% above) | 2027 | HoH | $598,400 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | "Heads of Households $68,350 $598,400" |
+| NIIT rate | not year specific on the page | All | 3.8% of the lesser of net investment income or MAGI over the threshold | https://www.irs.gov/taxtopics/tc559 | "A 3.8 percent net investment income tax (NIIT) applies" |
+| NIIT MAGI threshold | not year specific on the page | Single | $200,000 | https://www.irs.gov/taxtopics/tc559 | "$200,000 for single or head of household" |
+| NIIT MAGI threshold | not year specific on the page | MFJ | $250,000 | https://www.irs.gov/taxtopics/tc559 | "$250,000 for married filing jointly or qualifying surviving spouse" |
+| NIIT MAGI threshold | not year specific on the page | HoH | $200,000 | https://www.irs.gov/taxtopics/tc559 | "$200,000 for single or head of household" |
+
+## 4. FICA
+
+| Item | Tax year | Filing status | Value | Source URL | Quote |
+|---|---|---|---|---|---|
+| Social Security (OASDI) employee rate | 2026 and 2027 | All | 6.2% | https://www.ssa.gov/news/en/cola/factsheets/2027.html | "The Social Security portion (OASDI) is 6.2 percent" |
+| Social Security employee rate, statute wording | 2027 | All | 6.2% employee and 6.2% employer | https://www.ssa.gov/oact/cola/cbb.html | "set by statute at 6.2 percent for employees and employers, each" |
+| Wage base (contribution and benefit base) | 2026 | All | $184,500 | https://www.ssa.gov/news/en/cola/factsheets/2027.html | "Social Security (OASDI only) $184,500 $192,300" |
+| Wage base (contribution and benefit base) | 2027 | All | $192,300 | https://www.ssa.gov/oact/cola/cbb.html | "For earnings in 2027, this base is $192,300." |
+| Medicare (HI) employee rate | 2026 and 2027 | All | 1.45% on all earnings, no wage limit | https://www.ssa.gov/news/en/cola/factsheets/2027.html | "The Medicare portion (HI) is 1.45 percent on all earnings." |
+| Combined employee rate | 2026 and 2027 | All | 7.65% (self-employed 15.30%) | https://www.ssa.gov/news/en/cola/factsheets/2027.html | "Employee 7.65% 7.65%" |
+| Additional Medicare Tax rate | not year specific on the page | All | 0.9% on wages and self-employment income above the threshold | https://www.irs.gov/taxtopics/tc560 | "A 0.9% Additional Medicare tax applies to Medicare wages" |
+| Additional Medicare Tax threshold | not year specific on the page | Single | $200,000 | https://www.irs.gov/taxtopics/tc560 | "$200,000 for all other taxpayers" |
+| Additional Medicare Tax threshold | not year specific on the page | MFJ | $250,000 | https://www.irs.gov/taxtopics/tc560 | "$250,000 for married filing jointly" |
+| Additional Medicare Tax threshold | not year specific on the page | HoH | $200,000 | https://www.irs.gov/taxtopics/tc560 | "$200,000 for all other taxpayers" |
+| Additional Medicare Tax threshold | not year specific on the page | Married filing separately | $125,000 | https://www.irs.gov/taxtopics/tc560 | "$125,000 for married filing separately" |
+| Additional Medicare Tax employer withholding start | not year specific on the page | All | Wages over $200,000 in a calendar year, regardless of filing status | https://www.irs.gov/taxtopics/tc560 | "in excess of $200,000 in a calendar year, without regard to filing status" |
+
+## 5. Retirement plan limits
+
+| Item | Tax year | Filing status | Value | Source URL | Quote |
+|---|---|---|---|---|---|
+| 401(k) elective deferral limit, section 402(g)(1) | 2026 | All | $24,500 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "Thrift Savings Plan, is increased from $23,500 to $24,500" |
+| 401(k) elective deferral limit, section 402(g)(1) | 2027 | All | $25,500 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "Thrift Savings Plan, is increased from $24,500 to $25,500" |
+| Catch-up, age 50 and over | 2026 | All | $8,000 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "aged 50 or over is increased from $7,500 to $8,000" |
+| Catch-up, age 50 and over | 2027 | All | $8,500 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "aged 50 or over is increased from $8,000 to $8,500" |
+| Higher catch-up, age 60 to 63 (replaces the age 50 amount) | 2026 | All | $11,250 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "age 60, 61, 62, or 63 in 2026 remains $11,250" |
+| Higher catch-up, age 60 to 63 (replaces the age 50 amount) | 2027 | All | $11,750 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "age 60, 61, 62, or 63 in 2027 increases from $11,250 to $11,750" |
+| IRA contribution limit | 2026 | All | $7,500 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "taxable year is increased from $7,000 to $7,500" |
+| IRA contribution limit | 2027 | All | $7,500 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "for a taxable year remains $7,500" |
+| IRA catch-up, age 50 and over | 2026 | All | $1,100 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "of the taxable year is increased from $1,000 to $1,100" |
+| IRA catch-up, age 50 and over | 2027 | All | $1,100 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "close of the taxable year remains $1,100" |
+| Roth IRA income phase-out range | 2026 | Single (and HoH) | $153,000 to $168,000 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "between $153,000 and $168,000, increased from between $150,000 and $165,000" |
+| Roth IRA income phase-out range | 2026 | MFJ | $242,000 to $252,000 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "between $242,000 and $252,000 for married couples filing jointly" |
+| Roth IRA income phase-out range | 2027 | Single (and HoH) | $158,000 to $173,000 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "between $158,000 and $173,000, increased from between $153,000 and $168,000" |
+| Roth IRA income phase-out range | 2027 | MFJ | $250,000 to $260,000 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "between $250,000 and $260,000 for married couples filing jointly" |
+| Traditional IRA deduction phase-out, covered worker | 2026 | Single (and HoH) | $81,000 to $91,000 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "between $81,000 and $91,000, increased from between $79,000 and $89,000" |
+| Traditional IRA deduction phase-out, contributing spouse covered | 2026 | MFJ | $129,000 to $149,000 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "the income phase-out range is between $129,000 and $149,000" |
+| Traditional IRA deduction phase-out, not covered but spouse covered | 2026 | MFJ | $242,000 to $252,000 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "the couple's income is between $242,000 and $252,000" |
+| Traditional IRA deduction phase-out, covered worker | 2027 | Single (and HoH) | $83,000 to $93,000 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "between $83,000 and $93,000, increased from between $81,000 and $91,000" |
+| Traditional IRA deduction phase-out, contributing spouse covered | 2027 | MFJ | $133,000 to $153,000 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "the income phase-out range is between $133,000 and $153,000" |
+| Traditional IRA deduction phase-out, not covered but spouse covered | 2027 | MFJ | $250,000 to $260,000 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "the couple's income is between $250,000 and $260,000" |
+| Overall defined contribution limit, section 415(c)(1)(A) | 2026 | All | $72,000 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "increased in 2026 from $70,000 to $72,000" |
+| Overall defined contribution limit, section 415(c)(1)(A) | 2027 | All | $75,000 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "increased in 2027 from $72,000 to $75,000" |
+| Roth-only catch-up for high earners | 2026 | All | Yes: catch-up contributions for 2026 must be Roth if the prior year (2025) wages exceeded $150,000 | https://www.irs.gov/pub/irs-drop/n-25-67.pdf | "designated as Roth contributions, is increased from $145,000 to $150,000" |
+| Roth-only catch-up for high earners | 2027 | All | Yes: catch-up contributions for 2027 must be Roth if the prior year (2026) wages exceeded $155,000 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | "must be designated as Roth contributions, is increased from $150,000 to $155,000" |
+
+The Roth-only rule is tied to prior-year wages: the notices call the figure the "Roth catch-up wage
+threshold for 2025" (used for 2026) and "for 2026" (used for 2027). The notices do not say which
+wages count (they cite section 414(v)(7)(A)); see section 9.
+
+## 6. Social Security retirement benefit formula
+
+Bend points apply by year of eligibility: the year a worker turns 62 (or becomes disabled or dies
+before 62). Factors: 90 percent up to the first bend point, 32 percent between the bend points,
+15 percent above the second.
+
+| Item | Tax year | Filing status | Value | Source URL | Quote |
+|---|---|---|---|---|---|
+| PIA first bend point | eligibility year 2026 | n/a | $1,286 | https://www.ssa.gov/oact/cola/bendpoints.html | "2026 1,286 7,749 1,643 2,371 3,093" |
+| PIA second bend point | eligibility year 2026 | n/a | $7,749 | https://www.ssa.gov/oact/cola/bendpoints.html | "2026 1,286 7,749 1,643 2,371 3,093" |
+| PIA first bend point | eligibility year 2027 | n/a | $1,340 | https://www.ssa.gov/oact/cola/piaformula.html | "90 percent of the first $1,340 of his/her average indexed monthly earnings" |
+| PIA second bend point | eligibility year 2027 | n/a | $8,077 | https://www.ssa.gov/oact/cola/piaformula.html | "32 percent ... over $1,340 and through $8,077" |
+| PIA factor above second bend point | eligibility year 2027 | n/a | 15% | https://www.ssa.gov/oact/cola/piaformula.html | "15 percent of his/her average indexed monthly earnings over $8,077" |
+| PIA factors 90 / 32 / 15 are fixed | all years | n/a | fixed by law; only the dollar amounts move | https://www.ssa.gov/oact/cola/Benefits.html | "the percentages of this PIA formula are fixed by law" |
+| PIA rounding | all years | n/a | round down to the next lower multiple of $0.10 | https://www.ssa.gov/oact/cola/piaformula.html | "round this amount to the next lower multiple of $.10" |
+| Full retirement age, born 1960 or later | n/a | n/a | 67 | https://www.ssa.gov/benefits/retirement/planner/agereduction.html | "1960 and later 67 60 $700 30.00%" |
+| Earliest claiming age | n/a | n/a | 62 | https://www.ssa.gov/benefits/retirement/planner/agereduction.html | "as early as age 62" |
+| Reduction at 62 for FRA 67 | n/a | n/a | 30.00% (60 months early) | https://www.ssa.gov/benefits/retirement/planner/agereduction.html | "1960 and later 67 60 $700 30.00%" |
+| Early reduction formula | n/a | n/a | 5/9 of 1% per month for the first 36 months, 5/12 of 1% for each further month | https://www.ssa.gov/oact/quickcalc/earlyretire.html | "5/9 of 1% per month for the first 36 months" |
+| Delayed retirement credit | born 1943 or later | n/a | 8.0% per 12 months, 2/3 of 1% per month, stops at age 70 | https://www.ssa.gov/benefits/retirement/planner/delayret.html | "1943 or later 8.0% 2/3 of 1%" |
+| Delayed retirement credit end | n/a | n/a | age 70 | https://www.ssa.gov/benefits/retirement/planner/delayret.html | "The benefit increase stops when you reach age 70." |
+| National Average Wage Index, most recent | index year 2025 | n/a | 72,800.33 (4.23 percent above 2024) | https://www.ssa.gov/oact/cola/AWI.html | "The national average wage index for 2025 is 72,800.33." |
+| National Average Wage Index, previous | index year 2024 | n/a | 69,846.57 | https://www.ssa.gov/oact/cola/AWI.html | "the 2024 national average wage index of 69,846.57" |
+| Indexing year rule | n/a | n/a | earnings are indexed to the AWI two years before the eligibility year; later earnings at face value | https://www.ssa.gov/oact/cola/AWI.html | "two years prior to the year of first eligibility" |
+| Years of earnings used in AIME | n/a | n/a | up to 35 (the highest indexed years) | https://www.ssa.gov/oact/cola/Benefits.html | "Up to 35 years of earnings are needed" |
+| AIME rounding | n/a | n/a | round down to the next lower dollar | https://www.ssa.gov/oact/cola/Benefits.html | "round the resulting average amount down to the next lower dollar" |
+| Maximum benefit at full retirement age | 2026 / 2027 | n/a | $4,152 per month / $4,188 per month | https://www.ssa.gov/news/en/cola/factsheets/2027.html | "$4,152/mo. $4,188/mo." |
+| COLA | payable from January 2027 | n/a | 3.6% | https://www.ssa.gov/news/en/cola/factsheets/2027.html | "will receive a 3.6 percent COLA for 2027" |
+
+Bend point derivation printed by SSA (useful as a test vector): "$180 times 72,800.33 divided by
+9,779.44 equals $1,339.96, which rounds to $1,340" (https://www.ssa.gov/oact/cola/piaformula.html).
+
+## 7. HSA contribution limits
+
+| Item | Tax year | Filing status | Value | Source URL | Quote |
+|---|---|---|---|---|---|
+| HSA limit, self-only coverage | 2026 | n/a | $4,400 | https://www.irs.gov/pub/irs-drop/rp-25-19.pdf | "deductible health plan is $4,400" |
+| HSA limit, family coverage | 2026 | n/a | $8,750 | https://www.irs.gov/pub/irs-drop/rp-25-19.pdf | "deductible health plan is $8,750" |
+| HSA limit, self-only coverage | 2027 | n/a | $4,500 | https://www.irs.gov/pub/irs-drop/rp-26-24.pdf | "high deductible health plan is $4,500" |
+| HSA limit, family coverage | 2027 | n/a | $9,000 | https://www.irs.gov/pub/irs-drop/rp-26-24.pdf | "deductible health plan is $9,000" |
+| HSA catch-up, age 55 or older | stated in the 2025 edition of Pub. 969; see section 9 | n/a | $1,000 | https://www.irs.gov/publications/p969 | "your contribution limit is increased by $1,000" |
+| HDHP minimum deductible (self-only / family) | 2026 | n/a | $1,700 / $3,400 | https://www.irs.gov/pub/irs-drop/rp-25-19.pdf | "not less than $1,700 for self-only coverage or $3,400 for family coverage" |
+| HDHP minimum deductible (self-only / family) | 2027 | n/a | $1,750 / $3,500 | https://www.irs.gov/pub/irs-drop/rp-26-24.pdf | "not less than $1,750 for self-only coverage or $3,500 for family coverage" |
+
+## 8. Required minimum distribution starting age
+
+| Item | Tax year | Filing status | Value | Source URL | Quote |
+|---|---|---|---|---|---|
+| RMD starting age | as stated on the IRS page on the read date | n/a | 73 (workplace plan participants who are not 5% owners may wait until the year they retire) | https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs | "retirement plan accounts when you reach age 73" |
+
+## 9. Not found or uncertain
+
+Gaps
+
+- 2027 values: all requested 2027 figures ARE published (Rev. Proc. 2026-35, Notice 2026-66,
+  Rev. Proc. 2026-24, SSA 2027 fact sheet). No 2027 item had to be left open for lack of publication.
+- HSA catch-up for 2026 and 2027: NOT FOUND in a 2026 or 2027 document. The $1,000 figure comes from
+  Publication 969 for 2025. Rev. Proc. 2025-19 and Rev. Proc. 2026-24 do not mention the catch-up at
+  all. The publication does not say whether the amount is indexed. Tried: both HSA revenue
+  procedures and Pub. 969. Treat $1,000 as unconfirmed for 2026 and 2027 until the law text
+  (section 223(b)(3)) or a later Pub. 969 is read.
+- RMD age: the IRS FAQ page states age 73 and was last marked "updated Dec. 10, 2024". Whether the
+  law raises the age for later birth years was NOT checked against law text (congress.gov or
+  govinfo.gov were not fetched). Tried: the IRS FAQ page only.
+- Roth-only catch-up: the notices give the threshold and the "must be designated as Roth" wording
+  but not the definition of the wages or any transition relief. NOT FOUND in this session: which
+  wages count and from which employer. Tried: Notice 2025-67 and Notice 2026-66.
+- NIIT and Additional Medicare Tax thresholds: the IRS topic pages state the thresholds without a
+  tax year and do not use the words "not indexed". The pages were read on the read date and show
+  the same amounts for all years they cover; the statement "not indexed for inflation" itself was
+  NOT FOUND as a quote. The topic 559 page still gives a 2025 figure for estates and trusts
+  ("the 2025 threshold is $15,650"), so the page is not refreshed every year.
+- SSA 2026 COLA fact sheet (https://www.ssa.gov/news/en/cola/factsheets/2026.html): not read; the
+  first two fetch tools got HTTP 403 from ssa.gov and the page was not retried in the browser. All
+  2026 Social Security values here come from the 2026 column of the 2027 fact sheet and from the
+  SSA actuarial tables, which were read in a browser.
+- Social Security and Medicare rates for 2026: taken from the 2027 fact sheet, whose rate note is
+  not dated by year; the table shows 7.65% in both the 2026 and the 2027 column.
+- Revenue procedure number for 2026: the bulletin page read (IRB 2025-45) contains the full text and
+  tables; the number "2025-32" comes from the IRS file name rp-25-32.pdf in IRS search results. The
+  PDF itself was not opened.
+- Married filing separately and estates and trusts: present in the sources but outside the request;
+  not tabulated here.
+
+Oddities and places where sources differ in wording (no numeric disagreement was found)
+
+- Rev. Proc. 2026-35 as posted still contains an unfilled drafting placeholder: "provisions as in
+  effect on [Release Date, 2026]". The numbers agree with news release IR-2026-133 wherever both
+  give a value (standard deduction, Single and MFJ rate thresholds).
+- Delayed retirement credit end: the planner page says "The benefit increase stops when you reach
+  age 70"; the actuarial page says "No delayed retirement credit is given after age 69". Both mean
+  credits accrue up to the 70th birthday, but code should use "until age 70", not "through age 70".
+- Head of household 2027: the 35% bracket starts at $264,550 for both Single and HoH, but the 37%
+  bracket starts at $661,375 for Single and $661,350 for HoH, and the 24% and 32% starts differ by
+  $25 (109,125 / 109,100 and 208,325 / 208,300). These are as printed, not typos in this file.
+- Capital gains filing status labels: the 2026 table says "Heads of Household", the 2027 table says
+  "Heads of Households"; "All Other Individuals" is the row for Single.
+- The age 60 to 63 catch-up is a replacement for the age 50 catch-up, not an addition; the notices
+  describe it as the limitation "that applies for individuals who attain age 60, 61, 62, or 63".
+- The Saver's Credit is replaced by the Saver's Match for tax years beginning after December 31,
+  2026 (footnote 2 of Notice 2026-66). Not requested, but relevant to a 2027 planner.

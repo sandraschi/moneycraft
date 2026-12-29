@@ -13,7 +13,14 @@ pub mod debt;
 pub mod emergency;
 pub mod goals;
 pub mod networth;
+pub mod rules;
+pub mod rules_us;
 pub mod savings;
+pub mod tax_us;
+
+pub use rules::{bracket_tax, marginal_rate, Bracket, Source};
+pub use rules_us::{us_rules, FilingStatus, UsRules, US_YEARS};
+pub use tax_us::{us_long_term_gain_tax, us_take_home, UsTakeHomeInput, UsTakeHomeReport};
 
 pub use savings::{savings, SavingsInput, SavingsReport, SavingsYear};
 
