@@ -64,6 +64,8 @@ impl MoneyCraftGui {
             status_message: tl!("ui.app.status_feed_ready").to_string(),
             skin: crate::skin::SkinHost::load(),
             capture: None,
+            planner: crate::planner_state::PlannerState::load(),
+            planner_saved: crate::planner_state::PlannerState::load(),
             show_about_dialog: false,
             show_auth_modal: false,
             is_authenticated: false,
@@ -181,6 +183,8 @@ impl MoneyCraftGui {
             status_message: tl!("ui.app.status_embedded_ready").to_string(),
             skin: crate::skin::SkinHost::unsaved(),
             capture: None,
+            planner: crate::planner_state::PlannerState::load(),
+            planner_saved: crate::planner_state::PlannerState::load(),
             show_about_dialog: false,
             show_auth_modal: false,
             is_authenticated: false,
@@ -220,6 +224,50 @@ impl MoneyCraftGui {
         self.set_language(&setting);
     }
 
+    /// Start options for the Planner: `country` is `at` or `us`, `tab` one of
+    /// [`crate::planner_state::PlanTab::KEYS`]. `example` shows the worked
+    /// example in place of the saved plan. None of this is written to disk
+    /// until a number is changed in the window.
+    pub fn start_planner(
+        &mut self,
+        country: Option<&str>,
+        tab: Option<&str>,
+        example: bool,
+    ) -> Result<(), String> {
+        use crate::planner_state::{PlanTab, PlannerState};
+        use moneycraft_core::planner::Country;
+        if example {
+            self.planner = PlannerState::default();
+        }
+        match country {
+            None => {}
+            Some("at") => self.planner.country = Country::At,
+            Some("us") => self.planner.country = Country::Us,
+            Some(other) => return Err(format!("Unknown country '{other}'. Use at or us.")),
+        }
+        if let Some(name) = tab {
+            self.planner.tab = PlanTab::from_key(name).ok_or_else(|| {
+                format!(
+                    "Unknown planner tab '{name}'. Use one of: {}.",
+                    PlanTab::KEYS.join(", ")
+                )
+            })?;
+        }
+        self.planner_saved = self.planner.clone();
+        Ok(())
+    }
+
+    /// The Planner workspace. The plan is written to disk when it changed
+    /// and no drag is in progress.
+    pub(crate) fn render_planner(&mut self, ui: &mut egui::Ui) {
+        crate::ws_planner::render(ui, &mut self.planner);
+        if self.planner != self.planner_saved && !ui.input(|i| i.pointer.any_down()) {
+            if let Err(error) = self.planner.save() {
+                self.status_message = tlf!("ui.plan.save_failed", error = error);
+            }
+            self.planner_saved = self.planner.clone();
+        }
+    }
     /// One selectable entry per skin. True when a skin was chosen.
     pub(crate) fn skin_choices(&mut self, ui: &mut egui::Ui) -> bool {
         let mut chosen = None;
@@ -278,6 +326,7 @@ impl MoneyCraftGui {
         self.drain_replies();
         ui.horizontal_wrapped(|ui| {
             let tabs = [
+                (ActiveWorkspace::Planner, tl!("ui.nav.planner")),
                 (
                     ActiveWorkspace::PersonalWealth,
                     tl!("ui.app.tab.personal_wealth"),
@@ -343,6 +392,7 @@ impl MoneyCraftGui {
             ActiveWorkspace::AiWorkflows => self.render_ai_workflows(ui),
             ActiveWorkspace::HoneypotAuditor => self.render_honeypot_auditor(ui),
             ActiveWorkspace::Backtester => self.render_backtester(ui),
+            ActiveWorkspace::Planner => self.render_planner(ui),
             ActiveWorkspace::PortfolioLedger => self.render_portfolio_ledger(ui),
             ActiveWorkspace::Help => self.render_help(ui),
         }

@@ -32,6 +32,9 @@ mod chat_dock;
 mod dialogs;
 mod help;
 pub mod i18n;
+pub mod planner_state;
+mod planner_tabs;
+mod planner_ui;
 mod shell;
 pub mod skin;
 mod smoke;
@@ -43,6 +46,7 @@ mod ws_compare;
 mod ws_derivatives;
 mod ws_fantasy;
 mod ws_ledger;
+mod ws_planner;
 mod ws_sources;
 mod ws_terminal;
 mod ws_wealth;
@@ -104,6 +108,7 @@ pub enum ActiveWorkspace {
     HoneypotAuditor,
     Backtester,
     PortfolioLedger,
+    Planner,
     Help,
 }
 
@@ -247,6 +252,9 @@ pub struct MoneyCraftGui {
     pub skin: skin::SkinHost,
     /// Set by `--screenshot`: save one picture of the window, then close.
     pub capture: Option<capture::Capture>,
+    /// The personal finance plan, and the copy last written to disk.
+    pub planner: planner_state::PlannerState,
+    pub(crate) planner_saved: planner_state::PlannerState,
     pub show_about_dialog: bool,
     pub show_auth_modal: bool,
     pub is_authenticated: bool,

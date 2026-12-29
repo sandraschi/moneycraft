@@ -611,6 +611,14 @@ impl eframe::App for MoneyCraftGui {
                 };
                 if quick_btn(
                     ui,
+                    self.active_workspace == ActiveWorkspace::Planner,
+                    "\u{2605}",
+                    tl!("ui.shell.desk.planner"),
+                ) {
+                    self.active_workspace = ActiveWorkspace::Planner;
+                }
+                if quick_btn(
+                    ui,
                     self.active_workspace == ActiveWorkspace::Terminal,
                     "📊",
                     tl!("ui.shell.desk.terminal"),
@@ -891,6 +899,13 @@ impl eframe::App for MoneyCraftGui {
                                             ui.selectable_label(active, rich).clicked()
                                         };
 
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::Planner,
+                                        tl!("ui.nav.planner"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::Planner;
+                                    }
                                     if nav_btn(
                                         ui,
                                         self.active_workspace == ActiveWorkspace::PersonalWealth,
@@ -1203,6 +1218,7 @@ impl eframe::App for MoneyCraftGui {
                 ActiveWorkspace::HoneypotAuditor => "HoneypotAuditor",
                 ActiveWorkspace::Backtester => "Backtester",
                 ActiveWorkspace::PortfolioLedger => "PortfolioLedger",
+                ActiveWorkspace::Planner => "Planner",
                 ActiveWorkspace::Help => "Help",
             };
             let chat_ctx = ChatContext {
@@ -1231,6 +1247,7 @@ impl eframe::App for MoneyCraftGui {
             ActiveWorkspace::AiWorkflows => self.render_ai_workflows(ui),
             ActiveWorkspace::HoneypotAuditor => self.render_honeypot_auditor(ui),
             ActiveWorkspace::Backtester => self.render_backtester(ui),
+            ActiveWorkspace::Planner => self.render_planner(ui),
             ActiveWorkspace::PortfolioLedger => self.render_portfolio_ledger(ui),
             ActiveWorkspace::Help => self.render_help(ui),
         });

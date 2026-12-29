@@ -10,6 +10,7 @@ impl ActiveWorkspace {
     /// The workspace for a command-line name such as `terminal` or `wealth`.
     pub fn from_key(key: &str) -> Option<Self> {
         Some(match key {
+            "planner" => Self::Planner,
             "terminal" => Self::Terminal,
             "sources" => Self::DataSources,
             "wealth" => Self::PersonalWealth,
@@ -26,7 +27,8 @@ impl ActiveWorkspace {
     }
 
     /// Every name [`ActiveWorkspace::from_key`] accepts.
-    pub const KEYS: [&'static str; 11] = [
+    pub const KEYS: [&'static str; 12] = [
+        "planner",
         "terminal",
         "sources",
         "wealth",

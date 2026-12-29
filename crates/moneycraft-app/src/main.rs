@@ -18,13 +18,18 @@ Usage: moneycraft [options]
 
   --smoke              check the commands without a window, exit 0 when all pass
   --screenshot PATH    draw the window, save one PNG to PATH, exit
-  --workspace NAME     start on a workspace: terminal, sources, wealth, compare,
-                       derivatives, paper, ai, auditor, backtest, ledger, help
-  --skin NAME          start with a skin for this run (names as in View > Skin)
+  --workspace NAME     start on a workspace: planner, terminal, sources, wealth,
+                       compare, derivatives, paper, ai, auditor, backtest,
+                       ledger, help
+  --country CODE       start the planner for a country: at, us
+  --plan-tab NAME      start on a planner tab: overview, income, budget, safety,
+                       networth, goals, savings, retirement
+  --skin NAME         start with a skin for this run (names as in View > Skin)
   --lang CODE          start in a language for this run (en, de, fr, es, ja, ko, zh)
   -h, --help           show this text
 
---skin and --lang change this run only; nothing is saved.";
+--skin, --lang, --country and --plan-tab change this run only; nothing is saved.
+With --screenshot the planner shows its worked example, not your saved plan.";
 
 /// What the command line asked for.
 #[derive(Debug, Default, PartialEq)]
@@ -34,6 +39,8 @@ struct Args {
     workspace: Option<moneycraft_ui::ActiveWorkspace>,
     skin: Option<String>,
     language: Option<String>,
+    country: Option<String>,
+    plan_tab: Option<String>,
 }
 
 impl Args {
@@ -60,6 +67,8 @@ impl Args {
                 }
                 "--skin" => args.skin = Some(value("--skin")?),
                 "--lang" => args.language = Some(value("--lang")?),
+                "--country" => args.country = Some(value("--country")?),
+                "--plan-tab" => args.plan_tab = Some(value("--plan-tab")?),
                 other => return Err(format!("Unknown option '{other}'.")),
             }
         }
@@ -81,6 +90,14 @@ impl Args {
                 eprintln!("Unknown skin '{wanted}'. Use one of: {}.", names.join(", "));
                 std::process::exit(2);
             }
+        }
+        if let Err(message) = gui.start_planner(
+            self.country.as_deref(),
+            self.plan_tab.as_deref(),
+            self.screenshot.is_some(),
+        ) {
+            eprintln!("{message}");
+            std::process::exit(2);
         }
         if let Some(path) = &self.screenshot {
             gui.capture = Some(moneycraft_ui::capture::Capture::new(path.clone()));
