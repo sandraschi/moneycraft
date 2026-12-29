@@ -2778,6 +2778,7 @@ dependencies = [
 name = "moneycraft-ui"
 version = "0.7.0"
 dependencies = [
+ "craft-i18n",
  "databasecraft-store",
  "eframe",
  "egui",

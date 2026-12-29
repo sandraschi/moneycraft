@@ -30,6 +30,7 @@ pub mod bridge;
 mod chat_dock;
 mod dialogs;
 mod help;
+pub mod i18n;
 mod shell;
 mod smoke;
 mod tofu_guard;
