@@ -53,6 +53,12 @@ Work of 2026-12-29, in the source but not in a download yet.
 - The status bar no longer overlaps its own text, and toolbars wrap on narrow windows.
 - The Austrian monthly tax base uses the unrounded social insurance amount, which matches the
   Ministry of Finance calculator to the cent in the tested cases.
+- Dialogs and collapsing sections keep fixed ids, so they should keep their position and open
+  state when the language changes (not yet tested with a live switch).
+- The Wealth screen fits the window at the default size.
+- Removed the unused dependencies `rusqlite` and `thiserror` from the manifests.
+- `docs/commands.md` lists the Command Palette commands; the fleet commands and i18n gates pass.
+- README and HELP point to UbiCraft for scenario planning of the whole economy.
 
 ## 0.7.0 - 2026-12-22 (pre-release)
 

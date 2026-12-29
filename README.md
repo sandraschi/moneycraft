@@ -168,6 +168,7 @@ moneycraft-cli plan salary --country at --year 2026 --json '{"gross_monthly": 35
 | [docs/MONEY_BASICS_US.md](docs/MONEY_BASICS_US.md) | Money basics for the USA, with worked examples |
 | [docs/TAX_SOURCES_AT.md](docs/TAX_SOURCES_AT.md), [docs/TAX_SOURCES_US.md](docs/TAX_SOURCES_US.md) | Every tax figure with its official source |
 | [docs/TOOLS.md](docs/TOOLS.md) | Every CLI command and MCP tool |
+| [docs/commands.md](docs/commands.md) | The Command Palette commands |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Crates, data flow, where data is stored |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Build, test, screenshots, adding texts and tax years |
 | [docs/i18n.md](docs/i18n.md) | Languages, how texts are translated and checked |
@@ -183,6 +184,12 @@ moneycraft-cli plan salary --country at --year 2026 --json '{"gross_monthly": 35
 MoneyCraft stores its ledger with DatabaseCraft and shares its skins and its translation engine
 with the other craft apps. The table of sibling apps is in [HELP.md](HELP.md) under Other
 Crafts.
+
+For a different kind of planning, see [UbiCraft](https://github.com/sandraschi/ubicraft). MoneyCraft
+plans your own money under today's tax and pension rules. UbiCraft is a speculative simulator of
+the next 15 years (2026 to 2041): what basic income, robots and AI could do to wages, prices and
+work in the whole economy. It is a scenario tool, not a forecast, and the two apps do not exchange
+numbers.
 
 ## Lineage - the Storytold craft-app pattern
 

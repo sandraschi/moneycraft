@@ -163,3 +163,4 @@ Per `LIVE_TRADING_PLAN.md`, the `moneycraft-broker` trait seam is in place (`Pap
 | `codercraft` | Codebase & workspace engineering studio | Develops and audits Rust crates across the fleet; never modifies upstream Storytold reference repos. |
 | `calendarcraft` | Local calendar & scheduling workstation | Tracks tax deadlines, Festgeld maturity dates, and recurring savings reminders independently of MoneyCraft's ledger. |
 | `taskcraft` | Local task & workflow tracker | Manages personal finance checklists (e.g., quarterly portfolio rebalancing, CSV export backups). |
+| `ubicraft` | Speculative 15-year simulator (2026 to 2041) for basic income, robots and AI in the whole economy | A different kind of planning: MoneyCraft plans your own money under today's rules; UbiCraft asks how those rules could change. It is a scenario tool, not a forecast, and no numbers pass between the two apps. https://github.com/sandraschi/ubicraft |

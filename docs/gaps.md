@@ -33,7 +33,7 @@ gets a date and stays in the list.
 | Paper trading: closing a position is a stateless demo | The paper account does not keep a history. | Open |
 | Ledger: importing the same CSV twice books it twice | Check the transactions before importing. | Open |
 | Stripe mirror not tested against a real account | Only against recorded files and a local stand-in server. | Open |
-| Wealth screen: the third column runs slightly past the right edge | Cosmetic, at the default window size. | Open |
+| Wealth screen: the third column runs slightly past the right edge | Cosmetic, at the default window size. | Closed 2026-12-29: the slider has its own line; checked by screenshot at the default size. |
 
 ## Translations and fonts
 
@@ -42,7 +42,7 @@ gets a date and stays in the list.
 | Six languages are machine-translated | No native speaker has reviewed them; tax terms may be off. | Open |
 | Japanese, Korean, Chinese: Latin and CJK text sit on slightly different baselines | Mixed labels look uneven. The fonts come from the shared craft font kit, so the fix belongs there. | Open |
 | The provider table and the market headlines stay in English | They come from the feed crate, not from the catalog. | Open |
-| Window titles of some dialogs change their internal id with the language | A dialog can lose its position when the language is switched. | Open |
+| Window titles of some dialogs change their internal id with the language | A dialog can lose its position when the language is switched. | Closed 2026-12-29 in code: dialogs and collapsing sections have fixed ids. A live language switch was not tested. |
 
 ## Documents and standards
 

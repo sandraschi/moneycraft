@@ -1,6 +1,10 @@
 use super::*;
 use crate::{tl, tlf};
 
+// Crate names with versions: proper names, not translated.
+const CRATE_TOKIO: &str = "tokio 1.x";
+const CRATE_CHRONO: &str = "chrono 0.4";
+
 impl MoneyCraftGui {
     /// Storytold Craft Standard: Render modal/popup dialogs (Help suite & Preferences)
     pub(crate) fn render_dialogs(&mut self, ctx: &egui::Context) {
@@ -790,12 +794,12 @@ impl MoneyCraftGui {
                                 "dialog.licenses.crate_sqlite",
                                 name = "databasecraft / rusqlite 0.40"
                             ));
-                            ui.label(tlf!("dialog.licenses.crate_tokio", name = "tokio 1.x"));
+                            ui.label(tlf!("dialog.licenses.crate_tokio", name = CRATE_TOKIO));
                             ui.label(tlf!(
                                 "dialog.licenses.crate_serde",
                                 name = "serde / serde_json 1.0"
                             ));
-                            ui.label(tlf!("dialog.licenses.crate_chrono", name = "chrono 0.4"));
+                            ui.label(tlf!("dialog.licenses.crate_chrono", name = CRATE_CHRONO));
                         });
                     if !open {
                         self.active_dialog = None;
