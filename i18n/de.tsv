@@ -867,7 +867,7 @@
 @id	ui.plan.emergency.when	Ziel erreicht in
 @id	ui.plan.emergency.reached	Erreicht
 @id	ui.plan.emergency.hint_at	Üblicher Rat: 3 bis 6 Monate der unverzichtbaren Kosten auf einem täglich verfügbaren Konto (Tagesgeld). Bankzinsen werden mit 25 % KESt besteuert.
-@id	ui.plan.emergency.hint_us	Üblicher Rat: 3 bis 6 Monate der unverzichtbaren Kosten auf einem gut verzinsten Sparkonto. Zinsen werden wie gewöhnliches Einkommen besteuert.
+@id	ui.plan.emergency.hint_us	Üblicher Rat: 3 bis 6 Monate der unverzichtbaren Kosten auf einem gut verzinsten Sparkonto. Bankzinsen sind steuerpflichtiges Einkommen.
 @id	ui.plan.debt.title	Schuldentilgung
 @id	ui.plan.debt.col.name	Schuld
 @id	ui.plan.debt.col.balance	Offener Betrag

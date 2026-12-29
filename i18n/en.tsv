@@ -869,7 +869,7 @@
 @id	ui.plan.emergency.when	Target reached in
 @id	ui.plan.emergency.reached	Reached
 @id	ui.plan.emergency.hint_at	Common advice: 3 to 6 months of essential costs on an instant-access account (Tagesgeld). Bank interest is taxed at 25 % KESt.
-@id	ui.plan.emergency.hint_us	Common advice: 3 to 6 months of essential costs in a high-yield savings account. Interest is taxed as ordinary income.
+@id	ui.plan.emergency.hint_us	Common advice: 3 to 6 months of essential costs in a high-yield savings account. Bank interest is taxable income.
 @id	ui.plan.debt.title	Debt payoff
 @id	ui.plan.debt.col.name	Debt
 @id	ui.plan.debt.col.balance	Balance

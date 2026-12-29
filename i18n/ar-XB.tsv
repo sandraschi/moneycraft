@@ -861,7 +861,7 @@
 @id	ui.plan.emergency.when	[RTL Target reached in]
 @id	ui.plan.emergency.reached	[RTL Reached]
 @id	ui.plan.emergency.hint_at	[RTL Common advice: 3 to 6 months of essential costs on an instant-access account (Tagesgeld). Bank interest is taxed at 25 % KESt.]
-@id	ui.plan.emergency.hint_us	[RTL Common advice: 3 to 6 months of essential costs in a high-yield savings account. Interest is taxed as ordinary income.]
+@id	ui.plan.emergency.hint_us	[RTL Common advice: 3 to 6 months of essential costs in a high-yield savings account. Bank interest is taxable income.]
 @id	ui.plan.debt.title	[RTL Debt payoff]
 @id	ui.plan.debt.col.name	[RTL Debt]
 @id	ui.plan.debt.col.balance	[RTL Balance]

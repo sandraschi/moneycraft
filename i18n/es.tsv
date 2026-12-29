@@ -868,7 +868,7 @@
 @id	ui.plan.emergency.when	Objetivo alcanzado en
 @id	ui.plan.emergency.reached	Alcanzado
 @id	ui.plan.emergency.hint_at	Consejo habitual: de 3 a 6 meses de gastos esenciales en una cuenta de disponibilidad inmediata (Tagesgeld). Los intereses bancarios tributan al 25 % de KESt.
-@id	ui.plan.emergency.hint_us	Consejo habitual: de 3 a 6 meses de gastos esenciales en una cuenta de ahorro de alta rentabilidad. Los intereses tributan como ingresos ordinarios.
+@id	ui.plan.emergency.hint_us	Consejo habitual: de 3 a 6 meses de gastos esenciales en una cuenta de ahorro de alta rentabilidad. Los intereses bancarios son ingresos sujetos a impuestos.
 @id	ui.plan.debt.title	Pago de deudas
 @id	ui.plan.debt.col.name	Deuda
 @id	ui.plan.debt.col.balance	Saldo

@@ -867,7 +867,7 @@
 @id	ui.plan.emergency.when	达到目标还需
 @id	ui.plan.emergency.reached	已达到
 @id	ui.plan.emergency.hint_at	常见建议：把 3 到 6 个月的基本开支放在可随时支取的账户 (Tagesgeld) 里。银行利息按 25 % 缴纳 KESt。
-@id	ui.plan.emergency.hint_us	常见建议：把 3 到 6 个月的基本开支放在高收益储蓄账户里。利息按普通收入计税。
+@id	ui.plan.emergency.hint_us	常见建议：把 3 到 6 个月的基本开支放在高收益储蓄账户里。银行利息属于应税收入。
 @id	ui.plan.debt.title	还清债务
 @id	ui.plan.debt.col.name	债务
 @id	ui.plan.debt.col.balance	余额

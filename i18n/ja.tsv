@@ -867,7 +867,7 @@
 @id	ui.plan.emergency.when	目標達成まで
 @id	ui.plan.emergency.reached	達成済み
 @id	ui.plan.emergency.hint_at	一般的な助言: 欠かせない生活費の 3 から 6 か月分を、いつでも引き出せる口座（Tagesgeld）に置きます。銀行の利息には 25 % の KESt が課税されます。
-@id	ui.plan.emergency.hint_us	一般的な助言: 欠かせない生活費の 3 から 6 か月分を、高金利の普通預金口座に置きます。利息は通常の所得として課税されます。
+@id	ui.plan.emergency.hint_us	一般的な助言: 欠かせない生活費の 3 から 6 か月分を、高金利の普通預金口座に置きます。銀行の利息は課税対象の所得です。
 @id	ui.plan.debt.title	借入の返済
 @id	ui.plan.debt.col.name	借入
 @id	ui.plan.debt.col.balance	残高

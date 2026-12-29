@@ -860,7 +860,7 @@
 @id	ui.plan.emergency.when	[!! Tärgët rëäçhëd ïñ xxxxxx !!]
 @id	ui.plan.emergency.reached	[!! Rëäçhëd xxx !!]
 @id	ui.plan.emergency.hint_at	[!! Çömmöñ ädvïçë: 3 tö 6 möñths öf ëssëñtïäl çösts öñ äñ ïñstäñt-äççëss äççöüñt (Tägësgëld). Bäñk ïñtërëst ïs täxëd ät 25 % KËSt. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx !!]
-@id	ui.plan.emergency.hint_us	[!! Çömmöñ ädvïçë: 3 tö 6 möñths öf ëssëñtïäl çösts ïñ ä hïgh-ÿïëld sävïñgs äççöüñt. Ïñtërëst ïs täxëd äs ördïñärÿ ïñçömë. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx !!]
+@id	ui.plan.emergency.hint_us	[!! Çömmöñ ädvïçë: 3 tö 6 möñths öf ëssëñtïäl çösts ïñ ä hïgh-ÿïëld sävïñgs äççöüñt. Bäñk ïñtërëst ïs täxäblë ïñçömë. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx !!]
 @id	ui.plan.debt.title	[!! Dëbt päÿöff xxxx !!]
 @id	ui.plan.debt.col.name	[!! Dëbt xx !!]
 @id	ui.plan.debt.col.balance	[!! Bäläñçë xxx !!]

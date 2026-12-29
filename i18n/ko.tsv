@@ -868,7 +868,7 @@
 @id	ui.plan.emergency.when	목표 도달까지
 @id	ui.plan.emergency.reached	도달함
 @id	ui.plan.emergency.hint_at	일반적인 조언: 3~6개월 치 필수 생활비를 수시 입출금 계좌(Tagesgeld)에 두세요. 은행 이자에는 25 % KESt가 부과됩니다.
-@id	ui.plan.emergency.hint_us	일반적인 조언: 3~6개월 치 필수 생활비를 고금리 저축 계좌에 두세요. 이자는 일반 소득으로 과세됩니다.
+@id	ui.plan.emergency.hint_us	일반적인 조언: 3~6개월 치 필수 생활비를 고금리 저축 계좌에 두세요. 은행 이자는 과세 대상 소득입니다.
 @id	ui.plan.debt.title	부채 상환
 @id	ui.plan.debt.col.name	부채
 @id	ui.plan.debt.col.balance	잔액

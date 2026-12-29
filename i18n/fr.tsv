@@ -867,7 +867,7 @@
 @id	ui.plan.emergency.when	Objectif atteint dans
 @id	ui.plan.emergency.reached	Atteint
 @id	ui.plan.emergency.hint_at	Conseil courant : 3 à 6 mois de dépenses essentielles sur un compte d'épargne disponible à tout moment (Tagesgeld). Les intérêts bancaires sont imposés à 25 % de KESt.
-@id	ui.plan.emergency.hint_us	Conseil courant : 3 à 6 mois de dépenses essentielles sur un compte d'épargne à haut rendement. Les intérêts sont imposés comme un revenu ordinaire.
+@id	ui.plan.emergency.hint_us	Conseil courant : 3 à 6 mois de dépenses essentielles sur un compte d'épargne à haut rendement. Les intérêts bancaires sont un revenu imposable.
 @id	ui.plan.debt.title	Remboursement des dettes
 @id	ui.plan.debt.col.name	Dette
 @id	ui.plan.debt.col.balance	Solde
