@@ -1,4 +1,5 @@
 use super::*;
+use crate::{tl, tlf};
 
 impl MoneyCraftGui {
     pub(crate) fn render_bloomberg_terminal(&mut self, ui: &mut egui::Ui) {
@@ -12,21 +13,21 @@ impl MoneyCraftGui {
         // Top Toolbar: Data Feed Source Selector & Real/Delayed Status
         ui.horizontal(|ui| {
             ui.label(
-                egui::RichText::new("📡 FEED SOURCE:")
+                egui::RichText::new(tl!("ui.terminal.feed_source"))
                     .color(amber)
                     .monospace()
                     .strong(),
             );
             let current_source_name = match self.active_data_source.as_str() {
-                "binance" => "⚡ Binance (Live 0s, $0)",
-                "hyperliquid" => "⚡ Hyperliquid L1 (Live 0s, $0)",
-                "yahoo" => "⏱️ Yahoo Finance (15m Delay, $0)",
-                "ecb" => "📅 ECB Reference (Daily, $0)",
-                "twelve_data" => "⚡ TwelveData (Pro API Key)",
-                "interactive_brokers" => "⚡ IBKR Gateway (Local:7496)",
-                "polygon_io" => "⚡ Polygon.io SIP ($29/mo)",
-                "bloomberg_bpipe" => "🔒 Bloomberg B-PIPE ($2.5k/mo)",
-                _ => "⚡ Synthetic Offline (0ms, $0)",
+                "binance" => tl!("ui.terminal.current.binance"),
+                "hyperliquid" => tl!("ui.terminal.current.hyperliquid"),
+                "yahoo" => tl!("ui.terminal.source.yahoo"),
+                "ecb" => tl!("ui.terminal.current.ecb"),
+                "twelve_data" => tl!("ui.terminal.current.twelve_data"),
+                "interactive_brokers" => tl!("ui.terminal.current.ibkr"),
+                "polygon_io" => tl!("ui.terminal.current.polygon"),
+                "bloomberg_bpipe" => tl!("ui.terminal.current.bloomberg"),
+                _ => tl!("ui.terminal.source.synthetic"),
             };
 
             egui::ComboBox::from_id_salt("feed_source_combo")
@@ -36,7 +37,7 @@ impl MoneyCraftGui {
                         .selectable_value(
                             &mut self.active_data_source,
                             "synthetic".to_string(),
-                            "⚡ Synthetic Offline (0ms, $0)",
+                            tl!("ui.terminal.source.synthetic"),
                         )
                         .clicked()
                     {
@@ -46,7 +47,7 @@ impl MoneyCraftGui {
                         .selectable_value(
                             &mut self.active_data_source,
                             "binance".to_string(),
-                            "⚡ Binance Public (Real-Time 0s, $0)",
+                            tl!("ui.terminal.source.binance"),
                         )
                         .clicked()
                     {
@@ -56,7 +57,7 @@ impl MoneyCraftGui {
                         .selectable_value(
                             &mut self.active_data_source,
                             "hyperliquid".to_string(),
-                            "⚡ Hyperliquid L1 DEX (Real-Time 0s, $0)",
+                            tl!("ui.terminal.source.hyperliquid"),
                         )
                         .clicked()
                     {
@@ -66,7 +67,7 @@ impl MoneyCraftGui {
                         .selectable_value(
                             &mut self.active_data_source,
                             "yahoo".to_string(),
-                            "⏱️ Yahoo Finance (15m Delay, $0)",
+                            tl!("ui.terminal.source.yahoo"),
                         )
                         .clicked()
                     {
@@ -76,7 +77,7 @@ impl MoneyCraftGui {
                         .selectable_value(
                             &mut self.active_data_source,
                             "ecb".to_string(),
-                            "📅 ECB Euro Reference (Daily, $0)",
+                            tl!("ui.terminal.source.ecb"),
                         )
                         .clicked()
                     {
@@ -84,7 +85,7 @@ impl MoneyCraftGui {
                     }
                     ui.separator();
                     ui.label(
-                        egui::RichText::new("🔒 EXCHANGE PAYOLA TIERS")
+                        egui::RichText::new(tl!("ui.terminal.paid_tiers"))
                             .color(amber)
                             .small(),
                     );
@@ -92,7 +93,7 @@ impl MoneyCraftGui {
                         .selectable_value(
                             &mut self.active_data_source,
                             "twelve_data".to_string(),
-                            "TwelveData Pro ($29/mo)",
+                            tl!("ui.terminal.source.twelve_data"),
                         )
                         .clicked()
                     {
@@ -102,7 +103,7 @@ impl MoneyCraftGui {
                         .selectable_value(
                             &mut self.active_data_source,
                             "interactive_brokers".to_string(),
-                            "IBKR Gateway ($1.50/mo exchange fee)",
+                            tl!("ui.terminal.source.ibkr"),
                         )
                         .clicked()
                     {
@@ -112,7 +113,7 @@ impl MoneyCraftGui {
                         .selectable_value(
                             &mut self.active_data_source,
                             "polygon_io".to_string(),
-                            "Polygon.io SIP ($29-$199/mo)",
+                            tl!("ui.terminal.source.polygon"),
                         )
                         .clicked()
                     {
@@ -122,7 +123,7 @@ impl MoneyCraftGui {
                         .selectable_value(
                             &mut self.active_data_source,
                             "bloomberg_bpipe".to_string(),
-                            "Bloomberg B-PIPE ($2,500/mo)",
+                            tl!("ui.terminal.source.bloomberg"),
                         )
                         .clicked()
                     {
@@ -139,7 +140,7 @@ impl MoneyCraftGui {
             }
 
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if ui.button("📡 View Payola Matrix").clicked() {
+                if ui.button(tl!("ui.terminal.view_matrix")).clicked() {
                     self.active_workspace = ActiveWorkspace::DataSources;
                 }
             });
@@ -148,51 +149,79 @@ impl MoneyCraftGui {
 
         // Sub-toolbar: Date Ranges, Timeframes, Chart Styles & Overlays
         ui.horizontal(|ui| {
-            ui.label(egui::RichText::new("RANGE:").color(amber).monospace());
+            ui.label(
+                egui::RichText::new(tl!("ui.terminal.chart_range"))
+                    .color(amber)
+                    .monospace(),
+            );
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Day1, "1D")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Day1,
+                    tl!("ui.terminal.range.day1"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Day1);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Week1, "1W")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Week1,
+                    tl!("ui.terminal.range.week1"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Week1);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Month1, "1M")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Month1,
+                    tl!("ui.terminal.range.month1"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Month1);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Month3, "3M")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Month3,
+                    tl!("ui.terminal.range.month3"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Month3);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::YearToDate, "YTD")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::YearToDate,
+                    tl!("ui.terminal.range.ytd"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::YearToDate);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Year1, "1Y")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Year1,
+                    tl!("ui.terminal.range.year1"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Year1);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Year5, "5Y")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Year5,
+                    tl!("ui.terminal.range.year5"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Year5);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Max1990, "MAX (1990)")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Max1990,
+                    tl!("ui.terminal.range.max1990"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Max1990);
@@ -201,7 +230,7 @@ impl MoneyCraftGui {
             if ui
                 .selectable_label(
                     self.date_preset == DateRangePreset::Historic1850,
-                    "HISTORIC (1850)",
+                    tl!("ui.terminal.range.historic1850"),
                 )
                 .clicked()
             {
@@ -211,7 +240,7 @@ impl MoneyCraftGui {
             if ui
                 .selectable_label(
                     self.date_preset == DateRangePreset::AllTime1720,
-                    "ALL-TIME (1720)",
+                    tl!("ui.terminal.range.alltime1720"),
                 )
                 .clicked()
             {
@@ -220,11 +249,15 @@ impl MoneyCraftGui {
             }
 
             ui.separator();
-            ui.label(egui::RichText::new("STYLE:").color(amber).monospace());
+            ui.label(
+                egui::RichText::new(tl!("ui.terminal.chart_style"))
+                    .color(amber)
+                    .monospace(),
+            );
             if ui
                 .selectable_label(
                     self.chart_style == ChartStyle::Candlestick,
-                    "🕯️ Candlestick",
+                    tl!("ui.terminal.style.candlestick"),
                 )
                 .clicked()
             {
@@ -233,46 +266,55 @@ impl MoneyCraftGui {
             if ui
                 .selectable_label(
                     self.chart_style == ChartStyle::MountainArea,
-                    "📈 Mountain Area",
+                    tl!("ui.terminal.style.mountain"),
                 )
                 .clicked()
             {
                 self.chart_style = ChartStyle::MountainArea;
             }
             if ui
-                .selectable_label(self.chart_style == ChartStyle::HeikinAshi, "📊 Heikin-Ashi")
+                .selectable_label(
+                    self.chart_style == ChartStyle::HeikinAshi,
+                    tl!("ui.terminal.style.heikin_ashi"),
+                )
                 .clicked()
             {
                 self.chart_style = ChartStyle::HeikinAshi;
             }
 
             ui.separator();
-            ui.label(egui::RichText::new("OVERLAYS:").color(amber).monospace());
+            ui.label(
+                egui::RichText::new(tl!("ui.terminal.overlays"))
+                    .color(amber)
+                    .monospace(),
+            );
             ui.toggle_value(
                 &mut self.show_sma20,
-                egui::RichText::new("SMA20").color(cyan),
+                egui::RichText::new(tl!("ui.terminal.overlay.sma20")).color(cyan),
             );
             ui.toggle_value(
                 &mut self.show_ema50,
-                egui::RichText::new("EMA50").color(gold),
+                egui::RichText::new(tl!("ui.terminal.overlay.ema50")).color(gold),
             );
             ui.toggle_value(
                 &mut self.show_bollinger,
-                egui::RichText::new("BBands").color(purple),
+                egui::RichText::new(tl!("ui.terminal.overlay.bollinger")).color(purple),
             );
-            ui.toggle_value(&mut self.show_volume, "Vol");
-            ui.toggle_value(&mut self.show_rsi, "RSI");
+            ui.toggle_value(&mut self.show_volume, tl!("ui.terminal.overlay.volume"));
+            ui.toggle_value(&mut self.show_rsi, tl!("ui.terminal.overlay.rsi"));
             ui.toggle_value(
                 &mut self.show_historic_panics,
-                egui::RichText::new("🚩 Panics").color(red),
+                egui::RichText::new(tl!("ui.terminal.overlay.panics")).color(red),
             );
             ui.separator();
             if self.chart_zoom_bars.is_some() {
-                ui.label(
-                    egui::RichText::new("🔍 zoomed - wheel out or change range to reset").small(),
-                );
+                ui.label(egui::RichText::new(tl!("ui.terminal.zoomed_hint")).small());
             } else {
-                ui.label(egui::RichText::new("wheel on chart = zoom").small().weak());
+                ui.label(
+                    egui::RichText::new(tl!("ui.terminal.zoom_hint"))
+                        .small()
+                        .weak(),
+                );
             }
         });
         ui.separator();
@@ -330,7 +372,7 @@ impl MoneyCraftGui {
             painter.text(
                 rect.center(),
                 egui::Align2::CENTER_CENTER,
-                "No market data loaded",
+                tl!("ui.terminal.no_data"),
                 egui::FontId::proportional(16.0),
                 Color32::WHITE,
             );
@@ -612,7 +654,7 @@ impl MoneyCraftGui {
             painter.text(
                 Pos2::new(rect.left() + 6.0, vol_top + 4.0),
                 egui::Align2::LEFT_TOP,
-                "VOL",
+                tl!("ui.terminal.panel.volume"),
                 egui::FontId::monospace(10.0),
                 Color32::from_rgb(140, 150, 165),
             );
@@ -704,9 +746,14 @@ impl MoneyCraftGui {
                                 egui::StrokeKind::Inside,
                             );
 
-                            let tip_txt = format!(
-                                "🚩 CRISIS: {}\nDATE: {} | DROP: {:.1}%\nEPICENTER: {}\nCATALYST: {}\nLESSON: {}",
-                                p.name, p.date_str, p.peak_to_trough_drop_pct, p.epicenter, p.primary_catalyst, p.lessons_for_modern_quants
+                            let tip_txt = tlf!(
+                                "ui.terminal.tip.panic",
+                                name = p.name,
+                                date = p.date_str,
+                                drop = format!("{:.1}", p.peak_to_trough_drop_pct),
+                                epicenter = p.epicenter,
+                                catalyst = p.primary_catalyst,
+                                lesson = p.lessons_for_modern_quants
                             );
                             painter.text(
                                 Pos2::new(tip_rect.left() + 8.0, tip_rect.top() + 8.0),
@@ -733,7 +780,7 @@ impl MoneyCraftGui {
             painter.text(
                 Pos2::new(rect.left() + 6.0, rsi_top + 4.0),
                 egui::Align2::LEFT_TOP,
-                "RSI 14",
+                tl!("ui.terminal.panel.rsi"),
                 egui::FontId::monospace(10.0),
                 Color32::from_rgb(140, 150, 165),
             );
@@ -831,8 +878,14 @@ impl MoneyCraftGui {
                         egui::StrokeKind::Inside,
                     );
 
-                    let hud_txt = format!(
-                        "BAR #{bar_idx} | O: {o:.4} H: {h:.4}\nL: {l:.4} C: {cl:.4}\nVOL: {v:.1}"
+                    let hud_txt = tlf!(
+                        "ui.terminal.hud.bar",
+                        bar = bar_idx,
+                        open = format!("{o:.4}"),
+                        high = format!("{h:.4}"),
+                        low = format!("{l:.4}"),
+                        close = format!("{cl:.4}"),
+                        volume = format!("{v:.1}")
                     );
                     painter.text(
                         Pos2::new(hud_rect.left() + 8.0, hud_rect.top() + 8.0),

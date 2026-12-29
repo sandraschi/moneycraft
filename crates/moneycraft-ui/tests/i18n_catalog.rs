@@ -138,7 +138,24 @@ fn placeholders_are_symmetric() {
 
 /// Files whose literals are all extracted. Grows as each module is migrated;
 /// when it lists every UI file the scan covers the crate.
-const MIGRATED: &[&str] = &[];
+const MIGRATED: &[&str] = &[
+    "actions.rs",
+    "app.rs",
+    "chat_dock.rs",
+    "dialogs.rs",
+    "help.rs",
+    "shell.rs",
+    "ws_ai.rs",
+    "ws_auditor.rs",
+    "ws_backtest.rs",
+    "ws_compare.rs",
+    "ws_derivatives.rs",
+    "ws_fantasy.rs",
+    "ws_ledger.rs",
+    "ws_sources.rs",
+    "ws_terminal.rs",
+    "ws_wealth.rs",
+];
 
 /// A short literal passed straight to a text widget (the same net as
 /// `craft-gates i18n`): 4 to 48 characters, starting with a capital letter.

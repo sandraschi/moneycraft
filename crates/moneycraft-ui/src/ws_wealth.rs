@@ -1,4 +1,5 @@
 use super::*;
+use crate::{tl, tlf};
 
 impl MoneyCraftGui {
     pub(crate) fn render_personal_wealth(&mut self, ui: &mut egui::Ui) {
@@ -7,23 +8,20 @@ impl MoneyCraftGui {
         let red = theme_red();
         let cyan = theme_cyan(ui);
 
-        ui.heading(
-            egui::RichText::new("PERSONAL WEALTH, SAVINGS & INFLATION EROSION SIMULATOR")
-                .color(amber),
-        );
-        ui.label("Money for beginners: Visualize how inflation silently eats cash across checking accounts, fixed deposits, and Bausparer:");
+        ui.heading(egui::RichText::new(tl!("ui.wealth.title")).color(amber));
+        ui.label(tl!("ui.wealth.intro"));
 
         ui.add_space(8.0);
         let mut recompute = false;
 
         // 1. Interactive Inputs Panel
         egui::Frame::group(ui.style()).show(ui, |ui| {
-            ui.strong(egui::RichText::new("YOUR PERSONAL ACCOUNTS & CASHFLOW").color(amber));
+            ui.strong(egui::RichText::new(tl!("ui.wealth.accounts_title")).color(amber));
             ui.columns(3, |cols| {
                 // Column 1: Monthly Cashflow
-                cols[0].label(egui::RichText::new("1. Monthly Cashflow").strong());
+                cols[0].label(egui::RichText::new(tl!("ui.wealth.section_cashflow")).strong());
                 cols[0].horizontal(|ui| {
-                    ui.label("Monthly Income (In):");
+                    ui.label(tl!("ui.wealth.monthly_income"));
                     if ui
                         .add(
                             egui::DragValue::new(&mut self.wealth_config.monthly_income_eur)
@@ -37,7 +35,7 @@ impl MoneyCraftGui {
                     }
                 });
                 cols[0].horizontal(|ui| {
-                    ui.label("Living Expenses (Out):");
+                    ui.label(tl!("ui.wealth.living_expenses"));
                     if ui
                         .add(
                             egui::DragValue::new(&mut self.wealth_config.monthly_living_costs_eur)
@@ -51,7 +49,7 @@ impl MoneyCraftGui {
                     }
                 });
                 cols[0].horizontal(|ui| {
-                    ui.label("Checking (Girokonto):");
+                    ui.label(tl!("ui.wealth.checking_balance"));
                     if ui
                         .add(
                             egui::DragValue::new(&mut self.wealth_config.checking_balance_eur)
@@ -66,9 +64,9 @@ impl MoneyCraftGui {
                 });
 
                 // Column 2: Fixed Income & Bausparer
-                cols[1].label(egui::RichText::new("2. Savings Products").strong());
+                cols[1].label(egui::RichText::new(tl!("ui.wealth.section_savings")).strong());
                 cols[1].horizontal(|ui| {
-                    ui.label("Festgeld (Bound):");
+                    ui.label(tl!("ui.wealth.festgeld_principal"));
                     if ui
                         .add(
                             egui::DragValue::new(&mut self.wealth_config.festgeld_principal_eur)
@@ -82,7 +80,7 @@ impl MoneyCraftGui {
                     }
                 });
                 cols[1].horizontal(|ui| {
-                    ui.label("Festgeld Rate / Term:");
+                    ui.label(tl!("ui.wealth.festgeld_rate_term"));
                     if ui
                         .add(
                             egui::DragValue::new(
@@ -96,13 +94,13 @@ impl MoneyCraftGui {
                     {
                         recompute = true;
                     }
-                    ui.label("for");
+                    ui.label(tl!("ui.wealth.festgeld_for"));
                     if ui
                         .add(
                             egui::DragValue::new(&mut self.wealth_config.festgeld_term_years)
                                 .range(1.0..=10.0)
                                 .speed(1.0)
-                                .suffix(" yrs"),
+                                .suffix(tl!("ui.wealth.suffix_years")),
                         )
                         .changed()
                     {
@@ -110,7 +108,7 @@ impl MoneyCraftGui {
                     }
                 });
                 cols[1].horizontal(|ui| {
-                    ui.label("Bausparer Deposit/mo:");
+                    ui.label(tl!("ui.wealth.bausparer_deposit"));
                     if ui
                         .add(
                             egui::DragValue::new(
@@ -126,7 +124,7 @@ impl MoneyCraftGui {
                     }
                 });
                 cols[1].horizontal(|ui| {
-                    ui.label("Bausparer Balance:");
+                    ui.label(tl!("ui.wealth.bausparer_balance"));
                     if ui
                         .add(
                             egui::DragValue::new(&mut self.wealth_config.bausparer_balance_eur)
@@ -141,9 +139,9 @@ impl MoneyCraftGui {
                 });
 
                 // Column 3: The Inflation Monster
-                cols[2].label(egui::RichText::new("3. Macro Inflation Drag").strong());
+                cols[2].label(egui::RichText::new(tl!("ui.wealth.section_inflation")).strong());
                 cols[2].horizontal(|ui| {
-                    ui.label("Inflation Run Rate:");
+                    ui.label(tl!("ui.wealth.inflation_rate"));
                     if ui
                         .add(
                             egui::DragValue::new(&mut self.wealth_config.inflation_run_rate_pct)
@@ -157,11 +155,11 @@ impl MoneyCraftGui {
                     }
                 });
                 cols[2].horizontal(|ui| {
-                    ui.label("Simulate Forward:");
+                    ui.label(tl!("ui.wealth.simulate_forward"));
                     if ui
                         .add(
                             egui::Slider::new(&mut self.wealth_config.simulation_years, 1..=10)
-                                .text("Years"),
+                                .text(tl!("ui.wealth.slider_years")),
                         )
                         .changed()
                     {
@@ -193,23 +191,44 @@ impl MoneyCraftGui {
             egui::Frame::group(ui.style()).show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.label(
-                        egui::RichText::new(format!("CURRENT SAVINGS: {total_liq:.0} €"))
-                            .size(15.0)
-                            .strong(),
+                        egui::RichText::new(tlf!(
+                            "ui.wealth.hud_current_savings",
+                            amount = format!("{total_liq:.0}")
+                        ))
+                        .size(15.0)
+                        .strong(),
                     );
                     ui.separator();
-                    ui.colored_label(green, format!("MONTHLY SAVINGS FLOW: +{free_cf:.0} €/mo"));
+                    ui.colored_label(
+                        green,
+                        tlf!(
+                            "ui.wealth.hud_monthly_flow",
+                            amount = format!("{free_cf:.0}")
+                        ),
+                    );
                     ui.separator();
-                    ui.label(format!("INTEREST EARNED: +{annual_interest:.0} €/yr"));
+                    ui.label(tlf!(
+                        "ui.wealth.hud_interest_earned",
+                        amount = format!("{annual_interest:.0}")
+                    ));
                     ui.separator();
                     ui.colored_label(
                         red,
-                        format!("INFLATION EROSION: -{annual_inflation_drag:.0} €/yr"),
+                        tlf!(
+                            "ui.wealth.hud_inflation_erosion",
+                            amount = format!("{annual_inflation_drag:.0}")
+                        ),
                     );
                     ui.separator();
 
                     let net_color = if net_real_yield >= 0.0 { green } else { red };
-                    ui.colored_label(net_color, format!("NET REAL RETURN: {net_real_yield:+.2}%"));
+                    ui.colored_label(
+                        net_color,
+                        tlf!(
+                            "ui.wealth.hud_net_real_return",
+                            rate = format!("{net_real_yield:+.2}")
+                        ),
+                    );
                 });
             });
 
@@ -220,18 +239,25 @@ impl MoneyCraftGui {
                     .fill(ui.visuals().faint_bg_color)
                     .stroke(egui::Stroke::new(1.5, theme_red()))
                     .show(ui, |ui| {
-                    ui.colored_label(red, egui::RichText::new(format!("INFLATION WARNING: Your capital is losing purchasing power at {net_real_yield:.2}% per year.")).strong());
-                    ui.label(format!("At this run-rate, your money's real purchasing power will be cut in half in {halve_years:.1} years (Rule of 72)."));
-                    ui.label("Your 3% Festgeld sounds safe, but inflation (3.8%) means you are guaranteed to end up poorer in real terms.");
-                });
+                        ui.colored_label(
+                            red,
+                            egui::RichText::new(tlf!(
+                                "ui.wealth.warning_losing_power",
+                                rate = format!("{net_real_yield:.2}")
+                            ))
+                            .strong(),
+                        );
+                        ui.label(tlf!(
+                            "ui.wealth.warning_halving",
+                            years = format!("{halve_years:.1}")
+                        ));
+                        ui.label(tl!("ui.wealth.warning_festgeld"));
+                    });
             }
 
             ui.add_space(10.0);
             // 4. Nominal vs Real Wealth Projections Table
-            ui.strong(
-                egui::RichText::new("NOMINAL ILLUSION VS. REAL PURCHASING POWER (YEAR-BY-YEAR)")
-                    .color(amber),
-            );
+            ui.strong(egui::RichText::new(tl!("ui.wealth.projection_title")).color(amber));
             if let Some(proj) = rep_val["projections"].as_array() {
                 egui::ScrollArea::horizontal()
                     .id_salt("wealth_proj_hscroll")
@@ -240,15 +266,15 @@ impl MoneyCraftGui {
                             .striped(true)
                             .min_col_width(90.0)
                             .show(ui, |ui| {
-                                ui.strong("Year");
-                                ui.strong("Checking");
-                                ui.strong("Festgeld");
-                                ui.strong("Bausparer");
-                                ui.strong("Nominal Total");
-                                ui.strong("Real Value");
-                                ui.strong("Inflation Loss");
-                                ui.strong("Value Kept");
-                                ui.strong("Real Monthly");
+                                ui.strong(tl!("ui.wealth.col_year"));
+                                ui.strong(tl!("ui.wealth.col_checking"));
+                                ui.strong(tl!("ui.wealth.col_festgeld"));
+                                ui.strong(tl!("ui.wealth.col_bausparer"));
+                                ui.strong(tl!("ui.wealth.col_nominal_total"));
+                                ui.strong(tl!("ui.wealth.col_real_value"));
+                                ui.strong(tl!("ui.wealth.col_inflation_loss"));
+                                ui.strong(tl!("ui.wealth.col_value_kept"));
+                                ui.strong(tl!("ui.wealth.col_real_monthly"));
                                 ui.end_row();
 
                                 for p in proj {
@@ -265,7 +291,7 @@ impl MoneyCraftGui {
                                     let m_real =
                                         p["monthly_purchasing_power_eur"].as_f64().unwrap_or(0.0);
 
-                                    ui.label(format!("Year {y}"));
+                                    ui.label(tlf!("ui.wealth.row_year", year = y));
                                     ui.label(format!("{chk:.0} €"));
                                     ui.label(format!("{fest:.0} €"));
                                     ui.label(format!("{bau:.0} €"));
@@ -276,7 +302,10 @@ impl MoneyCraftGui {
                                     );
                                     ui.colored_label(red, format!("-{loss:.0} €"));
                                     ui.label(format!("{ret:.1}%"));
-                                    ui.label(format!("{m_real:.0} €/mo"));
+                                    ui.label(tlf!(
+                                        "ui.wealth.row_real_monthly",
+                                        amount = format!("{m_real:.0}")
+                                    ));
                                     ui.end_row();
                                 }
                             });
@@ -285,10 +314,7 @@ impl MoneyCraftGui {
 
             ui.add_space(12.0);
             // 5. Educational Antidote Cards (Money for Beginners)
-            ui.strong(
-                egui::RichText::new("SOLUTIONS: HOW TO DEFEND YOUR CAPITAL (ACTIONABLE ROADMAP)")
-                    .color(green),
-            );
+            ui.strong(egui::RichText::new(tl!("ui.wealth.solutions_title")).color(green));
             if let Some(tips) = rep_val["inflation_antidotes"].as_array() {
                 ui.horizontal_wrapped(|ui| {
                     for t in tips {
@@ -311,7 +337,10 @@ impl MoneyCraftGui {
                                 let col = if net_y >= 0.0 { green } else { red };
                                 ui.colored_label(
                                     col,
-                                    format!("Estimated Real Yield: {net_y:+.1}%"),
+                                    tlf!(
+                                        "ui.wealth.estimated_real_yield",
+                                        rate = format!("{net_y:+.1}")
+                                    ),
                                 );
                             });
                         });

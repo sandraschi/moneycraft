@@ -30,6 +30,7 @@ pub static I18N: LazyLock<craft_i18n::I18n> = LazyLock::new(|| {
 
 thread_local! {
     static CURRENT: Cell<craft_i18n::Lang> = const { Cell::new(craft_i18n::Lang::EN) };
+    static AUTO: Cell<bool> = const { Cell::new(false) };
 }
 
 /// English source text for `id`, or `None` when `en.tsv` has no such row.
@@ -73,6 +74,7 @@ pub fn set_active(setting: &str) -> &'static str {
         code => I18N.from_code(code).unwrap_or(craft_i18n::Lang::EN),
     };
     CURRENT.set(lang);
+    AUTO.set(setting == "auto");
     I18N.set_format(craft_i18n::Format::from_tag(active_code()));
     active_code()
 }
@@ -84,6 +86,16 @@ pub fn active_code() -> &'static str {
         "en"
     } else {
         I18N.code(lang)
+    }
+}
+
+/// The setting behind the active language: `"auto"` when it follows the
+/// system, otherwise the active code.
+pub fn active_setting() -> &'static str {
+    if AUTO.get() {
+        "auto"
+    } else {
+        active_code()
     }
 }
 

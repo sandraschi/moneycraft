@@ -1,4 +1,5 @@
 use super::*;
+use crate::tl;
 
 impl MoneyCraftGui {
     pub(crate) fn render_multi_comparison(&mut self, ui: &mut egui::Ui) {
@@ -16,53 +17,73 @@ impl MoneyCraftGui {
         };
         let colors = [cyan, gold, green, red, purple, orange];
 
-        ui.heading(
-            egui::RichText::new("📈 MULTI-ASSET NORMALIZED COMPARISON OVERLAYS").color(amber),
-        );
-        ui.label("Direct correlation and relative percentage return comparison against global benchmarks (Baseline = 0.0%):");
+        ui.heading(egui::RichText::new(tl!("ui.compare.title")).color(amber));
+        ui.label(tl!("ui.compare.intro"));
 
         // Sub-toolbar: Date Ranges & Active Ticker Tags
         ui.horizontal(|ui| {
-            ui.label(egui::RichText::new("DATE RANGE:").color(amber).monospace());
+            ui.label(
+                egui::RichText::new(tl!("ui.compare.date_range"))
+                    .color(amber)
+                    .monospace(),
+            );
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Day1, "1D")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Day1,
+                    tl!("ui.compare.range_1d"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Day1);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Week1, "1W")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Week1,
+                    tl!("ui.compare.range_1w"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Week1);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Month1, "1M")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Month1,
+                    tl!("ui.compare.range_1m"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Month1);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Month3, "3M")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Month3,
+                    tl!("ui.compare.range_3m"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Month3);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::YearToDate, "YTD")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::YearToDate,
+                    tl!("ui.compare.range_ytd"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::YearToDate);
             }
             if ui
-                .selectable_label(self.date_preset == DateRangePreset::Year1, "1Y")
+                .selectable_label(
+                    self.date_preset == DateRangePreset::Year1,
+                    tl!("ui.compare.range_1y"),
+                )
                 .clicked()
             {
                 self.set_date_preset(DateRangePreset::Year1);
             }
 
             ui.separator();
-            ui.label("COMPARE ASSETS:");
+            ui.label(tl!("ui.compare.compare_assets"));
             for (idx, sym) in self.comparison_symbols.iter().enumerate() {
                 let c = colors[idx % colors.len()];
                 ui.colored_label(c, format!("● {sym}"));
@@ -90,7 +111,7 @@ impl MoneyCraftGui {
             painter.text(
                 rect.center(),
                 egui::Align2::CENTER_CENTER,
-                "Loading multi-symbol comparison feeds...",
+                tl!("ui.compare.loading"),
                 egui::FontId::proportional(16.0),
                 Color32::WHITE,
             );
@@ -156,7 +177,7 @@ impl MoneyCraftGui {
         painter.text(
             Pos2::new(rect.right() - margin_right + 6.0, y_zero),
             egui::Align2::LEFT_CENTER,
-            "0.0% (BASE)",
+            tl!("ui.compare.baseline"),
             egui::FontId::monospace(10.0),
             Color32::from_rgb(180, 190, 210),
         );
