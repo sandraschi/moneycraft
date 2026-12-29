@@ -85,6 +85,21 @@ enum Commands {
         #[arg(long, default_value_t = 5)]
         years: usize,
     },
+    /// Personal finance planner: budget, emergency, net_worth, goal, debt,
+    /// savings, salary, retirement, rules
+    Plan {
+        /// Topic to calculate
+        topic: String,
+        /// Country for salary, retirement and rules: at or us
+        #[arg(long)]
+        country: Option<String>,
+        /// Tax year (default: the newest rule table)
+        #[arg(long)]
+        year: Option<u16>,
+        /// Inputs as a JSON object; a wrong shape prints an example
+        #[arg(long, default_value = "{}")]
+        json: String,
+    },
     /// Fetch normalized % overlays for several symbols at once (compare workspace)
     Compare {
         /// Symbols, comma-separated (e.g. "DJIA,SPX,KOSPI")
@@ -376,6 +391,30 @@ fn main() {
                 Command::SimulatePersonalWealth { config: cfg },
                 &store,
             ));
+            println!("{}", serde_json::to_string_pretty(&res).unwrap_or_default());
+        }
+        Some(Commands::Plan {
+            topic,
+            country,
+            year,
+            json,
+        }) => {
+            let res = match serde_json::from_str::<serde_json::Value>(&json) {
+                Ok(input) => rt.block_on(dispatch(
+                    Command::Plan {
+                        topic,
+                        country,
+                        year,
+                        input,
+                    },
+                    &store,
+                )),
+                Err(e) => json!({
+                    "success": false,
+                    "error": format!("--json is not valid JSON: {e}."),
+                    "hint": "Pass an object, for example --json '{\"gross_monthly\": 3500}'."
+                }),
+            };
             println!("{}", serde_json::to_string_pretty(&res).unwrap_or_default());
         }
         Some(Commands::Compare {
@@ -845,6 +884,20 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                             }
                         },
                         {
+                            "name": "finance_plan",
+                            "description": "Personal finance planner for Austria and the USA. Topics: budget, emergency (fund), net_worth, goal, debt (payoff), savings (after tax and inflation), salary (gross to net: AT Lohnsteuer and Sozialversicherung with 13th and 14th salary; US federal tax and FICA), retirement (AT Pensionskonto and Abfertigung neu; US 401(k) and Social Security), rules (the tax-year table with sources). Results carrying tax rules are estimates, not tax advice; each names its tax year and sources. A wrong input shape returns an example.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "topic": { "type": "string", "enum": ["budget", "emergency", "net_worth", "goal", "debt", "savings", "salary", "retirement", "rules"] },
+                                    "country": { "type": "string", "enum": ["at", "us"], "description": "Needed for salary, retirement and rules" },
+                                    "year": { "type": "integer", "description": "Tax year, 2026 or 2027. Default: newest table. An unknown year is an error, never a fallback." },
+                                    "input": { "type": "object", "description": "Inputs for the topic, e.g. salary/at: {\"gross_monthly\": 3500, \"vienna\": true}; salary/us: {\"gross_annual\": 85000, \"filing_status\": \"Single\"}" }
+                                },
+                                "required": ["topic"]
+                            }
+                        },
+                        {
                             "name": "finance_compare",
                             "description": "Fetch normalized percentage-return overlays for several symbols at once (multi-asset compare workspace)",
                             "inputSchema": {
@@ -1144,6 +1197,15 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                             store,
                         ))
                     }
+                    "finance_plan" => rt.block_on(dispatch(
+                        Command::Plan {
+                            topic: args["topic"].as_str().unwrap_or_default().to_string(),
+                            country: args["country"].as_str().map(str::to_string),
+                            year: args["year"].as_u64().and_then(|y| u16::try_from(y).ok()),
+                            input: args["input"].clone(),
+                        },
+                        store,
+                    )),
                     "finance_compare" => {
                         let syms: Vec<String> = args["symbols"]
                             .as_array()

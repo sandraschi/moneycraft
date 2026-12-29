@@ -8,11 +8,13 @@
 //! The results are estimates for planning. They are not tax or investment
 //! advice, and the tax rules they use are simplified (see `docs/TAX_SOURCES_*.md`).
 
+pub mod api;
 pub mod budget;
 pub mod debt;
 pub mod emergency;
 pub mod goals;
 pub mod networth;
+pub mod retirement;
 pub mod rules;
 pub mod rules_at;
 pub mod rules_us;
@@ -26,6 +28,10 @@ pub use rules_us::{us_rules, FilingStatus, UsRules, US_YEARS};
 pub use salary_at::{at_net_salary, AtSalaryInput, AtSalaryReport, Payslip};
 pub use tax_us::{us_long_term_gain_tax, us_take_home, UsTakeHomeInput, UsTakeHomeReport};
 
+pub use retirement::{
+    at_retirement, us_claim_factor, us_primary_insurance_amount, us_retirement, AtRetirementInput,
+    AtRetirementReport, UsRetirementInput, UsRetirementReport,
+};
 pub use savings::{savings, SavingsInput, SavingsReport, SavingsYear};
 
 pub use budget::{budget, BudgetInput, BudgetReport};

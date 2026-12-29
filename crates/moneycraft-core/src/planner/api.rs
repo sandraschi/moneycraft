@@ -1,0 +1,220 @@
+//! One entry point for the command bus, the CLI and the MCP tool: a topic, an
+//! optional country and tax year, and the inputs as JSON.
+
+use serde::de::DeserializeOwned;
+use serde::Serialize;
+use serde_json::{json, Value};
+
+use super::{
+    at_net_salary, at_retirement, at_rules, budget, debt_payoff, emergency_fund, goal, net_worth,
+    savings, us_retirement, us_rules, us_take_home, Country, AT_YEARS, US_YEARS,
+};
+
+/// Every topic [`run`] accepts.
+pub const TOPICS: [&str; 9] = [
+    "budget",
+    "emergency",
+    "net_worth",
+    "goal",
+    "debt",
+    "savings",
+    "salary",
+    "retirement",
+    "rules",
+];
+
+/// Shown with every result that applies tax or pension rules.
+pub const ESTIMATE_NOTE: &str =
+    "Estimate for planning from the published rules of the tax year shown. Not tax advice.";
+
+fn fail(error: String, hint: &str) -> Value {
+    json!({ "success": false, "error": error, "hint": hint })
+}
+
+fn parse_country(text: Option<&str>) -> Result<Country, Value> {
+    match text.map(|t| t.trim().to_ascii_lowercase()).as_deref() {
+        Some("at" | "austria" | "aut") => Ok(Country::At),
+        Some("us" | "usa" | "united states") => Ok(Country::Us),
+        Some(other) => Err(fail(
+            format!("Unknown country '{other}'."),
+            "Use country \"at\" (Austria) or \"us\" (USA).",
+        )),
+        None => Err(fail(
+            "This topic needs a country.".to_string(),
+            "Add country \"at\" (Austria) or \"us\" (USA).",
+        )),
+    }
+}
+
+/// The year asked for, or the newest year in the table. An unknown year is
+/// an error: figures of another year are never used in its place.
+fn pick_year(asked: Option<u16>, known: &[u16]) -> Result<u16, Value> {
+    let newest = known.iter().copied().max().unwrap_or_default();
+    match asked {
+        None => Ok(newest),
+        Some(year) if known.contains(&year) => Ok(year),
+        Some(year) => Err(fail(
+            format!("No rule table for tax year {year}."),
+            &format!("Available years: {known:?}. Leave year out for {newest}."),
+        )),
+    }
+}
+
+fn read<T: DeserializeOwned>(input: Value, example: &str) -> Result<T, Value> {
+    let input = if input.is_null() { json!({}) } else { input };
+    serde_json::from_value(input).map_err(|e| {
+        fail(
+            format!("The input does not fit this topic: {e}."),
+            &format!("Example input: {example}"),
+        )
+    })
+}
+
+fn plain<R: Serialize>(topic: &str, report: R) -> Value {
+    json!({ "success": true, "topic": topic, "report": report })
+}
+
+fn with_rules<R: Serialize, S: Serialize>(
+    topic: &str,
+    country: Country,
+    year: u16,
+    report: R,
+    sources: S,
+) -> Value {
+    json!({
+        "success": true,
+        "topic": topic,
+        "country": country.code(),
+        "currency": country.currency().code(),
+        "tax_year": year,
+        "estimate": true,
+        "note": ESTIMATE_NOTE,
+        "report": report,
+        "sources": sources,
+    })
+}
+
+/// Runs one planner calculation. Never panics: every problem comes back as
+/// `{"success": false, "error": ..., "hint": ...}`.
+pub fn run(topic: &str, country: Option<&str>, year: Option<u16>, input: Value) -> Value {
+    match run_inner(topic, country, year, input) {
+        Ok(value) | Err(value) => value,
+    }
+}
+
+fn run_inner(
+    topic: &str,
+    country: Option<&str>,
+    year: Option<u16>,
+    input: Value,
+) -> Result<Value, Value> {
+    Ok(match topic {
+        "budget" => plain(
+            topic,
+            budget(&read(
+                input,
+                r#"{"net_income": 3000, "needs": 1500, "wants": 600, "saving": 400}"#,
+            )?),
+        ),
+        "emergency" => plain(
+            topic,
+            emergency_fund(&read(
+                input,
+                r#"{"monthly_costs": 1800, "months_wanted": 6, "cash_now": 2000, "monthly_saving": 300}"#,
+            )?),
+        ),
+        "net_worth" => plain(
+            topic,
+            net_worth(&read(
+                input,
+                r#"{"assets": [{"kind": "Savings", "amount": 12000}], "debts": []}"#,
+            )?),
+        ),
+        "goal" => plain(
+            topic,
+            goal(&read(
+                input,
+                r#"{"target_today": 20000, "months": 60, "start_amount": 2000, "annual_return": 0.03, "annual_inflation": 0.025}"#,
+            )?),
+        ),
+        "debt" => plain(
+            topic,
+            debt_payoff(&read(
+                input,
+                r#"{"debts": [{"name": "Card", "balance": 3000, "apr": 0.19, "minimum": 90}], "extra_monthly": 100}"#,
+            )?),
+        ),
+        "savings" => plain(
+            topic,
+            savings(&read(
+                input,
+                r#"{"start_amount": 5000, "monthly": 300, "years": 20, "annual_return": 0.05, "annual_inflation": 0.025, "tax_on_gains": 0.275}"#,
+            )?),
+        ),
+        "salary" => match parse_country(country)? {
+            Country::At => {
+                let year = pick_year(year, &AT_YEARS)?;
+                let rules = at_rules(year).ok_or_else(|| missing(year))?;
+                let report = at_net_salary(&read(input, r#"{"gross_monthly": 3500}"#)?, rules);
+                with_rules(topic, Country::At, year, report, rules.sources)
+            }
+            Country::Us => {
+                let year = pick_year(year, &US_YEARS)?;
+                let rules = us_rules(year).ok_or_else(|| missing(year))?;
+                let report = us_take_home(&read(input, r#"{"gross_annual": 85000}"#)?, rules);
+                with_rules(topic, Country::Us, year, report, rules.sources)
+            }
+        },
+        "retirement" => match parse_country(country)? {
+            Country::At => {
+                let year = pick_year(year, &AT_YEARS)?;
+                let rules = at_rules(year).ok_or_else(|| missing(year))?;
+                let report = at_retirement(
+                    &read(
+                        input,
+                        r#"{"age": 35, "retire_age": 65, "gross_monthly": 3500, "pension_credit_now": 4000}"#,
+                    )?,
+                    rules,
+                );
+                with_rules(topic, Country::At, year, report, rules.sources)
+            }
+            Country::Us => {
+                let year = pick_year(year, &US_YEARS)?;
+                let rules = us_rules(year).ok_or_else(|| missing(year))?;
+                let report = us_retirement(
+                    &read(
+                        input,
+                        r#"{"age": 40, "retire_age": 67, "salary": 85000, "balance_now": 50000, "employee_contribution": 8000, "annual_return": 0.06, "annual_inflation": 0.025, "claim_age": 67}"#,
+                    )?,
+                    rules,
+                );
+                with_rules(topic, Country::Us, year, report, rules.sources)
+            }
+        },
+        "rules" => match parse_country(country)? {
+            Country::At => {
+                let year = pick_year(year, &AT_YEARS)?;
+                let rules = at_rules(year).ok_or_else(|| missing(year))?;
+                with_rules(topic, Country::At, year, rules, rules.sources)
+            }
+            Country::Us => {
+                let year = pick_year(year, &US_YEARS)?;
+                let rules = us_rules(year).ok_or_else(|| missing(year))?;
+                with_rules(topic, Country::Us, year, rules, rules.sources)
+            }
+        },
+        other => {
+            return Err(fail(
+                format!("Unknown planner topic '{other}'."),
+                &format!("Topics: {}.", TOPICS.join(", ")),
+            ))
+        }
+    })
+}
+
+fn missing(year: u16) -> Value {
+    fail(
+        format!("No rule table for tax year {year}."),
+        "Leave year out to use the newest table.",
+    )
+}

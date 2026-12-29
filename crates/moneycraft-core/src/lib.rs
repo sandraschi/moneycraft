@@ -124,6 +124,18 @@ pub enum Command {
     SimulatePersonalWealth {
         config: PersonalWealthConfig,
     },
+    /// Personal finance planner. Topics: budget, emergency, net_worth, goal,
+    /// debt, savings, salary, retirement, rules. Salary, retirement and rules
+    /// need a country ("at" or "us"); year defaults to the newest rule table.
+    Plan {
+        topic: String,
+        #[serde(default)]
+        country: Option<String>,
+        #[serde(default)]
+        year: Option<u16>,
+        #[serde(default)]
+        input: Value,
+    },
     GetCryptoDerivativesFeed {
         symbol: String,
     },
@@ -379,6 +391,12 @@ pub async fn dispatch(cmd: Command, _store: &DatabaseStore) -> Value {
                 "instruments": instrs
             })
         }
+        Command::Plan {
+            topic,
+            country,
+            year,
+            input,
+        } => planner::api::run(&topic, country.as_deref(), year, input),
         Command::SimulatePersonalWealth { config } => {
             let report = compute_personal_wealth_projection(&config);
             json!({
