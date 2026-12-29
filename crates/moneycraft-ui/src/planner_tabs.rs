@@ -634,8 +634,20 @@ fn retirement_at(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                         ui,
                         tl!("ui.plan.retire.age"),
                         &mut input.retire_age,
-                        62..=68,
+                        60..=68,
                     );
+                    // 0 in the saved plan means the general age of the rules.
+                    if input.regular_age <= 0.0 {
+                        input.regular_age = f64::from(rules.regelpensionsalter);
+                    }
+                    ui.label(tl!("ui.plan.retire.at.regular_age"));
+                    ui.add(
+                        egui::DragValue::new(&mut input.regular_age)
+                            .speed(0.05)
+                            .range(60.0..=f64::from(rules.regelpensionsalter))
+                            .fixed_decimals(1),
+                    );
+                    ui.end_row();
                     amount(
                         ui,
                         tl!("ui.plan.income.at.gross"),
@@ -661,6 +673,7 @@ fn retirement_at(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                         0.2,
                     );
                 });
+                hint(ui, tl!("ui.plan.retire.at.regular_age_hint"));
                 hint(ui, tl!("ui.plan.retire.at.credit_hint"));
             });
         },

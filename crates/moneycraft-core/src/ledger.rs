@@ -81,12 +81,45 @@ fn store_err(context: &str, e: impl std::fmt::Debug) -> String {
     format!("ledger {context} failed: {e:?}")
 }
 
-/// Open the ledger database: explicit path or the shared default file.
-/// The file is created on first open; the table on first write/read.
+/// Where the ledger lives when no path is given. A ledger file in the folder
+/// the program was started from wins, so ledgers made before 2026-12-29 keep
+/// working. Otherwise it is the app data folder, which is the same from every
+/// start folder: `%LOCALAPPDATA%\moneycraft` on Windows, `$XDG_DATA_HOME` or
+/// `~/.local/share/moneycraft` elsewhere. With none of these known it falls
+/// back to the start folder.
+pub fn default_ledger_path() -> std::path::PathBuf {
+    let local = std::path::PathBuf::from(LEDGER_DB_FILE);
+    if local.exists() {
+        return local;
+    }
+    let base = std::env::var_os("LOCALAPPDATA")
+        .or_else(|| std::env::var_os("XDG_DATA_HOME"))
+        .map(std::path::PathBuf::from)
+        .or_else(|| {
+            std::env::var_os("HOME")
+                .map(|home| std::path::PathBuf::from(home).join(".local").join("share"))
+        });
+    match base {
+        Some(base) => base.join("moneycraft").join(LEDGER_DB_FILE),
+        None => local,
+    }
+}
+
+/// Open the ledger database: explicit path or the default file (see
+/// `default_ledger_path`). The file is created on first open; the table on
+/// first write/read.
 pub fn open_ledger_db(db_path: Option<&str>) -> Result<DatabaseStore, String> {
     match db_path {
         Some(p) if !p.trim().is_empty() => DatabaseStore::open(p).map_err(|e| store_err("open", e)),
-        _ => DatabaseStore::open(LEDGER_DB_FILE).map_err(|e| store_err("open default", e)),
+        _ => {
+            let path = default_ledger_path();
+            if let Some(dir) = path.parent() {
+                if !dir.as_os_str().is_empty() {
+                    std::fs::create_dir_all(dir).map_err(|e| store_err("create folder", e))?;
+                }
+            }
+            DatabaseStore::open(&path).map_err(|e| store_err("open default", e))
+        }
     }
 }
 

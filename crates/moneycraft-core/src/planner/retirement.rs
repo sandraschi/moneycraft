@@ -21,7 +21,7 @@ pub const AT_EARLIEST_AGE: u32 = 62;
 pub const AT_LATEST_AGE: u32 = 68;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, deny_unknown_fields)]
 pub struct AtRetirementInput {
     pub age: u32,
     pub retire_age: u32,
@@ -34,13 +34,33 @@ pub struct AtRetirementInput {
     pub bv_balance_now: f64,
     /// Yearly return of the Vorsorgekasse above inflation.
     pub bv_return: f64,
+    /// Regular pension age in years when it is not the general one: women
+    /// born 1964 to June 1968 have 60.5 to 64.5 (see
+    /// `at_regular_age_for_woman`). 0 means the general age of the rule table.
+    pub regular_age: f64,
 }
+
+/// Regular pension age of a woman by date of birth: 60 for those born before
+/// 1964, then half a year more for every half-year of birth, 65 from 1 July
+/// 1968 (docs/TAX_SOURCES_AT.md, section on the pension age).
+pub fn at_regular_age_for_woman(birth_year: u32, born_second_half: bool) -> f64 {
+    if birth_year < 1964 {
+        return 60.0;
+    }
+    let half_years = (birth_year - 1964) * 2 + u32::from(born_second_half) + 1;
+    (60.0 + 0.5 * f64::from(half_years)).min(65.0)
+}
+
+/// Largest bonus for working past the regular age: three years.
+pub const AT_MAX_LATE_YEARS: f64 = 3.0;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct AtRetirementReport {
     pub tax_year: u16,
     /// The retirement age used, after limiting it to 62 to 68.
     pub retire_age: u32,
+    /// The regular pension age the adjustment is measured from.
+    pub regular_age: f64,
     pub years_to_go: u32,
     /// Pension credit earned per year of work at this pay (Teilgutschrift).
     pub yearly_credit: f64,
@@ -61,9 +81,18 @@ pub struct AtRetirementReport {
 /// Public pension from the Pensionskonto and the Abfertigung neu balance.
 pub fn at_retirement(input: &AtRetirementInput, rules: &AtRules) -> AtRetirementReport {
     let gross = clean(input.gross_monthly);
+    let general = f64::from(rules.regelpensionsalter);
+    let regular = if input.regular_age > 0.0 {
+        clean(input.regular_age).clamp(60.0, general)
+    } else {
+        general
+    };
+    // Nobody can retire before the early pension at 62, except at a regular
+    // age that is lower than that.
+    let earliest = AT_EARLIEST_AGE.min(regular.ceil() as u32);
     let retire_age = input
         .retire_age
-        .clamp(AT_EARLIEST_AGE, AT_LATEST_AGE)
+        .clamp(earliest, AT_LATEST_AGE)
         .max(input.age.min(AT_LATEST_AGE));
     let years_to_go = retire_age.saturating_sub(input.age);
     let payments = f64::from(rules.pension_payments_per_year);
@@ -73,12 +102,10 @@ pub fn at_retirement(input: &AtRetirementInput, rules: &AtRules) -> AtRetirement
     let credit_at_retirement =
         clean(input.pension_credit_now) + yearly_credit * f64::from(years_to_go);
 
-    let regular = rules.regelpensionsalter;
-    let adjustment = if retire_age < regular {
-        -rules.pension_per_year_early_or_late * f64::from(regular - retire_age)
-    } else {
-        rules.pension_per_year_early_or_late * f64::from(retire_age - regular)
-    };
+    // Deduction per year before the regular age, bonus per year after it for
+    // at most three years.
+    let years_off = (f64::from(retire_age) - regular).min(AT_MAX_LATE_YEARS);
+    let adjustment = rules.pension_per_year_early_or_late * years_off;
     let gross_pension_yearly = cents(credit_at_retirement * (1.0 + adjustment));
     let gross_pension_monthly = cents(gross_pension_yearly / payments);
 
@@ -92,6 +119,7 @@ pub fn at_retirement(input: &AtRetirementInput, rules: &AtRules) -> AtRetirement
     AtRetirementReport {
         tax_year: rules.year,
         retire_age,
+        regular_age: regular,
         years_to_go,
         yearly_credit: cents(yearly_credit),
         credit_at_retirement: cents(credit_at_retirement),
@@ -114,7 +142,7 @@ pub fn at_retirement(input: &AtRetirementInput, rules: &AtRules) -> AtRetirement
 pub const US_WITHDRAWAL_RATE: f64 = 0.04;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, deny_unknown_fields)]
 pub struct UsRetirementInput {
     pub age: u32,
     pub retire_age: u32,

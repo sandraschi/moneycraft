@@ -193,6 +193,7 @@ impl Default for PlannerState {
                 pension_credit_now: 4500.0,
                 bv_balance_now: 5000.0,
                 bv_return: 0.01,
+                regular_age: 0.0,
             },
             us_retirement: UsRetirementInput {
                 age: 35,

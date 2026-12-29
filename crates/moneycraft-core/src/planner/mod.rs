@@ -29,8 +29,8 @@ pub use salary_at::{at_net_salary, AtSalaryInput, AtSalaryReport, Payslip};
 pub use tax_us::{us_long_term_gain_tax, us_take_home, UsTakeHomeInput, UsTakeHomeReport};
 
 pub use retirement::{
-    at_retirement, us_claim_factor, us_primary_insurance_amount, us_retirement, AtRetirementInput,
-    AtRetirementReport, UsRetirementInput, UsRetirementReport,
+    at_regular_age_for_woman, at_retirement, us_claim_factor, us_primary_insurance_amount,
+    us_retirement, AtRetirementInput, AtRetirementReport, UsRetirementInput, UsRetirementReport,
 };
 pub use savings::{savings, SavingsInput, SavingsReport, SavingsYear};
 

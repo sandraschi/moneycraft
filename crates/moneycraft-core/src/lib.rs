@@ -344,6 +344,8 @@ pub async fn dispatch(cmd: Command, _store: &DatabaseStore) -> Value {
                 "app": "moneycraft",
                 "version": APP_VERSION,
                 "control_port": CONTROL_PORT,
+                "control_port_note": "Reserved for MoneyCraft in the fleet port list. Nothing listens on it in this version; the MCP server uses stdio.",
+                "ledger_file": ledger::default_ledger_path().to_string_lossy(),
                 "status": "ready",
                 "modules": [
                     "Bloomberg_Terminal_TimeSeries", "Technical_Indicators_SMA_EMA_BB_RSI_CVD",

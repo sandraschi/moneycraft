@@ -11,7 +11,7 @@
 
 use clap::{Parser, Subcommand};
 use databasecraft_store::DatabaseStore;
-use moneycraft_core::{dispatch, Command, APP_VERSION, CONTROL_PORT};
+use moneycraft_core::{dispatch, Command, APP_VERSION};
 use serde_json::{json, Value};
 use std::io::{BufRead, Write};
 use tokio::runtime::Runtime;
@@ -673,7 +673,7 @@ fn main() {
             println!("{}", serde_json::to_string_pretty(&res).unwrap_or_default());
         }
         None => {
-            println!("MoneyCraft CLI v{APP_VERSION} on Port {CONTROL_PORT}");
+            println!("MoneyCraft CLI v{APP_VERSION}");
             println!("Use --help to view available commands or --mcp to start JSON-RPC server.");
         }
     }
@@ -704,7 +704,7 @@ fn negotiate_protocol(params: Option<&Value>) -> &'static str {
 }
 
 fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
-    eprintln!("[moneycraft-mcp] Starting MCP stdio loop on port {CONTROL_PORT}");
+    eprintln!("[moneycraft-mcp] Starting MCP stdio loop");
     let stdin = std::io::stdin();
     let mut stdout = std::io::stdout();
 
@@ -876,6 +876,8 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                                     "checking": { "type": "number", "description": "Current checking account balance (Girokonto) in EUR" },
                                     "festgeld": { "type": "number", "description": "Festgeld principal in EUR" },
                                     "festgeld_interest": { "type": "number", "description": "Festgeld annual interest rate % (e.g. 3.0)" },
+                                    "festgeld_term": { "type": "number", "description": "Festgeld term in years (default 3.0)" },
+                                    "bausparer_interest": { "type": "number", "description": "Bausparer annual interest rate %" },
                                     "bausparer_monthly": { "type": "number", "description": "Monthly deposit into Bausparvertrag in EUR" },
                                     "bausparer_balance": { "type": "number", "description": "Current Bausparer balance in EUR" },
                                     "inflation": { "type": "number", "description": "Annual inflation run-rate % (e.g. 3.8)" },
@@ -1144,7 +1146,7 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                         let sym = args["symbol"].as_str().unwrap_or("").to_string();
                         let side = args["side"].as_str().unwrap_or("LONG").to_string();
                         let ot = args["order_type"].as_str().unwrap_or("SPOT").to_string();
-                        let qty = args["quantity"].as_f64().unwrap_or(0.0);
+                        let qty = args["quantity"].as_f64().unwrap_or(1.0);
                         let lev = args["leverage"].as_f64().unwrap_or(1.0);
                         let price = args["price"].as_f64();
                         let dry = args["dry_run"].as_bool().unwrap_or(false);

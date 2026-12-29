@@ -2,8 +2,8 @@
 //! savings and Social Security.
 
 use moneycraft_core::planner::{
-    at_retirement, at_rules, us_claim_factor, us_primary_insurance_amount, us_retirement, us_rules,
-    AtRetirementInput, UsRetirementInput,
+    at_regular_age_for_woman, at_retirement, at_rules, us_claim_factor,
+    us_primary_insurance_amount, us_retirement, us_rules, AtRetirementInput, UsRetirementInput,
 };
 
 fn close(a: f64, b: f64) -> bool {
@@ -18,6 +18,7 @@ fn at_input() -> AtRetirementInput {
         pension_credit_now: 5000.0,
         bv_balance_now: 0.0,
         bv_return: 0.0,
+        regular_age: 0.0,
     }
 }
 
@@ -74,6 +75,7 @@ fn abfertigung_neu_grows_by_its_rate_and_pays_out_after_six_percent() {
             pension_credit_now: 0.0,
             bv_balance_now: 0.0,
             bv_return: 0.0,
+            regular_age: 0.0,
         },
         rules,
     );
@@ -93,6 +95,7 @@ fn austrian_estimate_survives_awkward_input() {
             pension_credit_now: -5.0,
             bv_balance_now: f64::INFINITY,
             bv_return: f64::NAN,
+            regular_age: f64::NAN,
         },
         rules,
     );
@@ -185,4 +188,48 @@ fn claiming_later_pays_more_per_month() {
     input.claim_age = 70;
     let late = us_retirement(&input, rules).social_security_monthly;
     assert!(late > early * 1.7, "{late} vs {early}");
+}
+
+#[test]
+fn regular_age_of_women_rises_by_half_a_year_per_half_year_of_birth() {
+    assert_eq!(at_regular_age_for_woman(1960, true), 60.0);
+    assert_eq!(at_regular_age_for_woman(1964, false), 60.5);
+    assert_eq!(at_regular_age_for_woman(1964, true), 61.0);
+    // The source names this group: born July to December 1965, age 62.
+    assert_eq!(at_regular_age_for_woman(1965, true), 62.0);
+    assert_eq!(at_regular_age_for_woman(1968, false), 64.5);
+    assert_eq!(at_regular_age_for_woman(1968, true), 65.0);
+    assert_eq!(at_regular_age_for_woman(1990, false), 65.0);
+}
+
+#[test]
+fn a_lower_regular_age_removes_the_deduction_and_allows_an_earlier_start() {
+    let rules = at_rules(2026).expect("2026 rules");
+    let mut input = at_input();
+    input.age = 58;
+    input.retire_age = 62;
+    let general = at_retirement(&input, rules);
+    assert!(close(general.adjustment, -3.0 * 0.051));
+
+    input.regular_age = 62.0;
+    let woman = at_retirement(&input, rules);
+    assert_eq!(woman.adjustment, 0.0);
+    assert_eq!(woman.regular_age, 62.0);
+
+    // Regular age 60.5: 61 is allowed and earns half a year of bonus.
+    input.regular_age = 60.5;
+    input.retire_age = 60;
+    let early = at_retirement(&input, rules);
+    assert_eq!(early.retire_age, 61);
+    assert!(close(early.adjustment, 0.5 * 0.051));
+}
+
+#[test]
+fn the_bonus_for_working_longer_stops_after_three_years() {
+    let rules = at_rules(2026).expect("2026 rules");
+    let mut input = at_input();
+    input.regular_age = 62.0;
+    input.retire_age = 68;
+    let r = at_retirement(&input, rules);
+    assert!(close(r.adjustment, 0.153), "{}", r.adjustment);
 }
