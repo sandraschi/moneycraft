@@ -13,6 +13,9 @@ pub mod debt;
 pub mod emergency;
 pub mod goals;
 pub mod networth;
+pub mod savings;
+
+pub use savings::{savings, SavingsInput, SavingsReport, SavingsYear};
 
 pub use budget::{budget, BudgetInput, BudgetReport};
 pub use debt::{debt_payoff, Debt, DebtInput, DebtReport, Strategy};
