@@ -5,7 +5,8 @@
 use eframe::egui;
 use moneycraft_ui::{ActiveWorkspace, MoneyCraftGui};
 
-const ALL: [ActiveWorkspace; 11] = [
+const ALL: [ActiveWorkspace; 12] = [
+    ActiveWorkspace::Planner,
     ActiveWorkspace::Terminal,
     ActiveWorkspace::DataSources,
     ActiveWorkspace::PersonalWealth,

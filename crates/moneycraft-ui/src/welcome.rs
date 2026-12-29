@@ -283,7 +283,7 @@ fn identity(ui: &mut egui::Ui, pal: &Palette) {
         ui.vertical(|ui| {
             ui.horizontal(|ui| {
                 ui.label(
-                    RichText::new("MoneyCraft")
+                    RichText::new(tl!("product.name"))
                         .size(24.0)
                         .strong()
                         .color(pal.text),

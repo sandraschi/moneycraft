@@ -20,7 +20,7 @@ impl MoneyCraftGui {
         let mut app = Self {
             store: Arc::clone(bridge.store()),
             bridge,
-            active_workspace: ActiveWorkspace::PersonalWealth,
+            active_workspace: ActiveWorkspace::Planner,
             selected_symbol: "DJIA".to_string(),
             command_input: String::new(),
             wealth_config: default_wealth_cfg,

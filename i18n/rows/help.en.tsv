@@ -1,0 +1,34 @@
+# English source rows of the in-app help that changed with the Planner. Format: id<TAB>text.
+# Applied to i18n/en.tsv with scripts/set-catalog-rows.ps1.
+dialog.help.started_heading	What MoneyCraft is, and five steps to start
+dialog.help.started_intro	MoneyCraft is a personal finance planner for Austria and the USA, a local portfolio ledger and a markets terminal. It runs on your computer and is paper-only: it cannot move real money (live_armed: false).
+dialog.help.step1	1. Start with the Planner
+dialog.help.step1_desc	Open Planner, choose Austria or USA and the tax year. Enter your gross pay on the Income tab to see your net pay.
+dialog.help.step2	2. Budget and safety
+dialog.help.step2_desc	On Budget, enter what you spend. On Safety, set the emergency fund and list your debts. Overview then shows what to do next.
+dialog.help.step3	3. Record what you own
+dialog.help.step3_desc	Use Portfolio (the ledger in moneycraft-ledger.db) for real stocks, ETFs, bonds and cash with FIFO lots, or Paper Trading for 1x-50x practice positions with no real money.
+dialog.help.step4	4. Watch the markets
+dialog.help.step4_desc	Open Terminal and pick DJIA, SPX, DAX, KOSPI or any Yahoo symbol with Candlestick / Heikin-Ashi / Mountain Area and SMA/EMA/BBands/RSI. Multi-Compare overlays the % returns of several assets. Wealth Sim shows what inflation does to Girokonto, Festgeld and Bausparer.
+dialog.help.tab_basics	Money Basics
+dialog.help.basics_heading	Money basics: an order that works
+dialog.help.basics_intro	The same five steps apply in Austria and the USA. The Planner does the sums; choose the country at the top of the Planner.
+dialog.help.basics_1	1. Know your net pay
+dialog.help.basics_1_desc	Gross pay is not what arrives. The Income tab shows what is left after tax and contributions.
+dialog.help.basics_2	2. Spend less than you earn
+dialog.help.basics_2_desc	Split the month into needs, wants and saving on the Budget tab. The 50/30/20 guide is a starting point, not a rule.
+dialog.help.basics_3	3. Build an emergency fund
+dialog.help.basics_3_desc	Keep 3 to 6 months of essential costs where you can reach them at once. The Safety tab shows how far you are.
+dialog.help.basics_4	4. Pay off expensive debt
+dialog.help.basics_4_desc	Debt at high interest costs more than saving earns. The Safety tab compares highest interest first with smallest balance first.
+dialog.help.basics_5	5. Save for the long term
+dialog.help.basics_5_desc	The Savings and Retirement tabs show results after tax and inflation, in today's money. A steady return is an assumption, not a promise.
+dialog.help.basics_at_head	Austria
+dialog.help.basics_at_body	Salaries are paid 14 times a year; the 13th and 14th salary are taxed at a lower rate. Gains and dividends from securities are taxed at 27.5 % KESt, bank interest at 25 %. The public pension builds up on the pension account (Pensionskonto), and the employer pays into a severance fund (Abfertigung neu). More in docs/MONEY_BASICS_AT.md.
+dialog.help.basics_us_head	USA
+dialog.help.basics_us_body	Federal income tax uses the standard deduction and brackets by filing status; Social Security and Medicare tax come off every paycheck. In a 401(k) or IRA, savings grow without yearly tax; if the employer matches contributions, take the full match first. Social Security pays more per month the later it is claimed, between 62 and 70. State taxes are not included. More in docs/MONEY_BASICS_US.md.
+dialog.help.basics_note	Estimates from the published rules, not tax advice. Every figure in the Planner shows its tax year and sources.
+dialog.help.doc_prd	docs/PRD.md: product requirements, in two parts
+dialog.help.doc_tools	Every CLI command and MCP tool, with examples
+dialog.help.doc_basics	Money basics for Austria and the USA, with worked examples
+dialog.help.doc_tax	Every tax figure the Planner uses, with its official source

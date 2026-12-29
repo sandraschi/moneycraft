@@ -1473,7 +1473,7 @@ fn run_mcp_stdio(rt: &Runtime, store: &DatabaseStore) {
                     "prompts": [
                         {
                             "name": "moneycraft-operator-manual",
-                            "description": "How to use all 25 MoneyCraft tools: discovery order, paper-vs-real boundaries, delay semantics.",
+                            "description": "How to use the MoneyCraft tools: discovery order, paper-vs-real boundaries, delay semantics.",
                             "arguments": []
                         }
                     ]

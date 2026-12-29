@@ -77,6 +77,7 @@ pub fn default_db() -> std::path::PathBuf {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum HelpTab {
     GettingStarted,
+    MoneyBasics,
     Usage,
     TipsTricks,
     PitfallsSafety,

@@ -565,6 +565,7 @@ impl MoneyCraftGui {
                             ui.horizontal_wrapped(|ui| {
                                 let tabs = [
                                     (HelpTab::GettingStarted, "dialog.help.tab_started"),
+                                    (HelpTab::MoneyBasics, "dialog.help.tab_basics"),
                                     (HelpTab::Usage, "dialog.help.tab_usage"),
                                     (HelpTab::TipsTricks, "dialog.help.tab_tips"),
                                     (HelpTab::PitfallsSafety, "dialog.help.tab_pitfalls"),
@@ -606,6 +607,35 @@ impl MoneyCraftGui {
                                                 ui.label(crate::i18n::tl(desc));
                                             });
                                         }
+                                    }
+                                    HelpTab::MoneyBasics => {
+                                        ui.heading(tl!("dialog.help.basics_heading"));
+                                        ui.label(tl!("dialog.help.basics_intro"));
+                                        ui.add_space(6.0);
+                                        for (step, desc) in [
+                                            ("dialog.help.basics_1", "dialog.help.basics_1_desc"),
+                                            ("dialog.help.basics_2", "dialog.help.basics_2_desc"),
+                                            ("dialog.help.basics_3", "dialog.help.basics_3_desc"),
+                                            ("dialog.help.basics_4", "dialog.help.basics_4_desc"),
+                                            ("dialog.help.basics_5", "dialog.help.basics_5_desc"),
+                                        ] {
+                                            ui.group(|ui| {
+                                                ui.label(egui::RichText::new(crate::i18n::tl(step)).strong().color(cyan));
+                                                ui.label(crate::i18n::tl(desc));
+                                            });
+                                        }
+                                        ui.add_space(6.0);
+                                        for (head, body) in [
+                                            ("dialog.help.basics_at_head", "dialog.help.basics_at_body"),
+                                            ("dialog.help.basics_us_head", "dialog.help.basics_us_body"),
+                                        ] {
+                                            ui.group(|ui| {
+                                                ui.label(egui::RichText::new(crate::i18n::tl(head)).strong().color(cyan));
+                                                ui.label(crate::i18n::tl(body));
+                                            });
+                                        }
+                                        ui.add_space(6.0);
+                                        ui.label(egui::RichText::new(tl!("dialog.help.basics_note")).small());
                                     }
                                     HelpTab::Usage => {
                                         ui.heading(tl!("dialog.help.usage_heading"));
@@ -682,10 +712,13 @@ impl MoneyCraftGui {
                                         ui.heading(tl!("dialog.help.files_heading"));
                                         ui.label(tl!("dialog.help.files_intro"));
                                         ui.separator();
-                                        let docs = [
+                                        let docs: [(&str, &str); 9] = [
                                             ("HELP.md", "dialog.help.doc_help"),
                                             ("README.md", "dialog.help.doc_readme"),
-                                            ("PRD.md", "dialog.help.doc_prd"),
+                                            ("docs/PRD.md", "dialog.help.doc_prd"),
+                                            ("docs/TOOLS.md", "dialog.help.doc_tools"),
+                                            ("docs/MONEY_BASICS_AT.md, docs/MONEY_BASICS_US.md", "dialog.help.doc_basics"),
+                                            ("docs/TAX_SOURCES_AT.md, docs/TAX_SOURCES_US.md", "dialog.help.doc_tax"),
                                             ("PORTFOLIO_SPEC.md", "dialog.help.doc_portfolio_spec"),
                                             ("LIVE_TRADING_PLAN.md", "dialog.help.doc_live_plan"),
                                             ("SPEC.md", "dialog.help.doc_spec"),

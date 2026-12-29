@@ -148,6 +148,7 @@ const MIGRATED: &[&str] = &[
     "planner_tabs.rs",
     "planner_ui.rs",
     "shell.rs",
+    "welcome.rs",
     "ws_ai.rs",
     "ws_auditor.rs",
     "ws_backtest.rs",
