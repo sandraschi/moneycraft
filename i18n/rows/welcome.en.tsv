@@ -1,0 +1,23 @@
+# English source rows of the welcome screen. Format: id<TAB>text.
+# Applied to i18n/en.tsv with scripts/set-catalog-rows.ps1.
+menu.help.welcome	Welcome Screen...
+ui.welcome.identity	Plan your money, track what you own and watch the markets, for Austria and the USA.
+ui.welcome.version	Version {version}
+ui.welcome.plan.title	Plan my finances
+ui.welcome.plan.text	Net pay, budget, emergency fund, debt and retirement. Estimates from the published tax rules, not tax advice.
+ui.welcome.plan.button	Open the planner
+ui.welcome.track.title	Track my holdings
+ui.welcome.track.text	Record what you own and what you paid, and see what it is worth today. You enter the holdings yourself.
+ui.welcome.track.button	Open the portfolio
+ui.welcome.markets.title	Explore markets
+ui.welcome.markets.text	Charts and news for indices, shares and crypto. Free quotes are delayed by about 15 minutes.
+ui.welcome.markets.button	Open the terminal
+ui.welcome.pill.rules_ok	Tax rules for {year}: loaded
+ui.welcome.pill.rules_old	No tax rules for {year} yet: using {used}
+ui.welcome.pill.feed_ok	Market data: loaded
+ui.welcome.pill.feed_missing	Market data: nothing loaded yet
+ui.welcome.pill.plan_saved	Your plan: saved on this computer
+ui.welcome.pill.plan_example	Your plan: not started, a worked example is shown
+ui.welcome.show_on_startup	Show this welcome screen on startup
+ui.welcome.help	Help
+ui.welcome.enter	Enter MoneyCraft

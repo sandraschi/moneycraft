@@ -1,0 +1,197 @@
+# English source rows of the Planner workspace. Format: id<TAB>text.
+# Applied to i18n/en.tsv with scripts/set-catalog-rows.ps1.
+ui.nav.planner	Planner
+ui.shell.desk.planner	Planner
+ui.plan.title	Personal finance planner
+ui.plan.subtitle	Where your money goes, what stays after tax and inflation, and what to do next.
+ui.plan.country	Country:
+ui.plan.country.at	Austria (EUR)
+ui.plan.country.us	USA (USD)
+ui.plan.tax_year	Tax year:
+ui.plan.estimate_note	Estimate from the published rules for {year}. Not tax advice.
+ui.plan.sources_title	Rules for {year}: official sources
+ui.plan.sources_file	Every figure with its source and quote is listed in docs/TAX_SOURCES_AT.md and docs/TAX_SOURCES_US.md.
+ui.plan.no_rules	There is no rule table for {year}. Choose another tax year.
+ui.plan.save_failed	The plan could not be saved: {error}
+ui.plan.example_note	The numbers you see at first are a worked example. Replace them with your own; they are saved on this computer only.
+ui.plan.tab.overview	Overview
+ui.plan.tab.income	Income
+ui.plan.tab.budget	Budget
+ui.plan.tab.safety	Safety
+ui.plan.tab.net_worth	Net worth
+ui.plan.tab.goals	Goals
+ui.plan.tab.savings	Savings
+ui.plan.tab.retirement	Retirement
+ui.plan.age	Age
+ui.plan.years	Years
+ui.plan.months	{months} months
+ui.plan.years_months	{years} yr {months} mo
+ui.plan.never	Never
+ui.plan.return	Expected return per year
+ui.plan.inflation	Expected inflation per year
+ui.plan.remove	Remove
+ui.plan.add_row	Add a row
+ui.plan.seed.cash	Cash
+ui.plan.seed.investments	Investments
+ui.plan.seed.car_loan	Car loan
+ui.plan.tile.net_pay	Net pay per month
+ui.plan.tile.leftover	Left over each month
+ui.plan.tile.emergency	Emergency fund
+ui.plan.tile.emergency_value	{have} of {want} months
+ui.plan.tile.net_worth	Net worth
+ui.plan.tile.debt_free	Debt-free in
+ui.plan.tile.no_debt	No debt
+ui.plan.tile.pension_at	Pension per month (gross)
+ui.plan.tile.pension_us	Retirement income per month
+ui.plan.next.title	What to do next
+ui.plan.next.overspent	You spend {amount} more per month than you earn. Close that gap first.
+ui.plan.next.emergency	Build the emergency fund to at least 3 months of costs before you invest.
+ui.plan.next.debt	Pay off debt above 8 % interest first. No investment reliably earns more than that debt costs.
+ui.plan.next.save_more	You save {rate} of your income. A common aim is 10 to 20 %.
+ui.plan.next.all_good	The basics are in place. Look at long-term saving and retirement next.
+ui.plan.next.order	The usual order: spend less than you earn, emergency fund, expensive debt, then long-term saving.
+ui.plan.income.result	What you keep
+ui.plan.income.net_year	Net per year
+ui.plan.income.gross_year	Gross per year
+ui.plan.income.effective	Share of gross that goes to tax and contributions
+ui.plan.income.use_in_budget	Use this net income in the budget
+ui.plan.income.col.payment	Payment
+ui.plan.income.col.gross	Gross
+ui.plan.income.col.insurance	Social insurance
+ui.plan.income.col.tax	Wage tax
+ui.plan.income.col.net	Net
+ui.plan.income.at.inputs	Your salary (employee)
+ui.plan.income.at.gross	Gross salary per month
+ui.plan.income.at.vienna	The job is in Vienna
+ui.plan.income.at.job_existed	The job already existed at the end of 2026
+ui.plan.income.at.fourteen	Austrian salaries are paid 14 times a year. The 13th and 14th salary (holiday and Christmas pay) are taxed at a lower rate.
+ui.plan.income.at.payslips	The three kinds of payslip
+ui.plan.income.at.regular	Regular month
+ui.plan.income.at.thirteenth	13th salary
+ui.plan.income.at.fourteenth	14th salary
+ui.plan.income.at.net_regular	Net in a regular month
+ui.plan.income.at.net_average	Net per month, 13th and 14th spread over the year
+ui.plan.income.at.insurance_year	Social insurance per year
+ui.plan.income.at.tax_year	Wage tax per year
+ui.plan.income.at.employer_bv	Paid by the employer into your severance fund per year
+ui.plan.income.at.marginal	This pay is at or below the marginal employment limit: no deductions, but also no pension or health cover from this job alone.
+ui.plan.income.at.scope	Covers an employee with no children, no commuter allowance and no other income. Family bonus, commuter allowance and special expenses lower the tax further.
+ui.plan.income.us.inputs	Your pay (employee, W-2)
+ui.plan.income.us.gross	Gross pay per year
+ui.plan.income.us.status	Filing status
+ui.plan.income.us.k401	Traditional 401(k) contribution per year
+ui.plan.income.us.k401_limit	The legal limit for your age is {limit} per year.
+ui.plan.income.us.net_month	Net per month
+ui.plan.income.us.taxable	Taxable income
+ui.plan.income.us.federal	Federal income tax
+ui.plan.income.us.social_security	Social Security tax
+ui.plan.income.us.medicare	Medicare tax
+ui.plan.income.us.k401_counted	401(k) contribution counted
+ui.plan.income.us.marginal	Tax rate on your next dollar
+ui.plan.income.us.capped	Your planned 401(k) contribution is above the legal limit and was cut to it.
+ui.plan.income.us.scope	Federal tax with the standard deduction only. State and local income taxes, credits and health premiums are not included.
+ui.plan.us.status.single	Single
+ui.plan.us.status.married	Married filing jointly
+ui.plan.us.status.head	Head of household
+ui.plan.budget.inputs	Your month
+ui.plan.budget.income	Net income per month
+ui.plan.budget.needs	Needs
+ui.plan.budget.wants	Wants
+ui.plan.budget.saving	Saving
+ui.plan.budget.needs_hint	Needs: rent, energy, food, insurance, transport, minimum debt payments. Wants: everything you choose. Saving: savings, investments, extra debt payments.
+ui.plan.budget.take_income	Take {amount} from the Income tab
+ui.plan.budget.result	Where it goes
+ui.plan.budget.leftover	Not yet assigned
+ui.plan.budget.overspent	The plan spends more than comes in. Lower a part or raise the income.
+ui.plan.budget.share	{name}: {amount} ({share} of income; guide {guide} = {guide_amount})
+ui.plan.budget.rule	The 50/30/20 guide (needs, wants, saving) is a starting point, not a rule. High rents often push needs above 50 %.
+ui.plan.emergency.title	Emergency fund
+ui.plan.emergency.costs	Essential costs per month
+ui.plan.emergency.months	Months to cover
+ui.plan.emergency.cash	Cash you can reach today
+ui.plan.emergency.saving	Added per month
+ui.plan.emergency.covered	Covered today
+ui.plan.emergency.target	Target
+ui.plan.emergency.gap	Still missing
+ui.plan.emergency.when	Target reached in
+ui.plan.emergency.reached	Reached
+ui.plan.emergency.hint_at	Common advice: 3 to 6 months of essential costs on an instant-access account (Tagesgeld). Bank interest is taxed at 25 % KESt.
+ui.plan.emergency.hint_us	Common advice: 3 to 6 months of essential costs in a high-yield savings account. Interest is taxed as ordinary income.
+ui.plan.debt.title	Debt payoff
+ui.plan.debt.col.name	Debt
+ui.plan.debt.col.balance	Balance
+ui.plan.debt.col.rate	Interest per year
+ui.plan.debt.col.minimum	Minimum per month
+ui.plan.debt.add	Add a debt
+ui.plan.debt.new_name	New debt
+ui.plan.debt.extra	Extra payment per month
+ui.plan.debt.avalanche	Highest interest first (least interest paid)
+ui.plan.debt.snowball	Smallest balance first (first debt gone soonest)
+ui.plan.debt.never	The payments do not cover the interest. At least {amount} more per month is needed.
+ui.plan.debt.interest	Interest you will pay
+ui.plan.debt.payment	Paid per month
+ui.plan.debt.order	Order of attack
+ui.plan.debt.hint	When one debt is gone, its payment moves to the next one, so the monthly total stays the same until all are paid.
+ui.plan.worth.assets	What you own
+ui.plan.worth.debts	What you owe
+ui.plan.worth.new_asset	New asset
+ui.plan.worth.new_debt	New debt
+ui.plan.worth.assets_hint	Use today's value: account balances, the market value of investments, a careful estimate for a home or car.
+ui.plan.worth.result	Net worth
+ui.plan.worth.hint	Net worth is what you own minus what you owe. Its direction over the years matters more than the number today.
+ui.plan.goal.inputs	Your goal
+ui.plan.goal.target	Cost in today's money
+ui.plan.goal.months	Months until you need it
+ui.plan.goal.start	Already saved for it
+ui.plan.goal.hint	For goals under 5 years use a low return: money you need soon does not belong in shares.
+ui.plan.goal.result	What it takes
+ui.plan.goal.monthly	To save per month
+ui.plan.goal.due	The goal date is now: this is the whole amount still missing.
+ui.plan.goal.nominal	Cost at the goal date, with inflation
+ui.plan.goal.start_grows	What is already saved grows to
+ui.plan.savings.inputs	Long-term saving
+ui.plan.savings.start	Starting amount
+ui.plan.savings.monthly	Saved per month
+ui.plan.savings.tax	Tax on gains
+ui.plan.savings.hint_at	Austria: gains and dividends from securities are taxed at 27.5 % KESt, bank interest at 25 %. The plan taxes gains every year, which is a cautious simplification.
+ui.plan.savings.hint_us	USA: long-term gains are taxed at 0, 15 or 20 % by income. Inside a 401(k) or IRA growth is not taxed each year: set the tax to 0 there.
+ui.plan.savings.result	After tax and inflation
+ui.plan.savings.real	Worth in today's money
+ui.plan.savings.nominal	Balance on the statement
+ui.plan.savings.paid_in	Paid in
+ui.plan.savings.gains	Gains after tax
+ui.plan.savings.tax_paid	Tax paid
+ui.plan.savings.legend_nominal	Bars, left: balance on the statement
+ui.plan.savings.legend_real	Bars, right: worth in today's money
+ui.plan.savings.caveat	A steady return is an assumption. Real markets fall in some years; nobody can promise a return.
+ui.plan.retire.inputs	You and your plan
+ui.plan.retire.age	Retirement age
+ui.plan.retire.result	At retirement
+ui.plan.retire.years_to_go	Years until then
+ui.plan.retire.today_money	All amounts are in today's money: what they would buy now.
+ui.plan.retire.at.credit	Total credit on the pension account (Gesamtgutschrift)
+ui.plan.retire.at.credit_hint	The total credit is on your pension account statement (neuespensionskonto.at, login with ID Austria). Enter 0 if you do not know it.
+ui.plan.retire.at.bv	Severance fund balance (Abfertigung neu)
+ui.plan.retire.at.bv_return	Return of the severance fund above inflation
+ui.plan.retire.at.pension	Public pension per payment, gross (14 a year)
+ui.plan.retire.at.yearly	Public pension per year, gross
+ui.plan.retire.at.replacement	Share of today's gross pay
+ui.plan.retire.at.yearly_credit	Credit earned per year of work
+ui.plan.retire.at.adjustment	Deduction or bonus for the retirement age
+ui.plan.retire.at.bv_then	Severance fund at retirement
+ui.plan.retire.at.bv_net	Severance paid out at once, after 6 % tax
+ui.plan.retire.at.gross_note	The pension shown is gross. Health insurance and wage tax still come off; the net amount is not calculated here.
+ui.plan.retire.us.balance	401(k) and IRA balance today
+ui.plan.retire.us.contribution	Your 401(k) contribution per year
+ui.plan.retire.us.match	Employer match per year
+ui.plan.retire.us.claim_age	Age you claim Social Security
+ui.plan.retire.us.match_hint	If your employer matches contributions, contribute at least enough to get the full match: it is part of your pay.
+ui.plan.retire.us.income	Income per month in retirement, before tax
+ui.plan.retire.us.social_security	Social Security per month
+ui.plan.retire.us.from_savings	From savings per month (4 % a year)
+ui.plan.retire.us.balance_real	Savings at retirement, today's money
+ui.plan.retire.us.balance_nominal	Savings at retirement, on the statement
+ui.plan.retire.us.full_amount	Social Security at full retirement age
+ui.plan.retire.us.claim_factor	Share of the full amount at your claim age
+ui.plan.retire.us.capped	Your contribution is above the legal limit; {limit} per year was used.
+ui.plan.retire.us.assumptions	Social Security assumes 35 working years at today's pay. Your statement at ssa.gov has the figure from your real record. The 4 % withdrawal is a rule of thumb, not a guarantee.
