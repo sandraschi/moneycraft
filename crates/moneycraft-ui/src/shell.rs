@@ -763,13 +763,6 @@ impl eframe::App for MoneyCraftGui {
                     }
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        ui.label(
-                            egui::RichText::new(tlf!("ui.shell.port", port = CONTROL_PORT))
-                                .monospace()
-                                .color(amber),
-                        );
-                        ui.separator();
-
                         self.language_picker(ui);
                     });
                 });
@@ -786,6 +779,8 @@ impl eframe::App for MoneyCraftGui {
                             .monospace()
                             .strong(),
                     );
+                    ui.label(egui::RichText::new(tl!("ui.shell.news_example")).weak())
+                        .on_hover_text(tl!("ui.common.example_data"));
                     if let Some(ref nd) = self.news_data {
                         if let Some(headlines) = nd["headlines"].as_array() {
                             if !headlines.is_empty() {

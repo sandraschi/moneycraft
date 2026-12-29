@@ -117,7 +117,7 @@
 # From dialogs
 @id	dialog.about.architecture	Architecture: Storytold Craft Standard (L1 core, L2 mcp/broker, L3 egui workstation)
 @id	dialog.about.asset_desks	Asset Desks: G10 Forex, Global Indices, Equities, Crypto Derivatives, Fantasy Futures
-@id	dialog.about.control_port	Standard Control Port: {port}
+@id	dialog.about.control_port	Reserved port: {port} (nothing listens on it in this version)
 @id	dialog.about.credits	Crafted with pair programming on the fleet workspace.
 @id	dialog.about.database	Database: DatabaseCraft Sovereign SQLite Engine (FIFO/LIFO Cost Basis)
 @id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
@@ -990,3 +990,7 @@
 @id	dialog.help.doc_tools	Every CLI command and MCP tool, with examples
 @id	dialog.help.doc_basics	Money basics for Austria and the USA, with worked examples
 @id	dialog.help.doc_tax	Every tax figure the Planner uses, with its official source
+@id	ui.plan.retire.at.regular_age	Your regular pension age
+@id	ui.plan.retire.at.regular_age_hint	Regular pension age: 65 for men and for women born from July 1968. Women born 1964 to June 1968 have 60.5 to 64.5: 60.5 for January to June 1964, then half a year more for each later half-year of birth.
+@id	ui.common.example_data	Example data: this screen shows built-in sample figures, not live information. Do not base decisions on it.
+@id	ui.shell.news_example	(example)

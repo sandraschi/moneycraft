@@ -1,0 +1,5 @@
+ui.plan.retire.at.regular_age	Your regular pension age
+ui.plan.retire.at.regular_age_hint	Regular pension age: 65 for men and for women born from July 1968. Women born 1964 to June 1968 have 60.5 to 64.5: 60.5 for January to June 1964, then half a year more for each later half-year of birth.
+ui.common.example_data	Example data: this screen shows built-in sample figures, not live information. Do not base decisions on it.
+ui.shell.news_example	(example)
+dialog.about.control_port	Reserved port: {port} (nothing listens on it in this version)

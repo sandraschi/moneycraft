@@ -9,6 +9,11 @@ impl MoneyCraftGui {
 
         ui.heading(egui::RichText::new(tl!("ui.ai.title")).color(amber));
         ui.label(tl!("ui.ai.intro"));
+        crate::planner_ui::warning(
+            ui,
+            &crate::skin::palette(ui.ctx()),
+            tl!("ui.common.example_data"),
+        );
 
         ui.add_space(8.0);
         ui.horizontal(|ui| {

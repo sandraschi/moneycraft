@@ -8,6 +8,11 @@ impl MoneyCraftGui {
 
         ui.heading(egui::RichText::new(tl!("ui.backtest.title")).color(amber));
         ui.label(tl!("ui.backtest.intro"));
+        crate::planner_ui::warning(
+            ui,
+            &crate::skin::palette(ui.ctx()),
+            tl!("ui.common.example_data"),
+        );
 
         ui.add_space(8.0);
         egui::Frame::group(ui.style()).show(ui, |ui| {
