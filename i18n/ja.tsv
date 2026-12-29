@@ -1,4 +1,752 @@
-# MoneyCraft catalog: ja. Same ids as en.tsv.
+# Japanese catalog for MoneyCraft. Machine translation, unreviewed.
+# Columns, separated by a TAB: @id <TAB> stable id <TAB> text
 @id	language.name	日本語
 @id	product.name	MoneyCraft
 @id	product.tagline	マーケット端末と個人向け資金計画ツール
+# From app_actions_chat_help
+@id	ui.app.feed_updated	フィードを更新しました
+@id	ui.app.ledger_unavailable	台帳を利用できません
+@id	ui.app.status_ai_done	AIワークフロー [{workflow}] が正常に完了しました
+@id	ui.app.status_audit_done	サンドボックスでのEVMスマートコントラクト監査が完了しました
+@id	ui.app.status_backtest_done	10,000パスのモンテカルロ・バックテストを検証しました
+@id	ui.app.status_embedded_ready	MoneyCraft の準備ができました（組み込みモード）。
+@id	ui.app.status_feed_note	[{source}] {symbol} の {note}（{bars} 本）
+@id	ui.app.status_feed_ready	Yahoo Finance の15分遅延フィードの準備ができました（既定） - 指数、株式、または任意の為替 FROM/TO を選択してください
+@id	ui.app.tab.ai_workflows	AIワークフロー
+@id	ui.app.tab.auditor	監査ツール
+@id	ui.app.tab.backtester	バックテスター
+@id	ui.app.tab.data_sources	データソース
+@id	ui.app.tab.derivatives	デリバティブ
+@id	ui.app.tab.help	ヘルプ
+@id	ui.app.tab.multi_compare	マルチ比較
+@id	ui.app.tab.paper_trade	ペーパートレード
+@id	ui.app.tab.personal_wealth	個人資産
+@id	ui.app.tab.portfolio_ledger	ポートフォリオ台帳
+@id	ui.app.tab.terminal	ターミナル
+@id	ui.chat.chip_ledger	台帳
+@id	ui.chat.chip_skills	同梱スキル
+@id	ui.chat.chip_sources	ソース
+@id	ui.chat.chip_status	ステータス
+@id	ui.chat.chip_universe	ユニバース
+@id	ui.chat.clear	クリア
+@id	ui.chat.close_tip	チャットドックを閉じる
+@id	ui.chat.context_line	ローカルファースト • {workspace} • {symbol} ({source}) • {locale}
+@id	ui.chat.copy	コピー
+@id	ui.chat.expand	展開
+@id	ui.chat.fallback_reply	現在のコンテキスト: {workspace} | 銘柄: {symbol} | フィード: {source} | ロケール: {locale}。\n次のキーワードで質問してみてください: status、universe、sources、ledger、panics、skills、pitfalls - または ヘルプ -> プロジェクトファイルとドキュメント... で完全なマニュアルを開けます。
+@id	ui.chat.help_embedded	HELP.md は組み込まれています（{lines} 行）。ヘルプ -> はじめに... または ヘルプ -> プロジェクトファイルとドキュメント... を開くと、全7セクションを参照できます。
+@id	ui.chat.input_hint	ローカルで質問 (status, universe, sources, ledger, skills, pitfalls...)
+@id	ui.chat.pitfalls	主な安全ゲートと注意点:\n• ペーパー専用: finance_place_order は常に拒否します。コンパイルされているブローカー取引先は 'paper' のみです。\n• 台帳のFIFO: 保有ロットを超える SELL は拒否されます。実際の台帳では暗号資産は拒否されます。\n• CSVインポート: 一括インポートの前に moneycraft-ledger.db をバックアップしてください。同じCSVを再インポートしても行の重複は除去されません。\n• KESt 27.5%: 概算のみであり、税務アドバイスではありません。
+@id	ui.chat.restore	元に戻す
+@id	ui.chat.role_local	MoneyCraft ローカル
+@id	ui.chat.role_you	あなた
+@id	ui.chat.send	送信
+@id	ui.chat.skill_item	• {name} ({uri}) - {description}
+@id	ui.chat.skills_reply	同梱スキル（ヘルプ -> 同梱スキル... / MCP resources/list）:\n{list}\nURIの例: {preview}
+@id	ui.chat.title	MoneyCraft AIチャット (Ctrl+J)
+@id	ui.chat.title_ledger	FIFO台帳の保有銘柄 (moneycraft-ledger.db)
+@id	ui.chat.title_panics	歴史的な金融恐慌 (1720-2022)
+@id	ui.chat.title_sources	市場データソースと遅延マトリクス
+@id	ui.chat.title_status	MoneyCraft ランタイムステータス
+@id	ui.chat.title_universe	照会可能な銘柄ユニバース
+@id	ui.chat.welcome	MoneyCraft ローカル・クオンツアシスタント（100%オフライン、外部AI呼び出し0件）。\nターミナルの状態、ティッカーユニバース、データソース、FIFO台帳、KESt税、同梱スキルについて質問できます。次を試してください:\n• "status"\n• "universe"\n• "sources"\n• "ledger"\n• "skills"\n• "pitfalls"
+@id	ui.help.ai.execution_router	• EXECUTION_ROUTER: 仮想の約定に対して取引先と注文分割を選びます（取引先ロジックのみ - 何も執行しません）。
+@id	ui.help.ai.heading	AIワークフロー（4モード）
+@id	ui.help.ai.prompt_box	• プロンプト欄は自由入力です。対象資産の既定値はチャートの銘柄です。結果はパネルにJSONで表示されます。
+@id	ui.help.ai.sentiment_alpha	• SENTIMENT_ALPHA: 選択中の銘柄のニュースワイヤーをスコアリングし、シグナルに傾きを加えます。
+@id	ui.help.ai.strategy_gen	• STRATEGY_GEN: 現在の銘柄向けに、モメンタム + ボリンジャー平均回帰のルールセットを起草します。
+@id	ui.help.ai.stress_test	• STRESS_TEST: 10,000パスのモンテカルロ・マクロショック一式（金利ショック、流動性凍結、通貨切り下げ）を実行します。
+@id	ui.help.around.heading	🖥️ 画面の見方
+@id	ui.help.around.menu_bar	• 上部メニューバー: ファイル（台帳の同期、フィードの更新、終了）、個人資産、世界の指数、株式、為替デスク、暗号資産と無期限先物、AIワークフロー、ヘルプ。
+@id	ui.help.around.news_wire	• ニュースワイヤー: 上部バーの下にある速報ティッカーが見出しを順に表示します - ▶ 次のニュース で先へ進みます。センチメントタグ（BULLISH/BEARISH）でワイヤーが色分けされます。
+@id	ui.help.around.sidebar	• サイドバー（左）: すべてのセクションは折りたためます - 使わないものを折りたためば、レールが100項目のスクロールになることはありません。
+@id	ui.help.around.status_line	• ステータス行（下部）: 有効なフィード、直近の更新メモ、現在の銘柄のバー数を表示します。
+@id	ui.help.around.top_right	• 右上: ライト/ダークテーマの切り替え、ログイン状態、表示言語（EN/DE/FR/ES/JA/KO/ZH）。
+@id	ui.help.chart.feed_source	• フィードソースのドロップダウン: チャートにデータを流す経路を選びます。Yahoo = 15分遅延の取引所データ（無料）。Binance/Hyperliquid = リアルタイムの暗号資産（無料、0秒）。ECB = 中央銀行の日次フィキシング。Synthetic = 機内モード用のオフライン・ランダムウォーク。
+@id	ui.help.chart.heading	📊 ターミナルチャート - 読み方
+@id	ui.help.chart.hover	• チャートにカーソルを合わせる: クロスヘアとHUDカードが、カーソル位置のバー番号、O/H/L/C、出来高を表示します。
+@id	ui.help.chart.overlays	• オーバーレイ: SMA20（シアンのトレンド）、EMA50（金色のトレンド）、BBands（紫のボラティリティ帯）、Vol（出来高バー + 売買圧力の色合い）、RSI（14期間のモメンタム用サブパネル、70/30バンド）。
+@id	ui.help.chart.panics	• 🚩 恐慌: 1720/1825/1847/1857/1866/1873/1929/1987/2008/2020 を示す深紅の年マーカー。マーカーにカーソルを合わせると危機カード（原因、下落率、教訓）が表示されます。
+@id	ui.help.chart.range	• 期間プリセット（1D … ALL-TIME 1720）: 各プリセットはその本数のバーを読み込み、再取得します。歴史プリセット（1850/1720）は合成アーカイブ系列に切り替わります。
+@id	ui.help.chart.style	• スタイル: ローソク足（緑の陽線 / 赤の陰線の実体 + ヒゲ）、マウンテンエリア（塗りつぶし付きの終値ライン）、平均足（トレンドを平均化したローソク足）。
+@id	ui.help.chart.wheel_zoom	• ホイールズーム: チャート上でマウスホイールを回すと、直近N本のバーに拡大します。表示のみの操作です - 再取得は行わず、オーバーレイは位置が揃ったまま、価格軸は再スケールされます。完全に縮小する（または銘柄、ソース、期間を変更する）とリセットされます。
+@id	ui.help.compare.base_line	• 0.0% 基準線 = バスケットの開始点。そこからの乖離は相対パフォーマンスであり、価格ではありません。
+@id	ui.help.compare.heading	📈 マルチアセット比較
+@id	ui.help.compare.legend	• 凡例チップ（● 銘柄、色付き）で系列を削除/追加できます。日付範囲とフィードソースはバスケット全体に適用されます。
+@id	ui.help.compare.normalized	• 比較バスケットの正規化した騰落率（(価格 − 初値) / 初値 × 100）を重ねて表示するため、DJIA と SOL を1つのチャートに表示できます。
+@id	ui.help.derivatives.funding	• ファンディング表: 取引所（Hyperliquid、Binance、Bybit、OKX）ごとの8時間レートと年率、および建玉。裁定スプレッド行 = 最良のロング取引所 対 最良のショート取引所。
+@id	ui.help.derivatives.heading	🔥 暗号資産デリバティブデスク
+@id	ui.help.derivatives.heatmap	• 清算ヒートマップ: マーク価格の上（SHORT_LIQ）と下（LONG_LIQ）に積み上がった想定元本 - 強制的な売り手/買い手が集中する場所です。
+@id	ui.help.derivatives.scope	• BTC/ETH/SOL でのみ意味があります。TradFi銘柄では現物価格をそのまま反映します。
+@id	ui.help.go_data_sources	📡 データソース
+@id	ui.help.go_paper_trading	🎮 ペーパートレード
+@id	ui.help.go_terminal	📊 ターミナル
+@id	ui.help.go_wealth_sim	💶 資産シミュレーション
+@id	ui.help.intro	このターミナルのすべての機能を1か所にまとめました。下のセクションを選んでください - それぞれ、説明対象の操作項目とともに開きます。
+@id	ui.help.notes.contrast	• 設計上、白地に灰色の文字はどこにもありません。どちらかのテーマで読めない文字を見つけたら、そのパネルを報告してください。直近の3件と同様に修正されます。
+@id	ui.help.notes.heading	⌨️ マウス操作と誠実さに関する注記
+@id	ui.help.notes.honesty	• 誠実さのルール: 遅延データには遅延と表示します。オフライン/合成の系列には合成と表示します。キーやフィクスチャがない場合は拒否を返し、偽の数値は決して返しません。
+@id	ui.help.notes.mouse	• マウス: チャート上でホイール = ズーム · カーソルを合わせる = クロスヘア + OHLC HUD · 🚩 マーカーにカーソルを合わせる = 危機カード · 凡例チップをクリック = 系列の切り替え。
+@id	ui.help.paper.heading	🎮 ファンタジー・ペーパートレード
+@id	ui.help.paper.liquidation	• 清算価格はエントリー価格とレバレッジから計算されます（≈ 90% の逆行 ÷ レバレッジ）。含み損益はライブフィードに合わせて更新されます。
+@id	ui.help.paper.orders	• LONG/SHORT、SPOT または PERP_FUTURES、数量、1x-50x のレバレッジ。約定価格 = 上書きしない限り現在のチャート価格。
+@id	ui.help.paper.reset	• アカウントのリセットで €100,000 のファンタジー残高に戻ります。サンドボックス専用 - 注文がこのマシンの外に出ることはありません。
+@id	ui.help.sources.crypto	• Binance / Hyperliquid: リアルタイムの暗号資産ローソク足と無期限先物のマーク価格、$0、キー不要。この中で唯一のリアルタイム経路です。
+@id	ui.help.sources.ecb	• ECB EuroFX: 公式の日次参照レート（~14:15 CET）、すべてのクロスは EUR 経由で算出、$0。
+@id	ui.help.sources.heading	📡 データソースと課金マトリクス
+@id	ui.help.sources.open_matrix	課金マトリクスの全体を開く
+@id	ui.help.sources.payola	• TwelveData / Finnhub、IBKR Gateway、Polygon.io、Bloomberg B-PIPE: 課金ティア - 気配値は取引所が所有しているため、リアルタイムの取引所データは有料です。IBKR は取引所手数料の実費をそのまま転嫁します（~$1.50/月）。Bloomberg は1席あたり ~$2.5k/月 を請求します。
+@id	ui.help.sources.synthetic	• Synthetic Offline: ローカルのランダムウォーク、0ms、$0。バックテストとオフライン利用向け。
+@id	ui.help.sources.yahoo	• Yahoo Finance: 10指数 + 15銘柄の株式 + 任意の為替クロス + 金 + BTC/ETH/SOL、15分遅延、$0、キー不要。既定のソースです。
+@id	ui.help.symbols.delayed_only	• 遅延データのみです（Yahoo 15分、ECB 日次）。ここにあるものはリアルタイムの気配値でも投資助言でもありません。
+@id	ui.help.symbols.forex	• 為替デスク: 方向が重要です - EUR/USD と USD/EUR は価格が逆数になる別の通貨ペアです。主要20通貨から FROM と TO を選び、⇄ で入れ替え、読み込みでチャートに表示します。クイックペアは取引量の多い15のクロスを網羅しています。
+@id	ui.help.symbols.heading	🔍 銘柄の選択 - 指数、株式、為替
+@id	ui.help.symbols.indices	• 世界の指数: ワンクリックで選べる10のベンチマーク - DJIA、SPX、NDX、DAX、N225、KOSPI、FTSE、HSI、STOXX50、CAC40。
+@id	ui.help.symbols.majors	• 主要20通貨: USD EUR JPY GBP CHF CAD AUD NZD CNY HKD SGD SEK NOK DKK MXN ZAR KRW INR BRL PLN。
+@id	ui.help.symbols.stocks	• 株式: 15のクイック選択（AAPL、MSFT、NVDA、AMZN、META、TSLA、GOOGL、AMD、NFLX、JPM、XOM、JNJ、SAP.DE、ASML、SPY）。そのほかの Yahoo ティッカーも使えます - カスタム欄に入力して読み込みを押してください（例: SIE.DE、AIR.PA、NESN.SW）。
+@id	ui.help.title	📖 MONEYCRAFT 操作マニュアル
+@id	ui.help.tools.auditor	• 監査ツール: コントラクトアドレスとチェーンを貼り付けます - ハニーポット/ドレイナーのパターン（送金ロック、ミントの罠、ブラックリスト）を 0-100 のリスクスコアで検出します。読み取り専用のスキャンで、ウォレットには一切触れません。
+@id	ui.help.tools.backtester	• バックテスター: 戦略名 + 銘柄 + 初期資金 → 10,000パスのモンテカルロ・レポート（中央値/パーセンタイル、最大ドローダウン）。合成パスであり、約定を保証するものではありません。
+@id	ui.help.tools.heading	🛡️ ハニーポット監査、⚙️ バックテスター、💼 台帳
+@id	ui.help.tools.ledger	• ポートフォリオ台帳: 純資産、利用可能残高、使用証拠金、勝ち/負けの回数、保有ポジション表、概算税額の行。リセットでファンタジーアカウントが元に戻ります。
+@id	ui.status.paper_account_reset	アカウントをリセットしました
+@id	ui.status.paper_position_closed	ポジションを決済しました
+@id	ui.status.paper_position_placed	ファンタジーポジションを建てました
+@id	ui.status.wealth_recalculated	個人資産とインフレによる目減りのシミュレーションを再計算しました
+# From dialogs
+@id	dialog.about.architecture	アーキテクチャ: Storytold Craft Standard（L1 コア、L2 mcp/ブローカー、L3 egui ワークステーション）
+@id	dialog.about.asset_desks	アセットデスク: G10為替、世界の指数、株式、暗号資産デリバティブ、ファンタジー先物
+@id	dialog.about.control_port	標準コントロールポート: {port}
+@id	dialog.about.credits	フリートワークスペースでのペアプログラミングにより制作。
+@id	dialog.about.database	データベース: DatabaseCraft Sovereign SQLite Engine（FIFO/LIFO 取得原価）
+@id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
+@id	dialog.about.safety	安全性: unsafe ブロック 0 • パニック 0 • 豆腐文字 0
+@id	dialog.about.tagline	純粋な Safe Rust による Bloomberg 級の金融インテリジェンス & アルゴリズムターミナル
+@id	dialog.about.title	MoneyCraft について
+@id	dialog.help.craft_calendarcraft	納税期限、Festgeld の満期日、リマインダーのためのローカルカレンダーワークステーション。
+@id	dialog.help.craft_codercraft	コードベースのエンジニアリングと監査のスタジオ。上流の Storytold 参照リポジトリは決して変更しません。
+@id	dialog.help.craft_databasecraft	moneycraft-core が moneycraft-ledger.db に使用する、ローカルの SQLite B-Tree ストレージエンジン。
+@id	dialog.help.craft_democraft	MoneyCraft --smoke とフィクスチャのレシピを実行する、自動デモ・検証ハーネス。
+@id	dialog.help.craft_taskcraft	四半期ごとのポートフォリオのリバランスと台帳バックアップのチェックリスト用のローカルタスクトラッカー。
+@id	dialog.help.crafts_heading	その他の Craft（エコシステムと境界）
+@id	dialog.help.doc_help	ワークステーションの完全なマニュアル（下に組み込み）
+@id	dialog.help.doc_live_plan	Broker トレイトの接合部、取引先マトリクス、資金保護の安全柵
+@id	dialog.help.doc_portfolio_spec	ソブリンFIFO台帳、KESt の概算、DatabaseCraft のスキーマ
+@id	dialog.help.doc_prd	製品要求仕様書と Bloomberg 級の仕様
+@id	dialog.help.doc_readme	クイックスタート、ワークスペースの概要、ペーパートレードの方針
+@id	dialog.help.doc_spec	数理ファイナンス、確率的ボラティリティ、テクニカルオーバーレイ
+@id	dialog.help.embedded_help	組み込みの HELP.md
+@id	dialog.help.files_heading	プロジェクトファイルとリポジトリのドキュメント
+@id	dialog.help.files_intro	リポジトリのルートにあります（HELP.md は下に組み込まれています）:
+@id	dialog.help.pitfall_backup	• 一括編集の前にバックアップ: CSVの一括インポートやロットの調整の前に、moneycraft-ledger.db を moneycraft-ledger.db.bak にコピーしてください。
+@id	dialog.help.pitfall_csv	• CSVインポートの重複: finance_ledger_import は UTF-8/cp1252 と ;/, の区切り文字に対応していますが、同じCSVを再インポートしても行の重複は除去されません。先に ledger-transactions を確認してください。
+@id	dialog.help.pitfall_currency	• 通貨と端数処理: 台帳の合計は通貨（EUR、USD など）ごとに集計され、混在しません。finance_fx_convert は参考値のオフライン計算にすぎません。
+@id	dialog.help.pitfall_feeds	• フィードの遅延と KESt: Yahoo は15分遅延、ECB は日次です。気配値がない場合は null（'no quote'）を返します。KESt 27.5% は概算のみであり、税務アドバイスではありません。
+@id	dialog.help.pitfall_fifo	• 台帳の照合とFIFOロット: 保有するFIFOロットを超える SELL は拒否され、自動的に作り出されることはありません。売却を記帳する前に、部分約定を照合してください。
+@id	dialog.help.pitfall_paper	• ペーパー専用と暗号資産の隔離: finance_place_order は常に拒否します。実際の台帳は暗号資産の銘柄を拒否します（暗号資産はファンタジートレードで扱ってください）。
+@id	dialog.help.pitfalls_heading	よくある注意点と安全ゲート
+@id	dialog.help.planned_brokers	• フィーチャーゲート付きのブローカーアダプター: broker-oanda（OANDA v20 FX）、broker-alpaca（米国株式）、broker-ibkr（株式、為替、国債向けの IBKR Client Portal Gateway）、broker-kraken / Hyperliquid - 既定のビルドでは無効です。
+@id	dialog.help.planned_dedup	• 台帳の重複排除: 繰り返し取り込まれる CSV/OFX 明細向けの、任意のインポートハッシュ / 冪等性の追跡。
+@id	dialog.help.planned_heading	計画中の拡張機能 (LIVE_TRADING_PLAN.md)
+@id	dialog.help.planned_layout	• レイアウトの保持: パネル/ドックの表示設定をセッションをまたいで保存します。
+@id	dialog.help.skill_uri	URI: {uri}
+@id	dialog.help.skills_heading	同梱スキル (skills/*/SKILL.md)
+@id	dialog.help.skills_intro	moneycraft-core に組み込まれ、MCP の resources/list、resources/read、および moneycraft_skill_read を通じて公開されます:
+@id	dialog.help.started_heading	MoneyCraft とは & 5ステップで始める
+@id	dialog.help.started_intro	MoneyCraft は、オフラインファーストで純粋な Rust 製のクオンツ向け金融ターミナル兼ローカルFIFOポートフォリオ台帳です（ペーパー専用。live_armed: false）。
+@id	dialog.help.step1	1. 起動して個人資産を確認する
+@id	dialog.help.step1_desc	MoneyCraft は個人資産の画面で開き、ユーロ建てキャッシュフローの既定値（Girokonto、Festgeld、Bausparer 対 3.8% のインフレ）と、72の法則による半減までの期間が表示されます。
+@id	dialog.help.step2	2. 時系列ターミナルに切り替える
+@id	dialog.help.step2_desc	デスクバーのターミナルをクリックします（または 表示 -> チャートキャンバス）。DJIA、SPX、DAX、KOSPI、または任意の Yahoo 銘柄を選び、ローソク足 / 平均足 / マウンテンエリアと SMA/EMA/BBands/RSI で表示します。
+@id	dialog.help.step3	3. 0.0% の基準線で資産を比較する
+@id	dialog.help.step3_desc	マルチ比較を開くと、価格水準の異なる資産の正規化した騰落率を重ねて表示できます。
+@id	dialog.help.step4	4. 保有資産を記帳する、またはペーパートレードをする
+@id	dialog.help.step4_desc	実際の株式/ETF/債券/現金にはFIFOロット付きのポートフォリオ台帳（moneycraft-ledger.db）を、リスクのない 1x-50x のペーパーポジションにはファンタジートレードを使います。
+@id	dialog.help.step5	5. AIチャットドックとコマンドパレット
+@id	dialog.help.step5_desc	Ctrl+J でオフラインのAIチャットドックを、Ctrl+K / Ctrl+Shift+P でコマンドパレットを開きます。
+@id	dialog.help.tab_crafts	その他の Craft
+@id	dialog.help.tab_files	プロジェクトファイルとドキュメント
+@id	dialog.help.tab_pitfalls	注意点と安全対策
+@id	dialog.help.tab_planned	計画中の拡張機能
+@id	dialog.help.tab_skills	同梱スキル
+@id	dialog.help.tab_started	はじめに
+@id	dialog.help.tab_tips	ヒントとコツ
+@id	dialog.help.tab_usage	使い方 (GUI/CLI/MCP)
+@id	dialog.help.tip_airplane	• 機内モード: フィードソースを 'synthetic' に切り替えると、遅延ゼロのオフライン・ランダムウォークのバーが使えます。
+@id	dialog.help.tip_chat_chips	• オフラインでのすばやい確認: Ctrl+J を押し、クイックチップ（ステータス、ユニバース、ソース、台帳、同梱スキル）を使います。
+@id	dialog.help.tip_dry_run	• ブローカー注文のドライラン: --dry-run（または finance_broker_place で dry_run: true）を渡すと、記帳せずに取引先のリスク上限を検証できます。
+@id	dialog.help.tip_universe	• finance_universe で調べる: 最初に finance_universe を呼び出すと、対応する指数、株式、主要20通貨、歴史的証券の一覧が得られます。
+@id	dialog.help.tip_wheel_zoom	• 表示のみのホイールズーム: ターミナルチャート上でマウスホイールを回すと、再取得を発生させずに直近N本のバーに拡大できます。
+@id	dialog.help.tips_heading	ヒントとコツ
+@id	dialog.help.title	MoneyCraft ヘルプセンターとドキュメント
+@id	dialog.help.usage_cli	CLI (moneycraft-cli <subcommand>)
+@id	dialog.help.usage_gui	デスクトップGUI (moneycraft-app)
+@id	dialog.help.usage_gui_body	• switch_on_hover 付きの8メニューバー、コマンドパレット (Ctrl+K)、ローカルAIチャットドック (Ctrl+J)。\n• ヘッドレスのスモークチェック: cargo run -p moneycraft-app -- --smoke
+@id	dialog.help.usage_heading	使い方: GUI、CLI、MCP (stdio)
+@id	dialog.help.usage_mcp	MCP 2026-07-28 サーバー (moneycraft-cli --mcp)
+@id	dialog.help.usage_mcp_body	28個のツール（finance_status, finance_universe, finance_list_data_sources, finance_ticker, finance_compare, finance_derivatives, finance_news, finance_simulate_personal_wealth, finance_backtest, finance_ai_workflow, finance_audit_contract, finance_fx_convert, finance_brokers, finance_broker_place, finance_paper_*, finance_place_order, finance_ledger_*, finance_portfolio, moneycraft_skill_read）に加え、resources/list と resources/read を公開します。
+@id	dialog.licenses.crate_chrono	• {name}（時系列のタイムスタンプと暦の計算）
+@id	dialog.licenses.crate_egui	• {name}（Emilk / egui コントリビューター）
+@id	dialog.licenses.crate_serde	• {name}（パニックのないデータシリアライズ）
+@id	dialog.licenses.crate_sqlite	• {name}（同梱のローカル SQLite エンジン）
+@id	dialog.licenses.crate_tokio	• {name}（非同期コマンドディスパッチのランタイム）
+@id	dialog.licenses.crates_heading	サードパーティの Safe Rust クレート:
+@id	dialog.licenses.heading	MoneyCraft オープンソースライセンスと通知
+@id	dialog.licenses.license	ライセンス: {license}
+@id	dialog.licenses.network	ネットワーク方針: ローカルファーストの SQLite ソブリンストア。テレメトリの漏えいはゼロです。
+@id	dialog.licenses.provenance	来歴: Storytold Craft Application Architecture（sandraschi フリート）
+@id	dialog.licenses.purity	純粋性の保証: ワークスペースの全クレートで {attribute}。
+@id	dialog.licenses.title	ライセンスと通知
+@id	dialog.palette.chart_candle	表示: ローソク足チャートの切り替え
+@id	dialog.palette.chart_candle_desc	時系列をローソク足で描画します
+@id	dialog.palette.chart_heikin	表示: 平均足チャートの切り替え
+@id	dialog.palette.chart_heikin_desc	時系列を平滑化した平均足で描画します
+@id	dialog.palette.chart_mountain	表示: マウンテンエリアチャートの切り替え
+@id	dialog.palette.chart_mountain_desc	時系列をグラデーションの塗りつぶしエリアで描画します
+@id	dialog.palette.cmd_audit	コマンド: スマートコントラクトのバイトコードを監査
+@id	dialog.palette.cmd_audit_desc	EVMコントラクトのバイトコードに罠やハニーポットがないか監査します
+@id	dialog.palette.cmd_backtest	コマンド: モンテカルロ・バックテストを実行
+@id	dialog.palette.cmd_backtest_desc	10,000パスの確率的ボラティリティ・バックテストを実行します
+@id	dialog.palette.cmd_bquant	コマンド: AI戦略ジェネレーターを実行 (BQuant)
+@id	dialog.palette.cmd_bquant_desc	BQuant のクオンツ戦略コードを生成します
+@id	dialog.palette.cmd_feed	コマンド: マーケットフィードの更新を取得
+@id	dialog.palette.cmd_feed_desc	すべての市場時系列フィードとニュースを更新します
+@id	dialog.palette.cmd_ledger	コマンド: ソブリン台帳を同期
+@id	dialog.palette.cmd_ledger_desc	ローカルの DatabaseCraft FIFO/LIFO 台帳を同期します
+@id	dialog.palette.cmd_port	コマンド: ポートフォリオのストレステスト (PORT)
+@id	dialog.palette.cmd_port_desc	エンタープライズ向けマクロショックのストレステスト
+@id	dialog.palette.cmd_wealth	コマンド: 資産シミュレーションを再計算
+@id	dialog.palette.cmd_wealth_desc	個人資産とインフレによる目減りの予測を更新します
+@id	dialog.palette.executed	実行しました: {command}
+@id	dialog.palette.help_about	ヘルプ: MoneyCraft について
+@id	dialog.palette.help_about_desc	バージョン、作者、安全性の保証を表示します
+@id	dialog.palette.help_docs	ヘルプ: プロジェクトファイルとドキュメント
+@id	dialog.palette.help_docs_desc	リポジトリのアーキテクチャと HELP.md を開きます
+@id	dialog.palette.help_licenses	ヘルプ: ライセンスと通知
+@id	dialog.palette.help_licenses_desc	サードパーティのライセンスと Safe Rust の宣言を開きます
+@id	dialog.palette.help_pitfalls	ヘルプ: よくある注意点と安全対策
+@id	dialog.palette.help_pitfalls_desc	台帳、CSV、ペーパー専用の安全ゲートを開きます
+@id	dialog.palette.help_planned	ヘルプ: 計画中の拡張機能
+@id	dialog.palette.help_planned_desc	ロードマップと計画中のブローカーアダプターを開きます
+@id	dialog.palette.help_shortcuts	ヘルプ: キーボードショートカット
+@id	dialog.palette.help_shortcuts_desc	キーボードショートカットの早見表を開きます
+@id	dialog.palette.help_skills	ヘルプ: 同梱スキル
+@id	dialog.palette.help_skills_desc	組み込みの skills/*/SKILL.md を確認します
+@id	dialog.palette.help_started	ヘルプ: はじめに
+@id	dialog.palette.help_started_desc	5ステップの初回ツアーを開きます
+@id	dialog.palette.help_tips	ヘルプ: ヒントとコツ
+@id	dialog.palette.help_tips_desc	クオンツワークフローのヒントを開きます
+@id	dialog.palette.help_usage	ヘルプ: 使い方 (GUI、CLI、MCP)
+@id	dialog.palette.help_usage_desc	GUI、CLI、MCP のワークフローを開きます
+@id	dialog.palette.nav_ai	ナビゲーション: AIクオンツワークフロー
+@id	dialog.palette.nav_ai_desc	BQuant 戦略ジェネレーターとマクロリスクツール
+@id	dialog.palette.nav_backtest	ナビゲーション: アルゴリズム・バックテスター
+@id	dialog.palette.nav_backtest_desc	モンテカルロのシャープ / ソルティノ・バックテストダッシュボード
+@id	dialog.palette.nav_crypto	ナビゲーション: 暗号資産デリバティブとヒートマップ
+@id	dialog.palette.nav_crypto_desc	Hyperliquid のファンディング裁定と清算ヒートマップ
+@id	dialog.palette.nav_honeypot	ナビゲーション: スマートコントラクトのハニーポット監査
+@id	dialog.palette.nav_honeypot_desc	EVMバイトコード解析サンドボックス
+@id	dialog.palette.nav_ledger	ナビゲーション: ソブリン・ポートフォリオ台帳
+@id	dialog.palette.nav_ledger_desc	ローカルの FIFO/LIFO 税務・取得原価台帳
+@id	dialog.palette.nav_multi	ナビゲーション: マルチアセット比較デスク
+@id	dialog.palette.nav_multi_desc	正規化したパーセント比較のオーバーレイ
+@id	dialog.palette.nav_paper	ナビゲーション: ファンタジー・ペーパートレードアリーナ
+@id	dialog.palette.nav_paper_desc	レバレッジ先物と現物のペーパートレード・サンドボックス
+@id	dialog.palette.nav_sources	ナビゲーション: データソースと課金マトリクス
+@id	dialog.palette.nav_sources_desc	取引所データのティア、手数料、課金マトリクス
+@id	dialog.palette.nav_terminal	ナビゲーション: Bloomberg チャートビューポート
+@id	dialog.palette.nav_terminal_desc	メインの金融時系列チャートビューポートを開きます
+@id	dialog.palette.nav_wealth	ナビゲーション: 個人資産シミュレーター
+@id	dialog.palette.nav_wealth_desc	初心者向けの個人貯蓄・インフレシミュレーター
+@id	dialog.palette.search	検索:
+@id	dialog.palette.tf_1990	期間: 最大 (1990+)
+@id	dialog.palette.tf_1990_desc	チャートの期間を1990年以降の現代に設定します
+@id	dialog.palette.tf_1d	期間: 1日 (1D)
+@id	dialog.palette.tf_1d_desc	チャートの期間を1日に設定します
+@id	dialog.palette.tf_1m	期間: 1か月 (1M)
+@id	dialog.palette.tf_1m_desc	チャートの期間を1か月に設定します
+@id	dialog.palette.tf_1y	期間: 1年 (1Y)
+@id	dialog.palette.tf_1y_desc	チャートの期間を1年に設定します
+@id	dialog.palette.title	コマンドパレット (Ctrl+K / Ctrl+Shift+P)
+@id	dialog.palette.toggle_chat	ウィンドウ: AIチャットドックの切り替え (Ctrl+J)
+@id	dialog.palette.toggle_chat_desc	ローカルファーストのオフラインAIチャットドックを開閉します
+@id	dialog.palette.view_theme	表示: ダーク / ライトテーマの切り替え
+@id	dialog.palette.view_theme_desc	ワークステーションのテーマパレットを切り替えます
+@id	dialog.palette.view_zoom_reset	表示: ズームをリセット (100%)
+@id	dialog.palette.view_zoom_reset_desc	ズーム範囲を読み込み済みの全バーに戻します
+@id	dialog.prefs.data_source	データソース:
+@id	dialog.prefs.heading	一般設定
+@id	dialog.prefs.inflation_rate	インフレ率 (%):
+@id	dialog.prefs.monthly_costs	毎月の生活費 (€):
+@id	dialog.prefs.monthly_income	毎月の手取り収入 (€):
+@id	dialog.prefs.recalculate	資産シミュレーションを再計算
+@id	dialog.prefs.theme	インターフェーステーマ:
+@id	dialog.prefs.theme_dark	ダーク (Bloomberg Obsidian)
+@id	dialog.prefs.theme_light	ライト
+@id	dialog.prefs.title	ワークステーション設定
+@id	dialog.prefs.wealth_defaults	個人資産の既定パラメーター:
+@id	dialog.shortcuts.cat_edit	編集
+@id	dialog.shortcuts.cat_file	ファイル
+@id	dialog.shortcuts.cat_help	ヘルプ
+@id	dialog.shortcuts.cat_trading	取引
+@id	dialog.shortcuts.cat_view	表示
+@id	dialog.shortcuts.cat_window	ウィンドウ
+@id	dialog.shortcuts.chat_dock	ローカルAIチャットドックの切り替え
+@id	dialog.shortcuts.close	ポートフォリオ / ビューを閉じる
+@id	dialog.shortcuts.col_category	カテゴリ
+@id	dialog.shortcuts.col_command	コマンド
+@id	dialog.shortcuts.col_shortcut	ショートカット
+@id	dialog.shortcuts.export	税務 / CSVサマリーをエクスポート
+@id	dialog.shortcuts.new_portfolio	新規ポートフォリオ
+@id	dialog.shortcuts.open_ledger	ソブリン台帳を開く
+@id	dialog.shortcuts.palette	コマンドパレットを開く
+@id	dialog.shortcuts.palette_alt	コマンドパレットを開く（代替）
+@id	dialog.shortcuts.preferences	ワークステーション設定を開く
+@id	dialog.shortcuts.quit	アプリケーションを終了
+@id	dialog.shortcuts.redo	操作をやり直す
+@id	dialog.shortcuts.run_command	ターミナルのコマンドラインを実行
+@id	dialog.shortcuts.save_ledger	ソブリン台帳を保存
+@id	dialog.shortcuts.save_ledger_as	台帳に名前を付けて保存...
+@id	dialog.shortcuts.shortcuts	キーボードショートカットを開く
+@id	dialog.shortcuts.shortcuts_alt	キーボードショートカットを開く（代替）
+@id	dialog.shortcuts.title	キーボードショートカット早見表
+@id	dialog.shortcuts.undo	操作を元に戻す
+@id	dialog.shortcuts.zoom_in	時系列チャートを拡大
+@id	dialog.shortcuts.zoom_out	時系列チャートを縮小
+@id	dialog.shortcuts.zoom_reset	ズームをリセット（全バーを表示）
+# From shell
+@id	menu.commands.audit	スマートコントラクトのバイトコードを監査
+@id	menu.commands.backtest	モンテカルロ・バックテストを実行
+@id	menu.commands.fetch_feeds	フィードの更新を取得
+@id	menu.commands.strategy_gen	AI戦略ジェネレーターを実行 (BQuant)
+@id	menu.commands.stress_test	ポートフォリオのストレステスト (PORT)
+@id	menu.commands.sync_ledger	ソブリン台帳を同期
+@id	menu.commands.title	コマンド
+@id	menu.commands.wealth_sim	資産シミュレーションを再計算
+@id	menu.edit.copy	コピー (Ctrl+C)
+@id	menu.edit.cut	切り取り (Ctrl+X)
+@id	menu.edit.paste	貼り付け (Ctrl+V)
+@id	menu.edit.preferences	設定... (Ctrl+,)
+@id	menu.edit.redo	やり直す (Ctrl+Y)
+@id	menu.edit.select_all	すべて選択 (Ctrl+A)
+@id	menu.edit.title	編集
+@id	menu.edit.undo	元に戻す (Ctrl+Z)
+@id	menu.file.close_portfolio	ポートフォリオを閉じる (Ctrl+W)
+@id	menu.file.exit	終了 (Ctrl+Q)
+@id	menu.file.export_tax_csv	税務 / CSVをエクスポート (Ctrl+E)
+@id	menu.file.new_portfolio	新規ポートフォリオ (Ctrl+N)
+@id	menu.file.open_ledger	台帳を開く... (Ctrl+O)
+@id	menu.file.open_recent	最近使った項目を開く
+@id	menu.file.recent_default	moneycraft-ledger.db（既定）
+@id	menu.file.recent_memory	インメモリの一時台帳
+@id	menu.file.save_as	名前を付けて保存... (Ctrl+Shift+S)
+@id	menu.file.save_ledger	台帳を保存 (Ctrl+S)
+@id	menu.file.title	ファイル
+@id	menu.help.about	MoneyCraft について
+@id	menu.help.command_palette	コマンドパレット... (Ctrl+K)
+@id	menu.help.getting_started	はじめに...
+@id	menu.help.licenses	ライセンスと通知...
+@id	menu.help.pitfalls	よくある注意点と安全対策...
+@id	menu.help.planned	計画中の拡張機能...
+@id	menu.help.project_files	プロジェクトファイルとドキュメント...
+@id	menu.help.shortcuts	キーボードショートカット... (F1)
+@id	menu.help.skills	同梱スキル...
+@id	menu.help.tips	ヒントとコツ...
+@id	menu.help.title	ヘルプ
+@id	menu.help.usage	使い方 (GUI、CLI、MCP)...
+@id	menu.insert.alert	アラートトリガーを追加...
+@id	menu.insert.indicator	カスタム指標を追加 (SMA / EMA / BB / RSI)...
+@id	menu.insert.title	挿入
+@id	menu.insert.transaction	取引を追加...
+@id	menu.insert.watchlist	資産のウォッチリストを追加...
+@id	menu.modify.edit_position	ポジションを編集...
+@id	menu.modify.recalc_basis	取得原価を再計算 (FIFO/LIFO)
+@id	menu.modify.tf_1720	エクスチェンジ・アレー (1720+)
+@id	menu.modify.tf_1850	ヴィクトリア朝ロンドン (1850+)
+@id	menu.modify.tf_1d	1日 (1D)
+@id	menu.modify.tf_1m	1か月 (1M)
+@id	menu.modify.tf_1w	1週間 (1W)
+@id	menu.modify.tf_1y	1年 (1Y)
+@id	menu.modify.tf_3m	3か月 (3M)
+@id	menu.modify.tf_5y	5年 (5Y)
+@id	menu.modify.tf_max1990	最大 1990+ (35年)
+@id	menu.modify.tf_ytd	年初来 (YTD)
+@id	menu.modify.timeframe	期間を調整
+@id	menu.modify.title	変更
+@id	menu.modify.tune_overlays	オーバーレイのパラメーターを調整...
+@id	menu.view.backtest_dashboard	バックテストダッシュボード
+@id	menu.view.chart_canvas	チャートキャンバス
+@id	menu.view.chart_style	チャートスタイル
+@id	menu.view.compare_desk	マルチアセット比較デスク
+@id	menu.view.derivatives	暗号資産デリバティブとヒートマップ
+@id	menu.view.fantasy_desk	板情報 / ファンタジーデスク
+@id	menu.view.news_wire	ニュースワイヤー
+@id	menu.view.overlay_bollinger	ボリンジャーバンド
+@id	menu.view.overlay_ema50	EMA 50
+@id	menu.view.overlay_panics	歴史的な恐慌
+@id	menu.view.overlay_rsi14	RSI 14
+@id	menu.view.overlay_sma20	SMA 20
+@id	menu.view.overlay_volume	出来高プロファイル
+@id	menu.view.overlays	テクニカルオーバーレイ
+@id	menu.view.style_candlestick	ローソク足
+@id	menu.view.style_heikin_ashi	平均足
+@id	menu.view.style_mountain	マウンテンエリア
+@id	menu.view.theme	インターフェーステーマ
+@id	menu.view.theme_dark	ダーク (Bloomberg Obsidian)
+@id	menu.view.theme_light	ライト
+@id	menu.view.ticker_ribbon	ティッカーリボン
+@id	menu.view.title	表示
+@id	menu.view.zoom_in	拡大 (Ctrl+=)
+@id	menu.view.zoom_out	縮小 (Ctrl+-)
+@id	menu.view.zoom_reset	ズームをリセット (Ctrl+0)
+@id	menu.window.ai	AIクオンツワークフロー
+@id	menu.window.auditor	スマートコントラクト監査
+@id	menu.window.backtest	バックテスターエンジン
+@id	menu.window.chat_dock	AIチャットドック (Ctrl+J)
+@id	menu.window.fantasy	トレード日誌（ファンタジー・ペーパー）
+@id	menu.window.ledger	ポートフォリオインスペクター / 台帳
+@id	menu.window.nav_rail	サイドバーのナビゲーションレール
+@id	menu.window.reset_layout	レイアウトをリセット
+@id	menu.window.sources	ニュースターミナルとデータソース
+@id	menu.window.status_bar	下部ステータスバー
+@id	menu.window.terminal	チャートビューポート（ターミナル）
+@id	menu.window.title	ウィンドウ
+@id	menu.window.wealth	個人資産とインフレ
+@id	ui.nav.ai	AIクオンツワークフロー
+@id	ui.nav.any_ticker	任意の Yahoo ティッカー:
+@id	ui.nav.auditor	EVMハニーポット監査
+@id	ui.nav.backtest	クオンツ・バックテスター
+@id	ui.nav.compare	マルチアセット比較
+@id	ui.nav.derivatives	暗号資産無期限先物とヒートマップ
+@id	ui.nav.fantasy	ファンタジー先物サンドボックス
+@id	ui.nav.forex_direction_note	方向が重要です: EUR/USD != USD/EUR。Yahoo 15分、ECB 日次。
+@id	ui.nav.forex_from	FROM:
+@id	ui.nav.forex_load_pair	ペアを読み込む
+@id	ui.nav.forex_must_differ	FROM と TO は異なる必要があります - 方向を選んでください。
+@id	ui.nav.forex_quick_pairs	クイックペア:
+@id	ui.nav.forex_swap	⇄ 入れ替え
+@id	ui.nav.forex_to	TO:
+@id	ui.nav.help	ヘルプとマニュアル
+@id	ui.nav.ledger	ソブリン・ポートフォリオ
+@id	ui.nav.load_ticker	読み込み
+@id	ui.nav.panic.y1720	1720: 南海泡沫事件
+@id	ui.nav.panic.y1825	1825: ラテンアメリカ / ポヤイス
+@id	ui.nav.panic.y1847	1847: 鉄道狂時代
+@id	ui.nav.panic.y1857	1857: 電信恐慌
+@id	ui.nav.panic.y1866	1866: オーバーレンド・ガーニー
+@id	ui.nav.panic.y1873	1873: Gründerkrach（創業者恐慌）
+@id	ui.nav.panic.y1929	1929: ウォール街大暴落
+@id	ui.nav.panic.y1987	1987: ブラックマンデー
+@id	ui.nav.panic.y2008	2008: 世界金融危機
+@id	ui.nav.panic.y2020	2020: コロナ流動性ショック
+@id	ui.nav.paper.eic	イギリス東インド会社 (1600-1874)
+@id	ui.nav.paper.south_sea	南海会社 (1711-1720)
+@id	ui.nav.paper.uk_consols	イングランド銀行 3% コンソル公債 (1751+)
+@id	ui.nav.section_forex	為替デスク - FROM/TO + 主要20通貨
+@id	ui.nav.section_functions	ターミナル機能
+@id	ui.nav.section_indices	世界の指数 - Yahoo 15分遅延
+@id	ui.nav.section_panics	🚩 歴史的な恐慌
+@id	ui.nav.section_papers	📜 歴史的証券（ロンドン）
+@id	ui.nav.section_stocks	株式 - Yahoo 15分遅延
+@id	ui.nav.sources	データフィードと課金
+@id	ui.nav.terminal	時系列ターミナル
+@id	ui.nav.ticker_examples	例: AAPL, MSFT, SAP.DE, ASML
+@id	ui.nav.wealth	個人資産とインフレ
+@id	ui.shell.auth.authenticate	認証
+@id	ui.shell.auth.cancel	キャンセル
+@id	ui.shell.auth.password	パスワード:
+@id	ui.shell.auth.prompt	機関投資家向け執行権限の認証情報を入力してください:
+@id	ui.shell.auth.title	🔑 ソブリントレーダー認証
+@id	ui.shell.auth.username	ユーザー名:
+@id	ui.shell.banner	BLOOMBERG // MONEYCRAFT ソブリンターミナル
+@id	ui.shell.chat_toggle	チャット (Ctrl+J)
+@id	ui.shell.chat_toggle_tip	ローカルAIチャットドックの切り替え (Ctrl+J)
+@id	ui.shell.command_prompt	ターミナルコマンド:
+@id	ui.shell.desk.ai	AIワークフロー
+@id	ui.shell.desk.auditor	ハニーポット監査
+@id	ui.shell.desk.backtest	バックテスター
+@id	ui.shell.desk.compare	マルチ比較
+@id	ui.shell.desk.derivatives	デリバティブ
+@id	ui.shell.desk.paper	ペーパートレード
+@id	ui.shell.desk.portfolio	ポートフォリオ
+@id	ui.shell.desk.sources	データソース
+@id	ui.shell.desk.terminal	ターミナル
+@id	ui.shell.desk.wealth	資産シミュレーション
+@id	ui.shell.desks	デスク:
+@id	ui.shell.go	実行 <ENTER>
+@id	ui.shell.kernel_active	クオンツカーネル: 稼働中
+@id	ui.shell.login	🔑 ログイン
+@id	ui.shell.news_connecting	ソブリンニュースワイヤーに接続中...
+@id	ui.shell.news_next	▶ 次のニュース
+@id	ui.shell.news_wire	⚡ ニュースワイヤー:
+@id	ui.shell.port	ポート: {port}
+@id	ui.shell.price_points	{price} ポイント
+@id	ui.shell.safety_badge	Safe Rust (unsafe 0) • ソケット 0
+@id	ui.shell.status.chat_closed	ウィンドウ ▸ AIチャットドックを閉じました
+@id	ui.shell.status.chat_opened	ウィンドウ ▸ AIチャットドックを開きました
+@id	ui.shell.status.crisis_year	危機の年 {year} を表示中: {name}
+@id	ui.shell.status.edit_copy	編集 ▸ コピー
+@id	ui.shell.status.edit_cut	編集 ▸ 切り取り
+@id	ui.shell.status.edit_paste	編集 ▸ 貼り付け
+@id	ui.shell.status.edit_redo	編集 ▸ やり直す
+@id	ui.shell.status.edit_select_all	編集 ▸ すべて選択
+@id	ui.shell.status.edit_undo	編集 ▸ 元に戻す
+@id	ui.shell.status.feeds_refreshed	コマンド ▸ マーケットフィードとニュースティッカーを更新しました
+@id	ui.shell.status.file_closed	ファイル ▸ ポートフォリオを閉じました
+@id	ui.shell.status.file_exported	ファイル ▸ 税務 / CSVサマリーをエクスポートしました
+@id	ui.shell.status.file_new	ファイル ▸ 新規ポートフォリオを初期化しました
+@id	ui.shell.status.file_opened	ファイル ▸ ソブリン台帳を開きました
+@id	ui.shell.status.file_save_as	ファイル ▸ 台帳に名前を付けて保存...
+@id	ui.shell.status.file_saved	ファイル ▸ ソブリン台帳を保存しました
+@id	ui.shell.status.insert_alert	挿入 ▸ {symbol} のアラートトリガーを登録しました
+@id	ui.shell.status.insert_indicator	挿入 ▸ テクニカル指標のオーバーレイを設定
+@id	ui.shell.status.insert_transaction	挿入 ▸ ソブリン台帳に取引を記録
+@id	ui.shell.status.insert_watchlist	挿入 ▸ ウォッチリストに追加する資産を選択
+@id	ui.shell.status.layout_reset	ウィンドウ ▸ レイアウトをワークステーションの既定のドッキングにリセットしました
+@id	ui.shell.status.ledger_synced	コマンド ▸ ソブリン台帳を同期しました
+@id	ui.shell.status.modify_basis	変更 ▸ FIFO/LIFO エンジンで取得原価を再計算しました
+@id	ui.shell.status.modify_overlays	変更 ▸ テクニカルオーバーレイのパラメーターを調整
+@id	ui.shell.status.modify_position	変更 ▸ ポートフォリオのポジションを確認して編集
+@id	ui.shell.status.recent_loaded	moneycraft-ledger.db を読み込みました
+@id	ui.shell.status.recent_memory	インメモリの一時台帳に切り替えました
+@id	ui.shell.status.signed_in	{name} としてサインインしました
+@id	ui.shell.status.zoom_in	表示 ▸ 拡大（{bars} 本）
+@id	ui.shell.status.zoom_out	表示 ▸ 縮小（{bars} 本）
+@id	ui.shell.status.zoom_reset	表示 ▸ ズームをリセット (100%)
+@id	ui.shell.theme_to_dark	🌙 ダーク
+@id	ui.shell.theme_to_light	☀ ライト
+# From small_screens
+@id	ui.ai.execute	⚡ AIクオンツワークフローを実行
+@id	ui.ai.intro	ソブリンなリアルタイム市場データに基づく、機関投資家向けの生成ワークフローを実行します:
+@id	ui.ai.mode_macro_stress	2. マクロ・ストレステスト (PORT)
+@id	ui.ai.mode_order_routing	4. スマート・オーダー・ルーティング (SOR)
+@id	ui.ai.mode_sentiment	3. NLPセンチメント・アルファ
+@id	ui.ai.mode_strategy_gen	1. 戦略コード生成 (BQuant)
+@id	ui.ai.prompt_label	エージェントプロンプト / シナリオ入力:
+@id	ui.ai.results_title	ワークフローのテレメトリと結果
+@id	ui.ai.target_symbol	対象銘柄:
+@id	ui.ai.title	エージェント型AIクオンツワークフロー (BLOOMBERG ASKB // BQUANT)
+@id	ui.auditor.blockchain	ブロックチェーン:
+@id	ui.auditor.buy_tax	購入税: {pct}%
+@id	ui.auditor.can_blacklist	ウォレットのブラックリスト登録が可能: {value}
+@id	ui.auditor.can_mint	トークンのミントが可能: {value}
+@id	ui.auditor.contract_address	コントラクトアドレス:
+@id	ui.auditor.intro	隠れた送金税、ブラックリスト権限、悪意のあるプロキシの罠を検出します:
+@id	ui.auditor.liquidity_locked	流動性ロック: {value}
+@id	ui.auditor.risk_score	リスクスコア: {score}/100
+@id	ui.auditor.run	🔍 サンドボックスでコントラクトを監査
+@id	ui.auditor.sell_tax	売却税: {pct}%
+@id	ui.auditor.status_clean	✅ 検証済み / 安全なコントラクト
+@id	ui.auditor.status_honeypot	🚨 ハニーポット / 高リスクの詐欺を検出
+@id	ui.auditor.title	🛡️ EVMスマートコントラクト・ハニーポット監査
+@id	ui.auditor.verdict	判定: {verdict}
+@id	ui.backtest.final_capital	最終資金: ${amount}
+@id	ui.backtest.initial_capital	初期資金 ($):
+@id	ui.backtest.intro	複数資産のヒストリカルなティック分布に対してクオンツ戦略をシミュレーションします:
+@id	ui.backtest.max_drawdown	最大ドローダウン: {pct}%
+@id	ui.backtest.net_profit	純利益: ${amount} (+{roi}%)
+@id	ui.backtest.run	▶ 10,000パスのシミュレーションを実行
+@id	ui.backtest.sharpe_ratio	シャープレシオ: {ratio}
+@id	ui.backtest.strategy	戦略: {name}
+@id	ui.backtest.strategy_id	戦略ID:
+@id	ui.backtest.summary_title	シミュレーション概要
+@id	ui.backtest.title	⚙️ 高速モンテカルロ・バックテスター
+@id	ui.backtest.total_trades	シミュレーション取引の総数: {count}
+@id	ui.backtest.win_rate	勝率: {pct}%
+@id	ui.derivatives.arb_spread	⚡ デルタニュートラルのファンディング裁定スプレッド:
+@id	ui.derivatives.arb_strategy	戦略: {long_venue} でロング / {short_venue} でショート
+@id	ui.derivatives.arb_yield	利回り +{apr}% APR
+@id	ui.derivatives.col_annual_apr	年率 APR
+@id	ui.derivatives.col_cascade_notional	連鎖清算の想定元本
+@id	ui.derivatives.col_cluster_type	クラスター種別
+@id	ui.derivatives.col_distance	距離
+@id	ui.derivatives.col_open_interest	建玉
+@id	ui.derivatives.col_price_level	価格水準
+@id	ui.derivatives.col_rate_8h	8時間レート
+@id	ui.derivatives.col_venue	取引所
+@id	ui.derivatives.funding_rates	無期限先物取引所のファンディングレート（8時間 / 年率）
+@id	ui.derivatives.intro	機関投資家のオーダーフロー、先読みの連鎖清算、Hyperliquid のファンディング裁定:
+@id	ui.derivatives.liq_heatmap	先読み清算ヒートマップ
+@id	ui.derivatives.long_flush	ロングの投げ売り
+@id	ui.derivatives.mark_price	現在のマーク価格: ${price}
+@id	ui.derivatives.short_squeeze	🔥 ショートスクイーズ
+@id	ui.derivatives.title	🔥 暗号資産無期限先物と清算ヒートマップ
+@id	ui.ledger.add_first	ターミナルから最初のポジションを追加します:
+@id	ui.ledger.col_avg_cost	平均取得単価
+@id	ui.ledger.col_class	資産クラス
+@id	ui.ledger.col_currency	通貨
+@id	ui.ledger.col_current	現在値
+@id	ui.ledger.col_market_value	時価評価額
+@id	ui.ledger.col_pnl	損益
+@id	ui.ledger.col_quantity	数量
+@id	ui.ledger.col_symbol	銘柄
+@id	ui.ledger.empty	台帳は空です - 保有資産はまだ何も記録されていません。
+@id	ui.ledger.import_csv	またはブローカーのCSVをインポートします（セミコロン/カンマ区切り、ドイツ語/英語のヘッダー）:
+@id	ui.ledger.intro	実際の保有資産 - FIFO取得原価、リアルタイム評価、オーストリアの KESt 概算。暗号資産なし、ダミーなし。
+@id	ui.ledger.kest_disclaimer	KESt は概算のみです: 年初来の実現益に一律 27.5%。税務アドバイスではありません - 税理士にご相談ください。
+@id	ui.ledger.no_quote	気配値なし
+@id	ui.ledger.not_loaded	台帳を読み込むには、このワークスペースを開いてください。
+@id	ui.ledger.realized_ytd	年初来の実現損益 ({currency}): {realized} → KESt 概算: {estimate}
+@id	ui.ledger.title	ソブリン・ポートフォリオ台帳
+@id	ui.ledger.unrealized	（含み損益 {amount}）
+@id	ui.sources.active_badge	[有効]
+@id	ui.sources.active_provider	有効なプロバイダー: {provider}
+@id	ui.sources.auth	認証: {auth}
+@id	ui.sources.available_providers	利用可能なデータプロバイダーと取引所ティア（クリックで切り替え）
+@id	ui.sources.bloomberg_avoided	BLOOMBERG TERMINAL 不要: 年間 +{low} - {high} の節約
+@id	ui.sources.currently_feeding	✓ 現在ターミナルと比較にデータを供給中
+@id	ui.sources.guide_crypto_body	分散型の暗号資産・デリバティブ市場（Binance、Hyperliquid、Bybit）では、収益は取引の執行手数料だけで生み出されます。流動性とアルゴリズム裁定を最大化するため、超低遅延のリアルタイム WebSocket と REST API を、認証なしで無料配信しています。
+@id	ui.sources.guide_crypto_head	3. 暗号資産のフィードが100%無料である理由:
+@id	ui.sources.guide_delay_body	規制上の定めにより、15分遅延の気配値と約定は公開された過去情報とみなされ、再配信業者への直接のロイヤルティが免除されます。Yahoo Finance、Google Finance、MoneyCraft が世界の株価指数（Dow Jones、S&P 500、DAX、KOSPI）の遅延データを100%無料で提供できるのはこのためです。
+@id	ui.sources.guide_delay_head	2. 15分ルールによる免除:
+@id	ui.sources.guide_monopoly_body	米国法および欧州法の下では、伝統的な取引所が、市場参加者の生み出す買い気配/売り気配の価格に対する独占的な著作権を保有しています。取引所はこのデータを専用フィード（例: NASDAQ TotalView、NYSE OpenBook）にまとめ、すべてのソフトウェアベンダー、ブローカー、トレーダーに月額の再配信料を課しています。
+@id	ui.sources.guide_monopoly_head	1. TradFi 取引所の独占（NYSE、NASDAQ、CME Group、Deutsche Börse）:
+@id	ui.sources.guide_quants_body	プロ級の個人クオンツは次を組み合わせます: (a) リアルタイムの暗号資産無期限先物に Hyperliquid/Binance（$0）、(b) マクロの参照値に Yahoo Finance と ECB（$0）、(c) リアルタイムの TradFi に Interactive Brokers Gateway - ローカルポート {port} 経由で、取引所手数料の実費（OPRA 米国株式オプションに月額 {opra_fee}、Network A/B に月額 {network_fee}）のみを支払い、ウォール街の機関投資家向けライセンスと比べて99%を節約します。
+@id	ui.sources.guide_quants_head	4. ソブリンなクオンツが {cost} の Bloomberg カルテルに勝つ方法:
+@id	ui.sources.guide_title	📖 取引所データ独占の解説（市場データが有料である理由）
+@id	ui.sources.intro	ソブリンな金融の透明性: シミュレーションモデルと現実の公開フィードを切り替え、遅延を監査し、ウォール街の取引所再配信ペイウォールを回避します。
+@id	ui.sources.mode_delayed	モード: 公開遅延 TradFi（15分遅れ、実データ）
+@id	ui.sources.mode_live	モード: リアルタイムのライブフィードに接続済み (<150ms)
+@id	ui.sources.mode_synthetic	モード: エアギャップのローカル確率モデル（0ms、100%オフライン）
+@id	ui.sources.switch_to	⚡ {provider} に切り替え
+@id	ui.sources.test_select	⚡ {provider} をテスト / 選択
+@id	ui.sources.title	📡 市場データフィード、遅延監査、取引所課金マトリクス
+@id	ui.sources.your_data_fee	あなたのデータ料金: 月額 {fee}
+# From terminal
+@id	ui.terminal.chart_range	期間:
+@id	ui.terminal.chart_style	スタイル:
+@id	ui.terminal.current.binance	⚡ Binance（ライブ 0秒、$0）
+@id	ui.terminal.current.bloomberg	🔒 Bloomberg B-PIPE ($2.5k/月)
+@id	ui.terminal.current.ecb	📅 ECB 参照レート（日次、$0）
+@id	ui.terminal.current.hyperliquid	⚡ Hyperliquid L1（ライブ 0秒、$0）
+@id	ui.terminal.current.ibkr	⚡ IBKR Gateway (Local:7496)
+@id	ui.terminal.current.polygon	⚡ Polygon.io SIP ($29/月)
+@id	ui.terminal.current.twelve_data	⚡ TwelveData（Pro APIキー）
+@id	ui.terminal.feed_source	📡 フィードソース:
+@id	ui.terminal.hud.bar	バー #{bar} | O: {open} H: {high}\nL: {low} C: {close}\n出来高: {volume}
+@id	ui.terminal.no_data	市場データが読み込まれていません
+@id	ui.terminal.overlay.bollinger	BBands
+@id	ui.terminal.overlay.ema50	EMA50
+@id	ui.terminal.overlay.panics	🚩 恐慌
+@id	ui.terminal.overlay.rsi	RSI
+@id	ui.terminal.overlay.sma20	SMA20
+@id	ui.terminal.overlay.volume	Vol
+@id	ui.terminal.overlays	オーバーレイ:
+@id	ui.terminal.paid_tiers	🔒 取引所の課金ティア
+@id	ui.terminal.panel.rsi	RSI 14
+@id	ui.terminal.panel.volume	出来高
+@id	ui.terminal.range.alltime1720	全期間 (1720)
+@id	ui.terminal.range.day1	1D
+@id	ui.terminal.range.historic1850	歴史 (1850)
+@id	ui.terminal.range.max1990	最大 (1990)
+@id	ui.terminal.range.month1	1M
+@id	ui.terminal.range.month3	3M
+@id	ui.terminal.range.week1	1W
+@id	ui.terminal.range.year1	1Y
+@id	ui.terminal.range.year5	5Y
+@id	ui.terminal.range.ytd	YTD
+@id	ui.terminal.source.binance	⚡ Binance Public（リアルタイム 0秒、$0）
+@id	ui.terminal.source.bloomberg	Bloomberg B-PIPE ($2,500/月)
+@id	ui.terminal.source.ecb	📅 ECB ユーロ参照レート（日次、$0）
+@id	ui.terminal.source.hyperliquid	⚡ Hyperliquid L1 DEX（リアルタイム 0秒、$0）
+@id	ui.terminal.source.ibkr	IBKR Gateway（取引所手数料 $1.50/月）
+@id	ui.terminal.source.polygon	Polygon.io SIP ($29-$199/月)
+@id	ui.terminal.source.synthetic	⚡ Synthetic Offline (0ms, $0)
+@id	ui.terminal.source.twelve_data	TwelveData Pro ($29/月)
+@id	ui.terminal.source.yahoo	⏱️ Yahoo Finance（15分遅延、$0）
+@id	ui.terminal.style.candlestick	🕯️ ローソク足
+@id	ui.terminal.style.heikin_ashi	📊 平均足
+@id	ui.terminal.style.mountain	📈 マウンテンエリア
+@id	ui.terminal.tip.panic	🚩 危機: {name}\n日付: {date} | 下落率: {drop}%\n震源地: {epicenter}\nきっかけ: {catalyst}\n教訓: {lesson}
+@id	ui.terminal.view_matrix	📡 課金マトリクスを表示
+@id	ui.terminal.zoom_hint	チャート上でホイール = ズーム
+@id	ui.terminal.zoomed_hint	🔍 ズーム中 - ホイールで縮小するか期間を変更するとリセット
+# From wealth_compare_fantasy
+@id	ui.compare.baseline	0.0%（基準）
+@id	ui.compare.compare_assets	比較する資産:
+@id	ui.compare.date_range	日付範囲:
+@id	ui.compare.intro	世界のベンチマークに対する直接の相関と相対騰落率の比較（基準線 = 0.0%）:
+@id	ui.compare.loading	複数銘柄の比較フィードを読み込み中...
+@id	ui.compare.range_1d	1D
+@id	ui.compare.range_1m	1M
+@id	ui.compare.range_1w	1W
+@id	ui.compare.range_1y	1Y
+@id	ui.compare.range_3m	3M
+@id	ui.compare.range_ytd	YTD
+@id	ui.compare.title	📈 マルチアセット正規化比較オーバーレイ
+@id	ui.fantasy.account_pnl	（損益: {amount}）
+@id	ui.fantasy.available	利用可能額: ${amount}
+@id	ui.fantasy.close_position	❌ 決済
+@id	ui.fantasy.col_action	操作
+@id	ui.fantasy.col_entry	エントリー
+@id	ui.fantasy.col_id	ID
+@id	ui.fantasy.col_leverage	レバレッジ
+@id	ui.fantasy.col_liq_price	清算価格
+@id	ui.fantasy.col_margin	証拠金
+@id	ui.fantasy.col_mark	マーク
+@id	ui.fantasy.col_pnl	損益 (USD / %)
+@id	ui.fantasy.col_side	売買
+@id	ui.fantasy.col_size	サイズ
+@id	ui.fantasy.col_symbol	銘柄
+@id	ui.fantasy.equity	純資産: ${amount}
+@id	ui.fantasy.execute_order	⚡ ファンタジー {side} 注文を執行
+@id	ui.fantasy.intro	現実的なマージンコールと模擬執行を備えた、リスクのないソブリンなペーパートレード・サンドボックス:
+@id	ui.fantasy.leverage_slider	レバレッジスライダー:
+@id	ui.fantasy.leverage_unit	x レバレッジ
+@id	ui.fantasy.losses	負け: {count}
+@id	ui.fantasy.margin_used	使用証拠金: ${amount}
+@id	ui.fantasy.order_size	注文サイズ:
+@id	ui.fantasy.order_type	種別:
+@id	ui.fantasy.positions_title	保有中のファンタジーポジション
+@id	ui.fantasy.reset_account	🔄 アカウントをリセット ($100k)
+@id	ui.fantasy.side	売買:
+@id	ui.fantasy.side_long	LONG / 買い
+@id	ui.fantasy.side_short	🔴 SHORT / 売り
+@id	ui.fantasy.target_asset	対象資産:
+@id	ui.fantasy.ticket_title	新規注文入力チケット
+@id	ui.fantasy.title	🎮 ファンタジー・ペーパートレードアリーナ（現物 & 1x-50x レバレッジ無期限先物）
+@id	ui.fantasy.type_perp	無期限先物
+@id	ui.fantasy.type_spot	現物
+@id	ui.fantasy.wins	勝ち: {count}
+@id	ui.wealth.accounts_title	個人口座とキャッシュフロー
+@id	ui.wealth.bausparer_balance	Bausparer 残高:
+@id	ui.wealth.bausparer_deposit	Bausparer 積立/月:
+@id	ui.wealth.checking_balance	普通預金 (Girokonto):
+@id	ui.wealth.col_bausparer	Bausparer
+@id	ui.wealth.col_checking	普通預金
+@id	ui.wealth.col_festgeld	Festgeld
+@id	ui.wealth.col_inflation_loss	インフレ損失
+@id	ui.wealth.col_nominal_total	名目合計
+@id	ui.wealth.col_real_monthly	実質月額
+@id	ui.wealth.col_real_value	実質価値
+@id	ui.wealth.col_value_kept	維持された価値
+@id	ui.wealth.col_year	年
+@id	ui.wealth.estimated_real_yield	推定実質利回り: {rate}%
+@id	ui.wealth.festgeld_for	期間
+@id	ui.wealth.festgeld_principal	Festgeld（拘束）:
+@id	ui.wealth.festgeld_rate_term	Festgeld 金利 / 期間:
+@id	ui.wealth.hud_current_savings	現在の貯蓄: {amount} €
+@id	ui.wealth.hud_inflation_erosion	インフレによる目減り: -{amount} €/年
+@id	ui.wealth.hud_interest_earned	受取利息: +{amount} €/年
+@id	ui.wealth.hud_monthly_flow	毎月の貯蓄フロー: +{amount} €/月
+@id	ui.wealth.hud_net_real_return	実質純リターン: {rate}%
+@id	ui.wealth.inflation_rate	インフレ率:
+@id	ui.wealth.intro	初心者のためのお金の話: 普通預金、定期預金、Bausparer の現金をインフレが静かに目減りさせる様子を可視化します:
+@id	ui.wealth.living_expenses	生活費（支出）:
+@id	ui.wealth.monthly_income	月収（収入）:
+@id	ui.wealth.projection_title	名目の錯覚 対 実質購買力（年ごと）
+@id	ui.wealth.row_real_monthly	{amount} €/月
+@id	ui.wealth.row_year	{year} 年目
+@id	ui.wealth.section_cashflow	1. 毎月のキャッシュフロー
+@id	ui.wealth.section_inflation	3. マクロのインフレ負担
+@id	ui.wealth.section_savings	2. 貯蓄商品
+@id	ui.wealth.simulate_forward	将来をシミュレーション:
+@id	ui.wealth.slider_years	年数
+@id	ui.wealth.solutions_title	解決策: 資本を守る方法（実行可能なロードマップ）
+@id	ui.wealth.suffix_years	 年
+@id	ui.wealth.title	個人資産・貯蓄・インフレ目減りシミュレーター
+@id	ui.wealth.warning_festgeld	3% の Festgeld は安全に聞こえますが、インフレ（3.8%）のため、実質ベースでは確実に資産が減ることになります。
+@id	ui.wealth.warning_halving	このペースでは、お金の実質購買力は {years} 年で半分になります（72の法則）。
+@id	ui.wealth.warning_losing_power	インフレ警告: あなたの資本は年 {rate}% のペースで購買力を失っています。
+@id	ui.shell.language	表示言語
+@id	ui.shell.language_auto	自動（システム）

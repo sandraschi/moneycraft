@@ -1,4 +1,752 @@
-# MoneyCraft catalog: de. Same ids as en.tsv.
+# German catalog for MoneyCraft. Machine translation, unreviewed.
+# Columns, separated by a TAB: @id <TAB> stable id <TAB> text
 @id	language.name	Deutsch
 @id	product.name	MoneyCraft
 @id	product.tagline	Marktterminal und persönlicher Finanzplaner
+# From app_actions_chat_help
+@id	ui.app.feed_updated	Feed aktualisiert
+@id	ui.app.ledger_unavailable	Hauptbuch nicht verfügbar
+@id	ui.app.status_ai_done	KI-Workflow [{workflow}] erfolgreich abgeschlossen
+@id	ui.app.status_audit_done	Sandbox-Audit des EVM-Smart-Contracts abgeschlossen
+@id	ui.app.status_backtest_done	Monte-Carlo-Backtest mit 10,000 Pfaden verifiziert
+@id	ui.app.status_embedded_ready	MoneyCraft bereit (eingebetteter Modus).
+@id	ui.app.status_feed_note	[{source}] {note} für {symbol} ({bars} Balken)
+@id	ui.app.status_feed_ready	Um 15 Minuten verzögerter Yahoo Finance Feed bereit (Standard) - Indizes, Aktien oder ein beliebiges Forex-Paar VON/NACH wählen
+@id	ui.app.tab.ai_workflows	KI-Workflows
+@id	ui.app.tab.auditor	Auditor
+@id	ui.app.tab.backtester	Backtester
+@id	ui.app.tab.data_sources	Datenquellen
+@id	ui.app.tab.derivatives	Derivate
+@id	ui.app.tab.help	Hilfe
+@id	ui.app.tab.multi_compare	Mehrfachvergleich
+@id	ui.app.tab.paper_trade	Paper-Trading
+@id	ui.app.tab.personal_wealth	Persönliches Vermögen
+@id	ui.app.tab.portfolio_ledger	Portfolio-Hauptbuch
+@id	ui.app.tab.terminal	Terminal
+@id	ui.chat.chip_ledger	Hauptbuch
+@id	ui.chat.chip_skills	Mitgelieferte Skills
+@id	ui.chat.chip_sources	Quellen
+@id	ui.chat.chip_status	Status
+@id	ui.chat.chip_universe	Universum
+@id	ui.chat.clear	Leeren
+@id	ui.chat.close_tip	Chat-Dock schließen
+@id	ui.chat.context_line	Lokal zuerst • {workspace} • {symbol} ({source}) • {locale}
+@id	ui.chat.copy	Kopieren
+@id	ui.chat.expand	Erweitern
+@id	ui.chat.fallback_reply	Aktiver Kontext: {workspace} | Symbol: {symbol} | Feed: {source} | Sprache: {locale}.\nMögliche Fragen: status, universe, sources, ledger, panics, skills oder pitfalls - oder Hilfe -> Projektdateien & Dokumentation... für das vollständige Handbuch öffnen.
+@id	ui.chat.help_embedded	HELP.md ist eingebettet ({lines} Zeilen). Hilfe -> Erste Schritte... oder Hilfe -> Projektdateien & Dokumentation... öffnen, um alle 7 Abschnitte zu durchsuchen.
+@id	ui.chat.input_hint	Lokal fragen (status, universe, sources, ledger, skills, pitfalls...)
+@id	ui.chat.pitfalls	Wichtige Sicherheitsschranken & Fallstricke:\n• Nur Paper-Trading: finance_place_order lehnt immer ab; nur der Broker-Handelsplatz 'paper' ist einkompiliert.\n• Hauptbuch FIFO: Ein SELL über die gehaltenen Lots hinaus wird abgelehnt; Krypto wird im echten Hauptbuch abgelehnt.\n• CSV-Importe: Vor Massenimporten moneycraft-ledger.db sichern; ein erneuter Import derselben CSV entfernt keine doppelten Zeilen.\n• KESt 27.5%: Nur Schätzung, keine Steuerberatung.
+@id	ui.chat.restore	Wiederherstellen
+@id	ui.chat.role_local	MoneyCraft Lokal
+@id	ui.chat.role_you	Sie
+@id	ui.chat.send	Senden
+@id	ui.chat.skill_item	• {name} ({uri}) - {description}
+@id	ui.chat.skills_reply	Mitgelieferte Skills (Hilfe -> Mitgelieferte Skills... / MCP resources/list):\n{list}\nBeispiel-URI: {preview}
+@id	ui.chat.title	MoneyCraft KI-Chat (Ctrl+J)
+@id	ui.chat.title_ledger	FIFO-Hauptbuchbestände (moneycraft-ledger.db)
+@id	ui.chat.title_panics	Historische Finanzpaniken (1720-2022)
+@id	ui.chat.title_sources	Marktdatenquellen & Verzögerungsmatrix
+@id	ui.chat.title_status	MoneyCraft Laufzeitstatus
+@id	ui.chat.title_universe	Abfragbares Symboluniversum
+@id	ui.chat.welcome	MoneyCraft Lokaler Quant-Assistent (100% offline, 0 externe KI-Aufrufe).\nFragen zu Terminalstatus, Ticker-Universum, Datenquellen, FIFO-Hauptbuch, KESt oder mitgelieferten Skills sind möglich. Zum Beispiel:\n• "status"\n• "universe"\n• "sources"\n• "ledger"\n• "skills"\n• "pitfalls"
+@id	ui.help.ai.execution_router	• EXECUTION_ROUTER: wählt Handelsplatz und Order-Aufteilung für eine hypothetische Ausführung (nur Handelsplatzlogik - führt nichts aus).
+@id	ui.help.ai.heading	KI-Workflows (4 Modi)
+@id	ui.help.ai.prompt_box	• Das Prompt-Feld ist Freitext; das Zielinstrument ist standardmäßig das Chart-Symbol. Ergebnisse erscheinen als JSON im Panel.
+@id	ui.help.ai.sentiment_alpha	• SENTIMENT_ALPHA: bewertet den Nachrichtenticker für das aktive Symbol und gewichtet das Signal entsprechend.
+@id	ui.help.ai.strategy_gen	• STRATEGY_GEN: entwirft ein Regelwerk aus Momentum und Bollinger-Mean-Reversion für das aktuelle Symbol.
+@id	ui.help.ai.stress_test	• STRESS_TEST: führt die Monte-Carlo-Makroschock-Suite mit 10,000 Pfaden aus (Zinsschock, Liquiditätsstopp, Währungsabwertung).
+@id	ui.help.around.heading	🖥️ Orientierung
+@id	ui.help.around.menu_bar	• Obere Menüleiste: Datei (Hauptbuch synchronisieren, Feed aktualisieren, beenden), Persönliches Vermögen, Globale Indizes, Aktien, Forex-Desk, Krypto & Perps, KI-Workflows, Hilfe.
+@id	ui.help.around.news_wire	• Nachrichtenticker: Der Eilmeldungsticker unter der oberen Leiste wechselt die Schlagzeilen durch - ▶ Nächste Meldung springt weiter. Sentiment-Markierungen (BULLISH/BEARISH) färben den Ticker.
+@id	ui.help.around.sidebar	• Seitenleiste (links): Jeder Abschnitt lässt sich einklappen - Unbenutztes einklappen, damit die Leiste nie zu einer Liste mit hundert Einträgen wird.
+@id	ui.help.around.status_line	• Statuszeile (unten): zeigt den aktiven Feed, den Hinweis zur letzten Aktualisierung und die Balkenanzahl für das aktuelle Symbol.
+@id	ui.help.around.top_right	• Oben rechts: Umschalter für helles/dunkles Design, Anmeldestatus, Sprache der Oberfläche (EN/DE/FR/ES/JA/KO/ZH).
+@id	ui.help.chart.feed_source	• Auswahlliste FEED-QUELLE: welche Leitung den Chart füllt. Yahoo = um 15 Minuten verzögerte Börsendaten (kostenlos). Binance/Hyperliquid = Krypto live (kostenlos, 0s). ECB = tägliches Zentralbank-Fixing. Synthetic = Offline-Random-Walk für den Flugmodus.
+@id	ui.help.chart.heading	📊 Terminal-Chart - richtig lesen
+@id	ui.help.chart.hover	• Mauszeiger über dem Chart: Fadenkreuz + HUD-Karte zeigen Balkenindex, O/H/L/C und Volumen an der Cursorposition.
+@id	ui.help.chart.overlays	• OVERLAYS: SMA20 (Trend in Cyan), EMA50 (Trend in Gold), BBands (violette Volatilitätshülle), Vol (Volumenbalken + Aggressionsfärbung), RSI (Momentum-Unterpanel mit 14 Perioden, Bänder 70/30).
+@id	ui.help.chart.panics	• 🚩 Paniken: karminrote Jahresmarkierungen für 1720/1825/1847/1857/1866/1873/1929/1987/2008/2020. Mauszeiger über einer Markierung zeigt die Krisenkarte (Ursache, Rückgang, Lehre).
+@id	ui.help.chart.range	• Voreinstellungen für ZEITRAUM (1T … GESAMT 1720): Jede Voreinstellung lädt entsprechend viele Balken und ruft die Daten neu ab. Historische Voreinstellungen (1850/1720) wechseln auf synthetische Archivreihen.
+@id	ui.help.chart.style	• STIL: Kerzenchart (grüne Bullen- / rote Bärenkörper + Dochte), Flächenchart (Schlusskurslinie mit Füllung), Heikin-Ashi (trendgemittelte Kerzen).
+@id	ui.help.chart.wheel_zoom	• Zoom per Mausrad: Das Mausrad über dem Chart drehen, um auf die letzten N Balken zu zoomen. Reine Ansichtsoperation - kein neuer Abruf, Overlays bleiben ausgerichtet, die Preisskala passt sich an. Vollständig herauszoomen (oder Symbol, Quelle oder Zeitraum wechseln), um zurückzusetzen.
+@id	ui.help.compare.base_line	• Die Linie 0.0% BASIS = Start des Korbs. Die Abweichung davon ist relative Wertentwicklung, nicht der Preis.
+@id	ui.help.compare.heading	📈 Vergleich mehrerer Anlagen
+@id	ui.help.compare.legend	• Legenden-Chips (● Symbol, farbig) entfernen eine Reihe oder fügen sie hinzu. Zeiträume und Feed-Quelle gelten für den gesamten Korb.
+@id	ui.help.compare.normalized	• Legt normalisierte %-Renditen ((Preis − erster) / erster × 100) des Vergleichskorbs übereinander, damit DJIA und SOL sich einen Chart teilen können.
+@id	ui.help.derivatives.funding	• Funding-Tabelle: 8h-Sätze und annualisierte Sätze je Handelsplatz (Hyperliquid, Binance, Bybit, OKX) plus Open Interest. Die Zeile Arbitrage-Spread = bester Long-Handelsplatz gegen besten Short-Handelsplatz.
+@id	ui.help.derivatives.heading	🔥 Krypto-Derivate-Desk
+@id	ui.help.derivatives.heatmap	• Liquidations-Heatmap: Nominalwert gestapelt über (SHORT_LIQ) und unter (LONG_LIQ) dem Mark-Preis - dort häufen sich Zwangsverkäufer und Zwangskäufer.
+@id	ui.help.derivatives.scope	• Nur für BTC/ETH/SOL aussagekräftig. Bei TradFi-Symbolen wird der Spot-Preis gespiegelt.
+@id	ui.help.go_data_sources	📡 Datenquellen
+@id	ui.help.go_paper_trading	🎮 Paper-Trading
+@id	ui.help.go_terminal	📊 Terminal
+@id	ui.help.go_wealth_sim	💶 Vermögenssimulation
+@id	ui.help.intro	Alle Funktionen dieses Terminals an einem Ort. Unten einen Abschnitt wählen - jeder beginnt mit den Bedienelementen, die er beschreibt.
+@id	ui.help.notes.contrast	• Bewusst nirgends Grau auf Weiß; unlesbarer Text in einem der beiden Designs sollte mit Angabe des Panels gemeldet werden und wird dann behoben wie die letzten drei.
+@id	ui.help.notes.heading	⌨️ Hinweise zu Maus & Ehrlichkeit
+@id	ui.help.notes.honesty	• Ehrlichkeitsregeln: Verzögerte Daten sind als verzögert gekennzeichnet; Offline- und synthetische Reihen sind als synthetisch gekennzeichnet; fehlende Schlüssel oder Fixtures führen zu einer Ablehnung, nie zu einer erfundenen Zahl.
+@id	ui.help.notes.mouse	• Maus: Rad über dem Chart = Zoom · Zeigen = Fadenkreuz + OHLC-HUD · Zeigen auf eine 🚩 Markierung = Krisenkarte · Klick auf Legenden-Chips = Reihe ein-/ausblenden.
+@id	ui.help.paper.heading	🎮 Fantasy-Paper-Trading
+@id	ui.help.paper.liquidation	• Der Liquidationspreis wird aus Einstieg und Hebel berechnet (≈ 90% nachteilige Bewegung ÷ Hebel). Die unrealisierte GuV wird anhand des Live-Feeds aktualisiert.
+@id	ui.help.paper.orders	• LONG/SHORT, SPOT oder PERP_FUTURES, Menge, Hebel 1x-50x. Ausführungspreis = aktueller Chart-Preis, sofern nicht überschrieben.
+@id	ui.help.paper.reset	• Konto zurücksetzen stellt das Fantasy-Guthaben von €100,000 wieder her. Nur Sandbox - keine Order verlässt jemals diesen Rechner.
+@id	ui.help.sources.crypto	• Binance / Hyperliquid: Krypto-Klines und Perp-Mark-Preise live, $0, kein Schlüssel. Die einzigen Echtzeit-Leitungen im Haus.
+@id	ui.help.sources.ecb	• ECB EuroFX: offizielle tägliche Referenzkurse (~14:15 CET), jedes Währungspaar über EUR berechnet, $0.
+@id	ui.help.sources.heading	📡 Datenquellen & die Payola-Matrix
+@id	ui.help.sources.open_matrix	Vollständige Payola-Matrix öffnen
+@id	ui.help.sources.payola	• TwelveData / Finnhub, IBKR Gateway, Polygon.io, Bloomberg B-PIPE: Payola-Stufen - Echtzeit-Börsendaten kosten Geld, weil die Kurse den Börsen gehören. IBKR reicht die reinen Börsengebühren durch (~$1.50/Monat); Bloomberg verlangt ~$2.5k/Monat pro Arbeitsplatz.
+@id	ui.help.sources.synthetic	• Synthetic Offline: lokaler Random-Walk, 0ms, $0. Für Backtests und Offline-Nutzung.
+@id	ui.help.sources.yahoo	• Yahoo Finance: 10 Indizes + 15 Aktien + jedes Forex-Paar + Gold + BTC/ETH/SOL, um 15 Minuten verzögert, $0, kein Schlüssel. Der Standard.
+@id	ui.help.symbols.delayed_only	• Nur verzögerte Daten (Yahoo 15 Minuten, ECB täglich). Nichts hier ist ein Live-Kurs oder eine Anlageberatung.
+@id	ui.help.symbols.forex	• FOREX-DESK: Die Richtung zählt - EUR/USD und USD/EUR sind verschiedene Paare mit inversen Preisen. VON und NACH aus den 20 Hauptwährungen wählen, mit ⇄ tauschen, mit Laden in den Chart übernehmen. Die Schnellpaare decken die 15 meistgehandelten Paare ab.
+@id	ui.help.symbols.heading	🔍 Symbole auswählen - Indizes, Aktien, Forex
+@id	ui.help.symbols.indices	• GLOBALE INDIZES: 10 Benchmarks mit einem Klick - DJIA, SPX, NDX, DAX, N225, KOSPI, FTSE, HSI, STOXX50, CAC40.
+@id	ui.help.symbols.majors	• 20 Hauptwährungen: USD EUR JPY GBP CHF CAD AUD NZD CNY HKD SGD SEK NOK DKK MXN ZAR KRW INR BRL PLN.
+@id	ui.help.symbols.stocks	• AKTIEN: 15 Schnellauswahlen (AAPL, MSFT, NVDA, AMZN, META, TSLA, GOOGL, AMD, NFLX, JPM, XOM, JNJ, SAP.DE, ASML, SPY). Jeder andere Yahoo-Ticker funktioniert ebenfalls - in das freie Feld eingeben und Laden drücken (z. B. SIE.DE, AIR.PA, NESN.SW).
+@id	ui.help.title	📖 MONEYCRAFT BEDIENERHANDBUCH
+@id	ui.help.tools.auditor	• Auditor: Contract-Adresse + Chain einfügen - markiert Honeypot- und Drainer-Muster (Transfersperren, Mint-Fallen, Blacklist) mit einem Risikowert von 0-100. Nur lesender Scan, berührt nie eine Wallet.
+@id	ui.help.tools.backtester	• Backtester: Strategiename + Symbol + Startkapital → Monte-Carlo-Bericht mit 10,000 Pfaden (Median/Perzentile, maximaler Drawdown). Synthetische Pfade, keine Ausführungsgarantie.
+@id	ui.help.tools.heading	🛡️ Honeypot-Auditor, ⚙️ Backtester, 💼 Hauptbuch
+@id	ui.help.tools.ledger	• Portfolio-Hauptbuch: Eigenkapital, verfügbares Guthaben, genutzte Margin, Anzahl Gewinne/Verluste, Tabelle der offenen Positionen, Zeile mit geschätzter Steuer. Zurücksetzen stellt das Fantasy-Konto wieder her.
+@id	ui.status.paper_account_reset	Konto zurückgesetzt
+@id	ui.status.paper_position_closed	Position geschlossen
+@id	ui.status.paper_position_placed	Fantasy-Position eröffnet
+@id	ui.status.wealth_recalculated	Simulation von persönlichem Vermögen & Inflationsverlust neu berechnet
+# From dialogs
+@id	dialog.about.architecture	Architektur: Storytold Craft Standard (L1 core, L2 mcp/broker, L3 egui-Workstation)
+@id	dialog.about.asset_desks	Anlage-Desks: G10-Forex, globale Indizes, Aktien, Krypto-Derivate, Fantasy-Futures
+@id	dialog.about.control_port	Standard-Steuerport: {port}
+@id	dialog.about.credits	Entstanden im Pair-Programming auf dem Fleet-Workspace.
+@id	dialog.about.database	Datenbank: DatabaseCraft Sovereign SQLite Engine (FIFO/LIFO-Einstandswert)
+@id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
+@id	dialog.about.safety	Sicherheit: 0 unsafe-Blöcke • 0 Panics • 0 Tofus
+@id	dialog.about.tagline	Finanzanalyse auf Bloomberg-Niveau & algorithmisches Terminal in reinem Safe Rust
+@id	dialog.about.title	Über MoneyCraft
+@id	dialog.help.craft_calendarcraft	Lokale Kalender-Workstation für Steuertermine, Festgeld-Fälligkeiten und Erinnerungen.
+@id	dialog.help.craft_codercraft	Studio für Codebasis-Engineering & Audit; verändert nie die Upstream-Referenz-Repos von Storytold.
+@id	dialog.help.craft_databasecraft	Lokale SQLite-B-Tree-Speicher-Engine, die moneycraft-core für moneycraft-ledger.db verwendet.
+@id	dialog.help.craft_democraft	Automatisiertes Demo- & Verifikations-Harness, das MoneyCraft --smoke und Fixture-Rezepte ausführt.
+@id	dialog.help.craft_taskcraft	Lokale Aufgabenverwaltung für das vierteljährliche Portfolio-Rebalancing und Checklisten zur Hauptbuch-Sicherung.
+@id	dialog.help.crafts_heading	Andere Crafts (Ökosystem & Abgrenzungen)
+@id	dialog.help.doc_help	Vollständiges Workstation-Handbuch (unten eingebettet)
+@id	dialog.help.doc_live_plan	Broker-Trait-Schnittstelle, Handelsplatz-Matrix und Kapital-Sicherheitsschranken
+@id	dialog.help.doc_portfolio_spec	Souveränes FIFO-Hauptbuch, KESt-Schätzung und DatabaseCraft-Schema
+@id	dialog.help.doc_prd	Produktanforderungsdokument und Spezifikationen auf Bloomberg-Niveau
+@id	dialog.help.doc_readme	Schnellstart, Workspace-Überblick und Paper-Trading-Ausrichtung
+@id	dialog.help.doc_spec	Quantitative Mathematik, stochastische Volatilität und technische Overlays
+@id	dialog.help.embedded_help	Eingebettete HELP.md
+@id	dialog.help.files_heading	Projektdateien & Repository-Dokumentation
+@id	dialog.help.files_intro	Im Stammverzeichnis des Repos (HELP.md ist unten eingebettet):
+@id	dialog.help.pitfall_backup	• Sicherung vor Massenänderungen: Vor CSV-Massenimporten oder Lot-Anpassungen moneycraft-ledger.db nach moneycraft-ledger.db.bak kopieren.
+@id	dialog.help.pitfall_csv	• Duplikate beim CSV-Import: finance_ledger_import verarbeitet UTF-8/cp1252 und die Trennzeichen ;/, aber ein erneuter Import derselben CSV entfernt keine doppelten Zeilen. Zuerst ledger-transactions prüfen.
+@id	dialog.help.pitfall_currency	• Währung & Rundung: Hauptbuch-Summen werden je Währung (EUR, USD usw.) gruppiert und nicht vermischt. finance_fx_convert ist nur eine indikative Offline-Berechnung.
+@id	dialog.help.pitfall_feeds	• Feed-Verzögerungen & KESt: Yahoo ist um 15 Minuten verzögert, ECB ist täglich; fehlende Kurse liefern null ('kein Kurs'). KESt 27.5% ist nur eine Schätzung, keine Steuerberatung.
+@id	dialog.help.pitfall_fifo	• Hauptbuch-Abgleich & FIFO-Lots: Ein SELL über die gehaltenen FIFO-Lots hinaus wird abgelehnt, nie automatisch erfunden. Teilausführungen vor dem Buchen von Verkäufen abgleichen.
+@id	dialog.help.pitfall_paper	• Nur Paper-Trading & Krypto-Zaun: finance_place_order lehnt immer ab; das echte Hauptbuch lehnt Krypto-Symbole ab (Krypto bleibt im Fantasy-Trading).
+@id	dialog.help.pitfalls_heading	Häufige Fallstricke & Sicherheitsschranken
+@id	dialog.help.planned_brokers	• Broker-Adapter hinter Feature-Flags: broker-oanda (OANDA v20 FX), broker-alpaca (US-Aktien), broker-ibkr (IBKR Client Portal Gateway für Aktien, FX und Staatsanleihen) und broker-kraken / Hyperliquid - in Standard-Builds deaktiviert.
+@id	dialog.help.planned_dedup	• Hauptbuch-Deduplizierung: Optionale Import-Hash- / Idempotenz-Nachverfolgung für wiederholte CSV/OFX-Auszüge.
+@id	dialog.help.planned_heading	Geplante Erweiterungen (LIVE_TRADING_PLAN.md)
+@id	dialog.help.planned_layout	• Layout-Speicherung: Sichtbarkeitseinstellungen von Panels und Docks über Sitzungen hinweg speichern.
+@id	dialog.help.skill_uri	URI: {uri}
+@id	dialog.help.skills_heading	Mitgelieferte Skills (skills/*/SKILL.md)
+@id	dialog.help.skills_intro	In moneycraft-core eingebettet und über MCP resources/list, resources/read und moneycraft_skill_read bereitgestellt:
+@id	dialog.help.started_heading	Was MoneyCraft ist & Einstieg in 5 Schritten
+@id	dialog.help.started_intro	MoneyCraft ist ein Offline-First-Terminal für quantitative Finanzanalyse in reinem Rust und ein lokales FIFO-Portfolio-Hauptbuch (nur Paper-Trading; live_armed: false).
+@id	dialog.help.step1	1. Starten & Persönliches Vermögen ansehen
+@id	dialog.help.step1_desc	MoneyCraft öffnet in Persönliches Vermögen mit Euro-Cashflow-Vorgaben (Girokonto, Festgeld, Bausparer gegen 3.8% Inflation) und dem Halbierungshorizont nach der 72er-Regel.
+@id	dialog.help.step2	2. Zum Zeitreihen-Terminal wechseln
+@id	dialog.help.step2_desc	In der Leiste DESKS auf Terminal klicken (oder Ansicht -> Chart-Fläche). DJIA, SPX, DAX, KOSPI oder ein beliebiges Yahoo-Symbol wählen, mit Kerzenchart / Heikin-Ashi / Flächenchart und SMA/EMA/BBands/RSI.
+@id	dialog.help.step3	3. Anlagen an der 0.0%-Basislinie vergleichen
+@id	dialog.help.step3_desc	Mehrfachvergleich öffnen, um normalisierte %-Renditen über unterschiedliche Preisskalen hinweg übereinanderzulegen.
+@id	dialog.help.step4	4. Bestände buchen oder Paper-Trading
+@id	dialog.help.step4_desc	Das Portfolio-Hauptbuch (moneycraft-ledger.db) für echte Aktien/ETFs/Anleihen/Bargeld mit FIFO-Lots verwenden oder Fantasy-Trading für risikofreie Paper-Positionen mit Hebel 1x-50x.
+@id	dialog.help.step5	5. KI-Chat-Dock & Befehlspalette
+@id	dialog.help.step5_desc	Ctrl+J öffnet das Offline-KI-Chat-Dock, Ctrl+K / Ctrl+Shift+P die Befehlspalette.
+@id	dialog.help.tab_crafts	Andere Crafts
+@id	dialog.help.tab_files	Projektdateien & Dokumentation
+@id	dialog.help.tab_pitfalls	Fallstricke & Sicherheit
+@id	dialog.help.tab_planned	Geplante Erweiterungen
+@id	dialog.help.tab_skills	Mitgelieferte Skills
+@id	dialog.help.tab_started	Erste Schritte
+@id	dialog.help.tab_tips	Tipps & Tricks
+@id	dialog.help.tab_usage	Verwendung (GUI/CLI/MCP)
+@id	dialog.help.tip_airplane	• Flugmodus: Die Feed-Quelle auf 'synthetic' umstellen für Offline-Random-Walk-Balken ohne Latenz.
+@id	dialog.help.tip_chat_chips	• Schnelle Offline-Prüfung: Ctrl+J drücken und die Schnell-Chips verwenden (Status, Universum, Quellen, Hauptbuch, Mitgelieferte Skills).
+@id	dialog.help.tip_dry_run	• Broker-Orders im Probelauf: --dry-run übergeben (oder dry_run: true in finance_broker_place), um die Risikolimits des Handelsplatzes ohne Buchung zu prüfen.
+@id	dialog.help.tip_universe	• Entdecken mit finance_universe: Zuerst finance_universe aufrufen, um unterstützte Indizes, Aktien, 20 Hauptwährungen und historische Papiere aufzulisten.
+@id	dialog.help.tip_wheel_zoom	• Mausrad-Zoom als reine Ansicht: Das Mausrad über dem Terminal-Chart drehen, um auf die letzten N Balken zu zoomen, ohne einen neuen Abruf auszulösen.
+@id	dialog.help.tips_heading	Tipps & Tricks
+@id	dialog.help.title	MoneyCraft Hilfezentrum & Dokumentation
+@id	dialog.help.usage_cli	CLI (moneycraft-cli <subcommand>)
+@id	dialog.help.usage_gui	Desktop-GUI (moneycraft-app)
+@id	dialog.help.usage_gui_body	• Menüleiste mit 8 Menüs und switch_on_hover, Befehlspalette (Ctrl+K) und lokales KI-Chat-Dock (Ctrl+J).\n• Headless-Smoke-Check: cargo run -p moneycraft-app -- --smoke
+@id	dialog.help.usage_heading	Verwendung: GUI, CLI & MCP (stdio)
+@id	dialog.help.usage_mcp	MCP 2026-07-28 Server (moneycraft-cli --mcp)
+@id	dialog.help.usage_mcp_body	Stellt 28 Tools bereit (finance_status, finance_universe, finance_list_data_sources, finance_ticker, finance_compare, finance_derivatives, finance_news, finance_simulate_personal_wealth, finance_backtest, finance_ai_workflow, finance_audit_contract, finance_fx_convert, finance_brokers, finance_broker_place, finance_paper_*, finance_place_order, finance_ledger_*, finance_portfolio, moneycraft_skill_read) sowie resources/list & resources/read.
+@id	dialog.licenses.crate_chrono	• {name} (Zeitstempel für Zeitreihen & Kalenderberechnungen)
+@id	dialog.licenses.crate_egui	• {name} (Emilk / egui-Mitwirkende)
+@id	dialog.licenses.crate_serde	• {name} (Datenserialisierung ohne Panics)
+@id	dialog.licenses.crate_sqlite	• {name} (Mitgelieferte lokale SQLite-Engine)
+@id	dialog.licenses.crate_tokio	• {name} (Asynchrone Laufzeit für die Befehlsverteilung)
+@id	dialog.licenses.crates_heading	Safe-Rust-Crates von Drittanbietern:
+@id	dialog.licenses.heading	MoneyCraft Open-Source-Lizenzen & Hinweise
+@id	dialog.licenses.license	Lizenz: {license}
+@id	dialog.licenses.network	Netzwerkverhalten: Souveräner Local-First-SQLite-Speicher. Kein Abfluss von Telemetrie.
+@id	dialog.licenses.provenance	Herkunft: Storytold Craft Application Architecture (sandraschi fleet)
+@id	dialog.licenses.purity	Reinheitsgarantie: {attribute} in allen Workspace-Crates.
+@id	dialog.licenses.title	Lizenzen & Hinweise
+@id	dialog.palette.chart_candle	Ansicht: Kerzenchart umschalten
+@id	dialog.palette.chart_candle_desc	Zeitreihe als Kerzen darstellen
+@id	dialog.palette.chart_heikin	Ansicht: Heikin-Ashi-Chart umschalten
+@id	dialog.palette.chart_heikin_desc	Zeitreihe als geglättete Heikin-Ashi-Kerzen darstellen
+@id	dialog.palette.chart_mountain	Ansicht: Flächenchart umschalten
+@id	dialog.palette.chart_mountain_desc	Zeitreihe als Fläche mit Farbverlauf darstellen
+@id	dialog.palette.cmd_audit	Befehle: Smart-Contract-Bytecode prüfen
+@id	dialog.palette.cmd_audit_desc	EVM-Contract-Bytecode auf Fallen und Honeypots prüfen
+@id	dialog.palette.cmd_backtest	Befehle: Monte-Carlo-Backtest ausführen
+@id	dialog.palette.cmd_backtest_desc	Backtest mit stochastischer Volatilität und 10,000 Pfaden ausführen
+@id	dialog.palette.cmd_bquant	Befehle: KI-Strategiegenerator ausführen (BQuant)
+@id	dialog.palette.cmd_bquant_desc	Quantitativen BQuant-Strategiecode erzeugen
+@id	dialog.palette.cmd_feed	Befehle: Marktfeed-Aktualisierungen abrufen
+@id	dialog.palette.cmd_feed_desc	Alle Markt-Zeitreihen-Feeds und Nachrichten aktualisieren
+@id	dialog.palette.cmd_ledger	Befehle: Souveränes Hauptbuch synchronisieren
+@id	dialog.palette.cmd_ledger_desc	Lokales DatabaseCraft-FIFO/LIFO-Hauptbuch synchronisieren
+@id	dialog.palette.cmd_port	Befehle: Portfolio-Stresstest (PORT)
+@id	dialog.palette.cmd_port_desc	Makroschock-Stresstests auf Unternehmensniveau
+@id	dialog.palette.cmd_wealth	Befehle: Vermögenssimulation neu berechnen
+@id	dialog.palette.cmd_wealth_desc	Projektion von persönlichem Vermögen & Inflationsverlust aktualisieren
+@id	dialog.palette.executed	Ausgeführt: {command}
+@id	dialog.palette.help_about	Hilfe: Über MoneyCraft
+@id	dialog.palette.help_about_desc	Version, Autor und Sicherheitsgarantien anzeigen
+@id	dialog.palette.help_docs	Hilfe: Projektdateien & Dokumentation
+@id	dialog.palette.help_docs_desc	Repository-Architektur & HELP.md öffnen
+@id	dialog.palette.help_licenses	Hilfe: Lizenzen & Hinweise
+@id	dialog.palette.help_licenses_desc	Drittanbieter-Lizenzen und Safe-Rust-Erklärung öffnen
+@id	dialog.palette.help_pitfalls	Hilfe: Häufige Fallstricke & Sicherheit
+@id	dialog.palette.help_pitfalls_desc	Sicherheitsschranken für Hauptbuch, CSV und Paper-Trading öffnen
+@id	dialog.palette.help_planned	Hilfe: Geplante Erweiterungen
+@id	dialog.palette.help_planned_desc	Roadmap und geplante Broker-Adapter öffnen
+@id	dialog.palette.help_shortcuts	Hilfe: Tastenkürzel
+@id	dialog.palette.help_shortcuts_desc	Übersicht der Tastenkürzel öffnen
+@id	dialog.palette.help_skills	Hilfe: Mitgelieferte Skills
+@id	dialog.palette.help_skills_desc	Eingebettete skills/*/SKILL.md ansehen
+@id	dialog.palette.help_started	Hilfe: Erste Schritte
+@id	dialog.palette.help_started_desc	Einführungstour in 5 Schritten öffnen
+@id	dialog.palette.help_tips	Hilfe: Tipps & Tricks
+@id	dialog.palette.help_tips_desc	Tipps für quantitative Workflows öffnen
+@id	dialog.palette.help_usage	Hilfe: Verwendung (GUI, CLI & MCP)
+@id	dialog.palette.help_usage_desc	GUI-, CLI- und MCP-Workflows öffnen
+@id	dialog.palette.nav_ai	Navigation: Quantitative KI-Workflows
+@id	dialog.palette.nav_ai_desc	BQuant-Strategiegenerator und Makrorisiko-Werkzeuge
+@id	dialog.palette.nav_backtest	Navigation: Algorithmischer Backtester
+@id	dialog.palette.nav_backtest_desc	Monte-Carlo-Backtest-Dashboard mit Sharpe / Sortino
+@id	dialog.palette.nav_crypto	Navigation: Krypto-Derivate & Heatmap
+@id	dialog.palette.nav_crypto_desc	Hyperliquid-Funding-Arbitrage & Liquidations-Heatmap
+@id	dialog.palette.nav_honeypot	Navigation: Smart-Contract-Honeypot-Auditor
+@id	dialog.palette.nav_honeypot_desc	Sandbox für EVM-Bytecode-Analyse
+@id	dialog.palette.nav_ledger	Navigation: Souveränes Portfolio-Hauptbuch
+@id	dialog.palette.nav_ledger_desc	Lokales FIFO/LIFO-Hauptbuch für Steuer und Einstandswert
+@id	dialog.palette.nav_multi	Navigation: Vergleichs-Desk für mehrere Anlagen
+@id	dialog.palette.nav_multi_desc	Normalisierte prozentuale Vergleichs-Overlays
+@id	dialog.palette.nav_paper	Navigation: Fantasy-Paper-Trading-Arena
+@id	dialog.palette.nav_paper_desc	Paper-Trading-Sandbox für gehebelte Futures und Spot
+@id	dialog.palette.nav_sources	Navigation: Datenquellen & Payola-Matrix
+@id	dialog.palette.nav_sources_desc	Börsendaten-Stufen, Gebühren und Payola-Matrix
+@id	dialog.palette.nav_terminal	Navigation: Bloomberg-Chart-Ansicht
+@id	dialog.palette.nav_terminal_desc	Hauptansicht des Finanz-Zeitreihen-Charts öffnen
+@id	dialog.palette.nav_wealth	Navigation: Simulator für persönliches Vermögen
+@id	dialog.palette.nav_wealth_desc	Spar- und Inflationssimulator für Einsteiger
+@id	dialog.palette.search	Suche:
+@id	dialog.palette.tf_1990	Zeitraum: Max (1990+)
+@id	dialog.palette.tf_1990_desc	Chart-Zeitraum auf die moderne Ära ab 1990 setzen
+@id	dialog.palette.tf_1d	Zeitraum: 1 Tag (1T)
+@id	dialog.palette.tf_1d_desc	Chart-Zeitraum auf 1 Tag setzen
+@id	dialog.palette.tf_1m	Zeitraum: 1 Monat (1M)
+@id	dialog.palette.tf_1m_desc	Chart-Zeitraum auf 1 Monat setzen
+@id	dialog.palette.tf_1y	Zeitraum: 1 Jahr (1J)
+@id	dialog.palette.tf_1y_desc	Chart-Zeitraum auf 1 Jahr setzen
+@id	dialog.palette.title	Befehlspalette (Ctrl+K / Ctrl+Shift+P)
+@id	dialog.palette.toggle_chat	Fenster: KI-Chat-Dock umschalten (Ctrl+J)
+@id	dialog.palette.toggle_chat_desc	Lokales Offline-KI-Chat-Dock öffnen oder schließen
+@id	dialog.palette.view_theme	Ansicht: Dunkles / helles Design umschalten
+@id	dialog.palette.view_theme_desc	Farbpalette der Workstation wechseln
+@id	dialog.palette.view_zoom_reset	Ansicht: Zoom zurücksetzen (100%)
+@id	dialog.palette.view_zoom_reset_desc	Zoomfenster auf alle geladenen Balken zurücksetzen
+@id	dialog.prefs.data_source	Datenquelle:
+@id	dialog.prefs.heading	Allgemeine Einstellungen
+@id	dialog.prefs.inflation_rate	Laufende Inflationsrate (%):
+@id	dialog.prefs.monthly_costs	Monatliche Lebenshaltungskosten (€):
+@id	dialog.prefs.monthly_income	Monatliches Nettoeinkommen (€):
+@id	dialog.prefs.recalculate	Vermögenssimulation neu berechnen
+@id	dialog.prefs.theme	Design der Oberfläche:
+@id	dialog.prefs.theme_dark	Dunkel (Bloomberg Obsidian)
+@id	dialog.prefs.theme_light	Hell
+@id	dialog.prefs.title	Workstation-Einstellungen
+@id	dialog.prefs.wealth_defaults	Standardparameter für Persönliches Vermögen:
+@id	dialog.shortcuts.cat_edit	Bearbeiten
+@id	dialog.shortcuts.cat_file	Datei
+@id	dialog.shortcuts.cat_help	Hilfe
+@id	dialog.shortcuts.cat_trading	Handel
+@id	dialog.shortcuts.cat_view	Ansicht
+@id	dialog.shortcuts.cat_window	Fenster
+@id	dialog.shortcuts.chat_dock	Lokales KI-Chat-Dock umschalten
+@id	dialog.shortcuts.close	Portfolio / Ansicht schließen
+@id	dialog.shortcuts.col_category	Kategorie
+@id	dialog.shortcuts.col_command	Befehl
+@id	dialog.shortcuts.col_shortcut	Tastenkürzel
+@id	dialog.shortcuts.export	Steuer- / CSV-Übersicht exportieren
+@id	dialog.shortcuts.new_portfolio	Neues Portfolio
+@id	dialog.shortcuts.open_ledger	Souveränes Hauptbuch öffnen
+@id	dialog.shortcuts.palette	Befehlspalette öffnen
+@id	dialog.shortcuts.palette_alt	Befehlspalette öffnen (Alternative)
+@id	dialog.shortcuts.preferences	Workstation-Einstellungen öffnen
+@id	dialog.shortcuts.quit	Anwendung beenden
+@id	dialog.shortcuts.redo	Aktion wiederholen
+@id	dialog.shortcuts.run_command	Terminal-Befehlszeile ausführen
+@id	dialog.shortcuts.save_ledger	Souveränes Hauptbuch speichern
+@id	dialog.shortcuts.save_ledger_as	Hauptbuch speichern unter...
+@id	dialog.shortcuts.shortcuts	Tastenkürzel öffnen
+@id	dialog.shortcuts.shortcuts_alt	Tastenkürzel öffnen (Alternative)
+@id	dialog.shortcuts.title	Übersicht der Tastenkürzel
+@id	dialog.shortcuts.undo	Aktion rückgängig machen
+@id	dialog.shortcuts.zoom_in	Zeitreihen-Chart vergrößern
+@id	dialog.shortcuts.zoom_out	Zeitreihen-Chart verkleinern
+@id	dialog.shortcuts.zoom_reset	Zoom zurücksetzen (alle Balken einpassen)
+# From shell
+@id	menu.commands.audit	Smart-Contract-Bytecode prüfen
+@id	menu.commands.backtest	Monte-Carlo-Backtest ausführen
+@id	menu.commands.fetch_feeds	Feed-Aktualisierungen abrufen
+@id	menu.commands.strategy_gen	KI-Strategiegenerator ausführen (BQuant)
+@id	menu.commands.stress_test	Portfolio-Stresstest (PORT)
+@id	menu.commands.sync_ledger	Souveränes Hauptbuch synchronisieren
+@id	menu.commands.title	Befehle
+@id	menu.commands.wealth_sim	Vermögenssimulation neu berechnen
+@id	menu.edit.copy	Kopieren (Ctrl+C)
+@id	menu.edit.cut	Ausschneiden (Ctrl+X)
+@id	menu.edit.paste	Einfügen (Ctrl+V)
+@id	menu.edit.preferences	Einstellungen... (Ctrl+,)
+@id	menu.edit.redo	Wiederholen (Ctrl+Y)
+@id	menu.edit.select_all	Alles auswählen (Ctrl+A)
+@id	menu.edit.title	Bearbeiten
+@id	menu.edit.undo	Rückgängig (Ctrl+Z)
+@id	menu.file.close_portfolio	Portfolio schließen (Ctrl+W)
+@id	menu.file.exit	Beenden (Ctrl+Q)
+@id	menu.file.export_tax_csv	Steuer / CSV exportieren (Ctrl+E)
+@id	menu.file.new_portfolio	Neues Portfolio (Ctrl+N)
+@id	menu.file.open_ledger	Hauptbuch öffnen... (Ctrl+O)
+@id	menu.file.open_recent	Zuletzt verwendet
+@id	menu.file.recent_default	moneycraft-ledger.db (Standard)
+@id	menu.file.recent_memory	Temporäres Hauptbuch im Arbeitsspeicher
+@id	menu.file.save_as	Speichern unter... (Ctrl+Shift+S)
+@id	menu.file.save_ledger	Hauptbuch speichern (Ctrl+S)
+@id	menu.file.title	Datei
+@id	menu.help.about	Über MoneyCraft
+@id	menu.help.command_palette	Befehlspalette... (Ctrl+K)
+@id	menu.help.getting_started	Erste Schritte...
+@id	menu.help.licenses	Lizenzen & Hinweise...
+@id	menu.help.pitfalls	Häufige Fallstricke & Sicherheit...
+@id	menu.help.planned	Geplante Erweiterungen...
+@id	menu.help.project_files	Projektdateien & Dokumentation...
+@id	menu.help.shortcuts	Tastenkürzel... (F1)
+@id	menu.help.skills	Mitgelieferte Skills...
+@id	menu.help.tips	Tipps & Tricks...
+@id	menu.help.title	Hilfe
+@id	menu.help.usage	Verwendung (GUI, CLI & MCP)...
+@id	menu.insert.alert	Alarmauslöser hinzufügen...
+@id	menu.insert.indicator	Eigenen Indikator hinzufügen (SMA / EMA / BB / RSI)...
+@id	menu.insert.title	Einfügen
+@id	menu.insert.transaction	Transaktion hinzufügen...
+@id	menu.insert.watchlist	Anlage-Watchlist hinzufügen...
+@id	menu.modify.edit_position	Position bearbeiten...
+@id	menu.modify.recalc_basis	Einstandswert neu berechnen (FIFO/LIFO)
+@id	menu.modify.tf_1720	Exchange Alley (1720+)
+@id	menu.modify.tf_1850	Viktorianisches London (1850+)
+@id	menu.modify.tf_1d	1 Tag (1T)
+@id	menu.modify.tf_1m	1 Monat (1M)
+@id	menu.modify.tf_1w	1 Woche (1W)
+@id	menu.modify.tf_1y	1 Jahr (1J)
+@id	menu.modify.tf_3m	3 Monate (3M)
+@id	menu.modify.tf_5y	5 Jahre (5J)
+@id	menu.modify.tf_max1990	Max 1990+ (35 Jahre)
+@id	menu.modify.tf_ytd	Seit Jahresbeginn (YTD)
+@id	menu.modify.timeframe	Zeitraum anpassen
+@id	menu.modify.title	Ändern
+@id	menu.modify.tune_overlays	Overlay-Parameter anpassen...
+@id	menu.view.backtest_dashboard	Backtest-Dashboard
+@id	menu.view.chart_canvas	Chart-Fläche
+@id	menu.view.chart_style	Chart-Stil
+@id	menu.view.compare_desk	Vergleichs-Desk für mehrere Anlagen
+@id	menu.view.derivatives	Krypto-Derivate & Heatmap
+@id	menu.view.fantasy_desk	Orderbuch / Fantasy-Desk
+@id	menu.view.news_wire	Nachrichtenticker
+@id	menu.view.overlay_bollinger	Bollinger-Bänder
+@id	menu.view.overlay_ema50	EMA 50
+@id	menu.view.overlay_panics	Historische Paniken
+@id	menu.view.overlay_rsi14	RSI 14
+@id	menu.view.overlay_sma20	SMA 20
+@id	menu.view.overlay_volume	Volumenprofil
+@id	menu.view.overlays	Technische Overlays
+@id	menu.view.style_candlestick	Kerzenchart
+@id	menu.view.style_heikin_ashi	Heikin-Ashi
+@id	menu.view.style_mountain	Flächenchart
+@id	menu.view.theme	Design der Oberfläche
+@id	menu.view.theme_dark	Dunkel (Bloomberg Obsidian)
+@id	menu.view.theme_light	Hell
+@id	menu.view.ticker_ribbon	Ticker-Band
+@id	menu.view.title	Ansicht
+@id	menu.view.zoom_in	Vergrößern (Ctrl+=)
+@id	menu.view.zoom_out	Verkleinern (Ctrl+-)
+@id	menu.view.zoom_reset	Zoom zurücksetzen (Ctrl+0)
+@id	menu.window.ai	Quantitative KI-Workflows
+@id	menu.window.auditor	Smart-Contract-Auditor
+@id	menu.window.backtest	Backtester-Engine
+@id	menu.window.chat_dock	KI-Chat-Dock (Ctrl+J)
+@id	menu.window.fantasy	Handelsjournal (Fantasy-Paper-Trading)
+@id	menu.window.ledger	Portfolio-Inspektor / Hauptbuch
+@id	menu.window.nav_rail	Navigationsleiste an der Seite
+@id	menu.window.reset_layout	Layout zurücksetzen
+@id	menu.window.sources	Nachrichtenterminal & Datenquellen
+@id	menu.window.status_bar	Untere Statusleiste
+@id	menu.window.terminal	Chart-Ansicht (Terminal)
+@id	menu.window.title	Fenster
+@id	menu.window.wealth	Persönliches Vermögen & Inflation
+@id	ui.nav.ai	KI-Quant-Workflows
+@id	ui.nav.any_ticker	Beliebiger Yahoo-Ticker:
+@id	ui.nav.auditor	EVM-Honeypot-Auditor
+@id	ui.nav.backtest	Quantitativer Backtester
+@id	ui.nav.compare	Vergleich mehrerer Anlagen
+@id	ui.nav.derivatives	Krypto-Perps & Heatmap
+@id	ui.nav.fantasy	Fantasy-Futures-Sandbox
+@id	ui.nav.forex_direction_note	Die Richtung zählt: EUR/USD != USD/EUR. Yahoo 15 Minuten, ECB täglich.
+@id	ui.nav.forex_from	VON:
+@id	ui.nav.forex_load_pair	Paar laden
+@id	ui.nav.forex_must_differ	VON und NACH müssen sich unterscheiden - eine Richtung wählen.
+@id	ui.nav.forex_quick_pairs	Schnellpaare:
+@id	ui.nav.forex_swap	⇄ Tauschen
+@id	ui.nav.forex_to	NACH:
+@id	ui.nav.help	Hilfe & Handbuch
+@id	ui.nav.ledger	Souveränes Portfolio
+@id	ui.nav.load_ticker	Laden
+@id	ui.nav.panic.y1720	1720: Südseeblase
+@id	ui.nav.panic.y1825	1825: Lateinamerika / Poyais
+@id	ui.nav.panic.y1847	1847: Eisenbahnmanie
+@id	ui.nav.panic.y1857	1857: Telegrafenpanik
+@id	ui.nav.panic.y1866	1866: Overend Gurney
+@id	ui.nav.panic.y1873	1873: Gründerkrach
+@id	ui.nav.panic.y1929	1929: Wall-Street-Crash
+@id	ui.nav.panic.y1987	1987: Schwarzer Montag
+@id	ui.nav.panic.y2008	2008: Globale Finanzkrise
+@id	ui.nav.panic.y2020	2020: Covid-Liquiditätsschock
+@id	ui.nav.paper.eic	Honourable East India Co. (1600-1874)
+@id	ui.nav.paper.south_sea	South Sea Company (1711-1720)
+@id	ui.nav.paper.uk_consols	Bank of England 3% Consols (1751+)
+@id	ui.nav.section_forex	FOREX-DESK - VON/NACH + 20 Hauptwährungen
+@id	ui.nav.section_functions	TERMINAL-FUNKTIONEN
+@id	ui.nav.section_indices	GLOBALE INDIZES - Yahoo, 15 Minuten verzögert
+@id	ui.nav.section_panics	🚩 HISTORISCHE PANIKEN
+@id	ui.nav.section_papers	📜 HISTORISCHE PAPIERE (LONDON)
+@id	ui.nav.section_stocks	AKTIEN - Yahoo, 15 Minuten verzögert
+@id	ui.nav.sources	Datenfeeds & Payola
+@id	ui.nav.terminal	Zeitreihen-Terminal
+@id	ui.nav.ticker_examples	z. B. AAPL, MSFT, SAP.DE, ASML
+@id	ui.nav.wealth	Persönliches Vermögen & Inflation
+@id	ui.shell.auth.authenticate	Authentifizieren
+@id	ui.shell.auth.cancel	Abbrechen
+@id	ui.shell.auth.password	Passwort:
+@id	ui.shell.auth.prompt	Zugangsdaten für institutionelle Ausführungsrechte eingeben:
+@id	ui.shell.auth.title	🔑 Authentifizierung für souveräne Trader
+@id	ui.shell.auth.username	Benutzername:
+@id	ui.shell.banner	BLOOMBERG // MONEYCRAFT SOVEREIGN TERMINAL
+@id	ui.shell.chat_toggle	Chat (Ctrl+J)
+@id	ui.shell.chat_toggle_tip	Lokales KI-Chat-Dock umschalten (Ctrl+J)
+@id	ui.shell.command_prompt	TERMINAL-BEFEHL:
+@id	ui.shell.desk.ai	KI-Workflows
+@id	ui.shell.desk.auditor	Honeypot-Auditor
+@id	ui.shell.desk.backtest	Backtester
+@id	ui.shell.desk.compare	Mehrfachvergleich
+@id	ui.shell.desk.derivatives	Derivate
+@id	ui.shell.desk.paper	Paper-Trading
+@id	ui.shell.desk.portfolio	Portfolio
+@id	ui.shell.desk.sources	Datenquellen
+@id	ui.shell.desk.terminal	Terminal
+@id	ui.shell.desk.wealth	Vermögenssimulation
+@id	ui.shell.desks	DESKS:
+@id	ui.shell.go	GO <ENTER>
+@id	ui.shell.kernel_active	QUANT-KERNEL: AKTIV
+@id	ui.shell.login	🔑 Anmelden
+@id	ui.shell.news_connecting	Verbindung zum souveränen Nachrichtenticker wird hergestellt...
+@id	ui.shell.news_next	▶ Nächste Meldung
+@id	ui.shell.news_wire	⚡ NACHRICHTENTICKER:
+@id	ui.shell.port	PORT: {port}
+@id	ui.shell.price_points	{price} PKT
+@id	ui.shell.safety_badge	Safe Rust (0 unsafe) • 0 Sockets
+@id	ui.shell.status.chat_closed	Fenster ▸ KI-Chat-Dock geschlossen
+@id	ui.shell.status.chat_opened	Fenster ▸ KI-Chat-Dock geöffnet
+@id	ui.shell.status.crisis_year	Krisenjahr {year} wird angezeigt: {name}
+@id	ui.shell.status.edit_copy	Bearbeiten ▸ Kopieren
+@id	ui.shell.status.edit_cut	Bearbeiten ▸ Ausschneiden
+@id	ui.shell.status.edit_paste	Bearbeiten ▸ Einfügen
+@id	ui.shell.status.edit_redo	Bearbeiten ▸ Wiederholen
+@id	ui.shell.status.edit_select_all	Bearbeiten ▸ Alles auswählen
+@id	ui.shell.status.edit_undo	Bearbeiten ▸ Rückgängig
+@id	ui.shell.status.feeds_refreshed	Befehle ▸ Marktfeed & Nachrichtenticker aktualisiert
+@id	ui.shell.status.file_closed	Datei ▸ Portfolio geschlossen
+@id	ui.shell.status.file_exported	Datei ▸ Steuer- / CSV-Übersicht exportiert
+@id	ui.shell.status.file_new	Datei ▸ Neues Portfolio angelegt
+@id	ui.shell.status.file_opened	Datei ▸ Souveränes Hauptbuch geöffnet
+@id	ui.shell.status.file_save_as	Datei ▸ Hauptbuch speichern unter...
+@id	ui.shell.status.file_saved	Datei ▸ Souveränes Hauptbuch gespeichert
+@id	ui.shell.status.insert_alert	Einfügen ▸ Alarmauslöser für {symbol} registriert
+@id	ui.shell.status.insert_indicator	Einfügen ▸ Overlays für technische Indikatoren konfigurieren
+@id	ui.shell.status.insert_transaction	Einfügen ▸ Transaktion im souveränen Hauptbuch erfassen
+@id	ui.shell.status.insert_watchlist	Einfügen ▸ Anlage für die Watchlist auswählen
+@id	ui.shell.status.layout_reset	Fenster ▸ Layout auf die Standard-Anordnung der Workstation zurückgesetzt
+@id	ui.shell.status.ledger_synced	Befehle ▸ Souveränes Hauptbuch synchronisiert
+@id	ui.shell.status.modify_basis	Ändern ▸ Einstandswert über die FIFO/LIFO-Engine neu berechnet
+@id	ui.shell.status.modify_overlays	Ändern ▸ Parameter der technischen Overlays anpassen
+@id	ui.shell.status.modify_position	Ändern ▸ Portfolio-Position ansehen und bearbeiten
+@id	ui.shell.status.recent_loaded	moneycraft-ledger.db geladen
+@id	ui.shell.status.recent_memory	Zum temporären Hauptbuch im Arbeitsspeicher gewechselt
+@id	ui.shell.status.signed_in	Angemeldet als {name}
+@id	ui.shell.status.zoom_in	Ansicht ▸ Vergrößern ({bars} Balken)
+@id	ui.shell.status.zoom_out	Ansicht ▸ Verkleinern ({bars} Balken)
+@id	ui.shell.status.zoom_reset	Ansicht ▸ Zoom zurücksetzen (100%)
+@id	ui.shell.theme_to_dark	🌙 Dunkel
+@id	ui.shell.theme_to_light	☀ Hell
+# From small_screens
+@id	ui.ai.execute	⚡ KI-Quant-Workflow ausführen
+@id	ui.ai.intro	Institutionelle generative Workflows auf Basis souveräner Echtzeit-Marktdaten ausführen:
+@id	ui.ai.mode_macro_stress	2. Makro-Stresstest (PORT)
+@id	ui.ai.mode_order_routing	4. Smart Order Routing (SOR)
+@id	ui.ai.mode_sentiment	3. NLP-Sentiment-Alpha
+@id	ui.ai.mode_strategy_gen	1. Strategiecode-Generator (BQuant)
+@id	ui.ai.prompt_label	Agenten-Prompt / Szenario-Eingabe:
+@id	ui.ai.results_title	WORKFLOW-TELEMETRIE & ERGEBNISSE
+@id	ui.ai.target_symbol	Zielsymbol:
+@id	ui.ai.title	AGENTISCHE KI-QUANT-WORKFLOWS (BLOOMBERG ASKB // BQUANT)
+@id	ui.auditor.blockchain	Blockchain:
+@id	ui.auditor.buy_tax	Kaufsteuer: {pct}%
+@id	ui.auditor.can_blacklist	Kann Wallets sperren: {value}
+@id	ui.auditor.can_mint	Kann Token erzeugen: {value}
+@id	ui.auditor.contract_address	Contract-Adresse:
+@id	ui.auditor.intro	Versteckte Transfersteuern, Blacklist-Rechte und bösartige Proxy-Fallen erkennen:
+@id	ui.auditor.liquidity_locked	Liquidität gesperrt: {value}
+@id	ui.auditor.risk_score	Risikowert: {score}/100
+@id	ui.auditor.run	🔍 Contract in der Sandbox prüfen
+@id	ui.auditor.sell_tax	Verkaufssteuer: {pct}%
+@id	ui.auditor.status_clean	✅ GEPRÜFT: SAUBERER / SICHERER CONTRACT
+@id	ui.auditor.status_honeypot	🚨 HONEYPOT / HOCHRISIKO-BETRUG ERKANNT
+@id	ui.auditor.title	🛡️ EVM-SMART-CONTRACT-HONEYPOT-AUDITOR
+@id	ui.auditor.verdict	Urteil: {verdict}
+@id	ui.backtest.final_capital	Endkapital: ${amount}
+@id	ui.backtest.initial_capital	Startkapital ($):
+@id	ui.backtest.intro	Quantitative Strategien über historische Tick-Verteilungen mehrerer Anlagen simulieren:
+@id	ui.backtest.max_drawdown	Maximaler Drawdown: {pct}%
+@id	ui.backtest.net_profit	Nettogewinn: ${amount} (+{roi}%)
+@id	ui.backtest.run	▶ Simulation mit 10,000 Pfaden starten
+@id	ui.backtest.sharpe_ratio	Sharpe-Ratio: {ratio}
+@id	ui.backtest.strategy	Strategie: {name}
+@id	ui.backtest.strategy_id	Strategie-ID:
+@id	ui.backtest.summary_title	ZUSAMMENFASSUNG DER SIMULATION
+@id	ui.backtest.title	⚙️ SCHNELLER MONTE-CARLO-BACKTESTER
+@id	ui.backtest.total_trades	Simulierte Trades gesamt: {count}
+@id	ui.backtest.win_rate	Gewinnquote: {pct}%
+@id	ui.derivatives.arb_spread	⚡ DELTA-NEUTRALER FUNDING-ARBITRAGE-SPREAD:
+@id	ui.derivatives.arb_strategy	Strategie: Long {long_venue} / Short {short_venue}
+@id	ui.derivatives.arb_yield	+{apr}% APR-Rendite
+@id	ui.derivatives.col_annual_apr	APR pro Jahr
+@id	ui.derivatives.col_cascade_notional	Kaskaden-Nominalwert
+@id	ui.derivatives.col_cluster_type	Cluster-Typ
+@id	ui.derivatives.col_distance	Abstand
+@id	ui.derivatives.col_open_interest	Open Interest
+@id	ui.derivatives.col_price_level	Preisniveau
+@id	ui.derivatives.col_rate_8h	8h-Satz
+@id	ui.derivatives.col_venue	Handelsplatz
+@id	ui.derivatives.funding_rates	FUNDING-SÄTZE DER PERP-HANDELSPLÄTZE (8H / ANNUALISIERT)
+@id	ui.derivatives.intro	Institutioneller Orderfluss, vorausschauende Liquidationskaskaden und Hyperliquid-Funding-Arbitrage:
+@id	ui.derivatives.liq_heatmap	VORAUSSCHAUENDE LIQUIDATIONS-HEATMAP
+@id	ui.derivatives.long_flush	LONG FLUSH
+@id	ui.derivatives.mark_price	AKTUELLER MARK-PREIS: ${price}
+@id	ui.derivatives.short_squeeze	🔥 SHORT SQUEEZE
+@id	ui.derivatives.title	🔥 KRYPTO-PERPETUAL-FUTURES & LIQUIDATIONS-HEATMAP
+@id	ui.ledger.add_first	Die erste Position über ein Terminal hinzufügen:
+@id	ui.ledger.col_avg_cost	Durchschnittlicher Einstand
+@id	ui.ledger.col_class	Klasse
+@id	ui.ledger.col_currency	Währung
+@id	ui.ledger.col_current	Aktuell
+@id	ui.ledger.col_market_value	Marktwert
+@id	ui.ledger.col_pnl	GuV
+@id	ui.ledger.col_quantity	Menge
+@id	ui.ledger.col_symbol	Symbol
+@id	ui.ledger.empty	Das Hauptbuch ist leer - noch kein Bestand wird erfasst.
+@id	ui.ledger.import_csv	Oder eine Broker-CSV importieren (Semikolon/Komma, deutsche/englische Spaltenköpfe):
+@id	ui.ledger.intro	Die echten Bestände - FIFO-Einstandswert, Live-Bewertung, österreichische KESt-Schätzung. Kein Krypto, keine Attrappen.
+@id	ui.ledger.kest_disclaimer	Nur KESt-Schätzung: 27.5% pauschal auf realisierte Gewinne seit Jahresbeginn. Keine Steuerberatung - bitte einen Steuerberater fragen.
+@id	ui.ledger.no_quote	kein Kurs
+@id	ui.ledger.not_loaded	Diesen Arbeitsbereich öffnen, um das Hauptbuch zu laden.
+@id	ui.ledger.realized_ytd	Realisiert seit Jahresbeginn ({currency}): {realized} → KESt-Schätzung: {estimate}
+@id	ui.ledger.title	SOUVERÄNES PORTFOLIO-HAUPTBUCH
+@id	ui.ledger.unrealized	({amount} unrealisiert)
+@id	ui.sources.active_badge	[AKTIV]
+@id	ui.sources.active_provider	AKTIVER ANBIETER: {provider}
+@id	ui.sources.auth	Authentifizierung: {auth}
+@id	ui.sources.available_providers	VERFÜGBARE DATENANBIETER & BÖRSENSTUFEN (ZUM WECHSELN KLICKEN)
+@id	ui.sources.bloomberg_avoided	BLOOMBERG TERMINAL VERMIEDEN: +{low} - {high} / Jahr GESPART
+@id	ui.sources.currently_feeding	✓ Speist derzeit Terminal & Vergleich
+@id	ui.sources.guide_crypto_body	In dezentralen Krypto- und Derivatemärkten (Binance, Hyperliquid, Bybit) entstehen die Erlöse ausschließlich aus Gebühren für die Handelsausführung. Um Liquidität und algorithmische Arbitrage zu maximieren, senden sie Echtzeit-WebSockets und REST-APIs mit extrem niedriger Latenz kostenlos und ohne jede Authentifizierung.
+@id	ui.sources.guide_crypto_head	3. Warum Krypto-Feeds 100% kostenlos sind:
+@id	ui.sources.guide_delay_body	Aufgrund regulatorischer Vorgaben gelten um 15 Minuten verzögerte Kurse und Abschlüsse als öffentliche historische Information und sind von direkten Weiterverbreitungsgebühren ausgenommen. So stellen Yahoo Finance, Google Finance und MoneyCraft zu 100% kostenlose verzögerte globale Aktienindizes bereit (Dow Jones, S&P 500, DAX, KOSPI).
+@id	ui.sources.guide_delay_head	2. Die 15-Minuten-Ausnahme:
+@id	ui.sources.guide_monopoly_body	Nach US-amerikanischem und europäischem Recht besitzen traditionelle Börsen das Urheberrecht an den Geld-/Briefkursen, die von den Marktteilnehmern erzeugt werden. Sie bündeln diese Daten in privaten Feeds (z. B. NASDAQ TotalView, NYSE OpenBook) und verlangen von jedem Softwareanbieter, Broker und Trader monatliche Weiterverbreitungsgebühren.
+@id	ui.sources.guide_monopoly_head	1. Das TradFi-Börsenmonopol (NYSE, NASDAQ, CME Group, Deutsche Börse):
+@id	ui.sources.guide_quants_body	Professionelle private Quants kombinieren: (a) Hyperliquid/Binance für Krypto-Perps in Echtzeit ($0), (b) Yahoo Finance & ECB als Makro-Referenz ($0) und (c) Interactive Brokers Gateway für TradFi in Echtzeit - bezahlt wird nur die reine durchgereichte Börsengebühr ({opra_fee}/Monat für OPRA US Equity Options, {network_fee}/Monat für Network A/B) über den lokalen Port {port}, eine Ersparnis von 99% gegenüber institutionellen Wall-Street-Lizenzen.
+@id	ui.sources.guide_quants_head	4. Wie souveräne Quants das {cost}-Bloomberg-Kartell schlagen:
+@id	ui.sources.guide_title	📖 DAS BÖRSENDATEN-MONOPOL ERKLÄRT (WARUM MARKTDATEN GELD KOSTEN)
+@id	ui.sources.intro	Souveräne Finanztransparenz: zwischen simulierten Modellen und realen öffentlichen Feeds wechseln, Latenzverzögerungen prüfen und die Bezahlschranken der Wall-Street-Börsenweiterverbreiter umgehen.
+@id	ui.sources.mode_delayed	MODUS: Öffentliche verzögerte TradFi-Daten (15 Minuten Verzögerung, reale Welt)
+@id	ui.sources.mode_live	MODUS: Echtzeit-Live-Feed verbunden (<150ms)
+@id	ui.sources.mode_synthetic	MODUS: Abgeschottet, lokal stochastisch (0ms, 100% offline)
+@id	ui.sources.switch_to	⚡ Zu {provider} wechseln
+@id	ui.sources.test_select	⚡ {provider} testen / auswählen
+@id	ui.sources.title	📡 MARKTDATEN-FEEDS, VERZÖGERUNGSPRÜFUNG & BÖRSEN-PAYOLA-MATRIX
+@id	ui.sources.your_data_fee	IHRE DATENGEBÜHR: {fee} / Monat
+# From terminal
+@id	ui.terminal.chart_range	ZEITRAUM:
+@id	ui.terminal.chart_style	STIL:
+@id	ui.terminal.current.binance	⚡ Binance (Live 0s, $0)
+@id	ui.terminal.current.bloomberg	🔒 Bloomberg B-PIPE ($2.5k/Monat)
+@id	ui.terminal.current.ecb	📅 ECB-Referenz (täglich, $0)
+@id	ui.terminal.current.hyperliquid	⚡ Hyperliquid L1 (Live 0s, $0)
+@id	ui.terminal.current.ibkr	⚡ IBKR Gateway (Lokal:7496)
+@id	ui.terminal.current.polygon	⚡ Polygon.io SIP ($29/Monat)
+@id	ui.terminal.current.twelve_data	⚡ TwelveData (Pro-API-Schlüssel)
+@id	ui.terminal.feed_source	📡 FEED-QUELLE:
+@id	ui.terminal.hud.bar	BALKEN #{bar} | O: {open} H: {high}\nL: {low} C: {close}\nVOL: {volume}
+@id	ui.terminal.no_data	Keine Marktdaten geladen
+@id	ui.terminal.overlay.bollinger	BBands
+@id	ui.terminal.overlay.ema50	EMA50
+@id	ui.terminal.overlay.panics	🚩 Paniken
+@id	ui.terminal.overlay.rsi	RSI
+@id	ui.terminal.overlay.sma20	SMA20
+@id	ui.terminal.overlay.volume	Vol
+@id	ui.terminal.overlays	OVERLAYS:
+@id	ui.terminal.paid_tiers	🔒 PAYOLA-STUFEN DER BÖRSEN
+@id	ui.terminal.panel.rsi	RSI 14
+@id	ui.terminal.panel.volume	VOL
+@id	ui.terminal.range.alltime1720	GESAMT (1720)
+@id	ui.terminal.range.day1	1T
+@id	ui.terminal.range.historic1850	HISTORISCH (1850)
+@id	ui.terminal.range.max1990	MAX (1990)
+@id	ui.terminal.range.month1	1M
+@id	ui.terminal.range.month3	3M
+@id	ui.terminal.range.week1	1W
+@id	ui.terminal.range.year1	1J
+@id	ui.terminal.range.year5	5J
+@id	ui.terminal.range.ytd	YTD
+@id	ui.terminal.source.binance	⚡ Binance Public (Echtzeit 0s, $0)
+@id	ui.terminal.source.bloomberg	Bloomberg B-PIPE ($2,500/Monat)
+@id	ui.terminal.source.ecb	📅 ECB-Euro-Referenz (täglich, $0)
+@id	ui.terminal.source.hyperliquid	⚡ Hyperliquid L1 DEX (Echtzeit 0s, $0)
+@id	ui.terminal.source.ibkr	IBKR Gateway ($1.50/Monat Börsengebühr)
+@id	ui.terminal.source.polygon	Polygon.io SIP ($29-$199/Monat)
+@id	ui.terminal.source.synthetic	⚡ Synthetic Offline (0ms, $0)
+@id	ui.terminal.source.twelve_data	TwelveData Pro ($29/Monat)
+@id	ui.terminal.source.yahoo	⏱️ Yahoo Finance (15 Minuten Verzögerung, $0)
+@id	ui.terminal.style.candlestick	🕯️ Kerzenchart
+@id	ui.terminal.style.heikin_ashi	📊 Heikin-Ashi
+@id	ui.terminal.style.mountain	📈 Flächenchart
+@id	ui.terminal.tip.panic	🚩 KRISE: {name}\nDATUM: {date} | RÜCKGANG: {drop}%\nEPIZENTRUM: {epicenter}\nAUSLÖSER: {catalyst}\nLEHRE: {lesson}
+@id	ui.terminal.view_matrix	📡 Payola-Matrix anzeigen
+@id	ui.terminal.zoom_hint	Mausrad auf dem Chart = Zoom
+@id	ui.terminal.zoomed_hint	🔍 gezoomt - zum Zurücksetzen herauszoomen oder Zeitraum wechseln
+# From wealth_compare_fantasy
+@id	ui.compare.baseline	0.0% (BASIS)
+@id	ui.compare.compare_assets	ANLAGEN VERGLEICHEN:
+@id	ui.compare.date_range	ZEITRAUM:
+@id	ui.compare.intro	Direkte Korrelation und Vergleich der relativen prozentualen Rendite gegenüber globalen Benchmarks (Basislinie = 0.0%):
+@id	ui.compare.loading	Vergleichs-Feeds für mehrere Symbole werden geladen...
+@id	ui.compare.range_1d	1T
+@id	ui.compare.range_1m	1M
+@id	ui.compare.range_1w	1W
+@id	ui.compare.range_1y	1J
+@id	ui.compare.range_3m	3M
+@id	ui.compare.range_ytd	YTD
+@id	ui.compare.title	📈 NORMALISIERTE VERGLEICHS-OVERLAYS FÜR MEHRERE ANLAGEN
+@id	ui.fantasy.account_pnl	(GuV: {amount})
+@id	ui.fantasy.available	VERFÜGBAR: ${amount}
+@id	ui.fantasy.close_position	❌ Schließen
+@id	ui.fantasy.col_action	Aktion
+@id	ui.fantasy.col_entry	Einstieg
+@id	ui.fantasy.col_id	ID
+@id	ui.fantasy.col_leverage	Hebel
+@id	ui.fantasy.col_liq_price	Liquidationspreis
+@id	ui.fantasy.col_margin	Margin
+@id	ui.fantasy.col_mark	Mark-Preis
+@id	ui.fantasy.col_pnl	GuV (USD / %)
+@id	ui.fantasy.col_side	Seite
+@id	ui.fantasy.col_size	Größe
+@id	ui.fantasy.col_symbol	Symbol
+@id	ui.fantasy.equity	EIGENKAPITAL: ${amount}
+@id	ui.fantasy.execute_order	⚡ FANTASY-{side}-ORDER AUSFÜHREN
+@id	ui.fantasy.intro	Risikofreie souveräne Paper-Trading-Sandbox mit realistischen Margin Calls und simulierter Ausführung:
+@id	ui.fantasy.leverage_slider	Hebel-Regler:
+@id	ui.fantasy.leverage_unit	x Hebel
+@id	ui.fantasy.losses	VERLUSTE: {count}
+@id	ui.fantasy.margin_used	GENUTZTE MARGIN: ${amount}
+@id	ui.fantasy.order_size	Ordergröße:
+@id	ui.fantasy.order_type	Typ:
+@id	ui.fantasy.positions_title	AKTIVE FANTASY-POSITIONEN
+@id	ui.fantasy.reset_account	🔄 Konto zurücksetzen ($100k)
+@id	ui.fantasy.side	Seite:
+@id	ui.fantasy.side_long	LONG / KAUF
+@id	ui.fantasy.side_short	🔴 SHORT / VERKAUF
+@id	ui.fantasy.target_asset	Zielinstrument:
+@id	ui.fantasy.ticket_title	NEUES ORDER-TICKET
+@id	ui.fantasy.title	🎮 FANTASY-PAPER-TRADING-ARENA (SPOT & GEHEBELTE PERPS 1x-50x)
+@id	ui.fantasy.type_perp	Perp-Futures
+@id	ui.fantasy.type_spot	Spot
+@id	ui.fantasy.wins	GEWINNE: {count}
+@id	ui.wealth.accounts_title	PERSÖNLICHE KONTEN & CASHFLOW
+@id	ui.wealth.bausparer_balance	Bausparer-Guthaben:
+@id	ui.wealth.bausparer_deposit	Bausparer-Einzahlung/Monat:
+@id	ui.wealth.checking_balance	Girokonto:
+@id	ui.wealth.col_bausparer	Bausparer
+@id	ui.wealth.col_checking	Girokonto
+@id	ui.wealth.col_festgeld	Festgeld
+@id	ui.wealth.col_inflation_loss	Inflationsverlust
+@id	ui.wealth.col_nominal_total	Nominal gesamt
+@id	ui.wealth.col_real_monthly	Real monatlich
+@id	ui.wealth.col_real_value	Realwert
+@id	ui.wealth.col_value_kept	Werterhalt
+@id	ui.wealth.col_year	Jahr
+@id	ui.wealth.estimated_real_yield	Geschätzte Realrendite: {rate}%
+@id	ui.wealth.festgeld_for	für
+@id	ui.wealth.festgeld_principal	Festgeld (gebunden):
+@id	ui.wealth.festgeld_rate_term	Festgeld-Zinssatz / Laufzeit:
+@id	ui.wealth.hud_current_savings	AKTUELLE ERSPARNISSE: {amount} €
+@id	ui.wealth.hud_inflation_erosion	INFLATIONSVERLUST: -{amount} €/Jahr
+@id	ui.wealth.hud_interest_earned	ZINSERTRAG: +{amount} €/Jahr
+@id	ui.wealth.hud_monthly_flow	MONATLICHER SPARBETRAG: +{amount} €/Monat
+@id	ui.wealth.hud_net_real_return	NETTO-REALRENDITE: {rate}%
+@id	ui.wealth.inflation_rate	Laufende Inflationsrate:
+@id	ui.wealth.intro	Geld für Einsteiger: sichtbar machen, wie die Inflation Bargeld auf Girokonten, Festgeld und Bausparer still aufzehrt:
+@id	ui.wealth.living_expenses	Lebenshaltungskosten (Ausgang):
+@id	ui.wealth.monthly_income	Monatliches Einkommen (Eingang):
+@id	ui.wealth.projection_title	NOMINALE ILLUSION GEGEN REALE KAUFKRAFT (JAHR FÜR JAHR)
+@id	ui.wealth.row_real_monthly	{amount} €/Monat
+@id	ui.wealth.row_year	Jahr {year}
+@id	ui.wealth.section_cashflow	1. Monatlicher Cashflow
+@id	ui.wealth.section_inflation	3. Inflationsbelastung
+@id	ui.wealth.section_savings	2. Sparprodukte
+@id	ui.wealth.simulate_forward	Vorausberechnen:
+@id	ui.wealth.slider_years	Jahre
+@id	ui.wealth.solutions_title	LÖSUNGEN: SO LÄSST SICH DAS KAPITAL SCHÜTZEN (UMSETZBARER FAHRPLAN)
+@id	ui.wealth.suffix_years	 Jahre
+@id	ui.wealth.title	SIMULATOR FÜR PERSÖNLICHES VERMÖGEN, ERSPARNISSE & INFLATIONSVERLUST
+@id	ui.wealth.warning_festgeld	3% Festgeld klingt sicher, aber bei 3.8% Inflation ist ein realer Vermögensverlust garantiert.
+@id	ui.wealth.warning_halving	Bei dieser Rate halbiert sich die reale Kaufkraft des Geldes in {years} Jahren (72er-Regel).
+@id	ui.wealth.warning_losing_power	INFLATIONSWARNUNG: Das Kapital verliert {rate}% Kaufkraft pro Jahr.
+@id	ui.shell.language	Sprache der Oberfläche
+@id	ui.shell.language_auto	Automatisch (System)

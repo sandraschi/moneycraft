@@ -1,4 +1,753 @@
-# MoneyCraft catalog: ko. Same ids as en.tsv.
+# Korean catalog for MoneyCraft. Machine translation, unreviewed.
+# Columns, separated by a TAB: @id <TAB> stable id <TAB> text
 @id	language.name	한국어
 @id	product.name	MoneyCraft
 @id	product.tagline	시장 터미널 및 개인 재무 플래너
+# From app_actions_chat_help
+@id	ui.app.feed_updated	피드 업데이트됨
+@id	ui.app.ledger_unavailable	원장을 사용할 수 없음
+@id	ui.app.status_ai_done	AI 워크플로 [{workflow}] 완료
+@id	ui.app.status_audit_done	샌드박스 EVM 스마트 컨트랙트 감사 완료
+@id	ui.app.status_backtest_done	10,000개 경로 몬테카를로 백테스트 검증 완료
+@id	ui.app.status_embedded_ready	MoneyCraft 준비 완료 (임베디드 모드).
+@id	ui.app.status_feed_note	[{source}] {symbol}: {note} (봉 {bars}개)
+@id	ui.app.status_feed_ready	Yahoo Finance 15분 지연 피드 준비 완료 (기본값) - 지수, 주식 또는 원하는 외환 FROM/TO를 선택하세요
+@id	ui.app.tab.ai_workflows	AI 워크플로
+@id	ui.app.tab.auditor	감사기
+@id	ui.app.tab.backtester	백테스터
+@id	ui.app.tab.data_sources	데이터 소스
+@id	ui.app.tab.derivatives	파생상품
+@id	ui.app.tab.help	도움말
+@id	ui.app.tab.multi_compare	다중 비교
+@id	ui.app.tab.paper_trade	모의 거래
+@id	ui.app.tab.personal_wealth	개인 자산
+@id	ui.app.tab.portfolio_ledger	포트폴리오 원장
+@id	ui.app.tab.terminal	터미널
+@id	ui.chat.chip_ledger	원장
+@id	ui.chat.chip_skills	번들 스킬
+@id	ui.chat.chip_sources	소스
+@id	ui.chat.chip_status	상태
+@id	ui.chat.chip_universe	유니버스
+@id	ui.chat.clear	지우기
+@id	ui.chat.close_tip	채팅 독 닫기
+@id	ui.chat.context_line	로컬 우선 • {workspace} • {symbol} ({source}) • {locale}
+@id	ui.chat.copy	복사
+@id	ui.chat.expand	확장
+@id	ui.chat.fallback_reply	활성 컨텍스트: {workspace} | 심볼: {symbol} | 피드: {source} | 로캘: {locale}.\n다음에 대해 질문해 보세요: status, universe, sources, ledger, panics, skills, pitfalls - 또는 도움말 -> 프로젝트 파일 및 문서...에서 전체 매뉴얼을 여세요.
+@id	ui.chat.help_embedded	HELP.md가 내장되어 있습니다 ({lines}줄). 도움말 -> 시작하기... 또는 도움말 -> 프로젝트 파일 및 문서...를 열어 7개 섹션을 모두 살펴보세요.
+@id	ui.chat.input_hint	로컬에서 질문 (status, universe, sources, ledger, skills, pitfalls...)
+@id	ui.chat.pitfalls	주요 안전 장치 및 주의사항:\n• 모의 전용: finance_place_order는 항상 거부합니다. 'paper' 브로커 거래처만 컴파일되어 있습니다.\n• 원장 FIFO: 보유 로트를 초과하는 SELL은 거부됩니다. 실제 원장에서는 암호화폐가 거부됩니다.\n• CSV 가져오기: 대량 가져오기 전에 moneycraft-ledger.db를 백업하세요. 같은 CSV를 다시 가져와도 중복 행이 제거되지 않습니다.\n• KESt 27.5%: 추정치일 뿐이며 세무 자문이 아닙니다.
+@id	ui.chat.restore	복원
+@id	ui.chat.role_local	MoneyCraft 로컬
+@id	ui.chat.role_you	나
+@id	ui.chat.send	보내기
+@id	ui.chat.skill_item	• {name} ({uri}) - {description}
+@id	ui.chat.skills_reply	번들 스킬 (도움말 -> 번들 스킬... / MCP resources/list):\n{list}\n예시 URI: {preview}
+@id	ui.chat.title	MoneyCraft AI 채팅 (Ctrl+J)
+@id	ui.chat.title_ledger	FIFO 원장 보유 내역 (moneycraft-ledger.db)
+@id	ui.chat.title_panics	역사적 금융 공황 (1720-2022)
+@id	ui.chat.title_sources	시장 데이터 소스 및 지연 매트릭스
+@id	ui.chat.title_status	MoneyCraft 런타임 상태
+@id	ui.chat.title_universe	조회 가능한 심볼 유니버스
+@id	ui.chat.welcome	MoneyCraft 로컬 퀀트 어시스턴트 (100% 오프라인, 외부 AI 호출 0회).\n터미널 상태, 티커 유니버스, 데이터 소스, FIFO 원장, KESt 세금 또는 번들 스킬에 대해 질문하세요. 예:\n• "status"\n• "universe"\n• "sources"\n• "ledger"\n• "skills"\n• "pitfalls"
+@id	ui.help.ai.execution_router	• EXECUTION_ROUTER: 가상 체결을 위한 거래소/주문 분할을 선택합니다 (거래소 로직만 - 아무것도 실행하지 않음).
+@id	ui.help.ai.heading	AI 워크플로 (4가지 모드)
+@id	ui.help.ai.prompt_box	• 프롬프트 상자는 자유 텍스트이며, 대상 자산의 기본값은 차트 심볼입니다. 결과는 패널에 JSON으로 표시됩니다.
+@id	ui.help.ai.sentiment_alpha	• SENTIMENT_ALPHA: 활성 심볼의 뉴스 와이어에 점수를 매기고 신호를 조정합니다.
+@id	ui.help.ai.strategy_gen	• STRATEGY_GEN: 현재 심볼에 대한 모멘텀 + 볼린저 평균 회귀 규칙 세트 초안을 작성합니다.
+@id	ui.help.ai.stress_test	• STRESS_TEST: 10,000개 경로 몬테카를로 거시 충격 테스트를 실행합니다 (금리 충격, 유동성 경색, 통화 평가절하).
+@id	ui.help.around.heading	🖥️ 둘러보기
+@id	ui.help.around.menu_bar	• 상단 메뉴 바: 파일 (원장 동기화, 피드 새로 고침, 종료), 개인 자산, 글로벌 지수, 주식, 외환 데스크, 암호화폐 및 무기한 선물, AI 워크플로, 도움말.
+@id	ui.help.around.news_wire	• 뉴스 와이어: 상단 바 아래의 속보 티커가 헤드라인을 순환합니다 - ▶ 다음 뉴스로 건너뜁니다. 심리 태그 (BULLISH/BEARISH)에 따라 와이어 색상이 바뀝니다.
+@id	ui.help.around.sidebar	• 사이드바 (왼쪽): 모든 섹션을 접을 수 있습니다 - 사용하지 않는 섹션을 접어 두면 레일이 수백 개 항목의 긴 스크롤이 되지 않습니다.
+@id	ui.help.around.status_line	• 상태 표시줄 (하단): 활성 피드, 마지막 업데이트 메모, 현재 심볼의 봉 개수를 표시합니다.
+@id	ui.help.around.top_right	• 오른쪽 상단: 라이트/다크 테마 전환, 로그인 상태, 인터페이스 언어 (EN/DE/FR/ES/JA/KO/ZH).
+@id	ui.help.chart.feed_source	• 피드 소스 드롭다운: 차트를 채우는 데이터 경로입니다. Yahoo = 15분 지연 거래소 데이터 (무료). Binance/Hyperliquid = 실시간 암호화폐 (무료, 0초). ECB = 중앙은행 일일 고시 환율. Synthetic = 비행기 모드용 오프라인 랜덤 워크.
+@id	ui.help.chart.heading	📊 터미널 차트 - 읽는 법
+@id	ui.help.chart.hover	• 차트에 마우스를 올리면: 십자선 + HUD 카드가 커서 위치의 봉 번호, O/H/L/C, 거래량을 표시합니다.
+@id	ui.help.chart.overlays	• 오버레이: SMA20 (청록색 추세), EMA50 (금색 추세), BBands (보라색 변동성 밴드), Vol (거래량 막대 + 매수/매도 강도 색조), RSI (14기간 모멘텀 보조 패널, 70/30 밴드).
+@id	ui.help.chart.panics	• 🚩 공황: 1720/1825/1847/1857/1866/1873/1929/1987/2008/2020의 진홍색 연도 마커. 마커에 마우스를 올리면 위기 카드 (원인, 하락폭, 교훈)가 표시됩니다.
+@id	ui.help.chart.range	• 범위 프리셋 (1D … ALL-TIME 1720): 각 프리셋은 해당 개수의 봉을 불러오고 다시 가져옵니다. 역사 프리셋 (1850/1720)은 합성 아카이브 시계열로 전환됩니다.
+@id	ui.help.chart.style	• 스타일: 캔들스틱 (녹색 상승 / 빨간색 하락 몸통 + 꼬리), 마운틴 영역 (채우기가 있는 종가선), 하이킨 아시 (추세 평균 캔들).
+@id	ui.help.chart.wheel_zoom	• 휠 확대/축소: 차트 위에서 마우스 휠을 굴리면 마지막 N개 봉으로 확대됩니다. 순수한 보기 조작입니다 - 다시 가져오지 않고, 오버레이는 정렬된 상태로 유지되며, 가격 축이 다시 조정됩니다. 완전히 축소하거나 (심볼, 소스 또는 범위를 변경하면) 초기화됩니다.
+@id	ui.help.compare.base_line	• 0.0% 기준선 = 바스켓 시작점. 기준선과의 차이는 가격이 아니라 상대 성과입니다.
+@id	ui.help.compare.heading	📈 다중 자산 비교
+@id	ui.help.compare.legend	• 범례 칩 (● 심볼, 색상 표시)으로 시계열을 제거/추가합니다. 날짜 범위와 피드 소스는 바스켓 전체에 적용됩니다.
+@id	ui.help.compare.normalized	• 비교 바스켓의 정규화된 % 수익률 ((가격 − 첫 값) / 첫 값 × 100)을 겹쳐 표시하므로 DJIA와 SOL을 하나의 차트에서 볼 수 있습니다.
+@id	ui.help.derivatives.funding	• 펀딩 표: 거래소별 (Hyperliquid, Binance, Bybit, OKX) 8시간 및 연환산 펀딩 비율과 미결제약정. 차익거래 스프레드 행 = 최적 롱 거래소 대 최적 숏 거래소.
+@id	ui.help.derivatives.heading	🔥 암호화폐 파생상품 데스크
+@id	ui.help.derivatives.heatmap	• 청산 히트맵: 마크 가격 위 (SHORT_LIQ)와 아래 (LONG_LIQ)에 쌓인 명목 금액 - 강제 매도자/매수자가 몰리는 구간.
+@id	ui.help.derivatives.scope	• BTC/ETH/SOL에서만 의미가 있습니다. 전통 금융 심볼의 경우 현물 가격을 그대로 반영합니다.
+@id	ui.help.go_data_sources	📡 데이터 소스
+@id	ui.help.go_paper_trading	🎮 모의 거래
+@id	ui.help.go_terminal	📊 터미널
+@id	ui.help.go_wealth_sim	💶 자산 시뮬레이션
+@id	ui.help.intro	이 터미널의 모든 기능을 한곳에 모았습니다. 아래에서 섹션을 선택하세요 - 각 섹션은 설명하는 컨트롤과 함께 열립니다.
+@id	ui.help.notes.contrast	• 설계상 흰색 바탕에 회색 글자는 어디에도 없습니다. 어느 테마에서든 읽기 어려운 텍스트를 발견하면 해당 패널을 신고하세요. 지난 세 건처럼 수정됩니다.
+@id	ui.help.notes.heading	⌨️ 마우스 및 정직성 참고 사항
+@id	ui.help.notes.honesty	• 정직성 규칙: 지연 데이터는 지연으로 표시되고, 오프라인/합성 시계열은 합성으로 표시됩니다. 키나 픽스처가 없으면 거부하며, 숫자를 꾸며 내지 않습니다.
+@id	ui.help.notes.mouse	• 마우스: 차트 위 휠 = 확대/축소 · 마우스 올리기 = 십자선 + OHLC HUD · 🚩 마커에 마우스 올리기 = 위기 카드 · 범례 칩 클릭 = 시계열 전환.
+@id	ui.help.paper.heading	🎮 판타지 모의 거래
+@id	ui.help.paper.liquidation	• 청산 가격은 진입가와 레버리지로 계산됩니다 (≈ 90% 불리한 변동 ÷ 레버리지). 미실현 손익은 실시간 피드에 따라 업데이트됩니다.
+@id	ui.help.paper.orders	• LONG/SHORT, SPOT 또는 PERP_FUTURES, 수량, 1x-50x 레버리지. 체결 가격 = 별도로 지정하지 않으면 현재 차트 가격.
+@id	ui.help.paper.reset	• 계정 초기화는 €100,000 판타지 잔고를 복원합니다. 샌드박스 전용 - 어떤 주문도 이 컴퓨터를 벗어나지 않습니다.
+@id	ui.help.sources.crypto	• Binance / Hyperliquid: 실시간 암호화폐 캔들 및 무기한 선물 마크 가격, $0, 키 불필요. 이 앱에서 유일한 실시간 데이터 경로입니다.
+@id	ui.help.sources.ecb	• ECB EuroFX: 공식 일일 기준 환율 (~14:15 CET), 모든 교차 환율은 EUR을 거쳐 계산, $0.
+@id	ui.help.sources.heading	📡 데이터 소스 및 유료 데이터 매트릭스
+@id	ui.help.sources.open_matrix	전체 유료 데이터 매트릭스 열기
+@id	ui.help.sources.payola	• TwelveData / Finnhub, IBKR Gateway, Polygon.io, Bloomberg B-PIPE: 유료 등급 - 거래소가 호가를 소유하므로 실시간 거래소 데이터에는 비용이 듭니다. IBKR은 거래소 원가 수수료를 그대로 전달하고 (~$1.50/월), Bloomberg는 좌석당 ~$2.5k/월을 청구합니다.
+@id	ui.help.sources.synthetic	• Synthetic Offline: 로컬 랜덤 워크, 0ms, $0. 백테스트 및 오프라인 사용용.
+@id	ui.help.sources.yahoo	• Yahoo Finance: 지수 10개 + 주식 15개 + 모든 외환 교차 환율 + 금 + BTC/ETH/SOL, 15분 지연, $0, 키 불필요. 기본값입니다.
+@id	ui.help.symbols.delayed_only	• 지연 데이터만 제공합니다 (Yahoo 15분, ECB 일일). 여기의 어떤 것도 실시간 시세나 투자 자문이 아닙니다.
+@id	ui.help.symbols.forex	• 외환 데스크: 방향이 중요합니다 - EUR/USD와 USD/EUR은 가격이 서로 역수인 다른 통화쌍입니다. 20개 주요 통화에서 FROM과 TO를 고르고, ⇄로 맞바꾼 다음, 차트로 불러오세요. 빠른 통화쌍은 가장 많이 거래되는 15개 교차 환율을 다룹니다.
+@id	ui.help.symbols.heading	🔍 심볼 선택 - 지수, 주식, 외환
+@id	ui.help.symbols.indices	• 글로벌 지수: 원클릭 벤치마크 10개 - DJIA, SPX, NDX, DAX, N225, KOSPI, FTSE, HSI, STOXX50, CAC40.
+@id	ui.help.symbols.majors	• 20개 주요 통화: USD EUR JPY GBP CHF CAD AUD NZD CNY HKD SGD SEK NOK DKK MXN ZAR KRW INR BRL PLN.
+@id	ui.help.symbols.stocks	• 주식: 빠른 선택 15개 (AAPL, MSFT, NVDA, AMZN, META, TSLA, GOOGL, AMD, NFLX, JPM, XOM, JNJ, SAP.DE, ASML, SPY). 다른 Yahoo 티커도 모두 사용할 수 있습니다 - 사용자 지정 필드에 입력하고 불러오기를 누르세요 (예: SIE.DE, AIR.PA, NESN.SW).
+@id	ui.help.title	📖 MONEYCRAFT 운영자 매뉴얼
+@id	ui.help.tools.auditor	• 감사기: 컨트랙트 주소 + 체인을 붙여 넣으세요 - 허니팟/드레이너 패턴 (전송 잠금, 발행 함정, 블랙리스트)을 0-100 위험 점수와 함께 표시합니다. 읽기 전용 스캔이며 지갑에는 절대 접근하지 않습니다.
+@id	ui.help.tools.backtester	• 백테스터: 전략 이름 + 심볼 + 초기 자본 → 10,000개 경로 몬테카를로 보고서 (중앙값/백분위수, 최대 낙폭). 합성 경로이며 체결을 보장하지 않습니다.
+@id	ui.help.tools.heading	🛡️ 허니팟 감사기, ⚙️ 백테스터, 💼 원장
+@id	ui.help.tools.ledger	• 포트폴리오 원장: 순자산, 사용 가능 잔고, 사용 증거금, 수익/손실 횟수, 보유 포지션 표, 예상 세금 항목. 초기화하면 판타지 계정이 복원됩니다.
+@id	ui.status.paper_account_reset	계정 초기화됨
+@id	ui.status.paper_position_closed	포지션 청산됨
+@id	ui.status.paper_position_placed	판타지 포지션 진입됨
+@id	ui.status.wealth_recalculated	개인 자산 및 인플레이션 잠식 시뮬레이션 재계산됨
+# From dialogs
+@id	dialog.about.architecture	아키텍처: Storytold Craft Standard (L1 코어, L2 mcp/브로커, L3 egui 워크스테이션)
+@id	dialog.about.asset_desks	자산 데스크: G10 외환, 글로벌 지수, 주식, 암호화폐 파생상품, 판타지 선물
+@id	dialog.about.control_port	표준 제어 포트: {port}
+@id	dialog.about.credits	플릿 워크스페이스에서 페어 프로그래밍으로 제작되었습니다.
+@id	dialog.about.database	데이터베이스: DatabaseCraft Sovereign SQLite Engine (FIFO/LIFO 취득원가)
+@id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
+@id	dialog.about.safety	안전성: unsafe 블록 0개 • 패닉 0건 • tofu 0개
+@id	dialog.about.tagline	순수 Safe Rust로 만든 Bloomberg급 금융 인텔리전스 및 알고리즘 터미널
+@id	dialog.about.title	MoneyCraft 정보
+@id	dialog.help.craft_calendarcraft	세금 기한, Festgeld 만기일, 알림을 위한 로컬 캘린더 워크스테이션.
+@id	dialog.help.craft_codercraft	코드베이스 엔지니어링 및 감사 스튜디오. 업스트림 Storytold 참조 저장소는 절대 수정하지 않습니다.
+@id	dialog.help.craft_databasecraft	moneycraft-core가 moneycraft-ledger.db에 사용하는 로컬 SQLite B-Tree 스토리지 엔진.
+@id	dialog.help.craft_democraft	MoneyCraft --smoke와 픽스처 레시피를 실행하는 자동 데모 및 검증 하네스.
+@id	dialog.help.craft_taskcraft	분기별 포트폴리오 리밸런싱과 원장 백업 체크리스트를 위한 로컬 작업 관리 도구.
+@id	dialog.help.crafts_heading	다른 Craft 앱 (생태계 및 경계)
+@id	dialog.help.doc_help	전체 워크스테이션 매뉴얼 (아래에 내장)
+@id	dialog.help.doc_live_plan	브로커 트레이트 경계, 거래처 매트릭스, 자본 안전 장치
+@id	dialog.help.doc_portfolio_spec	소버린 FIFO 원장, KESt 추정, DatabaseCraft 스키마
+@id	dialog.help.doc_prd	제품 요구 사항 문서 및 Bloomberg급 사양
+@id	dialog.help.doc_readme	빠른 시작, 워크스페이스 개요, 모의 거래 방침
+@id	dialog.help.doc_spec	계량 수학, 확률적 변동성, 기술적 오버레이
+@id	dialog.help.embedded_help	내장 HELP.md
+@id	dialog.help.files_heading	프로젝트 파일 및 저장소 문서
+@id	dialog.help.files_intro	저장소 루트에 있습니다 (HELP.md는 아래에 내장):
+@id	dialog.help.pitfall_backup	• 대량 편집 전 백업: 대량 CSV 가져오기나 로트 조정 전에 moneycraft-ledger.db를 moneycraft-ledger.db.bak으로 복사하세요.
+@id	dialog.help.pitfall_csv	• CSV 가져오기 중복: finance_ledger_import는 UTF-8/cp1252와 ;/, 구분 기호를 처리하지만, 같은 CSV를 다시 가져와도 중복 행이 제거되지 않습니다. 먼저 ledger-transactions를 확인하세요.
+@id	dialog.help.pitfall_currency	• 통화 및 반올림: 원장 합계는 통화별 (EUR, USD 등)로 묶이며 서로 섞이지 않습니다. finance_fx_convert는 참고용 오프라인 계산일 뿐입니다.
+@id	dialog.help.pitfall_feeds	• 피드 지연 및 KESt: Yahoo는 15분 지연, ECB는 일일 기준입니다. 시세가 없으면 null ('시세 없음')을 반환합니다. KESt 27.5%는 추정치일 뿐이며 세무 자문이 아닙니다.
+@id	dialog.help.pitfall_fifo	• 원장 대사 및 FIFO 로트: 보유 FIFO 로트를 초과하는 SELL은 거부되며, 자동으로 만들어 내지 않습니다. 매도를 기장하기 전에 부분 체결을 대사하세요.
+@id	dialog.help.pitfall_paper	• 모의 전용 및 암호화폐 차단: finance_place_order는 항상 거부합니다. 실제 원장은 암호화폐 심볼을 거부합니다 (암호화폐는 판타지 거래에서 다루세요).
+@id	dialog.help.pitfalls_heading	흔한 함정 및 안전 장치
+@id	dialog.help.planned_brokers	• 기능 플래그로 제한된 브로커 어댑터: broker-oanda (OANDA v20 외환), broker-alpaca (미국 주식), broker-ibkr (주식, 외환, 국채용 IBKR Client Portal Gateway), broker-kraken / Hyperliquid - 기본 빌드에서는 비활성화됩니다.
+@id	dialog.help.planned_dedup	• 원장 중복 제거: 반복되는 CSV/OFX 명세서를 위한 선택적 가져오기 해시 / 멱등성 추적.
+@id	dialog.help.planned_heading	계획된 확장 (LIVE_TRADING_PLAN.md)
+@id	dialog.help.planned_layout	• 레이아웃 유지: 세션 간에 패널/독 표시 설정을 저장합니다.
+@id	dialog.help.skill_uri	URI: {uri}
+@id	dialog.help.skills_heading	번들 스킬 (skills/*/SKILL.md)
+@id	dialog.help.skills_intro	moneycraft-core에 내장되어 있으며 MCP resources/list, resources/read, moneycraft_skill_read를 통해 제공됩니다:
+@id	dialog.help.started_heading	MoneyCraft 소개 및 5단계 시작 안내
+@id	dialog.help.started_intro	MoneyCraft는 오프라인 우선의 순수 Rust 계량 금융 터미널이자 로컬 FIFO 포트폴리오 원장입니다 (모의 전용; live_armed: false).
+@id	dialog.help.step1	1. 실행 후 개인 자산 살펴보기
+@id	dialog.help.step1_desc	MoneyCraft는 유로 현금흐름 기본값 (Girokonto, Festgeld, Bausparer 대 3.8% 인플레이션)과 72의 법칙 반감 기간이 설정된 개인 자산 화면으로 열립니다.
+@id	dialog.help.step2	2. 시계열 터미널로 전환
+@id	dialog.help.step2_desc	데스크 바에서 터미널을 클릭하세요 (또는 보기 -> 차트 캔버스). DJIA, SPX, DAX, KOSPI 또는 임의의 Yahoo 심볼을 캔들스틱 / 하이킨 아시 / 마운틴 영역과 SMA/EMA/BBands/RSI로 살펴보세요.
+@id	dialog.help.step3	3. 0.0% 기준선에서 자산 비교
+@id	dialog.help.step3_desc	다중 비교를 열어 서로 다른 가격 척도의 정규화된 % 수익률을 겹쳐 보세요.
+@id	dialog.help.step4	4. 보유 자산 기장 또는 모의 거래
+@id	dialog.help.step4_desc	실제 주식/ETF/채권/현금은 FIFO 로트를 지원하는 포트폴리오 원장 (moneycraft-ledger.db)을, 위험 없는 1x-50x 모의 포지션은 판타지 거래를 사용하세요.
+@id	dialog.help.step5	5. AI 채팅 독 및 명령 팔레트
+@id	dialog.help.step5_desc	Ctrl+J를 눌러 오프라인 AI 채팅 독을 열거나, Ctrl+K / Ctrl+Shift+P로 명령 팔레트를 여세요.
+@id	dialog.help.tab_crafts	다른 Craft 앱
+@id	dialog.help.tab_files	프로젝트 파일 및 문서
+@id	dialog.help.tab_pitfalls	함정 및 안전
+@id	dialog.help.tab_planned	계획된 확장
+@id	dialog.help.tab_skills	번들 스킬
+@id	dialog.help.tab_started	시작하기
+@id	dialog.help.tab_tips	팁과 요령
+@id	dialog.help.tab_usage	사용법 (GUI/CLI/MCP)
+@id	dialog.help.tip_airplane	• 비행기 모드: 피드 소스를 'synthetic'으로 전환하면 지연 없는 오프라인 랜덤 워크 봉을 사용할 수 있습니다.
+@id	dialog.help.tip_chat_chips	• 빠른 오프라인 점검: Ctrl+J를 누르고 빠른 칩 (상태, 유니버스, 소스, 원장, 번들 스킬)을 사용하세요.
+@id	dialog.help.tip_dry_run	• 브로커 주문 드라이런: --dry-run (또는 finance_broker_place에서 dry_run: true)을 전달하면 기장 없이 거래처 위험 한도를 검증합니다.
+@id	dialog.help.tip_universe	• finance_universe로 탐색: 먼저 finance_universe를 호출하여 지원되는 지수, 주식, 20개 주요 통화, 역사적 증권 목록을 확인하세요.
+@id	dialog.help.tip_wheel_zoom	• 순수 보기 휠 확대/축소: 터미널 차트 위에서 마우스 휠을 스크롤하면 다시 가져오지 않고 마지막 N개 봉으로 확대됩니다.
+@id	dialog.help.tips_heading	팁과 요령
+@id	dialog.help.title	MoneyCraft 도움말 센터 및 문서
+@id	dialog.help.usage_cli	CLI (moneycraft-cli <subcommand>)
+@id	dialog.help.usage_gui	데스크톱 GUI (moneycraft-app)
+@id	dialog.help.usage_gui_body	• switch_on_hover가 적용된 8개 메뉴 바, 명령 팔레트 (Ctrl+K), 로컬 AI 채팅 독 (Ctrl+J).\n• 헤드리스 스모크 검사: cargo run -p moneycraft-app -- --smoke
+@id	dialog.help.usage_heading	사용법: GUI, CLI 및 MCP (stdio)
+@id	dialog.help.usage_mcp	MCP 2026-07-28 서버 (moneycraft-cli --mcp)
+@id	dialog.help.usage_mcp_body	28개 도구 (finance_status, finance_universe, finance_list_data_sources, finance_ticker, finance_compare, finance_derivatives, finance_news, finance_simulate_personal_wealth, finance_backtest, finance_ai_workflow, finance_audit_contract, finance_fx_convert, finance_brokers, finance_broker_place, finance_paper_*, finance_place_order, finance_ledger_*, finance_portfolio, moneycraft_skill_read)와 resources/list 및 resources/read를 제공합니다.
+@id	dialog.licenses.crate_chrono	• {name} (시계열 타임스탬프 및 달력 계산)
+@id	dialog.licenses.crate_egui	• {name} (Emilk / egui 기여자)
+@id	dialog.licenses.crate_serde	• {name} (패닉 없는 데이터 직렬화)
+@id	dialog.licenses.crate_sqlite	• {name} (번들 로컬 SQLite 엔진)
+@id	dialog.licenses.crate_tokio	• {name} (비동기 명령 디스패치 런타임)
+@id	dialog.licenses.crates_heading	서드파티 Safe Rust 크레이트:
+@id	dialog.licenses.heading	MoneyCraft 오픈 소스 라이선스 및 고지
+@id	dialog.licenses.license	라이선스: {license}
+@id	dialog.licenses.network	네트워크 방침: 로컬 우선 SQLite 소버린 저장소. 텔레메트리 유출 없음.
+@id	dialog.licenses.provenance	출처: Storytold Craft Application Architecture (sandraschi fleet)
+@id	dialog.licenses.purity	순수성 보장: 워크스페이스 크레이트 전체에 {attribute} 적용.
+@id	dialog.licenses.title	라이선스 및 고지
+@id	dialog.palette.chart_candle	보기: 캔들스틱 차트 전환
+@id	dialog.palette.chart_candle_desc	시계열을 캔들스틱 봉으로 표시
+@id	dialog.palette.chart_heikin	보기: 하이킨 아시 차트 전환
+@id	dialog.palette.chart_heikin_desc	시계열을 평활화된 하이킨 아시 캔들로 표시
+@id	dialog.palette.chart_mountain	보기: 마운틴 영역 차트 전환
+@id	dialog.palette.chart_mountain_desc	시계열을 그라데이션 채우기 영역으로 표시
+@id	dialog.palette.cmd_audit	명령: 스마트 컨트랙트 바이트코드 감사
+@id	dialog.palette.cmd_audit_desc	EVM 컨트랙트 바이트코드의 함정과 허니팟 감사
+@id	dialog.palette.cmd_backtest	명령: 몬테카를로 백테스트 실행
+@id	dialog.palette.cmd_backtest_desc	10,000개 경로 확률적 변동성 백테스트 실행
+@id	dialog.palette.cmd_bquant	명령: AI 전략 생성기 실행 (BQuant)
+@id	dialog.palette.cmd_bquant_desc	BQuant 계량 전략 코드 생성
+@id	dialog.palette.cmd_feed	명령: 시장 피드 업데이트 가져오기
+@id	dialog.palette.cmd_feed_desc	모든 시장 시계열 피드와 뉴스 새로 고침
+@id	dialog.palette.cmd_ledger	명령: 소버린 원장 동기화
+@id	dialog.palette.cmd_ledger_desc	로컬 DatabaseCraft FIFO/LIFO 원장 동기화
+@id	dialog.palette.cmd_port	명령: 포트폴리오 스트레스 테스트 (PORT)
+@id	dialog.palette.cmd_port_desc	엔터프라이즈 거시 충격 스트레스 테스트
+@id	dialog.palette.cmd_wealth	명령: 자산 시뮬레이션 재계산
+@id	dialog.palette.cmd_wealth_desc	개인 자산 및 인플레이션 잠식 전망 업데이트
+@id	dialog.palette.executed	실행됨: {command}
+@id	dialog.palette.help_about	도움말: MoneyCraft 정보
+@id	dialog.palette.help_about_desc	버전, 작성자, 안전 보장 보기
+@id	dialog.palette.help_docs	도움말: 프로젝트 파일 및 문서
+@id	dialog.palette.help_docs_desc	저장소 아키텍처 및 HELP.md 열기
+@id	dialog.palette.help_licenses	도움말: 라이선스 및 고지
+@id	dialog.palette.help_licenses_desc	서드파티 라이선스 및 Safe Rust 선언 열기
+@id	dialog.palette.help_pitfalls	도움말: 흔한 함정 및 안전
+@id	dialog.palette.help_pitfalls_desc	원장, CSV, 모의 전용 안전 장치 열기
+@id	dialog.palette.help_planned	도움말: 계획된 확장
+@id	dialog.palette.help_planned_desc	로드맵 및 계획된 브로커 어댑터 열기
+@id	dialog.palette.help_shortcuts	도움말: 키보드 단축키
+@id	dialog.palette.help_shortcuts_desc	키보드 단축키 요약표 열기
+@id	dialog.palette.help_skills	도움말: 번들 스킬
+@id	dialog.palette.help_skills_desc	내장된 skills/*/SKILL.md 살펴보기
+@id	dialog.palette.help_started	도움말: 시작하기
+@id	dialog.palette.help_started_desc	5단계 첫 실행 둘러보기 열기
+@id	dialog.palette.help_tips	도움말: 팁과 요령
+@id	dialog.palette.help_tips_desc	계량 워크플로 팁 열기
+@id	dialog.palette.help_usage	도움말: 사용법 (GUI, CLI 및 MCP)
+@id	dialog.palette.help_usage_desc	GUI, CLI, MCP 워크플로 열기
+@id	dialog.palette.nav_ai	탐색: AI 퀀트 워크플로
+@id	dialog.palette.nav_ai_desc	BQuant 전략 생성기 및 거시 위험 도구
+@id	dialog.palette.nav_backtest	탐색: 알고리즘 백테스터
+@id	dialog.palette.nav_backtest_desc	몬테카를로 샤프 / 소르티노 백테스트 대시보드
+@id	dialog.palette.nav_crypto	탐색: 암호화폐 파생상품 및 히트맵
+@id	dialog.palette.nav_crypto_desc	Hyperliquid 펀딩 차익거래 및 청산 히트맵
+@id	dialog.palette.nav_honeypot	탐색: 스마트 컨트랙트 허니팟 감사기
+@id	dialog.palette.nav_honeypot_desc	EVM 바이트코드 분석 샌드박스
+@id	dialog.palette.nav_ledger	탐색: 소버린 포트폴리오 원장
+@id	dialog.palette.nav_ledger_desc	로컬 FIFO/LIFO 세금 및 취득원가 원장
+@id	dialog.palette.nav_multi	탐색: 다중 자산 비교 데스크
+@id	dialog.palette.nav_multi_desc	정규화된 백분율 비교 오버레이
+@id	dialog.palette.nav_paper	탐색: 판타지 모의 거래 아레나
+@id	dialog.palette.nav_paper_desc	레버리지 선물 및 현물 모의 거래 샌드박스
+@id	dialog.palette.nav_sources	탐색: 데이터 소스 및 유료 데이터 매트릭스
+@id	dialog.palette.nav_sources_desc	거래소 데이터 등급, 수수료, 유료 데이터 매트릭스
+@id	dialog.palette.nav_terminal	탐색: Bloomberg 차트 뷰포트
+@id	dialog.palette.nav_terminal_desc	주 금융 시계열 차트 뷰포트 열기
+@id	dialog.palette.nav_wealth	탐색: 개인 자산 시뮬레이터
+@id	dialog.palette.nav_wealth_desc	초보자용 개인 저축 및 인플레이션 시뮬레이터
+@id	dialog.palette.search	검색:
+@id	dialog.palette.tf_1990	기간: 최대 (1990+)
+@id	dialog.palette.tf_1990_desc	차트 기간을 1990년 이후 현대로 설정
+@id	dialog.palette.tf_1d	기간: 1일 (1D)
+@id	dialog.palette.tf_1d_desc	차트 기간을 1일로 설정
+@id	dialog.palette.tf_1m	기간: 1개월 (1M)
+@id	dialog.palette.tf_1m_desc	차트 기간을 1개월로 설정
+@id	dialog.palette.tf_1y	기간: 1년 (1Y)
+@id	dialog.palette.tf_1y_desc	차트 기간을 1년으로 설정
+@id	dialog.palette.title	명령 팔레트 (Ctrl+K / Ctrl+Shift+P)
+@id	dialog.palette.toggle_chat	창: AI 채팅 독 전환 (Ctrl+J)
+@id	dialog.palette.toggle_chat_desc	로컬 우선 오프라인 AI 채팅 독 열기 또는 닫기
+@id	dialog.palette.view_theme	보기: 다크 / 라이트 테마 전환
+@id	dialog.palette.view_theme_desc	워크스테이션 테마 팔레트 전환
+@id	dialog.palette.view_zoom_reset	보기: 확대/축소 초기화 (100%)
+@id	dialog.palette.view_zoom_reset_desc	확대/축소 범위를 불러온 모든 봉으로 초기화
+@id	dialog.prefs.data_source	데이터 소스:
+@id	dialog.prefs.heading	일반 환경설정
+@id	dialog.prefs.inflation_rate	인플레이션율 (%):
+@id	dialog.prefs.monthly_costs	월 생활비 (€):
+@id	dialog.prefs.monthly_income	월 순소득 (€):
+@id	dialog.prefs.recalculate	자산 시뮬레이션 재계산
+@id	dialog.prefs.theme	인터페이스 테마:
+@id	dialog.prefs.theme_dark	다크 (Bloomberg Obsidian)
+@id	dialog.prefs.theme_light	라이트
+@id	dialog.prefs.title	워크스테이션 환경설정
+@id	dialog.prefs.wealth_defaults	개인 자산 기본 매개변수:
+@id	dialog.shortcuts.cat_edit	편집
+@id	dialog.shortcuts.cat_file	파일
+@id	dialog.shortcuts.cat_help	도움말
+@id	dialog.shortcuts.cat_trading	거래
+@id	dialog.shortcuts.cat_view	보기
+@id	dialog.shortcuts.cat_window	창
+@id	dialog.shortcuts.chat_dock	로컬 AI 채팅 독 전환
+@id	dialog.shortcuts.close	포트폴리오 / 보기 닫기
+@id	dialog.shortcuts.col_category	범주
+@id	dialog.shortcuts.col_command	명령
+@id	dialog.shortcuts.col_shortcut	단축키
+@id	dialog.shortcuts.export	세금 / CSV 요약 내보내기
+@id	dialog.shortcuts.new_portfolio	새 포트폴리오
+@id	dialog.shortcuts.open_ledger	소버린 원장 열기
+@id	dialog.shortcuts.palette	명령 팔레트 열기
+@id	dialog.shortcuts.palette_alt	명령 팔레트 열기 (대체)
+@id	dialog.shortcuts.preferences	워크스테이션 환경설정 열기
+@id	dialog.shortcuts.quit	애플리케이션 종료
+@id	dialog.shortcuts.redo	다시 실행
+@id	dialog.shortcuts.run_command	터미널 명령줄 실행
+@id	dialog.shortcuts.save_ledger	소버린 원장 저장
+@id	dialog.shortcuts.save_ledger_as	원장을 다른 이름으로 저장...
+@id	dialog.shortcuts.shortcuts	키보드 단축키 열기
+@id	dialog.shortcuts.shortcuts_alt	키보드 단축키 열기 (대체)
+@id	dialog.shortcuts.title	키보드 단축키 요약표
+@id	dialog.shortcuts.undo	실행 취소
+@id	dialog.shortcuts.zoom_in	시계열 차트 확대
+@id	dialog.shortcuts.zoom_out	시계열 차트 축소
+@id	dialog.shortcuts.zoom_reset	확대/축소 초기화 (모든 봉 맞춤)
+# From shell
+@id	menu.commands.audit	스마트 컨트랙트 바이트코드 감사
+@id	menu.commands.backtest	몬테카를로 백테스트 실행
+@id	menu.commands.fetch_feeds	피드 업데이트 가져오기
+@id	menu.commands.strategy_gen	AI 전략 생성기 실행 (BQuant)
+@id	menu.commands.stress_test	포트폴리오 스트레스 테스트 (PORT)
+@id	menu.commands.sync_ledger	소버린 원장 동기화
+@id	menu.commands.title	명령
+@id	menu.commands.wealth_sim	자산 시뮬레이션 재계산
+@id	menu.edit.copy	복사 (Ctrl+C)
+@id	menu.edit.cut	잘라내기 (Ctrl+X)
+@id	menu.edit.paste	붙여넣기 (Ctrl+V)
+@id	menu.edit.preferences	환경설정... (Ctrl+,)
+@id	menu.edit.redo	다시 실행 (Ctrl+Y)
+@id	menu.edit.select_all	모두 선택 (Ctrl+A)
+@id	menu.edit.title	편집
+@id	menu.edit.undo	실행 취소 (Ctrl+Z)
+@id	menu.file.close_portfolio	포트폴리오 닫기 (Ctrl+W)
+@id	menu.file.exit	종료 (Ctrl+Q)
+@id	menu.file.export_tax_csv	세금 / CSV 내보내기 (Ctrl+E)
+@id	menu.file.new_portfolio	새 포트폴리오 (Ctrl+N)
+@id	menu.file.open_ledger	원장 열기... (Ctrl+O)
+@id	menu.file.open_recent	최근 항목 열기
+@id	menu.file.recent_default	moneycraft-ledger.db (기본값)
+@id	menu.file.recent_memory	인메모리 임시 원장
+@id	menu.file.save_as	다른 이름으로 저장... (Ctrl+Shift+S)
+@id	menu.file.save_ledger	원장 저장 (Ctrl+S)
+@id	menu.file.title	파일
+@id	menu.help.about	MoneyCraft 정보
+@id	menu.help.command_palette	명령 팔레트... (Ctrl+K)
+@id	menu.help.getting_started	시작하기...
+@id	menu.help.licenses	라이선스 및 고지...
+@id	menu.help.pitfalls	흔한 함정 및 안전...
+@id	menu.help.planned	계획된 확장...
+@id	menu.help.project_files	프로젝트 파일 및 문서...
+@id	menu.help.shortcuts	키보드 단축키... (F1)
+@id	menu.help.skills	번들 스킬...
+@id	menu.help.tips	팁과 요령...
+@id	menu.help.title	도움말
+@id	menu.help.usage	사용법 (GUI, CLI 및 MCP)...
+@id	menu.insert.alert	알림 트리거 추가...
+@id	menu.insert.indicator	사용자 지정 지표 추가 (SMA / EMA / BB / RSI)...
+@id	menu.insert.title	삽입
+@id	menu.insert.transaction	거래 추가...
+@id	menu.insert.watchlist	자산 관심 목록 추가...
+@id	menu.modify.edit_position	포지션 편집...
+@id	menu.modify.recalc_basis	취득원가 재계산 (FIFO/LIFO)
+@id	menu.modify.tf_1720	Exchange Alley (1720+)
+@id	menu.modify.tf_1850	빅토리아 시대 런던 (1850+)
+@id	menu.modify.tf_1d	1일 (1D)
+@id	menu.modify.tf_1m	1개월 (1M)
+@id	menu.modify.tf_1w	1주 (1W)
+@id	menu.modify.tf_1y	1년 (1Y)
+@id	menu.modify.tf_3m	3개월 (3M)
+@id	menu.modify.tf_5y	5년 (5Y)
+@id	menu.modify.tf_max1990	최대 1990+ (35년)
+@id	menu.modify.tf_ytd	연초 이후 (YTD)
+@id	menu.modify.timeframe	기간 조정
+@id	menu.modify.title	수정
+@id	menu.modify.tune_overlays	오버레이 매개변수 조정...
+@id	menu.view.backtest_dashboard	백테스트 대시보드
+@id	menu.view.chart_canvas	차트 캔버스
+@id	menu.view.chart_style	차트 스타일
+@id	menu.view.compare_desk	다중 자산 비교 데스크
+@id	menu.view.derivatives	암호화폐 파생상품 및 히트맵
+@id	menu.view.fantasy_desk	호가창 / 판타지 데스크
+@id	menu.view.news_wire	뉴스 와이어
+@id	menu.view.overlay_bollinger	볼린저 밴드
+@id	menu.view.overlay_ema50	EMA 50
+@id	menu.view.overlay_panics	역사적 공황
+@id	menu.view.overlay_rsi14	RSI 14
+@id	menu.view.overlay_sma20	SMA 20
+@id	menu.view.overlay_volume	거래량 프로파일
+@id	menu.view.overlays	기술적 오버레이
+@id	menu.view.style_candlestick	캔들스틱
+@id	menu.view.style_heikin_ashi	하이킨 아시
+@id	menu.view.style_mountain	마운틴 영역
+@id	menu.view.theme	인터페이스 테마
+@id	menu.view.theme_dark	다크 (Bloomberg Obsidian)
+@id	menu.view.theme_light	라이트
+@id	menu.view.ticker_ribbon	티커 리본
+@id	menu.view.title	보기
+@id	menu.view.zoom_in	확대 (Ctrl+=)
+@id	menu.view.zoom_out	축소 (Ctrl+-)
+@id	menu.view.zoom_reset	확대/축소 초기화 (Ctrl+0)
+@id	menu.window.ai	AI 퀀트 워크플로
+@id	menu.window.auditor	스마트 컨트랙트 감사기
+@id	menu.window.backtest	백테스터 엔진
+@id	menu.window.chat_dock	AI 채팅 독 (Ctrl+J)
+@id	menu.window.fantasy	거래 일지 (판타지 모의)
+@id	menu.window.ledger	포트폴리오 인스펙터 / 원장
+@id	menu.window.nav_rail	사이드바 탐색 레일
+@id	menu.window.reset_layout	레이아웃 초기화
+@id	menu.window.sources	뉴스 터미널 및 데이터 소스
+@id	menu.window.status_bar	하단 상태 표시줄
+@id	menu.window.terminal	차트 뷰포트 (터미널)
+@id	menu.window.title	창
+@id	menu.window.wealth	개인 자산 및 인플레이션
+@id	ui.nav.ai	AI 퀀트 워크플로
+@id	ui.nav.any_ticker	임의의 Yahoo 티커:
+@id	ui.nav.auditor	EVM 허니팟 감사기
+@id	ui.nav.backtest	퀀트 백테스터
+@id	ui.nav.compare	다중 자산 비교
+@id	ui.nav.derivatives	암호화폐 무기한 선물 및 히트맵
+@id	ui.nav.fantasy	판타지 선물 샌드박스
+@id	ui.nav.forex_direction_note	방향이 중요합니다: EUR/USD != USD/EUR. Yahoo 15분, ECB 일일.
+@id	ui.nav.forex_from	FROM:
+@id	ui.nav.forex_load_pair	통화쌍 불러오기
+@id	ui.nav.forex_must_differ	FROM과 TO는 달라야 합니다 - 방향을 선택하세요.
+@id	ui.nav.forex_quick_pairs	빠른 통화쌍:
+@id	ui.nav.forex_swap	⇄ 맞바꾸기
+@id	ui.nav.forex_to	TO:
+@id	ui.nav.help	도움말 및 매뉴얼
+@id	ui.nav.ledger	소버린 포트폴리오
+@id	ui.nav.load_ticker	불러오기
+@id	ui.nav.panic.y1720	1720: 남해 거품 사건
+@id	ui.nav.panic.y1825	1825: 라틴아메리카 / 포야이스
+@id	ui.nav.panic.y1847	1847: 철도 광풍
+@id	ui.nav.panic.y1857	1857: 전신 공황
+@id	ui.nav.panic.y1866	1866: Overend Gurney
+@id	ui.nav.panic.y1873	1873: Gründerkrach
+@id	ui.nav.panic.y1929	1929: 월가 대폭락
+@id	ui.nav.panic.y1987	1987: 블랙 먼데이
+@id	ui.nav.panic.y2008	2008: 글로벌 금융 위기
+@id	ui.nav.panic.y2020	2020: 코로나 유동성 충격
+@id	ui.nav.paper.eic	Honourable East India Co. (1600-1874)
+@id	ui.nav.paper.south_sea	South Sea Company (1711-1720)
+@id	ui.nav.paper.uk_consols	Bank of England 3% Consols (1751+)
+@id	ui.nav.section_forex	외환 데스크 - FROM/TO + 20개 주요 통화
+@id	ui.nav.section_functions	터미널 기능
+@id	ui.nav.section_indices	글로벌 지수 - Yahoo 15분 지연
+@id	ui.nav.section_panics	🚩 역사적 공황
+@id	ui.nav.section_papers	📜 역사적 증권 (런던)
+@id	ui.nav.section_stocks	주식 - Yahoo 15분 지연
+@id	ui.nav.sources	데이터 피드 및 유료 등급
+@id	ui.nav.terminal	시계열 터미널
+@id	ui.nav.ticker_examples	예: AAPL, MSFT, SAP.DE, ASML
+@id	ui.nav.wealth	개인 자산 및 인플레이션
+@id	ui.shell.auth.authenticate	인증
+@id	ui.shell.auth.cancel	취소
+@id	ui.shell.auth.password	비밀번호:
+@id	ui.shell.auth.prompt	기관 실행 권한을 위한 자격 증명을 입력하세요:
+@id	ui.shell.auth.title	🔑 소버린 트레이더 인증
+@id	ui.shell.auth.username	사용자 이름:
+@id	ui.shell.banner	BLOOMBERG // MONEYCRAFT 소버린 터미널
+@id	ui.shell.chat_toggle	채팅 (Ctrl+J)
+@id	ui.shell.chat_toggle_tip	로컬 AI 채팅 독 전환 (Ctrl+J)
+@id	ui.shell.command_prompt	터미널 명령:
+@id	ui.shell.desk.ai	AI 워크플로
+@id	ui.shell.desk.auditor	허니팟 감사기
+@id	ui.shell.desk.backtest	백테스터
+@id	ui.shell.desk.compare	다중 비교
+@id	ui.shell.desk.derivatives	파생상품
+@id	ui.shell.desk.paper	모의 거래
+@id	ui.shell.desk.portfolio	포트폴리오
+@id	ui.shell.desk.sources	데이터 소스
+@id	ui.shell.desk.terminal	터미널
+@id	ui.shell.desk.wealth	자산 시뮬레이션
+@id	ui.shell.desks	데스크:
+@id	ui.shell.go	GO <ENTER>
+@id	ui.shell.kernel_active	퀀트 커널: 활성
+@id	ui.shell.login	🔑 로그인
+@id	ui.shell.news_connecting	소버린 뉴스 와이어에 연결하는 중...
+@id	ui.shell.news_next	▶ 다음 뉴스
+@id	ui.shell.news_wire	⚡ 뉴스 와이어:
+@id	ui.shell.port	포트: {port}
+@id	ui.shell.price_points	{price} 포인트
+@id	ui.shell.safety_badge	Safe Rust (unsafe 0개) • 소켓 0개
+@id	ui.shell.status.chat_closed	창 ▸ AI 채팅 독 닫힘
+@id	ui.shell.status.chat_opened	창 ▸ AI 채팅 독 열림
+@id	ui.shell.status.crisis_year	위기 연도 {year} 살펴보는 중: {name}
+@id	ui.shell.status.edit_copy	편집 ▸ 복사
+@id	ui.shell.status.edit_cut	편집 ▸ 잘라내기
+@id	ui.shell.status.edit_paste	편집 ▸ 붙여넣기
+@id	ui.shell.status.edit_redo	편집 ▸ 다시 실행
+@id	ui.shell.status.edit_select_all	편집 ▸ 모두 선택
+@id	ui.shell.status.edit_undo	편집 ▸ 실행 취소
+@id	ui.shell.status.feeds_refreshed	명령 ▸ 시장 피드 및 뉴스 티커 새로 고침됨
+@id	ui.shell.status.file_closed	파일 ▸ 포트폴리오 닫힘
+@id	ui.shell.status.file_exported	파일 ▸ 세금 / CSV 요약 내보냄
+@id	ui.shell.status.file_new	파일 ▸ 새 포트폴리오 초기화됨
+@id	ui.shell.status.file_opened	파일 ▸ 소버린 원장 열림
+@id	ui.shell.status.file_save_as	파일 ▸ 원장을 다른 이름으로 저장...
+@id	ui.shell.status.file_saved	파일 ▸ 소버린 원장 저장됨
+@id	ui.shell.status.insert_alert	삽입 ▸ {symbol}에 대한 알림 트리거 등록됨
+@id	ui.shell.status.insert_indicator	삽입 ▸ 기술적 지표 오버레이 구성
+@id	ui.shell.status.insert_transaction	삽입 ▸ 소버린 원장에 거래 기록
+@id	ui.shell.status.insert_watchlist	삽입 ▸ 관심 목록에 추가할 자산 선택
+@id	ui.shell.status.layout_reset	창 ▸ 레이아웃을 기본 워크스테이션 도킹으로 초기화함
+@id	ui.shell.status.ledger_synced	명령 ▸ 소버린 원장 동기화됨
+@id	ui.shell.status.modify_basis	수정 ▸ FIFO/LIFO 엔진으로 취득원가 재계산됨
+@id	ui.shell.status.modify_overlays	수정 ▸ 기술적 오버레이 매개변수 조정
+@id	ui.shell.status.modify_position	수정 ▸ 포트폴리오 포지션 검토 및 편집
+@id	ui.shell.status.recent_loaded	moneycraft-ledger.db 불러옴
+@id	ui.shell.status.recent_memory	인메모리 임시 원장으로 전환됨
+@id	ui.shell.status.signed_in	{name}(으)로 로그인됨
+@id	ui.shell.status.zoom_in	보기 ▸ 확대 (봉 {bars}개)
+@id	ui.shell.status.zoom_out	보기 ▸ 축소 (봉 {bars}개)
+@id	ui.shell.status.zoom_reset	보기 ▸ 확대/축소 초기화 (100%)
+@id	ui.shell.theme_to_dark	🌙 다크
+@id	ui.shell.theme_to_light	☀ 라이트
+# From small_screens
+@id	ui.ai.execute	⚡ AI 퀀트 워크플로 실행
+@id	ui.ai.intro	소버린 실시간 시장 데이터에 기반한 기관급 생성형 워크플로를 실행합니다:
+@id	ui.ai.mode_macro_stress	2. 거시 스트레스 테스트 (PORT)
+@id	ui.ai.mode_order_routing	4. 스마트 주문 라우팅 (SOR)
+@id	ui.ai.mode_sentiment	3. NLP 심리 알파
+@id	ui.ai.mode_strategy_gen	1. 전략 코드 생성 (BQuant)
+@id	ui.ai.prompt_label	에이전트 프롬프트 / 시나리오 입력:
+@id	ui.ai.results_title	워크플로 텔레메트리 및 결과
+@id	ui.ai.target_symbol	대상 심볼:
+@id	ui.ai.title	에이전틱 AI 퀀트 워크플로 (BLOOMBERG ASKB // BQUANT)
+@id	ui.auditor.blockchain	블록체인:
+@id	ui.auditor.buy_tax	매수 세금: {pct}%
+@id	ui.auditor.can_blacklist	지갑 블랙리스트 가능: {value}
+@id	ui.auditor.can_mint	토큰 발행 가능: {value}
+@id	ui.auditor.contract_address	컨트랙트 주소:
+@id	ui.auditor.intro	숨겨진 전송 세금, 블랙리스트 권한, 악성 프록시 함정을 탐지합니다:
+@id	ui.auditor.liquidity_locked	유동성 잠금: {value}
+@id	ui.auditor.risk_score	위험 점수: {score}/100
+@id	ui.auditor.run	🔍 샌드박스에서 컨트랙트 감사
+@id	ui.auditor.sell_tax	매도 세금: {pct}%
+@id	ui.auditor.status_clean	✅ 검증 완료 / 안전한 컨트랙트
+@id	ui.auditor.status_honeypot	🚨 허니팟 / 고위험 사기 탐지됨
+@id	ui.auditor.title	🛡️ EVM 스마트 컨트랙트 허니팟 감사기
+@id	ui.auditor.verdict	판정: {verdict}
+@id	ui.backtest.final_capital	최종 자본: ${amount}
+@id	ui.backtest.initial_capital	초기 자본 ($):
+@id	ui.backtest.intro	다중 자산의 과거 틱 분포에 대해 계량 전략을 시뮬레이션합니다:
+@id	ui.backtest.max_drawdown	최대 낙폭: {pct}%
+@id	ui.backtest.net_profit	순이익: ${amount} (+{roi}%)
+@id	ui.backtest.run	▶ 10,000개 경로 시뮬레이션 실행
+@id	ui.backtest.sharpe_ratio	샤프 비율: {ratio}
+@id	ui.backtest.strategy	전략: {name}
+@id	ui.backtest.strategy_id	전략 ID:
+@id	ui.backtest.summary_title	시뮬레이션 요약
+@id	ui.backtest.title	⚙️ 고속 몬테카를로 백테스터
+@id	ui.backtest.total_trades	총 시뮬레이션 거래 수: {count}
+@id	ui.backtest.win_rate	승률: {pct}%
+@id	ui.derivatives.arb_spread	⚡ 델타 중립 펀딩 차익거래 스프레드:
+@id	ui.derivatives.arb_strategy	전략: {long_venue} 롱 / {short_venue} 숏
+@id	ui.derivatives.arb_yield	+{apr}% APR 수익률
+@id	ui.derivatives.col_annual_apr	연간 APR
+@id	ui.derivatives.col_cascade_notional	연쇄 청산 명목 금액
+@id	ui.derivatives.col_cluster_type	클러스터 유형
+@id	ui.derivatives.col_distance	거리
+@id	ui.derivatives.col_open_interest	미결제약정
+@id	ui.derivatives.col_price_level	가격대
+@id	ui.derivatives.col_rate_8h	8시간 비율
+@id	ui.derivatives.col_venue	거래소
+@id	ui.derivatives.funding_rates	무기한 선물 거래소 펀딩 비율 (8시간 / 연환산)
+@id	ui.derivatives.intro	기관 주문 흐름, 예상 연쇄 청산, Hyperliquid 펀딩 차익거래:
+@id	ui.derivatives.liq_heatmap	예상 청산 히트맵
+@id	ui.derivatives.long_flush	롱 청산
+@id	ui.derivatives.mark_price	현재 마크 가격: ${price}
+@id	ui.derivatives.short_squeeze	🔥 숏 스퀴즈
+@id	ui.derivatives.title	🔥 암호화폐 무기한 선물 및 청산 히트맵
+@id	ui.ledger.add_first	터미널에서 첫 포지션을 추가하세요:
+@id	ui.ledger.col_avg_cost	평균 단가
+@id	ui.ledger.col_class	자산군
+@id	ui.ledger.col_currency	통화
+@id	ui.ledger.col_current	현재가
+@id	ui.ledger.col_market_value	평가 금액
+@id	ui.ledger.col_pnl	손익
+@id	ui.ledger.col_quantity	수량
+@id	ui.ledger.col_symbol	심볼
+@id	ui.ledger.empty	원장이 비어 있습니다 - 아직 추적 중인 보유 자산이 없습니다.
+@id	ui.ledger.import_csv	또는 브로커 CSV를 가져오세요 (세미콜론/쉼표, 독일어/영어 헤더):
+@id	ui.ledger.intro	실제 보유 자산 - FIFO 취득원가, 실시간 평가, 오스트리아 KESt 추정. 암호화폐도, 가짜 데이터도 없습니다.
+@id	ui.ledger.kest_disclaimer	KESt는 추정치일 뿐입니다: 연초 이후 실현 이익에 27.5% 단일 세율. 세무 자문이 아닙니다 - 세무사 (Steuerberater)와 상담하세요.
+@id	ui.ledger.no_quote	시세 없음
+@id	ui.ledger.not_loaded	원장을 불러오려면 이 워크스페이스를 여세요.
+@id	ui.ledger.realized_ytd	연초 이후 실현 ({currency}): {realized} → KESt 추정: {estimate}
+@id	ui.ledger.title	소버린 포트폴리오 원장
+@id	ui.ledger.unrealized	(미실현 {amount})
+@id	ui.sources.active_badge	[활성]
+@id	ui.sources.active_provider	활성 제공자: {provider}
+@id	ui.sources.auth	인증: {auth}
+@id	ui.sources.available_providers	사용 가능한 데이터 제공자 및 거래소 등급 (클릭하여 전환)
+@id	ui.sources.bloomberg_avoided	BLOOMBERG TERMINAL 미사용: 연간 +{low} - {high} 절감
+@id	ui.sources.currently_feeding	✓ 현재 터미널 및 비교에 데이터 공급 중
+@id	ui.sources.guide_crypto_body	탈중앙화 암호화폐 및 파생상품 시장 (Binance, Hyperliquid, Bybit)에서는 수익이 오로지 거래 체결 수수료에서 나옵니다. 유동성과 알고리즘 차익거래를 극대화하기 위해 초저지연 실시간 WebSocket과 REST API를 인증 없이 무료로 제공합니다.
+@id	ui.sources.guide_crypto_head	3. 암호화폐 피드가 100% 무료인 이유:
+@id	ui.sources.guide_delay_body	규제상 15분 지연된 호가와 체결은 공개된 과거 정보로 간주되어 직접 재배포 로열티가 면제됩니다. Yahoo Finance, Google Finance, MoneyCraft가 지연된 글로벌 주가지수 (Dow Jones, S&P 500, DAX, KOSPI)를 100% 무료로 제공할 수 있는 이유입니다.
+@id	ui.sources.guide_delay_head	2. 15분 면제 규정:
+@id	ui.sources.guide_monopoly_body	미국과 유럽 법률에 따라 전통 거래소는 시장 참여자가 만들어 내는 매수/매도 호가에 대한 독점 저작권을 가집니다. 거래소는 이 데이터를 비공개 피드 (예: NASDAQ TotalView, NYSE OpenBook)로 묶어 모든 소프트웨어 공급업체, 브로커, 트레이더에게 월간 재배포 수수료를 부과합니다.
+@id	ui.sources.guide_monopoly_head	1. 전통 금융 거래소의 독점 (NYSE, NASDAQ, CME Group, Deutsche Börse):
+@id	ui.sources.guide_quants_body	전문 개인 퀀트는 다음을 조합합니다: (a) 실시간 암호화폐 무기한 선물용 Hyperliquid/Binance ($0), (b) 거시 기준 데이터용 Yahoo Finance 및 ECB ($0), (c) 실시간 전통 금융용 Interactive Brokers Gateway - 로컬 포트 {port}를 통해 거래소 원가 수수료 (OPRA US Equity Options {opra_fee}/월, Network A/B {network_fee}/월)만 지불하여 월가 기관 라이선스 대비 99%를 절감합니다.
+@id	ui.sources.guide_quants_head	4. 소버린 퀀트가 {cost} Bloomberg 카르텔을 이기는 방법:
+@id	ui.sources.guide_title	📖 거래소 데이터 독점 해설 (시장 데이터에 비용이 드는 이유)
+@id	ui.sources.intro	소버린 금융 투명성: 시뮬레이션 모델과 실제 공개 피드를 전환하고, 지연 시간을 점검하며, 월가 거래소 재배포 유료 장벽을 우회합니다.
+@id	ui.sources.mode_delayed	모드: 공개 지연 전통 금융 (15분 지연, 실제 시장)
+@id	ui.sources.mode_live	모드: 실시간 라이브 피드 연결됨 (<150ms)
+@id	ui.sources.mode_synthetic	모드: 에어갭 로컬 확률 모델 (0ms, 100% 오프라인)
+@id	ui.sources.switch_to	⚡ {provider}(으)로 전환
+@id	ui.sources.test_select	⚡ {provider} 테스트 / 선택
+@id	ui.sources.title	📡 시장 데이터 피드, 지연 점검 및 거래소 유료 데이터 매트릭스
+@id	ui.sources.your_data_fee	내 데이터 수수료: {fee} / 월
+# From terminal
+@id	ui.terminal.chart_range	범위:
+@id	ui.terminal.chart_style	스타일:
+@id	ui.terminal.current.binance	⚡ Binance (실시간 0초, $0)
+@id	ui.terminal.current.bloomberg	🔒 Bloomberg B-PIPE ($2.5k/월)
+@id	ui.terminal.current.ecb	📅 ECB 기준 환율 (일일, $0)
+@id	ui.terminal.current.hyperliquid	⚡ Hyperliquid L1 (실시간 0초, $0)
+@id	ui.terminal.current.ibkr	⚡ IBKR Gateway (로컬:7496)
+@id	ui.terminal.current.polygon	⚡ Polygon.io SIP ($29/월)
+@id	ui.terminal.current.twelve_data	⚡ TwelveData (Pro API 키)
+@id	ui.terminal.feed_source	📡 피드 소스:
+@id	ui.terminal.hud.bar	봉 #{bar} | O: {open} H: {high}\nL: {low} C: {close}\n거래량: {volume}
+@id	ui.terminal.no_data	불러온 시장 데이터 없음
+@id	ui.terminal.overlay.bollinger	BBands
+@id	ui.terminal.overlay.ema50	EMA50
+@id	ui.terminal.overlay.panics	🚩 공황
+@id	ui.terminal.overlay.rsi	RSI
+@id	ui.terminal.overlay.sma20	SMA20
+@id	ui.terminal.overlay.volume	Vol
+@id	ui.terminal.overlays	오버레이:
+@id	ui.terminal.paid_tiers	🔒 거래소 유료 등급
+@id	ui.terminal.panel.rsi	RSI 14
+@id	ui.terminal.panel.volume	VOL
+@id	ui.terminal.range.alltime1720	전체 기간 (1720)
+@id	ui.terminal.range.day1	1D
+@id	ui.terminal.range.historic1850	역사 (1850)
+@id	ui.terminal.range.max1990	최대 (1990)
+@id	ui.terminal.range.month1	1M
+@id	ui.terminal.range.month3	3M
+@id	ui.terminal.range.week1	1W
+@id	ui.terminal.range.year1	1Y
+@id	ui.terminal.range.year5	5Y
+@id	ui.terminal.range.ytd	YTD
+@id	ui.terminal.source.binance	⚡ Binance Public (실시간 0초, $0)
+@id	ui.terminal.source.bloomberg	Bloomberg B-PIPE ($2,500/월)
+@id	ui.terminal.source.ecb	📅 ECB 유로 기준 환율 (일일, $0)
+@id	ui.terminal.source.hyperliquid	⚡ Hyperliquid L1 DEX (실시간 0초, $0)
+@id	ui.terminal.source.ibkr	IBKR Gateway (거래소 수수료 $1.50/월)
+@id	ui.terminal.source.polygon	Polygon.io SIP ($29-$199/월)
+@id	ui.terminal.source.synthetic	⚡ Synthetic Offline (0ms, $0)
+@id	ui.terminal.source.twelve_data	TwelveData Pro ($29/월)
+@id	ui.terminal.source.yahoo	⏱️ Yahoo Finance (15분 지연, $0)
+@id	ui.terminal.style.candlestick	🕯️ 캔들스틱
+@id	ui.terminal.style.heikin_ashi	📊 하이킨 아시
+@id	ui.terminal.style.mountain	📈 마운틴 영역
+@id	ui.terminal.tip.panic	🚩 위기: {name}\n날짜: {date} | 하락폭: {drop}%\n진원지: {epicenter}\n촉매: {catalyst}\n교훈: {lesson}
+@id	ui.terminal.view_matrix	📡 유료 데이터 매트릭스 보기
+@id	ui.terminal.zoom_hint	차트 위 휠 = 확대/축소
+@id	ui.terminal.zoomed_hint	🔍 확대됨 - 휠로 축소하거나 범위를 변경하면 초기화
+# From wealth_compare_fantasy
+@id	ui.compare.baseline	0.0% (기준)
+@id	ui.compare.compare_assets	자산 비교:
+@id	ui.compare.date_range	날짜 범위:
+@id	ui.compare.intro	글로벌 벤치마크 대비 직접 상관관계 및 상대 백분율 수익률 비교 (기준선 = 0.0%):
+@id	ui.compare.loading	다중 심볼 비교 피드를 불러오는 중...
+@id	ui.compare.range_1d	1D
+@id	ui.compare.range_1m	1M
+@id	ui.compare.range_1w	1W
+@id	ui.compare.range_1y	1Y
+@id	ui.compare.range_3m	3M
+@id	ui.compare.range_ytd	YTD
+@id	ui.compare.title	📈 다중 자산 정규화 비교 오버레이
+@id	ui.fantasy.account_pnl	(손익: {amount})
+@id	ui.fantasy.available	사용 가능: ${amount}
+@id	ui.fantasy.close_position	❌ 청산
+@id	ui.fantasy.col_action	작업
+@id	ui.fantasy.col_entry	진입가
+@id	ui.fantasy.col_id	ID
+@id	ui.fantasy.col_leverage	레버리지
+@id	ui.fantasy.col_liq_price	청산가
+@id	ui.fantasy.col_margin	증거금
+@id	ui.fantasy.col_mark	마크 가격
+@id	ui.fantasy.col_pnl	손익 (USD / %)
+@id	ui.fantasy.col_side	방향
+@id	ui.fantasy.col_size	규모
+@id	ui.fantasy.col_symbol	심볼
+@id	ui.fantasy.equity	순자산: ${amount}
+@id	ui.fantasy.execute_order	⚡ 판타지 {side} 주문 실행
+@id	ui.fantasy.intro	현실적인 마진콜과 시뮬레이션 체결을 갖춘 위험 없는 소버린 모의 거래 샌드박스:
+@id	ui.fantasy.leverage_slider	레버리지 슬라이더:
+@id	ui.fantasy.leverage_unit	x 레버리지
+@id	ui.fantasy.losses	손실: {count}
+@id	ui.fantasy.margin_used	사용 증거금: ${amount}
+@id	ui.fantasy.order_size	주문 규모:
+@id	ui.fantasy.order_type	유형:
+@id	ui.fantasy.positions_title	활성 판타지 포지션
+@id	ui.fantasy.reset_account	🔄 계정 초기화 ($100k)
+@id	ui.fantasy.side	방향:
+@id	ui.fantasy.side_long	LONG / 매수
+@id	ui.fantasy.side_short	🔴 SHORT / 매도
+@id	ui.fantasy.target_asset	대상 자산:
+@id	ui.fantasy.ticket_title	신규 주문 입력 티켓
+@id	ui.fantasy.title	🎮 판타지 모의 거래 아레나 (현물 및 1x-50x 레버리지 무기한 선물)
+@id	ui.fantasy.type_perp	무기한 선물
+@id	ui.fantasy.type_spot	현물
+@id	ui.fantasy.wins	수익: {count}
+@id	ui.wealth.accounts_title	내 개인 계좌 및 현금흐름
+@id	ui.wealth.bausparer_balance	Bausparer 잔액:
+@id	ui.wealth.bausparer_deposit	Bausparer 납입액/월:
+@id	ui.wealth.checking_balance	입출금 계좌 (Girokonto):
+@id	ui.wealth.col_bausparer	Bausparer
+@id	ui.wealth.col_checking	입출금 계좌
+@id	ui.wealth.col_festgeld	Festgeld
+@id	ui.wealth.col_inflation_loss	인플레이션 손실
+@id	ui.wealth.col_nominal_total	명목 합계
+@id	ui.wealth.col_real_monthly	실질 월액
+@id	ui.wealth.col_real_value	실질 가치
+@id	ui.wealth.col_value_kept	유지된 가치
+@id	ui.wealth.col_year	연도
+@id	ui.wealth.estimated_real_yield	예상 실질 수익률: {rate}%
+@id	ui.wealth.festgeld_for	기간
+@id	ui.wealth.festgeld_principal	Festgeld (예치 고정):
+@id	ui.wealth.festgeld_rate_term	Festgeld 금리 / 기간:
+@id	ui.wealth.hud_current_savings	현재 저축액: {amount} €
+@id	ui.wealth.hud_inflation_erosion	인플레이션 잠식: -{amount} €/년
+@id	ui.wealth.hud_interest_earned	이자 수익: +{amount} €/년
+@id	ui.wealth.hud_monthly_flow	월 저축 흐름: +{amount} €/월
+@id	ui.wealth.hud_net_real_return	순 실질 수익률: {rate}%
+@id	ui.wealth.inflation_rate	인플레이션율:
+@id	ui.wealth.intro	초보자를 위한 돈 이야기: 인플레이션이 입출금 계좌, 정기예금, Bausparer의 현금을 어떻게 조용히 갉아먹는지 시각화합니다:
+@id	ui.wealth.living_expenses	생활비 (지출):
+@id	ui.wealth.monthly_income	월 소득 (수입):
+@id	ui.wealth.projection_title	명목상의 착시 대 실질 구매력 (연도별)
+@id	ui.wealth.row_real_monthly	{amount} €/월
+@id	ui.wealth.row_year	{year}년차
+@id	ui.wealth.section_cashflow	1. 월간 현금흐름
+@id	ui.wealth.section_inflation	3. 거시 인플레이션 부담
+@id	ui.wealth.section_savings	2. 저축 상품
+@id	ui.wealth.simulate_forward	향후 시뮬레이션:
+@id	ui.wealth.slider_years	년
+@id	ui.wealth.solutions_title	해결책: 자본을 지키는 방법 (실행 가능한 로드맵)
+@id	ui.wealth.suffix_years	 년
+@id	ui.wealth.title	개인 자산, 저축 및 인플레이션 잠식 시뮬레이터
+@id	ui.wealth.warning_festgeld	3% Festgeld는 안전해 보이지만, 인플레이션 (3.8%) 때문에 실질 기준으로는 반드시 더 가난해집니다.
+@id	ui.wealth.warning_halving	이 속도라면 {years}년 후 돈의 실질 구매력이 절반으로 줄어듭니다 (72의 법칙).
+@id	ui.wealth.warning_losing_power	인플레이션 경고: 자본의 구매력이 연 {rate}%씩 줄어들고 있습니다.
+# Language picker
+@id	ui.shell.language	인터페이스 언어
+@id	ui.shell.language_auto	자동 (시스템)

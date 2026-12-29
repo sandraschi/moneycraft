@@ -1,4 +1,752 @@
-# MoneyCraft catalog: zh. Same ids as en.tsv.
+# Simplified Chinese catalog for MoneyCraft. Machine translation, unreviewed.
+# Columns, separated by a TAB: @id <TAB> stable id <TAB> text
 @id	language.name	中文
 @id	product.name	MoneyCraft
 @id	product.tagline	市场终端与个人理财规划工具
+# From app_actions_chat_help
+@id	ui.app.feed_updated	行情已更新
+@id	ui.app.ledger_unavailable	账本不可用
+@id	ui.app.status_ai_done	AI 工作流 [{workflow}] 已成功完成
+@id	ui.app.status_audit_done	沙盒 EVM 智能合约审计完成
+@id	ui.app.status_backtest_done	10,000 条路径蒙特卡洛回测已验证
+@id	ui.app.status_embedded_ready	MoneyCraft 已就绪 (嵌入模式)。
+@id	ui.app.status_feed_note	[{source}] {symbol}：{note} ({bars} 根K线)
+@id	ui.app.status_feed_ready	Yahoo Finance 15 分钟延迟行情已就绪 (默认) - 可选择指数、股票或任意外汇 FROM/TO
+@id	ui.app.tab.ai_workflows	AI 工作流
+@id	ui.app.tab.auditor	审计器
+@id	ui.app.tab.backtester	回测器
+@id	ui.app.tab.data_sources	数据源
+@id	ui.app.tab.derivatives	衍生品
+@id	ui.app.tab.help	帮助
+@id	ui.app.tab.multi_compare	多资产对比
+@id	ui.app.tab.paper_trade	模拟交易
+@id	ui.app.tab.personal_wealth	个人财富
+@id	ui.app.tab.portfolio_ledger	投资组合账本
+@id	ui.app.tab.terminal	终端
+@id	ui.chat.chip_ledger	账本
+@id	ui.chat.chip_skills	内置技能
+@id	ui.chat.chip_sources	数据源
+@id	ui.chat.chip_status	状态
+@id	ui.chat.chip_universe	标的池
+@id	ui.chat.clear	清空
+@id	ui.chat.close_tip	关闭聊天面板
+@id	ui.chat.context_line	本地优先 • {workspace} • {symbol} ({source}) • {locale}
+@id	ui.chat.copy	复制
+@id	ui.chat.expand	展开
+@id	ui.chat.fallback_reply	当前上下文：{workspace} | 标的：{symbol} | 行情源：{source} | 语言区域：{locale}。\n可以询问：status、universe、sources、ledger、panics、skills 或 pitfalls - 或打开 帮助 -> 项目文件与文档... 查看完整手册。
+@id	ui.chat.help_embedded	HELP.md 已内嵌 ({lines} 行)。打开 帮助 -> 入门指南... 或 帮助 -> 项目文件与文档... 可浏览全部 7 个章节。
+@id	ui.chat.input_hint	本地提问 (status、universe、sources、ledger、skills、pitfalls...)
+@id	ui.chat.pitfalls	关键安全闸门与常见陷阱:\n• 仅限模拟：finance_place_order 始终拒绝；只编译了 'paper' 经纪通道。\n• 账本 FIFO：卖出 (SELL) 数量超过持有批次会被拒绝；真实账本不接受加密货币。\n• CSV 导入：批量导入前请备份 moneycraft-ledger.db；重复导入同一 CSV 不会去重。\n• KESt 27.5%：仅为估算，不构成税务建议。
+@id	ui.chat.restore	还原
+@id	ui.chat.role_local	MoneyCraft 本地
+@id	ui.chat.role_you	你
+@id	ui.chat.send	发送
+@id	ui.chat.skill_item	• {name} ({uri}) - {description}
+@id	ui.chat.skills_reply	内置技能 (帮助 -> 内置技能... / MCP resources/list):\n{list}\n示例 URI: {preview}
+@id	ui.chat.title	MoneyCraft AI 聊天 (Ctrl+J)
+@id	ui.chat.title_ledger	FIFO 账本持仓 (moneycraft-ledger.db)
+@id	ui.chat.title_panics	历史金融恐慌 (1720-2022)
+@id	ui.chat.title_sources	行情数据源与延迟矩阵
+@id	ui.chat.title_status	MoneyCraft 运行状态
+@id	ui.chat.title_universe	可查询标的池
+@id	ui.chat.welcome	MoneyCraft 本地量化助手 (100% 离线，0 次外部 AI 调用)。\n可询问终端状态、标的池、数据源、FIFO 账本、KESt 税或内置技能。试试:\n• "status"\n• "universe"\n• "sources"\n• "ledger"\n• "skills"\n• "pitfalls"
+@id	ui.help.ai.execution_router	• EXECUTION_ROUTER：为假设成交选择交易场所和订单拆分方式 (仅有场所逻辑 - 不执行任何操作)。
+@id	ui.help.ai.heading	AI 工作流 (4 种模式)
+@id	ui.help.ai.prompt_box	• 提示框为自由文本；目标资产默认为图表标的。结果以 JSON 形式显示在面板中。
+@id	ui.help.ai.sentiment_alpha	• SENTIMENT_ALPHA：对当前标的的新闻快讯打分，并据此调整信号。
+@id	ui.help.ai.strategy_gen	• STRATEGY_GEN：为当前标的起草一套动量 + 布林带均值回归规则。
+@id	ui.help.ai.stress_test	• STRESS_TEST：运行 10,000 条路径的蒙特卡洛宏观冲击测试 (利率冲击、流动性冻结、汇率贬值)。
+@id	ui.help.around.heading	🖥️ 界面导览
+@id	ui.help.around.menu_bar	• 顶部菜单栏：文件 (同步账本、刷新行情、退出)、个人财富、全球指数、股票、外汇台、加密货币与永续合约、AI 工作流、帮助。
+@id	ui.help.around.news_wire	• 新闻快讯：顶栏下方的突发新闻滚动条循环显示标题 - ▶ 下一条 可跳到下一条。情绪标签 (BULLISH/BEARISH) 会为快讯着色。
+@id	ui.help.around.sidebar	• 侧边栏 (左侧)：每个分区都可折叠 - 把不用的收起来，导航栏就不会变成上百项的长列表。
+@id	ui.help.around.status_line	• 状态栏 (底部)：显示当前行情源、最近一次更新说明以及当前标的的K线数量。
+@id	ui.help.around.top_right	• 右上角：浅色/深色主题切换、登录状态、界面语言 (EN/DE/FR/ES/JA/KO/ZH)。
+@id	ui.help.chart.feed_source	• 行情源下拉菜单：决定图表使用哪条数据通道。Yahoo = 延迟 15 分钟的交易所数据 (免费)。Binance/Hyperliquid = 实时加密货币 (免费，0 秒)。ECB = 央行每日定价。Synthetic = 离线随机游走，适合飞行模式。
+@id	ui.help.chart.heading	📊 终端图表 - 如何阅读
+@id	ui.help.chart.hover	• 悬停图表：十字光标 + HUD 卡片显示光标处的K线序号、O/H/L/C 和成交量。
+@id	ui.help.chart.overlays	• 叠加指标：SMA20 (青色趋势线)、EMA50 (金色趋势线)、布林带 (紫色波动率通道)、成交量 (成交量柱 + 主动买卖着色)、RSI (14 周期动量副图，70/30 区间线)。
+@id	ui.help.chart.panics	• 🚩 恐慌：1720/1825/1847/1857/1866/1873/1929/1987/2008/2020 的深红色年份标记。悬停标记可查看危机卡片 (起因、跌幅、教训)。
+@id	ui.help.chart.range	• 范围预设 (1D … 全部 1720)：每个预设加载相应数量的K线并重新获取数据。历史预设 (1850/1720) 会切换到合成的档案序列。
+@id	ui.help.chart.style	• 样式：K线图 (绿色阳线 / 红色阴线实体 + 影线)、山形面积图 (带填充的收盘价线)、Heikin-Ashi (趋势平均K线)。
+@id	ui.help.chart.wheel_zoom	• 滚轮缩放：在图表上滚动鼠标滚轮可放大到最近 N 根K线。纯视图操作 - 不重新获取数据，叠加指标保持对齐，价格轴自动重新缩放。完全缩小 (或更改标的、数据源或范围) 即可重置。
+@id	ui.help.compare.base_line	• 0.0% 基准线 = 组合起点。与基准线的偏离代表相对表现，而非价格。
+@id	ui.help.compare.heading	📈 多资产对比
+@id	ui.help.compare.legend	• 图例标签 (● 标的，带颜色) 可移除/添加序列。日期范围和行情源对整个组合生效。
+@id	ui.help.compare.normalized	• 为对比组合叠加归一化的百分比收益 ((价格 − 首值) / 首值 × 100)，使 DJIA 和 SOL 可以共用一张图表。
+@id	ui.help.derivatives.funding	• 资金费率表：各交易场所 (Hyperliquid、Binance、Bybit、OKX) 的 8 小时费率和年化费率，以及未平仓合约量。套利价差行 = 最佳做多场所对比最佳做空场所。
+@id	ui.help.derivatives.heading	🔥 加密货币衍生品台
+@id	ui.help.derivatives.heatmap	• 强平热力图：名义金额堆叠在标记价格上方 (SHORT_LIQ) 和下方 (LONG_LIQ) - 即被迫卖出/买入者聚集的位置。
+@id	ui.help.derivatives.scope	• 仅对 BTC/ETH/SOL 有意义。对于传统金融标的，它只反映现货价格。
+@id	ui.help.go_data_sources	📡 数据源
+@id	ui.help.go_paper_trading	🎮 模拟交易
+@id	ui.help.go_terminal	📊 终端
+@id	ui.help.go_wealth_sim	💶 财富模拟
+@id	ui.help.intro	本终端的全部功能，尽在此处。请在下方选择一个章节 - 每个章节都从它所说明的控件讲起。
+@id	ui.help.notes.contrast	• 按设计，任何地方都不会出现白底灰字；如果在任一主题下发现无法辨认的文字，请报告该面板，它会像前三个一样得到修复。
+@id	ui.help.notes.heading	⌨️ 鼠标操作与诚信说明
+@id	ui.help.notes.honesty	• 诚信规则：延迟数据会标明延迟；离线/合成序列会标明合成；缺少密钥或样本数据时会拒绝，绝不伪造数字。
+@id	ui.help.notes.mouse	• 鼠标：在图表上滚动滚轮 = 缩放 · 悬停 = 十字光标 + OHLC HUD · 悬停 🚩 标记 = 危机卡片 · 点击图例标签 = 切换序列。
+@id	ui.help.paper.heading	🎮 虚拟模拟交易
+@id	ui.help.paper.liquidation	• 强平价格根据开仓价和杠杆计算 (≈ 90% 不利波动 ÷ 杠杆)。未实现盈亏随实时行情更新。
+@id	ui.help.paper.orders	• LONG/SHORT、SPOT 或 PERP_FUTURES、数量、1x-50x 杠杆。成交价 = 当前图表价格，除非手动覆盖。
+@id	ui.help.paper.reset	• 重置账户会恢复 €100,000 的虚拟余额。仅限沙盒 - 任何订单都不会离开本机。
+@id	ui.help.sources.crypto	• Binance / Hyperliquid：实时加密货币K线和永续合约标记价格，$0，无需密钥。这里仅有的实时数据通道。
+@id	ui.help.sources.ecb	• ECB EuroFX：官方每日参考汇率 (~14:15 CET)，任意交叉汇率均通过 EUR 计算，$0。
+@id	ui.help.sources.heading	📡 数据源与付费矩阵
+@id	ui.help.sources.open_matrix	打开完整付费矩阵
+@id	ui.help.sources.payola	• TwelveData / Finnhub、IBKR Gateway、Polygon.io、Bloomberg B-PIPE：付费层级 - 实时交易所数据需要付费，因为报价归交易所所有。IBKR 按原价转收交易所费用 (~$1.50/月)；Bloomberg 每个席位收取 ~$2.5k/月。
+@id	ui.help.sources.synthetic	• Synthetic Offline：本地随机游走，0ms，$0。用于回测和离线使用。
+@id	ui.help.sources.yahoo	• Yahoo Finance：10 个指数 + 15 只股票 + 任意外汇交叉盘 + 黄金 + BTC/ETH/SOL，延迟 15 分钟，$0，无需密钥。默认数据源。
+@id	ui.help.symbols.delayed_only	• 仅提供延迟数据 (Yahoo 15 分钟，ECB 每日)。这里的任何内容都不是实时报价，也不构成投资建议。
+@id	ui.help.symbols.forex	• 外汇台：方向很重要 - EUR/USD 和 USD/EUR 是价格互为倒数的两个不同货币对。从 20 种主要货币中选择 FROM 和 TO，按 ⇄ 互换，再加载到图表。快捷货币对涵盖交易最活跃的 15 个交叉盘。
+@id	ui.help.symbols.heading	🔍 选择标的 - 指数、股票、外汇
+@id	ui.help.symbols.indices	• 全球指数：10 个一键基准 - DJIA、SPX、NDX、DAX、N225、KOSPI、FTSE、HSI、STOXX50、CAC40。
+@id	ui.help.symbols.majors	• 20 种主要货币：USD EUR JPY GBP CHF CAD AUD NZD CNY HKD SGD SEK NOK DKK MXN ZAR KRW INR BRL PLN。
+@id	ui.help.symbols.stocks	• 股票：15 只快捷标的 (AAPL、MSFT、NVDA、AMZN、META、TSLA、GOOGL、AMD、NFLX、JPM、XOM、JNJ、SAP.DE、ASML、SPY)。其他任意 Yahoo 代码同样可用 - 在自定义输入框中输入后按 加载 (例如 SIE.DE、AIR.PA、NESN.SW)。
+@id	ui.help.title	📖 MONEYCRAFT 操作手册
+@id	ui.help.tools.auditor	• 审计器：粘贴合约地址 + 链 - 标记蜜罐/盗币模式 (转账锁定、增发陷阱、黑名单)，并给出 0-100 的风险评分。只读扫描，绝不触碰钱包。
+@id	ui.help.tools.backtester	• 回测器：策略名称 + 标的 + 初始资金 → 10,000 条路径的蒙特卡洛报告 (中位数/百分位数、最大回撤)。路径为合成数据，不保证成交。
+@id	ui.help.tools.heading	🛡️ 蜜罐审计器、⚙️ 回测器、💼 账本
+@id	ui.help.tools.ledger	• 投资组合账本：权益、可用余额、已用保证金、盈利/亏损次数、持仓表、预估税额行。重置会恢复虚拟账户。
+@id	ui.status.paper_account_reset	账户已重置
+@id	ui.status.paper_position_closed	仓位已平仓
+@id	ui.status.paper_position_placed	虚拟仓位已建立
+@id	ui.status.wealth_recalculated	个人财富与通胀侵蚀模拟已重新计算
+# From dialogs
+@id	dialog.about.architecture	架构: Storytold Craft Standard (L1 core、L2 mcp/broker、L3 egui 工作站)
+@id	dialog.about.asset_desks	资产交易台: G10 外汇、全球指数、股票、加密货币衍生品、虚拟期货
+@id	dialog.about.control_port	标准控制端口: {port}
+@id	dialog.about.credits	在 fleet 工作区中通过结对编程打造。
+@id	dialog.about.database	数据库: DatabaseCraft Sovereign SQLite Engine (FIFO/LIFO 成本基础)
+@id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
+@id	dialog.about.safety	安全性: 0 个 unsafe 块 • 0 次 panic • 0 个豆腐块
+@id	dialog.about.tagline	以纯安全 Rust 打造的 Bloomberg 级金融情报与算法终端
+@id	dialog.about.title	关于 MoneyCraft
+@id	dialog.help.craft_calendarcraft	本地日历工作站，用于管理报税截止日、Festgeld 到期日和提醒事项。
+@id	dialog.help.craft_codercraft	代码库工程与审计工作室；绝不修改上游 Storytold 参考仓库。
+@id	dialog.help.craft_databasecraft	本地 SQLite B-Tree 存储引擎，moneycraft-core 用它存储 moneycraft-ledger.db。
+@id	dialog.help.craft_democraft	自动化演示与验证工具，运行 MoneyCraft --smoke 和样本配方。
+@id	dialog.help.craft_taskcraft	本地任务跟踪器，用于季度投资组合再平衡和账本备份清单。
+@id	dialog.help.crafts_heading	其他 Craft 应用 (生态与边界)
+@id	dialog.help.doc_help	完整的工作站手册 (内嵌于下方)
+@id	dialog.help.doc_live_plan	Broker trait 接口、交易场所矩阵与资金安全护栏
+@id	dialog.help.doc_portfolio_spec	自主 FIFO 账本、KESt 估算与 DatabaseCraft 数据结构
+@id	dialog.help.doc_prd	产品需求文档与 Bloomberg 级规格
+@id	dialog.help.doc_readme	快速入门、工作区概览与模拟交易定位
+@id	dialog.help.doc_spec	量化数学、随机波动率与技术叠加指标
+@id	dialog.help.embedded_help	内嵌的 HELP.md
+@id	dialog.help.files_heading	项目文件与仓库文档
+@id	dialog.help.files_intro	位于仓库根目录 (HELP.md 内嵌于下方):
+@id	dialog.help.pitfall_backup	• 批量编辑前先备份：在批量导入 CSV 或调整批次之前，请将 moneycraft-ledger.db 复制为 moneycraft-ledger.db.bak。
+@id	dialog.help.pitfall_csv	• CSV 重复导入：finance_ledger_import 支持 UTF-8/cp1252 以及 ;/, 分隔符，但重复导入同一 CSV 不会去重。请先检查 ledger-transactions。
+@id	dialog.help.pitfall_currency	• 币种与舍入：账本合计按币种 (EUR、USD 等) 分组，互不混合。finance_fx_convert 仅为离线参考计算。
+@id	dialog.help.pitfall_feeds	• 行情延迟与 KESt：Yahoo 延迟 15 分钟，ECB 为每日数据；缺失的报价返回 null ('no quote')。KESt 27.5% 仅为估算，不构成税务建议。
+@id	dialog.help.pitfall_fifo	• 账本对账与 FIFO 批次：卖出 (SELL) 数量超过持有的 FIFO 批次会被拒绝，绝不会自动虚构。请先对部分成交进行对账，再登记卖出。
+@id	dialog.help.pitfall_paper	• 仅限模拟与加密货币隔离：finance_place_order 始终拒绝；真实账本拒绝加密货币标的 (加密货币请留在虚拟交易中)。
+@id	dialog.help.pitfalls_heading	常见陷阱与安全闸门
+@id	dialog.help.planned_brokers	• 按特性开关启用的经纪商适配器：broker-oanda (OANDA v20 外汇)、broker-alpaca (美股)、broker-ibkr (IBKR Client Portal Gateway，用于股票、外汇和主权债券) 以及 broker-kraken / Hyperliquid - 默认构建中禁用。
+@id	dialog.help.planned_dedup	• 账本去重：可选的导入哈希 / 幂等性跟踪，用于重复的 CSV/OFX 对账单。
+@id	dialog.help.planned_heading	计划中的扩展 (LIVE_TRADING_PLAN.md)
+@id	dialog.help.planned_layout	• 布局持久化：跨会话保存面板/停靠栏的显示偏好。
+@id	dialog.help.skill_uri	URI: {uri}
+@id	dialog.help.skills_heading	内置技能 (skills/*/SKILL.md)
+@id	dialog.help.skills_intro	内嵌于 moneycraft-core，并通过 MCP resources/list、resources/read 和 moneycraft_skill_read 提供:
+@id	dialog.help.started_heading	MoneyCraft 是什么与 5 步入门
+@id	dialog.help.started_intro	MoneyCraft 是一款离线优先、纯 Rust 编写的量化金融终端和本地 FIFO 投资组合账本 (仅限模拟；live_armed: false)。
+@id	dialog.help.step1	1. 启动并查看个人财富
+@id	dialog.help.step1_desc	MoneyCraft 启动后进入个人财富，预设欧元现金流默认值 (Girokonto、Festgeld、Bausparer 对比 3.8% 通胀) 以及 72 法则的购买力减半年限。
+@id	dialog.help.step2	2. 切换到时间序列终端
+@id	dialog.help.step2_desc	点击工作台栏中的 终端 (或 视图 -> 图表画布)。选择 DJIA、SPX、DAX、KOSPI 或任意 Yahoo 标的，配合 K线图 / Heikin-Ashi / 山形面积图 以及 SMA/EMA/布林带/RSI。
+@id	dialog.help.step3	3. 在 0.0% 基准线上对比资产
+@id	dialog.help.step3_desc	打开多资产对比，在不同价格量级之间叠加归一化的百分比收益。
+@id	dialog.help.step4	4. 登记持仓或进行模拟交易
+@id	dialog.help.step4_desc	使用投资组合账本 (moneycraft-ledger.db) 以 FIFO 批次记录真实的股票/ETF/债券/现金，或使用虚拟交易建立 1x-50x 的零风险模拟仓位。
+@id	dialog.help.step5	5. AI 聊天面板与命令面板
+@id	dialog.help.step5_desc	按 Ctrl+J 打开离线 AI 聊天面板，或按 Ctrl+K / Ctrl+Shift+P 打开命令面板。
+@id	dialog.help.tab_crafts	其他 Craft 应用
+@id	dialog.help.tab_files	项目文件与文档
+@id	dialog.help.tab_pitfalls	陷阱与安全
+@id	dialog.help.tab_planned	计划中的扩展
+@id	dialog.help.tab_skills	内置技能
+@id	dialog.help.tab_started	入门指南
+@id	dialog.help.tab_tips	技巧与窍门
+@id	dialog.help.tab_usage	用法 (GUI/CLI/MCP)
+@id	dialog.help.tip_airplane	• 飞行模式：将行情源切换为 'synthetic'，即可使用零延迟的离线随机游走K线。
+@id	dialog.help.tip_chat_chips	• 快速离线查看：按 Ctrl+J 并使用快捷标签 (状态、标的池、数据源、账本、内置技能)。
+@id	dialog.help.tip_dry_run	• 经纪商订单试运行：传入 --dry-run (或在 finance_broker_place 中设置 dry_run: true)，可在不登记的情况下验证交易场所风险限额。
+@id	dialog.help.tip_universe	• 用 finance_universe 探索：先调用 finance_universe，列出支持的指数、股票、20 种主要货币和历史证券。
+@id	dialog.help.tip_wheel_zoom	• 纯视图滚轮缩放：在终端图表上滚动鼠标滚轮，可放大到最近 N 根K线，且不会触发重新获取数据。
+@id	dialog.help.tips_heading	技巧与窍门
+@id	dialog.help.title	MoneyCraft 帮助中心与文档
+@id	dialog.help.usage_cli	CLI (moneycraft-cli <subcommand>)
+@id	dialog.help.usage_gui	桌面 GUI (moneycraft-app)
+@id	dialog.help.usage_gui_body	• 带 switch_on_hover 的 8 项菜单栏、命令面板 (Ctrl+K) 和本地 AI 聊天面板 (Ctrl+J)。\n• 无界面冒烟检查: cargo run -p moneycraft-app -- --smoke
+@id	dialog.help.usage_heading	用法: GUI、CLI 与 MCP (stdio)
+@id	dialog.help.usage_mcp	MCP 2026-07-28 服务器 (moneycraft-cli --mcp)
+@id	dialog.help.usage_mcp_body	提供 28 个工具 (finance_status, finance_universe, finance_list_data_sources, finance_ticker, finance_compare, finance_derivatives, finance_news, finance_simulate_personal_wealth, finance_backtest, finance_ai_workflow, finance_audit_contract, finance_fx_convert, finance_brokers, finance_broker_place, finance_paper_*, finance_place_order, finance_ledger_*, finance_portfolio, moneycraft_skill_read)，以及 resources/list 和 resources/read。
+@id	dialog.licenses.crate_chrono	• {name} (时间序列时间戳与日历计算)
+@id	dialog.licenses.crate_egui	• {name} (Emilk / egui 贡献者)
+@id	dialog.licenses.crate_serde	• {name} (零 panic 数据序列化)
+@id	dialog.licenses.crate_sqlite	• {name} (内置本地 SQLite 引擎)
+@id	dialog.licenses.crate_tokio	• {name} (异步命令分发运行时)
+@id	dialog.licenses.crates_heading	第三方安全 Rust crate:
+@id	dialog.licenses.heading	MoneyCraft 开源许可与声明
+@id	dialog.licenses.license	许可证: {license}
+@id	dialog.licenses.network	网络策略: 本地优先的 SQLite 自主存储。零遥测数据外泄。
+@id	dialog.licenses.provenance	来源: Storytold Craft 应用架构 (sandraschi fleet)
+@id	dialog.licenses.purity	纯净性保证: 工作区所有 crate 均为 {attribute}。
+@id	dialog.licenses.title	许可与声明
+@id	dialog.palette.chart_candle	视图: 切换K线图
+@id	dialog.palette.chart_candle_desc	以K线形式绘制时间序列
+@id	dialog.palette.chart_heikin	视图: 切换 Heikin-Ashi 图
+@id	dialog.palette.chart_heikin_desc	以平滑的 Heikin-Ashi K线绘制时间序列
+@id	dialog.palette.chart_mountain	视图: 切换山形面积图
+@id	dialog.palette.chart_mountain_desc	以渐变填充面积绘制时间序列
+@id	dialog.palette.cmd_audit	命令: 审计智能合约字节码
+@id	dialog.palette.cmd_audit_desc	审计 EVM 合约字节码中的陷阱和蜜罐
+@id	dialog.palette.cmd_backtest	命令: 运行蒙特卡洛回测
+@id	dialog.palette.cmd_backtest_desc	运行 10,000 条路径的随机波动率回测
+@id	dialog.palette.cmd_bquant	命令: 运行 AI 策略生成器 (BQuant)
+@id	dialog.palette.cmd_bquant_desc	生成 BQuant 量化策略代码
+@id	dialog.palette.cmd_feed	命令: 获取行情更新
+@id	dialog.palette.cmd_feed_desc	刷新全部行情时间序列和新闻
+@id	dialog.palette.cmd_ledger	命令: 同步自主账本
+@id	dialog.palette.cmd_ledger_desc	同步本地 DatabaseCraft FIFO/LIFO 账本
+@id	dialog.palette.cmd_port	命令: 投资组合压力测试 (PORT)
+@id	dialog.palette.cmd_port_desc	企业级宏观冲击压力测试
+@id	dialog.palette.cmd_wealth	命令: 重新计算财富模拟
+@id	dialog.palette.cmd_wealth_desc	更新个人财富与通胀侵蚀预测
+@id	dialog.palette.executed	已执行: {command}
+@id	dialog.palette.help_about	帮助: 关于 MoneyCraft
+@id	dialog.palette.help_about_desc	查看版本、作者和安全保证
+@id	dialog.palette.help_docs	帮助: 项目文件与文档
+@id	dialog.palette.help_docs_desc	打开仓库架构说明和 HELP.md
+@id	dialog.palette.help_licenses	帮助: 许可与声明
+@id	dialog.palette.help_licenses_desc	打开第三方许可和安全 Rust 声明
+@id	dialog.palette.help_pitfalls	帮助: 常见陷阱与安全
+@id	dialog.palette.help_pitfalls_desc	打开账本、CSV 和仅限模拟的安全闸门说明
+@id	dialog.palette.help_planned	帮助: 计划中的扩展
+@id	dialog.palette.help_planned_desc	打开路线图和计划中的经纪商适配器
+@id	dialog.palette.help_shortcuts	帮助: 键盘快捷键
+@id	dialog.palette.help_shortcuts_desc	打开键盘快捷键速查表
+@id	dialog.palette.help_skills	帮助: 内置技能
+@id	dialog.palette.help_skills_desc	查看内嵌的 skills/*/SKILL.md
+@id	dialog.palette.help_started	帮助: 入门指南
+@id	dialog.palette.help_started_desc	打开 5 步首次使用导览
+@id	dialog.palette.help_tips	帮助: 技巧与窍门
+@id	dialog.palette.help_tips_desc	打开量化工作流技巧
+@id	dialog.palette.help_usage	帮助: 用法 (GUI、CLI 与 MCP)
+@id	dialog.palette.help_usage_desc	打开 GUI、CLI 和 MCP 工作流说明
+@id	dialog.palette.nav_ai	导航: AI 量化工作流
+@id	dialog.palette.nav_ai_desc	BQuant 策略生成器与宏观风险工具
+@id	dialog.palette.nav_backtest	导航: 算法回测器
+@id	dialog.palette.nav_backtest_desc	蒙特卡洛 Sharpe / Sortino 回测仪表盘
+@id	dialog.palette.nav_crypto	导航: 加密货币衍生品与热力图
+@id	dialog.palette.nav_crypto_desc	Hyperliquid 资金费率套利与强平热力图
+@id	dialog.palette.nav_honeypot	导航: 智能合约蜜罐审计器
+@id	dialog.palette.nav_honeypot_desc	EVM 字节码分析沙盒
+@id	dialog.palette.nav_ledger	导航: 自主投资组合账本
+@id	dialog.palette.nav_ledger_desc	本地 FIFO/LIFO 税务与成本基础账本
+@id	dialog.palette.nav_multi	导航: 多资产对比台
+@id	dialog.palette.nav_multi_desc	归一化百分比对比叠加图
+@id	dialog.palette.nav_paper	导航: 虚拟模拟交易场
+@id	dialog.palette.nav_paper_desc	杠杆期货与现货模拟交易沙盒
+@id	dialog.palette.nav_sources	导航: 数据源与付费矩阵
+@id	dialog.palette.nav_sources_desc	交易所数据层级、费用与付费矩阵
+@id	dialog.palette.nav_terminal	导航: Bloomberg 图表视口
+@id	dialog.palette.nav_terminal_desc	打开主金融时间序列图表视口
+@id	dialog.palette.nav_wealth	导航: 个人财富模拟器
+@id	dialog.palette.nav_wealth_desc	面向新手的个人储蓄与通胀模拟器
+@id	dialog.palette.search	搜索:
+@id	dialog.palette.tf_1990	时间范围: 最大 (1990+)
+@id	dialog.palette.tf_1990_desc	将图表时间范围设为 1990 年以来的现代时期
+@id	dialog.palette.tf_1d	时间范围: 1 天 (1D)
+@id	dialog.palette.tf_1d_desc	将图表时间范围设为 1 天
+@id	dialog.palette.tf_1m	时间范围: 1 个月 (1M)
+@id	dialog.palette.tf_1m_desc	将图表时间范围设为 1 个月
+@id	dialog.palette.tf_1y	时间范围: 1 年 (1Y)
+@id	dialog.palette.tf_1y_desc	将图表时间范围设为 1 年
+@id	dialog.palette.title	命令面板 (Ctrl+K / Ctrl+Shift+P)
+@id	dialog.palette.toggle_chat	窗口: 切换 AI 聊天面板 (Ctrl+J)
+@id	dialog.palette.toggle_chat_desc	打开或关闭本地优先的离线 AI 聊天面板
+@id	dialog.palette.view_theme	视图: 切换深色 / 浅色主题
+@id	dialog.palette.view_theme_desc	切换工作站主题配色
+@id	dialog.palette.view_zoom_reset	视图: 重置缩放 (100%)
+@id	dialog.palette.view_zoom_reset_desc	将缩放窗口重置为全部已加载的K线
+@id	dialog.prefs.data_source	数据源:
+@id	dialog.prefs.heading	常规偏好设置
+@id	dialog.prefs.inflation_rate	通胀率 (%):
+@id	dialog.prefs.monthly_costs	每月生活开支 (€):
+@id	dialog.prefs.monthly_income	每月净收入 (€):
+@id	dialog.prefs.recalculate	重新计算财富模拟
+@id	dialog.prefs.theme	界面主题:
+@id	dialog.prefs.theme_dark	深色 (Bloomberg Obsidian)
+@id	dialog.prefs.theme_light	浅色
+@id	dialog.prefs.title	工作站偏好设置
+@id	dialog.prefs.wealth_defaults	个人财富默认参数:
+@id	dialog.shortcuts.cat_edit	编辑
+@id	dialog.shortcuts.cat_file	文件
+@id	dialog.shortcuts.cat_help	帮助
+@id	dialog.shortcuts.cat_trading	交易
+@id	dialog.shortcuts.cat_view	视图
+@id	dialog.shortcuts.cat_window	窗口
+@id	dialog.shortcuts.chat_dock	切换本地 AI 聊天面板
+@id	dialog.shortcuts.close	关闭投资组合 / 视图
+@id	dialog.shortcuts.col_category	类别
+@id	dialog.shortcuts.col_command	命令
+@id	dialog.shortcuts.col_shortcut	快捷键
+@id	dialog.shortcuts.export	导出税务 / CSV 汇总
+@id	dialog.shortcuts.new_portfolio	新建投资组合
+@id	dialog.shortcuts.open_ledger	打开自主账本
+@id	dialog.shortcuts.palette	打开命令面板
+@id	dialog.shortcuts.palette_alt	打开命令面板 (备选)
+@id	dialog.shortcuts.preferences	打开工作站偏好设置
+@id	dialog.shortcuts.quit	退出应用
+@id	dialog.shortcuts.redo	重做操作
+@id	dialog.shortcuts.run_command	执行终端命令行
+@id	dialog.shortcuts.save_ledger	保存自主账本
+@id	dialog.shortcuts.save_ledger_as	账本另存为...
+@id	dialog.shortcuts.shortcuts	打开键盘快捷键
+@id	dialog.shortcuts.shortcuts_alt	打开键盘快捷键 (备选)
+@id	dialog.shortcuts.title	键盘快捷键速查表
+@id	dialog.shortcuts.undo	撤销操作
+@id	dialog.shortcuts.zoom_in	放大时间序列图表
+@id	dialog.shortcuts.zoom_out	缩小时间序列图表
+@id	dialog.shortcuts.zoom_reset	重置缩放 (显示全部K线)
+# From shell
+@id	menu.commands.audit	审计智能合约字节码
+@id	menu.commands.backtest	运行蒙特卡洛回测
+@id	menu.commands.fetch_feeds	获取行情更新
+@id	menu.commands.strategy_gen	运行 AI 策略生成器 (BQuant)
+@id	menu.commands.stress_test	投资组合压力测试 (PORT)
+@id	menu.commands.sync_ledger	同步自主账本
+@id	menu.commands.title	命令
+@id	menu.commands.wealth_sim	重新计算财富模拟
+@id	menu.edit.copy	复制 (Ctrl+C)
+@id	menu.edit.cut	剪切 (Ctrl+X)
+@id	menu.edit.paste	粘贴 (Ctrl+V)
+@id	menu.edit.preferences	偏好设置... (Ctrl+,)
+@id	menu.edit.redo	重做 (Ctrl+Y)
+@id	menu.edit.select_all	全选 (Ctrl+A)
+@id	menu.edit.title	编辑
+@id	menu.edit.undo	撤销 (Ctrl+Z)
+@id	menu.file.close_portfolio	关闭投资组合 (Ctrl+W)
+@id	menu.file.exit	退出 (Ctrl+Q)
+@id	menu.file.export_tax_csv	导出税务 / CSV (Ctrl+E)
+@id	menu.file.new_portfolio	新建投资组合 (Ctrl+N)
+@id	menu.file.open_ledger	打开账本... (Ctrl+O)
+@id	menu.file.open_recent	打开最近的文件
+@id	menu.file.recent_default	moneycraft-ledger.db (默认)
+@id	menu.file.recent_memory	内存临时账本
+@id	menu.file.save_as	另存为... (Ctrl+Shift+S)
+@id	menu.file.save_ledger	保存账本 (Ctrl+S)
+@id	menu.file.title	文件
+@id	menu.help.about	关于 MoneyCraft
+@id	menu.help.command_palette	命令面板... (Ctrl+K)
+@id	menu.help.getting_started	入门指南...
+@id	menu.help.licenses	许可与声明...
+@id	menu.help.pitfalls	常见陷阱与安全...
+@id	menu.help.planned	计划中的扩展...
+@id	menu.help.project_files	项目文件与文档...
+@id	menu.help.shortcuts	键盘快捷键... (F1)
+@id	menu.help.skills	内置技能...
+@id	menu.help.tips	技巧与窍门...
+@id	menu.help.title	帮助
+@id	menu.help.usage	用法 (GUI、CLI 与 MCP)...
+@id	menu.insert.alert	添加预警触发器...
+@id	menu.insert.indicator	添加自定义指标 (SMA / EMA / BB / RSI)...
+@id	menu.insert.title	插入
+@id	menu.insert.transaction	添加交易...
+@id	menu.insert.watchlist	添加资产自选列表...
+@id	menu.modify.edit_position	编辑持仓...
+@id	menu.modify.recalc_basis	重新计算成本基础 (FIFO/LIFO)
+@id	menu.modify.tf_1720	交易巷 (1720+)
+@id	menu.modify.tf_1850	维多利亚时代伦敦 (1850+)
+@id	menu.modify.tf_1d	1 天 (1D)
+@id	menu.modify.tf_1m	1 个月 (1M)
+@id	menu.modify.tf_1w	1 周 (1W)
+@id	menu.modify.tf_1y	1 年 (1Y)
+@id	menu.modify.tf_3m	3 个月 (3M)
+@id	menu.modify.tf_5y	5 年 (5Y)
+@id	menu.modify.tf_max1990	最大 1990+ (35 年)
+@id	menu.modify.tf_ytd	年初至今 (YTD)
+@id	menu.modify.timeframe	调整时间范围
+@id	menu.modify.title	修改
+@id	menu.modify.tune_overlays	调整叠加指标参数...
+@id	menu.view.backtest_dashboard	回测仪表盘
+@id	menu.view.chart_canvas	图表画布
+@id	menu.view.chart_style	图表样式
+@id	menu.view.compare_desk	多资产对比台
+@id	menu.view.derivatives	加密货币衍生品与热力图
+@id	menu.view.fantasy_desk	订单簿 / 虚拟交易台
+@id	menu.view.news_wire	新闻快讯
+@id	menu.view.overlay_bollinger	布林带
+@id	menu.view.overlay_ema50	EMA 50
+@id	menu.view.overlay_panics	历史恐慌
+@id	menu.view.overlay_rsi14	RSI 14
+@id	menu.view.overlay_sma20	SMA 20
+@id	menu.view.overlay_volume	成交量分布
+@id	menu.view.overlays	技术叠加指标
+@id	menu.view.style_candlestick	K线图
+@id	menu.view.style_heikin_ashi	Heikin-Ashi
+@id	menu.view.style_mountain	山形面积图
+@id	menu.view.theme	界面主题
+@id	menu.view.theme_dark	深色 (Bloomberg Obsidian)
+@id	menu.view.theme_light	浅色
+@id	menu.view.ticker_ribbon	行情滚动条
+@id	menu.view.title	视图
+@id	menu.view.zoom_in	放大 (Ctrl+=)
+@id	menu.view.zoom_out	缩小 (Ctrl+-)
+@id	menu.view.zoom_reset	重置缩放 (Ctrl+0)
+@id	menu.window.ai	AI 量化工作流
+@id	menu.window.auditor	智能合约审计器
+@id	menu.window.backtest	回测引擎
+@id	menu.window.chat_dock	AI 聊天面板 (Ctrl+J)
+@id	menu.window.fantasy	交易日志 (虚拟模拟)
+@id	menu.window.ledger	投资组合检查器 / 账本
+@id	menu.window.nav_rail	侧边导航栏
+@id	menu.window.reset_layout	重置布局
+@id	menu.window.sources	新闻终端与数据源
+@id	menu.window.status_bar	底部状态栏
+@id	menu.window.terminal	图表视口 (终端)
+@id	menu.window.title	窗口
+@id	menu.window.wealth	个人财富与通胀
+@id	ui.nav.ai	AI 量化工作流
+@id	ui.nav.any_ticker	任意 Yahoo 代码:
+@id	ui.nav.auditor	EVM 蜜罐审计器
+@id	ui.nav.backtest	量化回测器
+@id	ui.nav.compare	多资产对比
+@id	ui.nav.derivatives	加密永续合约与热力图
+@id	ui.nav.fantasy	虚拟期货沙盒
+@id	ui.nav.forex_direction_note	方向很重要：EUR/USD != USD/EUR。Yahoo 15 分钟，ECB 每日。
+@id	ui.nav.forex_from	FROM:
+@id	ui.nav.forex_load_pair	加载货币对
+@id	ui.nav.forex_must_differ	FROM 和 TO 必须不同 - 请选择方向。
+@id	ui.nav.forex_quick_pairs	快捷货币对:
+@id	ui.nav.forex_swap	⇄ 互换
+@id	ui.nav.forex_to	TO:
+@id	ui.nav.help	帮助与手册
+@id	ui.nav.ledger	自主投资组合
+@id	ui.nav.load_ticker	加载
+@id	ui.nav.panic.y1720	1720: 南海泡沫
+@id	ui.nav.panic.y1825	1825: 拉丁美洲 / Poyais
+@id	ui.nav.panic.y1847	1847: 铁路狂热
+@id	ui.nav.panic.y1857	1857: 电报恐慌
+@id	ui.nav.panic.y1866	1866: Overend Gurney
+@id	ui.nav.panic.y1873	1873: Gründerkrach
+@id	ui.nav.panic.y1929	1929: 华尔街股灾
+@id	ui.nav.panic.y1987	1987: 黑色星期一
+@id	ui.nav.panic.y2008	2008: 全球金融危机
+@id	ui.nav.panic.y2020	2020: 新冠流动性冲击
+@id	ui.nav.paper.eic	英国东印度公司 (1600-1874)
+@id	ui.nav.paper.south_sea	南海公司 (1711-1720)
+@id	ui.nav.paper.uk_consols	英格兰银行 3% 统一公债 (1751+)
+@id	ui.nav.section_forex	外汇台 - FROM/TO + 20 种主要货币
+@id	ui.nav.section_functions	终端功能
+@id	ui.nav.section_indices	全球指数 - Yahoo 延迟 15 分钟
+@id	ui.nav.section_panics	🚩 历史恐慌
+@id	ui.nav.section_papers	📜 历史证券 (伦敦)
+@id	ui.nav.section_stocks	股票 - Yahoo 延迟 15 分钟
+@id	ui.nav.sources	行情源与付费层级
+@id	ui.nav.terminal	时间序列终端
+@id	ui.nav.ticker_examples	例如 AAPL, MSFT, SAP.DE, ASML
+@id	ui.nav.wealth	个人财富与通胀
+@id	ui.shell.auth.authenticate	验证身份
+@id	ui.shell.auth.cancel	取消
+@id	ui.shell.auth.password	密码:
+@id	ui.shell.auth.prompt	请输入凭据以获取机构级执行权限:
+@id	ui.shell.auth.title	🔑 自主交易员身份验证
+@id	ui.shell.auth.username	用户名:
+@id	ui.shell.banner	BLOOMBERG // MONEYCRAFT 自主终端
+@id	ui.shell.chat_toggle	聊天 (Ctrl+J)
+@id	ui.shell.chat_toggle_tip	切换本地 AI 聊天面板 (Ctrl+J)
+@id	ui.shell.command_prompt	终端命令:
+@id	ui.shell.desk.ai	AI 工作流
+@id	ui.shell.desk.auditor	蜜罐审计器
+@id	ui.shell.desk.backtest	回测器
+@id	ui.shell.desk.compare	多资产对比
+@id	ui.shell.desk.derivatives	衍生品
+@id	ui.shell.desk.paper	模拟交易
+@id	ui.shell.desk.portfolio	投资组合
+@id	ui.shell.desk.sources	数据源
+@id	ui.shell.desk.terminal	终端
+@id	ui.shell.desk.wealth	财富模拟
+@id	ui.shell.desks	工作台:
+@id	ui.shell.go	GO <ENTER>
+@id	ui.shell.kernel_active	量化内核: 运行中
+@id	ui.shell.login	🔑 登录
+@id	ui.shell.news_connecting	正在连接自主新闻快讯...
+@id	ui.shell.news_next	▶ 下一条
+@id	ui.shell.news_wire	⚡ 新闻快讯:
+@id	ui.shell.port	端口: {port}
+@id	ui.shell.price_points	{price} 点
+@id	ui.shell.safety_badge	安全 Rust (0 unsafe) • 0 个套接字
+@id	ui.shell.status.chat_closed	窗口 ▸ AI 聊天面板已关闭
+@id	ui.shell.status.chat_opened	窗口 ▸ AI 聊天面板已打开
+@id	ui.shell.status.crisis_year	正在查看危机年份 {year}: {name}
+@id	ui.shell.status.edit_copy	编辑 ▸ 复制
+@id	ui.shell.status.edit_cut	编辑 ▸ 剪切
+@id	ui.shell.status.edit_paste	编辑 ▸ 粘贴
+@id	ui.shell.status.edit_redo	编辑 ▸ 重做
+@id	ui.shell.status.edit_select_all	编辑 ▸ 全选
+@id	ui.shell.status.edit_undo	编辑 ▸ 撤销
+@id	ui.shell.status.feeds_refreshed	命令 ▸ 行情与新闻滚动条已刷新
+@id	ui.shell.status.file_closed	文件 ▸ 投资组合已关闭
+@id	ui.shell.status.file_exported	文件 ▸ 已导出税务 / CSV 汇总
+@id	ui.shell.status.file_new	文件 ▸ 新投资组合已初始化
+@id	ui.shell.status.file_opened	文件 ▸ 自主账本已打开
+@id	ui.shell.status.file_save_as	文件 ▸ 账本另存为...
+@id	ui.shell.status.file_saved	文件 ▸ 自主账本已保存
+@id	ui.shell.status.insert_alert	插入 ▸ 已为 {symbol} 登记预警触发器
+@id	ui.shell.status.insert_indicator	插入 ▸ 配置技术指标叠加
+@id	ui.shell.status.insert_transaction	插入 ▸ 在自主账本中记录交易
+@id	ui.shell.status.insert_watchlist	插入 ▸ 选择要加入自选列表的资产
+@id	ui.shell.status.layout_reset	窗口 ▸ 布局已重置为默认工作站停靠方式
+@id	ui.shell.status.ledger_synced	命令 ▸ 自主账本已同步
+@id	ui.shell.status.modify_basis	修改 ▸ 已通过 FIFO/LIFO 引擎重新计算成本基础
+@id	ui.shell.status.modify_overlays	修改 ▸ 调整技术叠加指标参数
+@id	ui.shell.status.modify_position	修改 ▸ 查看并编辑投资组合持仓
+@id	ui.shell.status.recent_loaded	已加载 moneycraft-ledger.db
+@id	ui.shell.status.recent_memory	已切换到内存临时账本
+@id	ui.shell.status.signed_in	已登录为 {name}
+@id	ui.shell.status.zoom_in	视图 ▸ 放大 ({bars} 根K线)
+@id	ui.shell.status.zoom_out	视图 ▸ 缩小 ({bars} 根K线)
+@id	ui.shell.status.zoom_reset	视图 ▸ 重置缩放 (100%)
+@id	ui.shell.theme_to_dark	🌙 深色
+@id	ui.shell.theme_to_light	☀ 浅色
+# From small_screens
+@id	ui.ai.execute	⚡ 执行 AI 量化工作流
+@id	ui.ai.intro	基于自主实时行情数据执行机构级生成式工作流:
+@id	ui.ai.mode_macro_stress	2. 宏观压力测试 (PORT)
+@id	ui.ai.mode_order_routing	4. 智能订单路由 (SOR)
+@id	ui.ai.mode_sentiment	3. NLP 情绪 Alpha
+@id	ui.ai.mode_strategy_gen	1. 策略代码生成 (BQuant)
+@id	ui.ai.prompt_label	智能体提示 / 情景输入:
+@id	ui.ai.results_title	工作流遥测与结果
+@id	ui.ai.target_symbol	目标标的:
+@id	ui.ai.title	智能体 AI 量化工作流 (BLOOMBERG ASKB // BQUANT)
+@id	ui.auditor.blockchain	区块链:
+@id	ui.auditor.buy_tax	买入税: {pct}%
+@id	ui.auditor.can_blacklist	可将钱包列入黑名单: {value}
+@id	ui.auditor.can_mint	可增发代币: {value}
+@id	ui.auditor.contract_address	合约地址:
+@id	ui.auditor.intro	检测隐藏的转账税、黑名单权限和恶意代理陷阱:
+@id	ui.auditor.liquidity_locked	流动性已锁定: {value}
+@id	ui.auditor.risk_score	风险评分: {score}/100
+@id	ui.auditor.run	🔍 在沙盒中审计合约
+@id	ui.auditor.sell_tax	卖出税: {pct}%
+@id	ui.auditor.status_clean	✅ 已验证为干净 / 安全合约
+@id	ui.auditor.status_honeypot	🚨 检测到蜜罐 / 高风险骗局
+@id	ui.auditor.title	🛡️ EVM 智能合约蜜罐审计器
+@id	ui.auditor.verdict	结论: {verdict}
+@id	ui.backtest.final_capital	期末资金: ${amount}
+@id	ui.backtest.initial_capital	初始资金 ($):
+@id	ui.backtest.intro	在多资产历史逐笔数据分布上模拟量化策略:
+@id	ui.backtest.max_drawdown	最大回撤: {pct}%
+@id	ui.backtest.net_profit	净利润: ${amount} (+{roi}%)
+@id	ui.backtest.run	▶ 运行 10,000 条路径模拟
+@id	ui.backtest.sharpe_ratio	夏普比率: {ratio}
+@id	ui.backtest.strategy	策略: {name}
+@id	ui.backtest.strategy_id	策略 ID:
+@id	ui.backtest.summary_title	模拟汇总
+@id	ui.backtest.title	⚙️ 高速蒙特卡洛回测器
+@id	ui.backtest.total_trades	模拟交易总数: {count}
+@id	ui.backtest.win_rate	胜率: {pct}%
+@id	ui.derivatives.arb_spread	⚡ DELTA 中性资金费率套利价差:
+@id	ui.derivatives.arb_strategy	策略: 做多 {long_venue} / 做空 {short_venue}
+@id	ui.derivatives.arb_yield	+{apr}% 年化收益率 (APR)
+@id	ui.derivatives.col_annual_apr	年化 APR
+@id	ui.derivatives.col_cascade_notional	连环强平名义金额
+@id	ui.derivatives.col_cluster_type	聚集类型
+@id	ui.derivatives.col_distance	距离
+@id	ui.derivatives.col_open_interest	未平仓合约量
+@id	ui.derivatives.col_price_level	价位
+@id	ui.derivatives.col_rate_8h	8 小时费率
+@id	ui.derivatives.col_venue	交易场所
+@id	ui.derivatives.funding_rates	永续合约交易场所资金费率 (8 小时 / 年化)
+@id	ui.derivatives.intro	机构订单流、前瞻性连环强平以及 Hyperliquid 资金费率套利:
+@id	ui.derivatives.liq_heatmap	前瞻性强平热力图
+@id	ui.derivatives.long_flush	多头踩踏
+@id	ui.derivatives.mark_price	当前标记价格: ${price}
+@id	ui.derivatives.short_squeeze	🔥 轧空
+@id	ui.derivatives.title	🔥 加密货币永续合约与强平热力图
+@id	ui.ledger.add_first	在终端中添加你的第一笔持仓:
+@id	ui.ledger.col_avg_cost	平均成本
+@id	ui.ledger.col_class	类别
+@id	ui.ledger.col_currency	币种
+@id	ui.ledger.col_current	现价
+@id	ui.ledger.col_market_value	市值
+@id	ui.ledger.col_pnl	盈亏
+@id	ui.ledger.col_quantity	数量
+@id	ui.ledger.col_symbol	代码
+@id	ui.ledger.empty	账本为空 - 尚未跟踪你持有的任何资产。
+@id	ui.ledger.import_csv	或导入经纪商 CSV (分号/逗号分隔，德语/英语表头):
+@id	ui.ledger.intro	你的真实持仓 - FIFO 成本基础、实时估值、奥地利 KESt 估算。不含加密货币，不含虚拟假仓位。
+@id	ui.ledger.kest_disclaimer	KESt 仅为估算：对年初至今已实现收益统一按 27.5% 计算。不构成税务建议 - 请咨询税务顾问 (Steuerberater)。
+@id	ui.ledger.no_quote	无报价
+@id	ui.ledger.not_loaded	打开此工作区以加载账本。
+@id	ui.ledger.realized_ytd	年初至今已实现 ({currency}): {realized} → KESt 估算: {estimate}
+@id	ui.ledger.title	自主投资组合账本
+@id	ui.ledger.unrealized	({amount} 未实现)
+@id	ui.sources.active_badge	[使用中]
+@id	ui.sources.active_provider	当前数据提供方: {provider}
+@id	ui.sources.auth	认证: {auth}
+@id	ui.sources.available_providers	可用数据提供方与交易所层级 (点击切换)
+@id	ui.sources.bloomberg_avoided	无需 BLOOMBERG TERMINAL: 每年节省 +{low} - {high}
+@id	ui.sources.currently_feeding	✓ 当前为终端和对比提供数据
+@id	ui.sources.guide_crypto_body	在去中心化的加密货币和衍生品市场 (Binance、Hyperliquid、Bybit)，收入完全来自交易执行手续费。为了最大化流动性和算法套利，它们免费提供超低延迟的实时 WebSocket 和 REST API，且无需任何认证。
+@id	ui.sources.guide_crypto_head	3. 为什么加密货币行情 100% 免费:
+@id	ui.sources.guide_delay_body	根据监管规定，延迟 15 分钟的报价和成交被视为公开的历史信息，免收直接的转发授权费。Yahoo Finance、Google Finance 和 MoneyCraft 正是因此才能 100% 免费提供延迟的全球股票指数 (Dow Jones、S&P 500、DAX、KOSPI)。
+@id	ui.sources.guide_delay_head	2. 15 分钟豁免:
+@id	ui.sources.guide_monopoly_body	根据美国和欧洲法律，传统交易所对市场参与者产生的买卖报价拥有专有版权。它们把这些数据打包成专有行情 (例如 NASDAQ TotalView、NYSE OpenBook)，并向每一家软件供应商、经纪商和交易者收取月度转发费。
+@id	ui.sources.guide_monopoly_head	1. 传统金融交易所的垄断 (NYSE、NASDAQ、CME Group、Deutsche Börse):
+@id	ui.sources.guide_quants_body	专业的个人量化交易者会组合使用：(a) Hyperliquid/Binance 获取实时加密永续合约 ($0)，(b) Yahoo Finance 和 ECB 作为宏观参考 ($0)，以及 (c) Interactive Brokers Gateway 获取实时传统金融行情 - 只需通过本地端口 {port} 支付交易所原价转收费用 (OPRA US Equity Options 为 {opra_fee}/月，Network A/B 为 {network_fee}/月)，与华尔街机构许可相比节省 99%。
+@id	ui.sources.guide_quants_head	4. 自主量化交易者如何打败 {cost} 的 Bloomberg 垄断联盟:
+@id	ui.sources.guide_title	📖 交易所数据垄断详解 (为什么行情数据要花钱)
+@id	ui.sources.intro	自主的金融透明度：在模拟模型和真实公开行情之间切换，审计延迟，并绕开华尔街交易所转发商的付费墙。
+@id	ui.sources.mode_delayed	模式: 公开延迟的传统金融行情 (延迟 15 分钟，真实市场)
+@id	ui.sources.mode_live	模式: 已连接实时行情 (<150ms)
+@id	ui.sources.mode_synthetic	模式: 物理隔离的本地随机模型 (0ms，100% 离线)
+@id	ui.sources.switch_to	⚡ 切换到 {provider}
+@id	ui.sources.test_select	⚡ 测试 / 选择 {provider}
+@id	ui.sources.title	📡 行情数据源、延迟审计与交易所付费矩阵
+@id	ui.sources.your_data_fee	你的数据费用: {fee} / 月
+# From terminal
+@id	ui.terminal.chart_range	范围:
+@id	ui.terminal.chart_style	样式:
+@id	ui.terminal.current.binance	⚡ Binance (实时 0s, $0)
+@id	ui.terminal.current.bloomberg	🔒 Bloomberg B-PIPE ($2.5k/月)
+@id	ui.terminal.current.ecb	📅 ECB 参考汇率 (每日, $0)
+@id	ui.terminal.current.hyperliquid	⚡ Hyperliquid L1 (实时 0s, $0)
+@id	ui.terminal.current.ibkr	⚡ IBKR Gateway (本地:7496)
+@id	ui.terminal.current.polygon	⚡ Polygon.io SIP ($29/月)
+@id	ui.terminal.current.twelve_data	⚡ TwelveData (Pro API 密钥)
+@id	ui.terminal.feed_source	📡 行情源:
+@id	ui.terminal.hud.bar	K线 #{bar} | O: {open} H: {high}\nL: {low} C: {close}\nVOL: {volume}
+@id	ui.terminal.no_data	未加载行情数据
+@id	ui.terminal.overlay.bollinger	布林带
+@id	ui.terminal.overlay.ema50	EMA50
+@id	ui.terminal.overlay.panics	🚩 恐慌
+@id	ui.terminal.overlay.rsi	RSI
+@id	ui.terminal.overlay.sma20	SMA20
+@id	ui.terminal.overlay.volume	成交量
+@id	ui.terminal.overlays	叠加指标:
+@id	ui.terminal.paid_tiers	🔒 交易所付费层级
+@id	ui.terminal.panel.rsi	RSI 14
+@id	ui.terminal.panel.volume	成交量
+@id	ui.terminal.range.alltime1720	全部 (1720)
+@id	ui.terminal.range.day1	1D
+@id	ui.terminal.range.historic1850	历史 (1850)
+@id	ui.terminal.range.max1990	最大 (1990)
+@id	ui.terminal.range.month1	1M
+@id	ui.terminal.range.month3	3M
+@id	ui.terminal.range.week1	1W
+@id	ui.terminal.range.year1	1Y
+@id	ui.terminal.range.year5	5Y
+@id	ui.terminal.range.ytd	YTD
+@id	ui.terminal.source.binance	⚡ Binance 公开行情 (实时 0s, $0)
+@id	ui.terminal.source.bloomberg	Bloomberg B-PIPE ($2,500/月)
+@id	ui.terminal.source.ecb	📅 ECB 欧元参考汇率 (每日, $0)
+@id	ui.terminal.source.hyperliquid	⚡ Hyperliquid L1 DEX (实时 0s, $0)
+@id	ui.terminal.source.ibkr	IBKR Gateway ($1.50/月 交易所费用)
+@id	ui.terminal.source.polygon	Polygon.io SIP ($29-$199/月)
+@id	ui.terminal.source.synthetic	⚡ 合成离线数据 (0ms, $0)
+@id	ui.terminal.source.twelve_data	TwelveData Pro ($29/月)
+@id	ui.terminal.source.yahoo	⏱️ Yahoo Finance (延迟 15 分钟, $0)
+@id	ui.terminal.style.candlestick	🕯️ K线图
+@id	ui.terminal.style.heikin_ashi	📊 Heikin-Ashi
+@id	ui.terminal.style.mountain	📈 山形面积图
+@id	ui.terminal.tip.panic	🚩 危机: {name}\n日期: {date} | 跌幅: {drop}%\n震中: {epicenter}\n导火索: {catalyst}\n教训: {lesson}
+@id	ui.terminal.view_matrix	📡 查看付费矩阵
+@id	ui.terminal.zoom_hint	在图表上滚动滚轮 = 缩放
+@id	ui.terminal.zoomed_hint	🔍 已缩放 - 向外滚动或更改范围即可重置
+# From wealth_compare_fantasy
+@id	ui.compare.baseline	0.0% (基准)
+@id	ui.compare.compare_assets	对比资产:
+@id	ui.compare.date_range	日期范围:
+@id	ui.compare.intro	与全球基准进行直接相关性和相对百分比收益对比 (基准线 = 0.0%):
+@id	ui.compare.loading	正在加载多标的对比行情...
+@id	ui.compare.range_1d	1D
+@id	ui.compare.range_1m	1M
+@id	ui.compare.range_1w	1W
+@id	ui.compare.range_1y	1Y
+@id	ui.compare.range_3m	3M
+@id	ui.compare.range_ytd	YTD
+@id	ui.compare.title	📈 多资产归一化对比叠加图
+@id	ui.fantasy.account_pnl	(盈亏: {amount})
+@id	ui.fantasy.available	可用: ${amount}
+@id	ui.fantasy.close_position	❌ 平仓
+@id	ui.fantasy.col_action	操作
+@id	ui.fantasy.col_entry	开仓价
+@id	ui.fantasy.col_id	ID
+@id	ui.fantasy.col_leverage	杠杆
+@id	ui.fantasy.col_liq_price	强平价
+@id	ui.fantasy.col_margin	保证金
+@id	ui.fantasy.col_mark	标记价
+@id	ui.fantasy.col_pnl	盈亏 (USD / %)
+@id	ui.fantasy.col_side	方向
+@id	ui.fantasy.col_size	数量
+@id	ui.fantasy.col_symbol	代码
+@id	ui.fantasy.equity	权益: ${amount}
+@id	ui.fantasy.execute_order	⚡ 执行虚拟 {side} 订单
+@id	ui.fantasy.intro	零风险的自主模拟交易沙盒，带有逼真的追加保证金通知和模拟成交:
+@id	ui.fantasy.leverage_slider	杠杆滑块:
+@id	ui.fantasy.leverage_unit	倍杠杆
+@id	ui.fantasy.losses	亏损: {count}
+@id	ui.fantasy.margin_used	已用保证金: ${amount}
+@id	ui.fantasy.order_size	订单数量:
+@id	ui.fantasy.order_type	类型:
+@id	ui.fantasy.positions_title	当前虚拟持仓
+@id	ui.fantasy.reset_account	🔄 重置账户 ($100k)
+@id	ui.fantasy.side	方向:
+@id	ui.fantasy.side_long	LONG / 买入
+@id	ui.fantasy.side_short	🔴 SHORT / 卖出
+@id	ui.fantasy.target_asset	目标资产:
+@id	ui.fantasy.ticket_title	新订单录入单
+@id	ui.fantasy.title	🎮 虚拟模拟交易场 (现货与 1x-50x 杠杆永续合约)
+@id	ui.fantasy.type_perp	永续合约
+@id	ui.fantasy.type_spot	现货
+@id	ui.fantasy.wins	盈利: {count}
+@id	ui.wealth.accounts_title	你的个人账户与现金流
+@id	ui.wealth.bausparer_balance	Bausparer 余额:
+@id	ui.wealth.bausparer_deposit	Bausparer 每月存入:
+@id	ui.wealth.checking_balance	活期账户 (Girokonto):
+@id	ui.wealth.col_bausparer	Bausparer
+@id	ui.wealth.col_checking	活期账户
+@id	ui.wealth.col_festgeld	Festgeld
+@id	ui.wealth.col_inflation_loss	通胀损失
+@id	ui.wealth.col_nominal_total	名义总额
+@id	ui.wealth.col_real_monthly	实际月值
+@id	ui.wealth.col_real_value	实际价值
+@id	ui.wealth.col_value_kept	保值比例
+@id	ui.wealth.col_year	年份
+@id	ui.wealth.estimated_real_yield	预估实际收益率: {rate}%
+@id	ui.wealth.festgeld_for	期限
+@id	ui.wealth.festgeld_principal	Festgeld (锁定):
+@id	ui.wealth.festgeld_rate_term	Festgeld 利率 / 期限:
+@id	ui.wealth.hud_current_savings	当前储蓄: {amount} €
+@id	ui.wealth.hud_inflation_erosion	通胀侵蚀: -{amount} €/年
+@id	ui.wealth.hud_interest_earned	利息收入: +{amount} €/年
+@id	ui.wealth.hud_monthly_flow	每月储蓄流入: +{amount} €/月
+@id	ui.wealth.hud_net_real_return	实际净回报: {rate}%
+@id	ui.wealth.inflation_rate	通胀率:
+@id	ui.wealth.intro	理财入门：直观展示通胀如何悄悄吞噬活期账户、定期存款和 Bausparer 中的现金:
+@id	ui.wealth.living_expenses	生活开支 (支出):
+@id	ui.wealth.monthly_income	每月收入 (收入):
+@id	ui.wealth.projection_title	名义幻觉与实际购买力 (逐年对比)
+@id	ui.wealth.row_real_monthly	{amount} €/月
+@id	ui.wealth.row_year	第 {year} 年
+@id	ui.wealth.section_cashflow	1. 每月现金流
+@id	ui.wealth.section_inflation	3. 宏观通胀拖累
+@id	ui.wealth.section_savings	2. 储蓄产品
+@id	ui.wealth.simulate_forward	向前模拟:
+@id	ui.wealth.slider_years	年数
+@id	ui.wealth.solutions_title	对策：如何守护你的资本 (可执行路线图)
+@id	ui.wealth.suffix_years	 年
+@id	ui.wealth.title	个人财富、储蓄与通胀侵蚀模拟器
+@id	ui.wealth.warning_festgeld	你的 3% Festgeld 听起来很安全，但通胀 (3.8%) 意味着按实际价值计算，你最终必然会变穷。
+@id	ui.wealth.warning_halving	按这一通胀速度，你的资金的实际购买力将在 {years} 年后减半 (72 法则)。
+@id	ui.wealth.warning_losing_power	通胀警告：你的资本正以每年 {rate}% 的速度丧失购买力。
+@id	ui.shell.language	界面语言
+@id	ui.shell.language_auto	自动 (跟随系统)
