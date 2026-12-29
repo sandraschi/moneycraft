@@ -143,6 +143,9 @@ fn tiles(ui: &mut Ui, pal: &Palette, items: &[(&str, String, egui::Color32)]) {
     }
 }
 
+/// The sibling app for scenario planning of the whole economy.
+const UBICRAFT_URL: &str = "https://github.com/sandraschi/ubicraft";
+
 fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     let sym = symbol(state);
     let country = state.country;
@@ -256,6 +259,10 @@ fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
             });
         }
         hint(ui, tl!("ui.plan.next.order"));
+    });
+    card(ui, tl!("ui.plan.future.title"), |ui| {
+        ui.label(tl!("ui.plan.future.text"));
+        ui.hyperlink_to(tl!("ui.plan.future.open"), UBICRAFT_URL);
     });
     ui.label(RichText::new(tl!("ui.plan.example_note")).weak());
 }

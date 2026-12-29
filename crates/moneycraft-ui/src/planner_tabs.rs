@@ -636,6 +636,31 @@ fn retirement_at(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                         &mut input.retire_age,
                         60..=68,
                     );
+                    whole(
+                        ui,
+                        tl!("ui.plan.retire.at.months"),
+                        &mut input.retire_months,
+                        0..=11,
+                    );
+                    // 0 in the saved plan means not entered yet.
+                    if input.birth_year == 0 {
+                        input.birth_year = u32::from(year).saturating_sub(input.age);
+                    }
+                    if input.birth_month == 0 {
+                        input.birth_month = 12;
+                    }
+                    whole(
+                        ui,
+                        tl!("ui.plan.retire.at.birth_year"),
+                        &mut input.birth_year,
+                        1940..=2015,
+                    );
+                    whole(
+                        ui,
+                        tl!("ui.plan.retire.at.birth_month"),
+                        &mut input.birth_month,
+                        1..=12,
+                    );
                     // 0 in the saved plan means the general age of the rules.
                     if input.regular_age <= 0.0 {
                         input.regular_age = f64::from(rules.regelpensionsalter);
@@ -674,6 +699,7 @@ fn retirement_at(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                     );
                 });
                 hint(ui, tl!("ui.plan.retire.at.regular_age_hint"));
+                hint(ui, tl!("ui.plan.retire.at.corridor_hint"));
                 hint(ui, tl!("ui.plan.retire.at.credit_hint"));
             });
         },
@@ -699,7 +725,16 @@ fn retirement_at(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                     line(
                         ui,
                         tl!("ui.plan.retire.years_to_go"),
-                        report.years_to_go.to_string(),
+                        format!("{:.1}", f64::from(report.months_to_go) / 12.0),
+                    );
+                    line(
+                        ui,
+                        tl!("ui.plan.retire.at.earliest"),
+                        tlf!(
+                            "ui.plan.retire.at.age_value",
+                            years = report.earliest_months / 12,
+                            months = report.earliest_months % 12
+                        ),
                     );
                     line(
                         ui,

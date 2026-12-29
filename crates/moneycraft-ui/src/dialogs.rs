@@ -71,6 +71,11 @@ impl MoneyCraftGui {
                                     "cmd_ledger",
                                 ),
                                 (
+                                    "dialog.palette.nav_planner",
+                                    "dialog.palette.nav_planner_desc",
+                                    "nav_planner",
+                                ),
+                                (
                                     "dialog.palette.nav_terminal",
                                     "dialog.palette.nav_terminal_desc",
                                     "nav_terminal",
@@ -259,6 +264,10 @@ impl MoneyCraftGui {
                                                     }
                                                     "cmd_ledger" => {
                                                         self.fetch_portfolio();
+                                                    }
+                                                    "nav_planner" => {
+                                                        self.active_workspace =
+                                                            ActiveWorkspace::Planner;
                                                     }
                                                     "nav_terminal" => {
                                                         self.active_workspace =

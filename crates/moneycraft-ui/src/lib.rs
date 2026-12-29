@@ -30,6 +30,8 @@ pub mod bridge;
 pub mod capture;
 mod chat_dock;
 mod dialogs;
+#[cfg(test)]
+mod dialogs_tests;
 mod help;
 pub mod i18n;
 pub mod planner_state;

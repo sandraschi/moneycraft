@@ -17,5 +17,4 @@ The command line verbs and the MCP tools are a separate list: see [TOOLS.md](TOO
 | `dialog.palette.cmd_feed` | Refreshes the market feeds, the comparison, the derivatives and the news wire |
 | `dialog.palette.cmd_ledger` | Reloads the portfolio from the ledger |
 
-Not in the palette yet: the Planner and its tabs. They are reached from the desk bar, the side
-list and the Welcome screen.
+The palette also has one navigation entry per desk, the Planner included (`dialog.palette.nav_*`).

@@ -194,6 +194,7 @@ impl Default for PlannerState {
                 bv_balance_now: 5000.0,
                 bv_return: 0.01,
                 regular_age: 0.0,
+                ..Default::default()
             },
             us_retirement: UsRetirementInput {
                 age: 35,
