@@ -27,6 +27,8 @@ year, no children, and the default settings of the Finance Ministry's Brutto-Net
   more to low earners, for example through the Zuschlag zum Verkehrsabsetzbetrag. Only the
   monthly payroll is modelled.
 - The net pension. The pension is shown gross; health insurance and wage tax still come off.
+- The cost of care in old age (help at home, nursing homes) and the Pflegegeld.
+- The insurance months needed for the early pension, and its protected cases.
 - The step-by-step rise of the retirement age for women born 1964 to 1968 is not worked out
   from a date of birth: enter your own regular pension age on the Retirement tab (65 unless
   you change it).
@@ -264,7 +266,13 @@ The Pensionskonto (pension account) is your personal record with the public pens
   2026-12-29 the Retirement tab has a field "Your regular pension age" for this (on the
   command line: `regular_age`); deduction and bonus are measured from it.
 - Retiring early costs up to 5.1 % of the pension for each 12 months before the regular age.
-  Retiring late adds 5.1 % a year, at most 15.3 %.
+  Retiring late adds 5.1 % a year, at most 15.3 %. The law counts this per month: 0.425 % for
+  each month, and since 2026-12-29 the planner does too (field "Extra months", on the command
+  line `retire_months`).
+- The early pension (Korridorpension) starts at 62 only for people born before 1964. For those
+  born later the age rises by two months per quarter of birth, to 63 for everyone born from
+  1 April 1965. The planner takes this from the year and month of birth (`birth_year`,
+  `birth_month`). It does not check the insurance months the early pension needs.
 - The calculator covers retirement ages 62 to 68; 62 is the start of the Korridorpension
   (corridor pension). It always takes the full 5.1 % for each early year, although the source
   says "up to", so an early result may be on the low side. It does not check whether you are

@@ -314,7 +314,10 @@ Austria (`--country at`). The retirement age is limited to 62 to 68.
 | Field | Meaning | Default |
 |---|---|---|
 | `age` | Age today | 0 |
-| `retire_age` | Planned retirement age | 0 (then limited to 62) |
+| `retire_age` | Planned retirement age | 0 (then moved to the earliest allowed start) |
+| `retire_months` | Months on top of `retire_age`, 0 to 11 | 0 |
+| `birth_year` | Year of birth; sets the earliest start of the early pension | 0 (tax year minus `age`) |
+| `birth_month` | Month of birth, 1 to 12 | 0 (counts as December) |
 | `gross_monthly` | Gross monthly pay, paid 14 times a year | 0 |
 | `pension_credit_now` | "Gesamtgutschrift" from the Pensionskonto statement: yearly gross pension earned so far | 0 |
 | `bv_balance_now` | Balance of the Abfertigung neu | 0 |

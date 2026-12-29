@@ -2,7 +2,7 @@
 //! savings and Social Security.
 
 use moneycraft_core::planner::{
-    at_regular_age_for_woman, at_retirement, at_rules, us_claim_factor,
+    at_corridor_age_months, at_regular_age_for_woman, at_retirement, at_rules, us_claim_factor,
     us_primary_insurance_amount, us_retirement, us_rules, AtRetirementInput, UsRetirementInput,
 };
 
@@ -19,6 +19,7 @@ fn at_input() -> AtRetirementInput {
         bv_balance_now: 0.0,
         bv_return: 0.0,
         regular_age: 0.0,
+        ..Default::default()
     }
 }
 
@@ -52,6 +53,7 @@ fn austrian_early_and_late_retirement_change_the_pension() {
     let regular = at_retirement(&at_input(), rules);
     let mut early = at_input();
     early.retire_age = 62;
+    early.birth_year = 1960; // born before 1964: 62 is still allowed
     let early = at_retirement(&early, rules);
     assert!((early.adjustment + 0.153).abs() < 1e-9);
     assert!(early.gross_pension_monthly < regular.gross_pension_monthly);
@@ -76,6 +78,7 @@ fn abfertigung_neu_grows_by_its_rate_and_pays_out_after_six_percent() {
             bv_balance_now: 0.0,
             bv_return: 0.0,
             regular_age: 0.0,
+            ..Default::default()
         },
         rules,
     );
@@ -96,6 +99,7 @@ fn austrian_estimate_survives_awkward_input() {
             bv_balance_now: f64::INFINITY,
             bv_return: f64::NAN,
             regular_age: f64::NAN,
+            ..Default::default()
         },
         rules,
     );
@@ -207,6 +211,7 @@ fn a_lower_regular_age_removes_the_deduction_and_allows_an_earlier_start() {
     let rules = at_rules(2026).expect("2026 rules");
     let mut input = at_input();
     input.age = 58;
+    input.birth_year = 1960;
     input.retire_age = 62;
     let general = at_retirement(&input, rules);
     assert!(close(general.adjustment, -3.0 * 0.051));
@@ -216,12 +221,16 @@ fn a_lower_regular_age_removes_the_deduction_and_allows_an_earlier_start() {
     assert_eq!(woman.adjustment, 0.0);
     assert_eq!(woman.regular_age, 62.0);
 
-    // Regular age 60.5: 61 is allowed and earns half a year of bonus.
+    // Regular age 60.5: the start moves to 60 years and 6 months, without
+    // deduction; 61 earns half a year of bonus.
     input.regular_age = 60.5;
     input.retire_age = 60;
     let early = at_retirement(&input, rules);
-    assert_eq!(early.retire_age, 61);
-    assert!(close(early.adjustment, 0.5 * 0.051));
+    assert_eq!((early.retire_age, early.retire_months), (60, 6));
+    assert_eq!(early.adjustment, 0.0);
+    input.retire_age = 61;
+    let later = at_retirement(&input, rules);
+    assert!(close(later.adjustment, 0.5 * 0.051));
 }
 
 #[test]
@@ -232,4 +241,39 @@ fn the_bonus_for_working_longer_stops_after_three_years() {
     input.retire_age = 68;
     let r = at_retirement(&input, rules);
     assert!(close(r.adjustment, 0.153), "{}", r.adjustment);
+}
+
+#[test]
+fn the_corridor_pension_age_rises_by_two_months_per_quarter_of_birth() {
+    assert_eq!(at_corridor_age_months(1963, 12), 62 * 12);
+    assert_eq!(at_corridor_age_months(1964, 1), 62 * 12 + 2);
+    assert_eq!(at_corridor_age_months(1964, 12), 62 * 12 + 8);
+    assert_eq!(at_corridor_age_months(1965, 3), 62 * 12 + 10);
+    assert_eq!(at_corridor_age_months(1965, 4), 63 * 12);
+    assert_eq!(at_corridor_age_months(1990, 0), 63 * 12);
+}
+
+#[test]
+fn people_born_from_1965_cannot_start_before_63() {
+    let rules = at_rules(2026).expect("2026 rules");
+    let mut input = at_input(); // 35 in 2026, born 1991
+    input.retire_age = 62;
+    let r = at_retirement(&input, rules);
+    assert_eq!((r.retire_age, r.retire_months), (63, 0));
+    assert_eq!(r.earliest_months, 63 * 12);
+    assert!(close(r.adjustment, -24.0 * 0.00425));
+}
+
+#[test]
+fn the_deduction_counts_single_months() {
+    let rules = at_rules(2026).expect("2026 rules");
+    let mut input = at_input();
+    input.retire_age = 64;
+    input.retire_months = 6;
+    let r = at_retirement(&input, rules);
+    assert_eq!((r.retire_age, r.retire_months), (64, 6));
+    assert!(close(r.adjustment, -6.0 * 0.00425), "{}", r.adjustment);
+    assert_eq!(r.months_to_go, 29 * 12 + 6);
+    // 5,000 plus 29.5 years of 996.80.
+    assert!(close(r.credit_at_retirement, 5000.0 + 29.5 * 996.80));
 }

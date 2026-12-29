@@ -34,6 +34,8 @@ Source short names used in the tables:
 - PV-ALTER: https://www.pv.at/web/pension/pensionsarten/alterspension
 - PV-BEGRIFFE: https://www.pv.at/web/service-und-kontakt/begriffserklaerungen
 - OGV-PENSION: https://www.oesterreich.gv.at/de/lebenslagen/Ich-gehe-oder-bin-in-Pension
+- PV-KORRIDOR (page state 31 August 2026, read 2026-12-29): https://www.pv.at/web/pension/pensionsarten/korridorpension
+- RIS-APG-5 (APG section 5, in force from 01.01.2026, BGBl. I Nr. 47/2025, read 2026-12-29): https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20003831&Paragraf=5
 - BMF-RECHNER: https://onlinerechner.haude.at/BMF-Brutto-Netto-Rechner/
 
 ## 1. Einkommensteuertarif
@@ -165,6 +167,10 @@ No year-specific change was found; the rates are in sec. 27a EStG as currently i
 | Anpassungsfaktor for pensions in payment (sec. 108 para. 5 ASVG) | 2026 | 1.027 | SV-LEIST-2026 | "Anpassungsfaktor (§ 108 Abs. 5 ASVG) für 2026 ... 1,027" |
 | Anpassungsfaktor for pensions in payment | 2027 | 1.034 | SV-LEIST-2027 | "Anpassungsfaktor (§ 108 Abs. 5 ASVG) für 2027 ... 1,034" |
 | Early or late retirement (context) | current | minus up to 5.1 percent per 12 months early; plus 5.1 percent per year late, at most 15.3 percent | OGV-PENSION | "einen Bonus von 5,1 Prozent pro Jahr (maximal 15,3 Prozent)" |
+| Deduction per month before the regular age, Korridorpension | from 2026 | 0.425 percent per month | RIS-APG-5 | "im Fall der Korridorpension (§ 4 Abs. 2) um 0,425 %, sonst um 0,35% für jeden Monat des früheren Pensionsantrittes" |
+| Bonus per month after the regular age | from 2026 | 0.425 percent per month, at most 15.3 percent | RIS-APG-5 | "um 0,425% für jeden Monat des späteren Pensionsantrittes, höchstens jedoch um 15,3% der Leistung" |
+| Korridorpension, earliest age | from 2026 | 62 years for people born before 1964; plus 2 months per quarter of birth (1.1.1964 to 31.3.1964: 62 years 2 months ... 1.1.1965 to 31.3.1965: 62 years 10 months); 63 years for people born from 1.4.1965 | PV-KORRIDOR | "Die Anhebung des Pensionsantrittsalters und der erforderlichen Versicherungsmonate für die Korridorpension erfolgt ab 2026 in 2-Monats-Schritten pro Quartal" |
+| Korridorpension, protected cases (not calculated) | from 2026 | 62 years and 480 insurance months stay for people with Altersteilzeit or Überbrückungsgeld from before 16 June 2025 | PV-KORRIDOR | "Die bisherigen Anspruchsvoraussetzungen (62 Jahre, 480 Versicherungsmonate) gelten weiter, wenn" |
 
 ## 8. Bausparen
 

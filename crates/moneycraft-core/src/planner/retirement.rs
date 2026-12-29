@@ -38,6 +38,29 @@ pub struct AtRetirementInput {
     /// born 1964 to June 1968 have 60.5 to 64.5 (see
     /// `at_regular_age_for_woman`). 0 means the general age of the rule table.
     pub regular_age: f64,
+    /// Months on top of `retire_age`, 0 to 11.
+    pub retire_months: u32,
+    /// Year of birth; decides the earliest age of the Korridorpension.
+    /// 0 means the tax year minus `age`.
+    pub birth_year: u32,
+    /// Month of birth, 1 to 12. 0 means unknown and counts as December.
+    pub birth_month: u32,
+}
+
+/// Earliest age of the Korridorpension in months: 62 years for those born
+/// before 1964, then two months more per quarter of birth, 63 years from
+/// 1 April 1965 (docs/TAX_SOURCES_AT.md, PV-KORRIDOR).
+pub fn at_corridor_age_months(birth_year: u32, birth_month: u32) -> u32 {
+    if birth_year < 1964 {
+        return 62 * 12;
+    }
+    let month = if (1..=12).contains(&birth_month) {
+        birth_month
+    } else {
+        12
+    };
+    let quarters = (birth_year - 1964).saturating_mul(4) + (month - 1) / 3 + 1;
+    (62 * 12 + quarters.saturating_mul(2)).min(63 * 12)
 }
 
 /// Regular pension age of a woman by date of birth: 60 for those born before
@@ -57,8 +80,15 @@ pub const AT_MAX_LATE_YEARS: f64 = 3.0;
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct AtRetirementReport {
     pub tax_year: u16,
-    /// The retirement age used, after limiting it to 62 to 68.
+    /// The retirement age used, after limiting it to the earliest age and 68.
     pub retire_age: u32,
+    /// Months on top of `retire_age`.
+    pub retire_months: u32,
+    /// Earliest possible start in months of age: the Korridorpension age, or
+    /// the regular age when that is lower.
+    pub earliest_months: u32,
+    /// Whole months from today's age to the start.
+    pub months_to_go: u32,
     /// The regular pension age the adjustment is measured from.
     pub regular_age: f64,
     pub years_to_go: u32,
@@ -87,25 +117,40 @@ pub fn at_retirement(input: &AtRetirementInput, rules: &AtRules) -> AtRetirement
     } else {
         general
     };
-    // Nobody can retire before the early pension at 62, except at a regular
-    // age that is lower than that.
-    let earliest = AT_EARLIEST_AGE.min(regular.ceil() as u32);
-    let retire_age = input
+    // Nobody can start before the Korridorpension age of their date of
+    // birth, except at a regular age that is lower than that.
+    let birth_year = if input.birth_year > 0 {
+        input.birth_year
+    } else {
+        u32::from(rules.year).saturating_sub(input.age)
+    };
+    let regular_months = (regular * 12.0).round() as u32;
+    let earliest_months = at_corridor_age_months(birth_year, input.birth_month).min(regular_months);
+    let latest_months = AT_LATEST_AGE * 12;
+    let wanted = input
         .retire_age
-        .clamp(earliest, AT_LATEST_AGE)
-        .max(input.age.min(AT_LATEST_AGE));
-    let years_to_go = retire_age.saturating_sub(input.age);
+        .saturating_mul(12)
+        .saturating_add(input.retire_months.min(11));
+    let today_months = input.age.saturating_mul(12).min(latest_months);
+    let start_months = wanted
+        .clamp(earliest_months, latest_months)
+        .max(today_months);
+    let retire_age = start_months / 12;
+    let months_to_go = start_months - today_months;
+    let years_to_go = months_to_go / 12;
+    let part_year = f64::from(months_to_go % 12) / 12.0;
     let payments = f64::from(rules.pension_payments_per_year);
 
     let base = gross.min(rules.hoechstbeitragsgrundlage) * payments;
     let yearly_credit = base * rules.kontoprozentsatz;
     let credit_at_retirement =
-        clean(input.pension_credit_now) + yearly_credit * f64::from(years_to_go);
+        clean(input.pension_credit_now) + yearly_credit * f64::from(months_to_go) / 12.0;
 
-    // Deduction per year before the regular age, bonus per year after it for
-    // at most three years.
-    let years_off = (f64::from(retire_age) - regular).min(AT_MAX_LATE_YEARS);
-    let adjustment = rules.pension_per_year_early_or_late * years_off;
+    // 0.425 percent per month before the regular age off, the same per month
+    // after it on top, for at most three years (APG section 5).
+    let months_off =
+        (f64::from(start_months) - f64::from(regular_months)).min(AT_MAX_LATE_YEARS * 12.0);
+    let adjustment = rules.pension_per_year_early_or_late / 12.0 * months_off;
     let gross_pension_yearly = cents(credit_at_retirement * (1.0 + adjustment));
     let gross_pension_monthly = cents(gross_pension_yearly / payments);
 
@@ -115,10 +160,14 @@ pub fn at_retirement(input: &AtRetirementInput, rules: &AtRules) -> AtRetirement
     for _ in 0..years_to_go {
         bv = bv * (1.0 + bv_return) + bv_yearly;
     }
+    bv = bv * (1.0 + bv_return).powf(part_year) + bv_yearly * part_year;
 
     AtRetirementReport {
         tax_year: rules.year,
         retire_age,
+        retire_months: start_months % 12,
+        earliest_months,
+        months_to_go,
         regular_age: regular,
         years_to_go,
         yearly_credit: cents(yearly_credit),
