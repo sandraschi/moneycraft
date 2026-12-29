@@ -22,6 +22,12 @@ statuses: Single, Married filing jointly, Head of household. Not covered:
 - State and local income taxes. The planner is federal only.
 - Tax credits of any kind, itemized deductions, and income other than wages.
 - Health insurance premiums and other payroll deductions besides a traditional 401(k).
+- Health insurance costs in general: deductibles, the out-of-pocket maximum, marketplace plans
+  and Medicare. You can enter a premium as an expense in the Budget tab; nothing else is
+  calculated.
+- Student loan rules. A student loan can be entered as a debt in the Safety tab; repayment
+  plans and forgiveness are not calculated.
+- The cost of care in old age (help at home, assisted living, nursing homes).
 - The extra deductions for people aged 65 or older. The source file lists them; the calculator
   does not apply them.
 - Roth, IRA and HSA contributions in the take-home sum. Only a traditional 401(k) is calculated.

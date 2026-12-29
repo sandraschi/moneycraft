@@ -23,6 +23,8 @@ Work of 2026-12-29, in the source but not in a download yet.
   zooms the window.
 - Welcome screen: three starts (planner, portfolio, terminal), three readiness checks, a
   remembered "show on startup" choice. Help > Welcome Screen... opens it again.
+- Planner overview: a card that points to UbiCraft, in all seven languages.
+- Command Palette: an entry that opens the Planner.
 - Help: a Money Basics tab with the five steps and a short summary per country.
 - Start options for the desktop app: `--workspace`, `--country`, `--plan-tab`, `--skin`,
   `--lang`, `--welcome`, `--screenshot`.
@@ -59,6 +61,11 @@ Work of 2026-12-29, in the source but not in a download yet.
 - Removed the unused dependencies `rusqlite` and `thiserror` from the manifests.
 - `docs/commands.md` lists the Command Palette commands; the fleet commands and i18n gates pass.
 - README and HELP point to UbiCraft for scenario planning of the whole economy.
+- Austrian retirement counts single months: 0.425 % per month before or after the regular age,
+  and the earliest start follows the date of birth (62, rising to 63 for people born from April
+  1965). Sources: APG section 5 and the Pensionsversicherung page, in `docs/TAX_SOURCES_AT.md`.
+  Before this, 62 was offered to everyone, which is no longer the rule.
+- A test shows that every dialog keeps its window when the language changes.
 
 ## 0.7.0 - 2026-12-22 (pre-release)
 

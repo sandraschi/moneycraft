@@ -18,8 +18,11 @@ gets a date and stays in the list.
 | One return for every year | No bad years, no sequence risk. | Open |
 | A misspelled input field was ignored | Unknown fields are now refused with an error that names them. A field left out is still read as zero. | Closed 2026-12-29 |
 | Austria: one regular pension age for everyone | The Retirement tab and `regular_age` now take the lower age of women born 1964 to June 1968; it is entered by hand, not worked out from a date of birth. | Closed 2026-12-29 |
-| Austria: retirement only in whole years | Deduction and bonus are counted per full year between the retirement age and the regular age. | Open |
-| USA: Social Security uses the bend points of the chosen tax year and a full retirement age of 67 | Right for people born 1960 or later, in today's money; the real bend points are those of the year a person turns 62. | Open |
+| Austria: retirement only in whole years | Deduction and bonus are counted per full year between the retirement age and the regular age. | Closed 2026-12-29: counted per month (0.425 % a month); the earliest start follows the date of birth (62 rising to 63). Insurance months and the protected cases are not checked. |
+| USA: Social Security uses the bend points of the chosen tax year and a full retirement age of 67 | Right for people born 1960 or later, in today's money; the real bend points are those of the year a person turns 62. | Open. Not planned: people born before 1960 are past full retirement age, and future bend points are not known. Claim ages are whole years. |
+| USA: no health insurance costs | Premiums, deductibles, the out-of-pocket maximum, HSA, ACA marketplace plans and Medicare are not modelled. A premium can only be typed in as a budget expense. For many US households this is the largest missing item. | Open |
+| USA: no student loan rules | Student loans can be entered as ordinary debts (balance, rate, payment). Federal repayment plans, forgiveness and the interest deduction are not modelled. | Open |
+| Both countries: no cost of care in old age | Care at home, retirement and nursing homes, Pflegegeld (Austria), long-term care insurance and Medicaid (USA) are not modelled, in neither the retirement estimate nor the goals. | Open |
 | One goal, no history | The Goals tab holds one goal; net worth has no yearly history. | Open |
 
 ## Other screens
@@ -41,6 +44,7 @@ gets a date and stays in the list.
 | :--- | :--- | :--- |
 | Six languages are machine-translated | No native speaker has reviewed them; tax terms may be off. | Open |
 | Japanese, Korean, Chinese: Latin and CJK text sit on slightly different baselines | Mixed labels look uneven. The fonts come from the shared craft font kit, so the fix belongs there. | Open |
+| Fleet layers gate fails | `moneycraft-app` and `apps/moneycraft-web` both depend on `moneycraft-ui`, which the gate forbids. The shared UI crate is what lets the desktop and web apps show the same screens; changing it means merging crates or an agreed exception. | Open, needs a decision |
 | The provider table and the market headlines stay in English | They come from the feed crate, not from the catalog. | Open |
 | Window titles of some dialogs change their internal id with the language | A dialog can lose its position when the language is switched. | Closed 2026-12-29 in code: dialogs and collapsing sections have fixed ids. A live language switch was not tested. |
 
