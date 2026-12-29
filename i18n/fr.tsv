@@ -116,7 +116,7 @@
 # From dialogs
 @id	dialog.about.architecture	Architecture : Storytold Craft Standard (L1 core, L2 mcp/broker, L3 poste de travail egui)
 @id	dialog.about.asset_desks	Desks d'actifs : Forex G10, indices mondiaux, actions, dérivés crypto, futures fictifs
-@id	dialog.about.control_port	Port de contrôle standard : {port}
+@id	dialog.about.control_port	Port réservé : {port} (rien n'écoute dessus dans cette version)
 @id	dialog.about.credits	Conçu en programmation en binôme sur l'espace de travail de la flotte.
 @id	dialog.about.database	Base de données : moteur SQLite souverain DatabaseCraft (prix de revient FIFO/LIFO)
 @id	dialog.about.heading	Terminal souverain MoneyCraft v{version}
@@ -988,3 +988,7 @@
 @id	dialog.help.doc_tools	Toutes les commandes CLI et tous les outils MCP, avec des exemples
 @id	dialog.help.doc_basics	Les bases de l'argent pour l'Autriche et les États-Unis, avec des exemples chiffrés
 @id	dialog.help.doc_tax	Chaque chiffre fiscal utilisé par le Planificateur, avec sa source officielle
+@id	ui.plan.retire.at.regular_age	Votre âge légal de la retraite
+@id	ui.plan.retire.at.regular_age_hint	Âge légal de la retraite : 65 ans pour les hommes et pour les femmes nées à partir de juillet 1968. Les femmes nées de 1964 à juin 1968 ont de 60,5 à 64,5 ans : 60,5 pour janvier à juin 1964, puis six mois de plus pour chaque semestre de naissance suivant.
+@id	ui.common.example_data	Données d'exemple : cet écran affiche des chiffres d'exemple intégrés, pas des informations en direct. Ne fondez aucune décision dessus.
+@id	ui.shell.news_example	(exemple)

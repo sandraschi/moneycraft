@@ -116,7 +116,7 @@
 # From dialogs
 @id	dialog.about.architecture	아키텍처: Storytold Craft Standard (L1 코어, L2 mcp/브로커, L3 egui 워크스테이션)
 @id	dialog.about.asset_desks	자산 데스크: G10 외환, 글로벌 지수, 주식, 암호화폐 파생상품, 판타지 선물
-@id	dialog.about.control_port	표준 제어 포트: {port}
+@id	dialog.about.control_port	예약된 포트: {port} (이 버전에서는 열리지 않습니다)
 @id	dialog.about.credits	플릿 워크스페이스에서 페어 프로그래밍으로 제작되었습니다.
 @id	dialog.about.database	데이터베이스: DatabaseCraft Sovereign SQLite Engine (FIFO/LIFO 취득원가)
 @id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
@@ -989,3 +989,7 @@
 @id	dialog.help.doc_tools	모든 CLI 명령과 MCP 도구, 예시 포함
 @id	dialog.help.doc_basics	오스트리아와 미국의 돈의 기초, 계산 예시 포함
 @id	dialog.help.doc_tax	플래너가 사용하는 모든 세금 수치와 공식 출처
+@id	ui.plan.retire.at.regular_age	나의 정규 연금 수령 연령
+@id	ui.plan.retire.at.regular_age_hint	정규 연금 수령 연령: 남성과 1968년 7월 이후 출생 여성은 65세입니다. 1964년부터 1968년 6월 사이에 태어난 여성은 60.5세에서 64.5세입니다. 1964년 1월에서 6월 출생은 60.5세이며, 이후 출생 반기마다 반년씩 늘어납니다.
+@id	ui.common.example_data	예시 데이터: 이 화면은 내장된 예시 수치를 보여 주며 실시간 정보가 아닙니다. 이를 근거로 결정하지 마세요.
+@id	ui.shell.news_example	(예시)

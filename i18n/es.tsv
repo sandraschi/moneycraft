@@ -116,7 +116,7 @@
 # From dialogs
 @id	dialog.about.architecture	Arquitectura: Storytold Craft Standard (L1 core, L2 mcp/broker, L3 estación de trabajo egui)
 @id	dialog.about.asset_desks	Mesas de activos: divisas G10, índices globales, renta variable, derivados cripto, futuros de fantasía
-@id	dialog.about.control_port	Puerto de control estándar: {port}
+@id	dialog.about.control_port	Puerto reservado: {port} (nada escucha en él en esta versión)
 @id	dialog.about.credits	Creado con programación en pareja en el espacio de trabajo de la flota.
 @id	dialog.about.database	Base de datos: motor SQLite soberano DatabaseCraft (base de coste FIFO/LIFO)
 @id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
@@ -989,3 +989,7 @@
 @id	dialog.help.doc_tools	Todos los comandos CLI y herramientas MCP, con ejemplos
 @id	dialog.help.doc_basics	Conceptos básicos del dinero para Austria y EE. UU., con ejemplos resueltos
 @id	dialog.help.doc_tax	Cada cifra fiscal que usa el Planificador, con su fuente oficial
+@id	ui.plan.retire.at.regular_age	Su edad ordinaria de jubilación
+@id	ui.plan.retire.at.regular_age_hint	Edad ordinaria de jubilación: 65 años para los hombres y para las mujeres nacidas desde julio de 1968. Las mujeres nacidas de 1964 a junio de 1968 tienen de 60,5 a 64,5: 60,5 para enero a junio de 1964, y medio año más por cada semestre de nacimiento posterior.
+@id	ui.common.example_data	Datos de ejemplo: esta pantalla muestra cifras de ejemplo incorporadas, no información en tiempo real. No base decisiones en ellas.
+@id	ui.shell.news_example	(ejemplo)

@@ -116,7 +116,7 @@
 # From dialogs
 @id	dialog.about.architecture	アーキテクチャ: Storytold Craft Standard（L1 コア、L2 mcp/ブローカー、L3 egui ワークステーション）
 @id	dialog.about.asset_desks	アセットデスク: G10為替、世界の指数、株式、暗号資産デリバティブ、ファンタジー先物
-@id	dialog.about.control_port	標準コントロールポート: {port}
+@id	dialog.about.control_port	予約ポート：{port}（このバージョンでは使用していません）
 @id	dialog.about.credits	フリートワークスペースでのペアプログラミングにより制作。
 @id	dialog.about.database	データベース: DatabaseCraft Sovereign SQLite Engine（FIFO/LIFO 取得原価）
 @id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
@@ -988,3 +988,7 @@
 @id	dialog.help.doc_tools	すべての CLI コマンドと MCP ツール（例付き）
 @id	dialog.help.doc_basics	オーストリアと米国のお金の基本（計算例付き）
 @id	dialog.help.doc_tax	プランナーが使うすべての税務上の数値と、その公式の出典
+@id	ui.plan.retire.at.regular_age	あなたの標準年金開始年齢
+@id	ui.plan.retire.at.regular_age_hint	標準年金開始年齢：男性と1968年7月以降生まれの女性は65歳。1964年から1968年6月生まれの女性は60.5歳から64.5歳です。1964年1月から6月生まれは60.5歳で、以降は生まれた半年ごとに半年ずつ上がります。
+@id	ui.common.example_data	サンプルデータ：この画面は内蔵のサンプル数値を表示しており、実際の情報ではありません。これをもとに判断しないでください。
+@id	ui.shell.news_example	（サンプル）

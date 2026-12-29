@@ -116,7 +116,7 @@
 # From dialogs
 @id	dialog.about.architecture	架构: Storytold Craft Standard (L1 core、L2 mcp/broker、L3 egui 工作站)
 @id	dialog.about.asset_desks	资产交易台: G10 外汇、全球指数、股票、加密货币衍生品、虚拟期货
-@id	dialog.about.control_port	标准控制端口: {port}
+@id	dialog.about.control_port	保留端口：{port}（此版本未打开该端口）
 @id	dialog.about.credits	在 fleet 工作区中通过结对编程打造。
 @id	dialog.about.database	数据库: DatabaseCraft Sovereign SQLite Engine (FIFO/LIFO 成本基础)
 @id	dialog.about.heading	MoneyCraft Sovereign Terminal v{version}
@@ -988,3 +988,7 @@
 @id	dialog.help.doc_tools	所有 CLI 命令和 MCP 工具，附示例
 @id	dialog.help.doc_basics	奥地利和美国的理财基础，附计算示例
 @id	dialog.help.doc_tax	理财规划使用的每个税务数字及其官方来源
+@id	ui.plan.retire.at.regular_age	您的法定退休年龄
+@id	ui.plan.retire.at.regular_age_hint	法定退休年龄：男性以及1968年7月及以后出生的女性为65岁。1964年至1968年6月出生的女性为60.5至64.5岁：1964年1月至6月出生为60.5岁，此后出生时间每晚半年增加半岁。
+@id	ui.common.example_data	示例数据：此界面显示的是内置的示例数字，不是实时信息。请勿据此做决定。
+@id	ui.shell.news_example	（示例）
