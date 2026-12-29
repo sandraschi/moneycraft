@@ -1,0 +1,6 @@
+# English source catalog for MoneyCraft (CRAFT_I18N_STANDARD).
+# Columns, separated by a TAB: @id <TAB> stable id <TAB> English text
+# Ids name concepts and survive wording changes. This file is the source for English.
+@id	product.name	MoneyCraft
+@id	product.tagline	Markets terminal and personal finance planner
+@id	test.fallback_only	Only in English
