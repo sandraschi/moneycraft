@@ -39,6 +39,11 @@ fn main() -> Result<(), eframe::Error> {
     eframe::run_native(
         "MoneyCraft Bloomberg Sovereign Terminal",
         options,
-        Box::new(move |_cc| Ok(Box::new(MoneyCraftGui::new(bridge)))),
+        Box::new(move |_cc| {
+            // Before the window is built, so its first texts are already in
+            // the saved language.
+            moneycraft_ui::i18n::set_active(&moneycraft_ui::i18n::load_setting());
+            Ok(Box::new(MoneyCraftGui::new(bridge)))
+        }),
     )
 }

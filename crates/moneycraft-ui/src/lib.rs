@@ -223,8 +223,9 @@ pub struct MoneyCraftGui {
     pub show_rsi: bool,
     pub show_historic_panics: bool,
 
-    // Fleet-Standard i18n
-    pub locale: moneycraft_core::i18n::AppLocale,
+    /// A font with Chinese, Japanese and Korean glyphs is loaded, so those
+    /// languages may be offered in the picker.
+    pub cjk_font: bool,
 
     // Multi-Symbol Comparison Engine
     pub comparison_symbols: Vec<String>,

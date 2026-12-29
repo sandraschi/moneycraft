@@ -1,4 +1,5 @@
 use super::*;
+use crate::{tl, tlf};
 
 impl MoneyCraftGui {
     pub fn new(bridge: Bridge) -> Self {
@@ -38,7 +39,7 @@ impl MoneyCraftGui {
             show_volume: true,
             show_rsi: true,
             show_historic_panics: true,
-            locale: moneycraft_core::i18n::AppLocale::En,
+            cjk_font: false,
             comparison_symbols: vec!["DJIA".to_string(), "SPX".to_string(), "KOSPI".to_string(), "DAX".to_string()],
             comparison_data: None,
             news_index: 0,
@@ -60,7 +61,7 @@ impl MoneyCraftGui {
             audit_report: None,
             backtest_result: None,
             portfolio_data: None,
-            status_message: "Yahoo Finance 15m-delayed feed ready (default) - pick indices, stocks, or any forex FROM/TO".to_string(),
+            status_message: tl!("ui.app.status_feed_ready").to_string(),
             is_dark_theme: true,
             show_about_dialog: false,
             show_auth_modal: false,
@@ -149,7 +150,7 @@ impl MoneyCraftGui {
             show_volume: true,
             show_rsi: true,
             show_historic_panics: true,
-            locale: moneycraft_core::i18n::AppLocale::En,
+            cjk_font: false,
             comparison_symbols: vec![
                 "DJIA".to_string(),
                 "SPX".to_string(),
@@ -176,7 +177,7 @@ impl MoneyCraftGui {
             audit_report: None,
             backtest_result: None,
             portfolio_data: None,
-            status_message: "MoneyCraft ready (embedded mode).".to_string(),
+            status_message: tl!("ui.app.status_embedded_ready").to_string(),
             is_dark_theme: true,
             show_about_dialog: false,
             show_auth_modal: false,
@@ -203,12 +204,59 @@ impl MoneyCraftGui {
         self.active_workspace = ws;
     }
 
+    /// Switches the interface language. `setting` is `"auto"` (follow the
+    /// system), `"en"` or a locale code; an unknown code gives English.
+    /// Nothing is written to disk.
+    pub fn set_language(&mut self, setting: &str) {
+        crate::i18n::set_active(setting);
+    }
+
+    /// Applies the language saved by an earlier run (`"auto"` when none).
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn load_language(&mut self) {
+        let setting = crate::i18n::load_setting();
+        self.set_language(&setting);
+    }
+
+    /// Kept for hosts that only know German and English.
     pub fn set_lang_de(&mut self, de: bool) {
-        self.locale = if de {
-            moneycraft_core::i18n::AppLocale::De
+        self.set_language(if de { "de" } else { "en" });
+    }
+
+    /// The language combo of the top bar: Auto, English, then every offered
+    /// language under its own name. A choice is applied at once and saved.
+    pub(crate) fn language_picker(&mut self, ui: &mut egui::Ui) {
+        let auto = tl!("ui.shell.language_auto");
+        let options = crate::i18n::picker(self.cjk_font);
+        let setting = crate::i18n::active_setting();
+        let current = if setting == "auto" {
+            auto
         } else {
-            moneycraft_core::i18n::AppLocale::En
+            options
+                .iter()
+                .find(|(code, _)| *code == setting)
+                .map_or(setting, |(_, name)| *name)
         };
+        let mut chosen: Option<&'static str> = None;
+        egui::ComboBox::from_id_salt("topbar_locale_selector")
+            .selected_text(current)
+            .show_ui(ui, |ui| {
+                if ui.selectable_label(setting == "auto", auto).clicked() {
+                    chosen = Some("auto");
+                }
+                for (code, name) in &options {
+                    if ui.selectable_label(setting == *code, *name).clicked() {
+                        chosen = Some(code);
+                    }
+                }
+            })
+            .response
+            .on_hover_text(tl!("ui.shell.language"));
+        if let Some(setting) = chosen {
+            self.set_language(setting);
+            #[cfg(not(target_arch = "wasm32"))]
+            crate::i18n::save_setting(setting);
+        }
     }
 
     /// Render the MoneyCraft workspaces inside a host panel (e.g. SMBCraft) without
@@ -218,17 +266,32 @@ impl MoneyCraftGui {
         self.drain_replies();
         ui.horizontal_wrapped(|ui| {
             let tabs = [
-                (ActiveWorkspace::PersonalWealth, "Personal Wealth"),
-                (ActiveWorkspace::PortfolioLedger, "Portfolio Ledger"),
-                (ActiveWorkspace::Terminal, "Terminal"),
-                (ActiveWorkspace::MultiComparison, "Multi-Compare"),
-                (ActiveWorkspace::DataSources, "Data Sources"),
-                (ActiveWorkspace::CryptoDerivatives, "Derivatives"),
-                (ActiveWorkspace::FantasyTrading, "Paper Trade"),
-                (ActiveWorkspace::AiWorkflows, "AI Workflows"),
-                (ActiveWorkspace::HoneypotAuditor, "Auditor"),
-                (ActiveWorkspace::Backtester, "Backtester"),
-                (ActiveWorkspace::Help, "Help"),
+                (
+                    ActiveWorkspace::PersonalWealth,
+                    tl!("ui.app.tab.personal_wealth"),
+                ),
+                (
+                    ActiveWorkspace::PortfolioLedger,
+                    tl!("ui.app.tab.portfolio_ledger"),
+                ),
+                (ActiveWorkspace::Terminal, tl!("ui.app.tab.terminal")),
+                (
+                    ActiveWorkspace::MultiComparison,
+                    tl!("ui.app.tab.multi_compare"),
+                ),
+                (ActiveWorkspace::DataSources, tl!("ui.app.tab.data_sources")),
+                (
+                    ActiveWorkspace::CryptoDerivatives,
+                    tl!("ui.app.tab.derivatives"),
+                ),
+                (
+                    ActiveWorkspace::FantasyTrading,
+                    tl!("ui.app.tab.paper_trade"),
+                ),
+                (ActiveWorkspace::AiWorkflows, tl!("ui.app.tab.ai_workflows")),
+                (ActiveWorkspace::HoneypotAuditor, tl!("ui.app.tab.auditor")),
+                (ActiveWorkspace::Backtester, tl!("ui.app.tab.backtester")),
+                (ActiveWorkspace::Help, tl!("ui.app.tab.help")),
             ];
             for (ws, label) in tabs {
                 if ui
@@ -305,10 +368,16 @@ impl MoneyCraftGui {
                 }
                 let note = res["status_note"]
                     .as_str()
-                    .unwrap_or("Feed updated")
+                    .unwrap_or(tl!("ui.app.feed_updated"))
                     .to_string();
                 self.market_data = Some(res);
-                self.status_message = format!("[{source}] {note} for {symbol} ({bars} bars)");
+                self.status_message = tlf!(
+                    "ui.app.status_feed_note",
+                    source = source,
+                    note = note,
+                    symbol = symbol,
+                    bars = bars
+                );
             }
             Reply::Comparison => self.comparison_data = Some(res),
             Reply::Derivatives => self.derivatives_data = Some(res),
@@ -320,15 +389,15 @@ impl MoneyCraftGui {
             }
             Reply::AiWorkflow { workflow } => {
                 self.ai_result = Some(res);
-                self.status_message = format!("AI Workflow [{workflow}] completed successfully");
+                self.status_message = tlf!("ui.app.status_ai_done", workflow = workflow);
             }
             Reply::Audit => {
                 self.audit_report = Some(res);
-                self.status_message = "Sandbox EVM smart-contract audit complete".to_string();
+                self.status_message = tl!("ui.app.status_audit_done").to_string();
             }
             Reply::Backtest => {
                 self.backtest_result = Some(res);
-                self.status_message = "10,000-path Monte Carlo backtest verified".to_string();
+                self.status_message = tl!("ui.app.status_backtest_done").to_string();
             }
             Reply::Portfolio => {
                 if res
@@ -343,7 +412,7 @@ impl MoneyCraftGui {
                     let err = res
                         .get("error")
                         .and_then(|v| v.as_str())
-                        .unwrap_or("ledger unavailable")
+                        .unwrap_or(tl!("ui.app.ledger_unavailable"))
                         .to_string();
                     self.portfolio_data = Some(serde_json::json!({
                         "success": true, "count": 0, "positions": [],

@@ -1,4 +1,5 @@
 use super::*;
+use crate::{tl, tlf};
 
 impl eframe::App for MoneyCraftGui {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
@@ -57,36 +58,36 @@ impl eframe::App for MoneyCraftGui {
             if i.modifiers.command && !i.modifiers.shift && i.key_pressed(egui::Key::J) {
                 self.chat_dock.open = !self.chat_dock.open;
                 self.status_message = if self.chat_dock.open {
-                    "Window ▸ AI Chat Dock opened".to_string()
+                    tl!("ui.shell.status.chat_opened").to_string()
                 } else {
-                    "Window ▸ AI Chat Dock closed".to_string()
+                    tl!("ui.shell.status.chat_closed").to_string()
                 };
             }
             // File: Ctrl+N (New Portfolio)
             if i.modifiers.command && !i.modifiers.shift && i.key_pressed(egui::Key::N) {
-                self.status_message = "File ▸ New Portfolio initialized".to_string();
+                self.status_message = tl!("ui.shell.status.file_new").to_string();
             }
             // File: Ctrl+O (Open Ledger)
             if i.modifiers.command && !i.modifiers.shift && i.key_pressed(egui::Key::O) {
                 self.fetch_portfolio();
-                self.status_message = "File ▸ Sovereign Ledger opened".to_string();
+                self.status_message = tl!("ui.shell.status.file_opened").to_string();
             }
             // File: Ctrl+S (Save Ledger)
             if i.modifiers.command && !i.modifiers.shift && i.key_pressed(egui::Key::S) {
-                self.status_message = "File ▸ Sovereign Ledger saved".to_string();
+                self.status_message = tl!("ui.shell.status.file_saved").to_string();
             }
             // File: Ctrl+Shift+S (Save As)
             if i.modifiers.command && i.modifiers.shift && i.key_pressed(egui::Key::S) {
-                self.status_message = "File ▸ Save Ledger As...".to_string();
+                self.status_message = tl!("ui.shell.status.file_save_as").to_string();
             }
             // File: Ctrl+E (Export Tax / CSV)
             if i.modifiers.command && !i.modifiers.shift && i.key_pressed(egui::Key::E) {
-                self.status_message = "File ▸ Exported Tax / CSV summary".to_string();
+                self.status_message = tl!("ui.shell.status.file_exported").to_string();
             }
             // File: Ctrl+W (Close)
             if i.modifiers.command && !i.modifiers.shift && i.key_pressed(egui::Key::W) {
                 self.active_workspace = ActiveWorkspace::Terminal;
-                self.status_message = "File ▸ Portfolio closed".to_string();
+                self.status_message = tl!("ui.shell.status.file_closed").to_string();
             }
             // File: Ctrl+Q (Quit)
             if i.modifiers.command && !i.modifiers.shift && i.key_pressed(egui::Key::Q) {
@@ -94,11 +95,11 @@ impl eframe::App for MoneyCraftGui {
             }
             // Edit: Ctrl+Z (Undo)
             if i.modifiers.command && !i.modifiers.shift && i.key_pressed(egui::Key::Z) {
-                self.status_message = "Edit ▸ Undo".to_string();
+                self.status_message = tl!("ui.shell.status.edit_undo").to_string();
             }
             // Edit: Ctrl+Y (Redo)
             if i.modifiers.command && !i.modifiers.shift && i.key_pressed(egui::Key::Y) {
-                self.status_message = "Edit ▸ Redo".to_string();
+                self.status_message = tl!("ui.shell.status.edit_redo").to_string();
             }
             // View Zoom shortcuts
             if i.modifiers.command
@@ -106,22 +107,22 @@ impl eframe::App for MoneyCraftGui {
             {
                 let cur = self.chart_zoom_bars.unwrap_or(self.custom_bar_count);
                 self.chart_zoom_bars = Some(cur.saturating_sub(10).max(10));
-                self.status_message = format!(
-                    "View ▸ Zoom In ({} bars)",
-                    self.chart_zoom_bars.unwrap_or(self.custom_bar_count)
+                self.status_message = tlf!(
+                    "ui.shell.status.zoom_in",
+                    bars = self.chart_zoom_bars.unwrap_or(self.custom_bar_count)
                 );
             }
             if i.modifiers.command && i.key_pressed(egui::Key::Minus) {
                 let cur = self.chart_zoom_bars.unwrap_or(self.custom_bar_count);
                 self.chart_zoom_bars = Some((cur + 10).min(self.custom_bar_count));
-                self.status_message = format!(
-                    "View ▸ Zoom Out ({} bars)",
-                    self.chart_zoom_bars.unwrap_or(self.custom_bar_count)
+                self.status_message = tlf!(
+                    "ui.shell.status.zoom_out",
+                    bars = self.chart_zoom_bars.unwrap_or(self.custom_bar_count)
                 );
             }
             if i.modifiers.command && i.key_pressed(egui::Key::Num0) {
                 self.chart_zoom_bars = None;
-                self.status_message = "View ▸ Reset Zoom (100%)".to_string();
+                self.status_message = tl!("ui.shell.status.zoom_reset").to_string();
             }
         });
 
@@ -129,128 +130,130 @@ impl eframe::App for MoneyCraftGui {
         egui::Panel::top("desktop_menu_bar").show(ui, |ui| {
             egui::MenuBar::new().ui(ui, |ui| {
                 // 1. File Menu
-                ui.menu_button("File", |ui| {
-                    if ui.button("New Portfolio (Ctrl+N)").clicked() {
-                        self.status_message = "File ▸ New Portfolio initialized".to_string();
+                ui.menu_button(tl!("menu.file.title"), |ui| {
+                    if ui.button(tl!("menu.file.new_portfolio")).clicked() {
+                        self.status_message = tl!("ui.shell.status.file_new").to_string();
                         ui.close();
                     }
-                    if ui.button("Open Ledger... (Ctrl+O)").clicked() {
+                    if ui.button(tl!("menu.file.open_ledger")).clicked() {
                         self.fetch_portfolio();
-                        self.status_message = "File ▸ Sovereign Ledger opened".to_string();
+                        self.status_message = tl!("ui.shell.status.file_opened").to_string();
                         ui.close();
                     }
-                    ui.menu_button("Open Recent", |ui| {
-                        if ui.button("moneycraft-ledger.db (Default)").clicked() {
+                    ui.menu_button(tl!("menu.file.open_recent"), |ui| {
+                        if ui.button(tl!("menu.file.recent_default")).clicked() {
                             self.fetch_portfolio();
-                            self.status_message = "Loaded moneycraft-ledger.db".to_string();
+                            self.status_message = tl!("ui.shell.status.recent_loaded").to_string();
                             ui.close();
                         }
-                        if ui.button("In-Memory Temporary Ledger").clicked() {
-                            self.status_message =
-                                "Switched to In-Memory temporary ledger".to_string();
+                        if ui.button(tl!("menu.file.recent_memory")).clicked() {
+                            self.status_message = tl!("ui.shell.status.recent_memory").to_string();
                             ui.close();
                         }
                     });
                     ui.separator();
-                    if ui.button("Save Ledger (Ctrl+S)").clicked() {
-                        self.status_message = "File ▸ Sovereign Ledger saved".to_string();
+                    if ui.button(tl!("menu.file.save_ledger")).clicked() {
+                        self.status_message = tl!("ui.shell.status.file_saved").to_string();
                         ui.close();
                     }
-                    if ui.button("Save As... (Ctrl+Shift+S)").clicked() {
-                        self.status_message = "File ▸ Save Ledger As...".to_string();
-                        ui.close();
-                    }
-                    ui.separator();
-                    if ui.button("Export Tax / CSV (Ctrl+E)").clicked() {
-                        self.status_message = "File ▸ Exported Tax / CSV summary".to_string();
+                    if ui.button(tl!("menu.file.save_as")).clicked() {
+                        self.status_message = tl!("ui.shell.status.file_save_as").to_string();
                         ui.close();
                     }
                     ui.separator();
-                    if ui.button("Close Portfolio (Ctrl+W)").clicked() {
+                    if ui.button(tl!("menu.file.export_tax_csv")).clicked() {
+                        self.status_message = tl!("ui.shell.status.file_exported").to_string();
+                        ui.close();
+                    }
+                    ui.separator();
+                    if ui.button(tl!("menu.file.close_portfolio")).clicked() {
                         self.active_workspace = ActiveWorkspace::Terminal;
-                        self.status_message = "File ▸ Portfolio closed".to_string();
+                        self.status_message = tl!("ui.shell.status.file_closed").to_string();
                         ui.close();
                     }
-                    if ui.button("Quit (Ctrl+Q)").clicked() {
+                    if ui.button(tl!("menu.file.exit")).clicked() {
                         ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
                     }
                 });
 
                 // 2. Edit Menu
-                ui.menu_button("Edit", |ui| {
-                    if ui.button("Undo (Ctrl+Z)").clicked() {
-                        self.status_message = "Edit ▸ Undo".to_string();
+                ui.menu_button(tl!("menu.edit.title"), |ui| {
+                    if ui.button(tl!("menu.edit.undo")).clicked() {
+                        self.status_message = tl!("ui.shell.status.edit_undo").to_string();
                         ui.close();
                     }
-                    if ui.button("Redo (Ctrl+Y)").clicked() {
-                        self.status_message = "Edit ▸ Redo".to_string();
-                        ui.close();
-                    }
-                    ui.separator();
-                    if ui.button("Cut (Ctrl+X)").clicked() {
-                        self.status_message = "Edit ▸ Cut".to_string();
-                        ui.close();
-                    }
-                    if ui.button("Copy (Ctrl+C)").clicked() {
-                        self.status_message = "Edit ▸ Copy".to_string();
-                        ui.close();
-                    }
-                    if ui.button("Paste (Ctrl+V)").clicked() {
-                        self.status_message = "Edit ▸ Paste".to_string();
-                        ui.close();
-                    }
-                    if ui.button("Select All (Ctrl+A)").clicked() {
-                        self.status_message = "Edit ▸ Select All".to_string();
+                    if ui.button(tl!("menu.edit.redo")).clicked() {
+                        self.status_message = tl!("ui.shell.status.edit_redo").to_string();
                         ui.close();
                     }
                     ui.separator();
-                    if ui.button("Preferences... (Ctrl+,)").clicked() {
+                    if ui.button(tl!("menu.edit.cut")).clicked() {
+                        self.status_message = tl!("ui.shell.status.edit_cut").to_string();
+                        ui.close();
+                    }
+                    if ui.button(tl!("menu.edit.copy")).clicked() {
+                        self.status_message = tl!("ui.shell.status.edit_copy").to_string();
+                        ui.close();
+                    }
+                    if ui.button(tl!("menu.edit.paste")).clicked() {
+                        self.status_message = tl!("ui.shell.status.edit_paste").to_string();
+                        ui.close();
+                    }
+                    if ui.button(tl!("menu.edit.select_all")).clicked() {
+                        self.status_message = tl!("ui.shell.status.edit_select_all").to_string();
+                        ui.close();
+                    }
+                    ui.separator();
+                    if ui.button(tl!("menu.edit.preferences")).clicked() {
                         self.active_dialog = Some(ActiveDialog::Preferences);
                         ui.close();
                     }
                 });
 
                 // 3. View Menu
-                ui.menu_button("View", |ui| {
-                    if ui.button("Chart Canvas").clicked() {
+                ui.menu_button(tl!("menu.view.title"), |ui| {
+                    if ui.button(tl!("menu.view.chart_canvas")).clicked() {
                         self.active_workspace = ActiveWorkspace::Terminal;
                         self.fetch_market_feed();
                         ui.close();
                     }
                     if ui
-                        .checkbox(&mut self.show_ticker_ribbon, "Ticker Ribbon")
+                        .checkbox(&mut self.show_ticker_ribbon, tl!("menu.view.ticker_ribbon"))
                         .clicked()
                     {
                         ui.close();
                     }
-                    if ui.button("Order Book / Fantasy Desk").clicked() {
+                    if ui.button(tl!("menu.view.fantasy_desk")).clicked() {
                         self.active_workspace = ActiveWorkspace::FantasyTrading;
                         self.fetch_paper_account();
                         ui.close();
                     }
-                    if ui.checkbox(&mut self.show_news_wire, "News Wire").clicked() {
+                    if ui
+                        .checkbox(&mut self.show_news_wire, tl!("menu.view.news_wire"))
+                        .clicked()
+                    {
                         ui.close();
                     }
-                    if ui.button("Backtest Dashboard").clicked() {
+                    if ui.button(tl!("menu.view.backtest_dashboard")).clicked() {
                         self.active_workspace = ActiveWorkspace::Backtester;
                         ui.close();
                     }
-                    if ui.button("Multi-Asset Compare Desk").clicked() {
+                    if ui.button(tl!("menu.view.compare_desk")).clicked() {
                         self.active_workspace = ActiveWorkspace::MultiComparison;
                         self.fetch_multi_comparison();
                         ui.close();
                     }
-                    if ui.button("Crypto Derivatives & Heatmap").clicked() {
+                    if ui.button(tl!("menu.view.derivatives")).clicked() {
                         self.active_workspace = ActiveWorkspace::CryptoDerivatives;
                         self.fetch_derivatives();
                         ui.close();
                     }
                     ui.separator();
-                    ui.menu_button("Chart Style", |ui| {
+                    ui.menu_button(tl!("menu.view.chart_style"), |ui| {
                         if ui
                             .selectable_label(
                                 self.chart_style == ChartStyle::Candlestick,
-                                "Candlestick",
+                                tl!("menu.view.style_candlestick"),
                             )
                             .clicked()
                         {
@@ -260,7 +263,7 @@ impl eframe::App for MoneyCraftGui {
                         if ui
                             .selectable_label(
                                 self.chart_style == ChartStyle::MountainArea,
-                                "Mountain Area",
+                                tl!("menu.view.style_mountain"),
                             )
                             .clicked()
                         {
@@ -270,7 +273,7 @@ impl eframe::App for MoneyCraftGui {
                         if ui
                             .selectable_label(
                                 self.chart_style == ChartStyle::HeikinAshi,
-                                "Heikin-Ashi",
+                                tl!("menu.view.style_heikin_ashi"),
                             )
                             .clicked()
                         {
@@ -278,39 +281,45 @@ impl eframe::App for MoneyCraftGui {
                             ui.close();
                         }
                     });
-                    ui.menu_button("Technical Overlays", |ui| {
-                        ui.checkbox(&mut self.show_sma20, "SMA 20");
-                        ui.checkbox(&mut self.show_ema50, "EMA 50");
-                        ui.checkbox(&mut self.show_bollinger, "Bollinger Bands");
-                        ui.checkbox(&mut self.show_volume, "Volume Profile");
-                        ui.checkbox(&mut self.show_rsi, "RSI 14");
-                        ui.checkbox(&mut self.show_historic_panics, "Historic Panics");
+                    ui.menu_button(tl!("menu.view.overlays"), |ui| {
+                        ui.checkbox(&mut self.show_sma20, tl!("menu.view.overlay_sma20"));
+                        ui.checkbox(&mut self.show_ema50, tl!("menu.view.overlay_ema50"));
+                        ui.checkbox(&mut self.show_bollinger, tl!("menu.view.overlay_bollinger"));
+                        ui.checkbox(&mut self.show_volume, tl!("menu.view.overlay_volume"));
+                        ui.checkbox(&mut self.show_rsi, tl!("menu.view.overlay_rsi14"));
+                        ui.checkbox(
+                            &mut self.show_historic_panics,
+                            tl!("menu.view.overlay_panics"),
+                        );
                     });
                     ui.separator();
-                    if ui.button("Zoom In (Ctrl+=)").clicked() {
+                    if ui.button(tl!("menu.view.zoom_in")).clicked() {
                         let cur = self.chart_zoom_bars.unwrap_or(self.custom_bar_count);
                         self.chart_zoom_bars = Some(cur.saturating_sub(10).max(10));
                         ui.close();
                     }
-                    if ui.button("Zoom Out (Ctrl+-)").clicked() {
+                    if ui.button(tl!("menu.view.zoom_out")).clicked() {
                         let cur = self.chart_zoom_bars.unwrap_or(self.custom_bar_count);
                         self.chart_zoom_bars = Some((cur + 10).min(self.custom_bar_count));
                         ui.close();
                     }
-                    if ui.button("Reset Zoom (Ctrl+0)").clicked() {
+                    if ui.button(tl!("menu.view.zoom_reset")).clicked() {
                         self.chart_zoom_bars = None;
                         ui.close();
                     }
                     ui.separator();
-                    ui.menu_button("Interface Theme", |ui| {
+                    ui.menu_button(tl!("menu.view.theme"), |ui| {
                         if ui
-                            .selectable_label(self.is_dark_theme, "Dark (Bloomberg Obsidian)")
+                            .selectable_label(self.is_dark_theme, tl!("menu.view.theme_dark"))
                             .clicked()
                         {
                             self.is_dark_theme = true;
                             ui.close();
                         }
-                        if ui.selectable_label(!self.is_dark_theme, "Light").clicked() {
+                        if ui
+                            .selectable_label(!self.is_dark_theme, tl!("menu.view.theme_light"))
+                            .clicked()
+                        {
                             self.is_dark_theme = false;
                             ui.close();
                         }
@@ -318,256 +327,244 @@ impl eframe::App for MoneyCraftGui {
                 });
 
                 // 4. Insert Menu
-                ui.menu_button("Insert", |ui| {
-                    if ui.button("Add Asset Watchlist...").clicked() {
+                ui.menu_button(tl!("menu.insert.title"), |ui| {
+                    if ui.button(tl!("menu.insert.watchlist")).clicked() {
                         self.active_workspace = ActiveWorkspace::MultiComparison;
-                        self.status_message =
-                            "Insert ▸ Select asset to add to watchlist".to_string();
+                        self.status_message = tl!("ui.shell.status.insert_watchlist").to_string();
                         ui.close();
                     }
-                    if ui.button("Add Transaction...").clicked() {
+                    if ui.button(tl!("menu.insert.transaction")).clicked() {
                         self.active_workspace = ActiveWorkspace::PortfolioLedger;
-                        self.status_message =
-                            "Insert ▸ Record transaction in sovereign ledger".to_string();
+                        self.status_message = tl!("ui.shell.status.insert_transaction").to_string();
                         ui.close();
                     }
                     ui.separator();
-                    if ui
-                        .button("Add Custom Indicator (SMA / EMA / BB / RSI)...")
-                        .clicked()
-                    {
+                    if ui.button(tl!("menu.insert.indicator")).clicked() {
                         self.active_workspace = ActiveWorkspace::Terminal;
-                        self.status_message =
-                            "Insert ▸ Configure technical indicator overlays".to_string();
+                        self.status_message = tl!("ui.shell.status.insert_indicator").to_string();
                         ui.close();
                     }
-                    if ui.button("Add Alert Trigger...").clicked() {
-                        self.status_message = format!(
-                            "Insert ▸ Alert trigger registered for {}",
-                            self.selected_symbol
+                    if ui.button(tl!("menu.insert.alert")).clicked() {
+                        self.status_message = tlf!(
+                            "ui.shell.status.insert_alert",
+                            symbol = self.selected_symbol
                         );
                         ui.close();
                     }
                 });
 
                 // 5. Modify Menu
-                ui.menu_button("Modify", |ui| {
-                    ui.menu_button("Adjust Timeframe", |ui| {
-                        if ui.button("1 Day (1D)").clicked() {
+                ui.menu_button(tl!("menu.modify.title"), |ui| {
+                    ui.menu_button(tl!("menu.modify.timeframe"), |ui| {
+                        if ui.button(tl!("menu.modify.tf_1d")).clicked() {
                             self.set_date_preset(DateRangePreset::Day1);
                             ui.close();
                         }
-                        if ui.button("1 Week (1W)").clicked() {
+                        if ui.button(tl!("menu.modify.tf_1w")).clicked() {
                             self.set_date_preset(DateRangePreset::Week1);
                             ui.close();
                         }
-                        if ui.button("1 Month (1M)").clicked() {
+                        if ui.button(tl!("menu.modify.tf_1m")).clicked() {
                             self.set_date_preset(DateRangePreset::Month1);
                             ui.close();
                         }
-                        if ui.button("3 Months (3M)").clicked() {
+                        if ui.button(tl!("menu.modify.tf_3m")).clicked() {
                             self.set_date_preset(DateRangePreset::Month3);
                             ui.close();
                         }
-                        if ui.button("Year to Date (YTD)").clicked() {
+                        if ui.button(tl!("menu.modify.tf_ytd")).clicked() {
                             self.set_date_preset(DateRangePreset::YearToDate);
                             ui.close();
                         }
-                        if ui.button("1 Year (1Y)").clicked() {
+                        if ui.button(tl!("menu.modify.tf_1y")).clicked() {
                             self.set_date_preset(DateRangePreset::Year1);
                             ui.close();
                         }
-                        if ui.button("5 Years (5Y)").clicked() {
+                        if ui.button(tl!("menu.modify.tf_5y")).clicked() {
                             self.set_date_preset(DateRangePreset::Year5);
                             ui.close();
                         }
-                        if ui.button("Max 1990+ (35y)").clicked() {
+                        if ui.button(tl!("menu.modify.tf_max1990")).clicked() {
                             self.set_date_preset(DateRangePreset::Max1990);
                             ui.close();
                         }
-                        if ui.button("Victorian London (1850+)").clicked() {
+                        if ui.button(tl!("menu.modify.tf_1850")).clicked() {
                             self.set_date_preset(DateRangePreset::Historic1850);
                             ui.close();
                         }
-                        if ui.button("Exchange Alley (1720+)").clicked() {
+                        if ui.button(tl!("menu.modify.tf_1720")).clicked() {
                             self.set_date_preset(DateRangePreset::AllTime1720);
                             ui.close();
                         }
                     });
                     ui.separator();
-                    if ui.button("Edit Position...").clicked() {
+                    if ui.button(tl!("menu.modify.edit_position")).clicked() {
                         self.active_workspace = ActiveWorkspace::PortfolioLedger;
-                        self.status_message =
-                            "Modify ▸ Inspect and edit portfolio position".to_string();
+                        self.status_message = tl!("ui.shell.status.modify_position").to_string();
                         ui.close();
                     }
-                    if ui.button("Recalculate Basis (FIFO/LIFO)").clicked() {
+                    if ui.button(tl!("menu.modify.recalc_basis")).clicked() {
                         self.fetch_portfolio();
-                        self.status_message =
-                            "Modify ▸ Cost basis recalculated via FIFO/LIFO engine".to_string();
+                        self.status_message = tl!("ui.shell.status.modify_basis").to_string();
                         ui.close();
                     }
-                    if ui.button("Tune Overlay Parameters...").clicked() {
+                    if ui.button(tl!("menu.modify.tune_overlays")).clicked() {
                         self.active_workspace = ActiveWorkspace::Terminal;
-                        self.status_message =
-                            "Modify ▸ Tune technical overlay parameters".to_string();
+                        self.status_message = tl!("ui.shell.status.modify_overlays").to_string();
                         ui.close();
                     }
                 });
 
                 // 6. Commands Menu
-                ui.menu_button("Commands", |ui| {
-                    if ui.button("Run Monte Carlo Backtest").clicked() {
+                ui.menu_button(tl!("menu.commands.title"), |ui| {
+                    if ui.button(tl!("menu.commands.backtest")).clicked() {
                         self.active_workspace = ActiveWorkspace::Backtester;
                         self.run_backtest();
                         ui.close();
                     }
-                    if ui.button("Audit Smart Contract Bytecode").clicked() {
+                    if ui.button(tl!("menu.commands.audit")).clicked() {
                         self.active_workspace = ActiveWorkspace::HoneypotAuditor;
                         self.run_audit();
                         ui.close();
                     }
-                    if ui.button("Stress Test Portfolio (PORT)").clicked() {
+                    if ui.button(tl!("menu.commands.stress_test")).clicked() {
                         self.active_workspace = ActiveWorkspace::AiWorkflows;
                         self.ai_mode = AiWorkflowMode::MacroStressTest;
                         self.run_ai_workflow();
                         ui.close();
                     }
-                    if ui.button("Run AI Strategy Generator (BQuant)").clicked() {
+                    if ui.button(tl!("menu.commands.strategy_gen")).clicked() {
                         self.active_workspace = ActiveWorkspace::AiWorkflows;
                         self.ai_mode = AiWorkflowMode::StrategyGen;
                         self.run_ai_workflow();
                         ui.close();
                     }
                     ui.separator();
-                    if ui.button("Fetch Feed Updates").clicked() {
+                    if ui.button(tl!("menu.commands.fetch_feeds")).clicked() {
                         self.fetch_market_feed();
                         self.fetch_multi_comparison();
                         self.fetch_derivatives();
                         self.fetch_news_ticker();
-                        self.status_message =
-                            "Commands ▸ Market feed & news ticker refreshed".to_string();
+                        self.status_message = tl!("ui.shell.status.feeds_refreshed").to_string();
                         ui.close();
                     }
-                    if ui.button("Recalculate Wealth Simulation").clicked() {
+                    if ui.button(tl!("menu.commands.wealth_sim")).clicked() {
                         self.run_wealth_simulation();
                         ui.close();
                     }
-                    if ui.button("Sync Sovereign Ledger").clicked() {
+                    if ui.button(tl!("menu.commands.sync_ledger")).clicked() {
                         self.fetch_portfolio();
-                        self.status_message =
-                            "Commands ▸ Sovereign ledger synchronized".to_string();
+                        self.status_message = tl!("ui.shell.status.ledger_synced").to_string();
                         ui.close();
                     }
                 });
 
                 // 7. Window Menu
-                ui.menu_button("Window", |ui| {
-                    if ui.button("Reset Layout").clicked() {
+                ui.menu_button(tl!("menu.window.title"), |ui| {
+                    if ui.button(tl!("menu.window.reset_layout")).clicked() {
                         self.show_ticker_ribbon = true;
                         self.show_news_wire = true;
                         self.show_nav_rail = true;
                         self.show_status_bar = true;
                         self.chart_zoom_bars = None;
-                        self.status_message =
-                            "Window ▸ Layout reset to default workstation docking".to_string();
+                        self.status_message = tl!("ui.shell.status.layout_reset").to_string();
                         ui.close();
                     }
                     ui.separator();
-                    if ui.button("Chart Viewport (Terminal)").clicked() {
+                    if ui.button(tl!("menu.window.terminal")).clicked() {
                         self.active_workspace = ActiveWorkspace::Terminal;
                         self.fetch_market_feed();
                         ui.close();
                     }
-                    if ui.button("Personal Wealth & Inflation").clicked() {
+                    if ui.button(tl!("menu.window.wealth")).clicked() {
                         self.active_workspace = ActiveWorkspace::PersonalWealth;
                         self.run_wealth_simulation();
                         ui.close();
                     }
-                    if ui.button("Portfolio Inspector / Ledger").clicked() {
+                    if ui.button(tl!("menu.window.ledger")).clicked() {
                         self.active_workspace = ActiveWorkspace::PortfolioLedger;
                         self.fetch_portfolio();
                         ui.close();
                     }
-                    if ui.button("Trade Journal (Fantasy Paper)").clicked() {
+                    if ui.button(tl!("menu.window.fantasy")).clicked() {
                         self.active_workspace = ActiveWorkspace::FantasyTrading;
                         self.fetch_paper_account();
                         ui.close();
                     }
-                    if ui.button("News Terminal & Data Sources").clicked() {
+                    if ui.button(tl!("menu.window.sources")).clicked() {
                         self.active_workspace = ActiveWorkspace::DataSources;
                         ui.close();
                     }
-                    if ui.button("AI Quantitative Workflows").clicked() {
+                    if ui.button(tl!("menu.window.ai")).clicked() {
                         self.active_workspace = ActiveWorkspace::AiWorkflows;
                         ui.close();
                     }
-                    if ui.button("Smart Contract Auditor").clicked() {
+                    if ui.button(tl!("menu.window.auditor")).clicked() {
                         self.active_workspace = ActiveWorkspace::HoneypotAuditor;
                         ui.close();
                     }
-                    if ui.button("Backtester Engine").clicked() {
+                    if ui.button(tl!("menu.window.backtest")).clicked() {
                         self.active_workspace = ActiveWorkspace::Backtester;
                         ui.close();
                     }
                     ui.separator();
-                    ui.checkbox(&mut self.show_nav_rail, "Sidebar Navigation Rail");
-                    ui.checkbox(&mut self.show_status_bar, "Bottom Status Bar");
-                    ui.checkbox(&mut self.chat_dock.open, "AI Chat Dock (Ctrl+J)");
+                    ui.checkbox(&mut self.show_nav_rail, tl!("menu.window.nav_rail"));
+                    ui.checkbox(&mut self.show_status_bar, tl!("menu.window.status_bar"));
+                    ui.checkbox(&mut self.chat_dock.open, tl!("menu.window.chat_dock"));
                 });
 
                 // 8. Help Menu (Storytold Craft 10-Item Standard)
-                ui.menu_button("Help", |ui| {
-                    if ui.button("Command Palette... (Ctrl+K)").clicked() {
+                ui.menu_button(tl!("menu.help.title"), |ui| {
+                    if ui.button(tl!("menu.help.command_palette")).clicked() {
                         self.active_dialog = Some(ActiveDialog::CommandPalette);
                         ui.close();
                     }
-                    if ui.button("Keyboard Shortcuts... (F1)").clicked() {
+                    if ui.button(tl!("menu.help.shortcuts")).clicked() {
                         self.active_dialog = Some(ActiveDialog::KeyboardShortcuts);
                         ui.close();
                     }
                     ui.separator();
-                    if ui.button("Getting Started...").clicked() {
+                    if ui.button(tl!("menu.help.getting_started")).clicked() {
                         self.help_tab = HelpTab::GettingStarted;
                         self.active_dialog = Some(ActiveDialog::ProjectDocs);
                         ui.close();
                     }
-                    if ui.button("Usage (GUI, CLI & MCP)...").clicked() {
+                    if ui.button(tl!("menu.help.usage")).clicked() {
                         self.help_tab = HelpTab::Usage;
                         self.active_dialog = Some(ActiveDialog::ProjectDocs);
                         ui.close();
                     }
-                    if ui.button("Tips & Tricks...").clicked() {
+                    if ui.button(tl!("menu.help.tips")).clicked() {
                         self.help_tab = HelpTab::TipsTricks;
                         self.active_dialog = Some(ActiveDialog::ProjectDocs);
                         ui.close();
                     }
-                    if ui.button("Common Pitfalls & Safety...").clicked() {
+                    if ui.button(tl!("menu.help.pitfalls")).clicked() {
                         self.help_tab = HelpTab::PitfallsSafety;
                         self.active_dialog = Some(ActiveDialog::ProjectDocs);
                         ui.close();
                     }
-                    if ui.button("Planned Extensions...").clicked() {
+                    if ui.button(tl!("menu.help.planned")).clicked() {
                         self.help_tab = HelpTab::PlannedExtensions;
                         self.active_dialog = Some(ActiveDialog::ProjectDocs);
                         ui.close();
                     }
-                    if ui.button("Bundled Skills...").clicked() {
+                    if ui.button(tl!("menu.help.skills")).clicked() {
                         self.help_tab = HelpTab::BundledSkills;
                         self.active_dialog = Some(ActiveDialog::ProjectDocs);
                         ui.close();
                     }
-                    if ui.button("Project Files & Docs...").clicked() {
+                    if ui.button(tl!("menu.help.project_files")).clicked() {
                         self.help_tab = HelpTab::ProjectFiles;
                         self.active_dialog = Some(ActiveDialog::ProjectDocs);
                         ui.close();
                     }
                     ui.separator();
-                    if ui.button("Licenses & Notices...").clicked() {
+                    if ui.button(tl!("menu.help.licenses")).clicked() {
                         self.active_dialog = Some(ActiveDialog::LicensesNotices);
                         ui.close();
                     }
-                    if ui.button("About MoneyCraft").clicked() {
+                    if ui.button(tl!("menu.help.about")).clicked() {
                         self.active_dialog = Some(ActiveDialog::About);
                         ui.close();
                     }
@@ -575,18 +572,18 @@ impl eframe::App for MoneyCraftGui {
 
                 // Top right status & theme controls
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let (icon, label) = if self.is_dark_theme {
-                        ("☀", "Light")
+                    let label = if self.is_dark_theme {
+                        tl!("ui.shell.theme_to_light")
                     } else {
-                        ("🌙", "Dark")
+                        tl!("ui.shell.theme_to_dark")
                     };
-                    if ui.small_button(format!("{icon} {label}")).clicked() {
+                    if ui.small_button(label).clicked() {
                         self.is_dark_theme = !self.is_dark_theme;
                     }
 
                     if ui
-                        .selectable_label(self.chat_dock.open, "Chat (Ctrl+J)")
-                        .on_hover_text("Toggle Local AI Chat Dock (Ctrl+J)")
+                        .selectable_label(self.chat_dock.open, tl!("ui.shell.chat_toggle"))
+                        .on_hover_text(tl!("ui.shell.chat_toggle_tip"))
                         .clicked()
                     {
                         self.chat_dock.open = !self.chat_dock.open;
@@ -594,12 +591,12 @@ impl eframe::App for MoneyCraftGui {
 
                     if self.is_authenticated {
                         ui.colored_label(amber, format!("💰 {}", self.auth_username));
-                    } else if ui.small_button("🔑 Login").clicked() {
+                    } else if ui.small_button(tl!("ui.shell.login")).clicked() {
                         self.show_auth_modal = true;
                     }
 
                     ui.label(
-                        egui::RichText::new("Safe Rust (0 unsafe) • 0 Sockets")
+                        egui::RichText::new(tl!("ui.shell.safety_badge"))
                             .color(Color32::from_rgb(0, 200, 100))
                             .small(),
                     );
@@ -611,7 +608,7 @@ impl eframe::App for MoneyCraftGui {
         egui::Panel::top("quick_accelerator_bar").show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label(
-                    egui::RichText::new("DESKS:")
+                    egui::RichText::new(tl!("ui.shell.desks"))
                         .color(amber)
                         .monospace()
                         .small()
@@ -629,7 +626,7 @@ impl eframe::App for MoneyCraftGui {
                     ui,
                     self.active_workspace == ActiveWorkspace::Terminal,
                     "📊",
-                    "Terminal",
+                    tl!("ui.shell.desk.terminal"),
                 ) {
                     self.active_workspace = ActiveWorkspace::Terminal;
                     self.fetch_market_feed();
@@ -638,7 +635,7 @@ impl eframe::App for MoneyCraftGui {
                     ui,
                     self.active_workspace == ActiveWorkspace::PersonalWealth,
                     "💶",
-                    "Wealth Sim",
+                    tl!("ui.shell.desk.wealth"),
                 ) {
                     self.active_workspace = ActiveWorkspace::PersonalWealth;
                     self.run_wealth_simulation();
@@ -647,7 +644,7 @@ impl eframe::App for MoneyCraftGui {
                     ui,
                     self.active_workspace == ActiveWorkspace::PortfolioLedger,
                     "💼",
-                    "Portfolio",
+                    tl!("ui.shell.desk.portfolio"),
                 ) {
                     self.active_workspace = ActiveWorkspace::PortfolioLedger;
                     self.fetch_portfolio();
@@ -656,7 +653,7 @@ impl eframe::App for MoneyCraftGui {
                     ui,
                     self.active_workspace == ActiveWorkspace::MultiComparison,
                     "📈",
-                    "Multi-Compare",
+                    tl!("ui.shell.desk.compare"),
                 ) {
                     self.active_workspace = ActiveWorkspace::MultiComparison;
                     self.fetch_multi_comparison();
@@ -665,7 +662,7 @@ impl eframe::App for MoneyCraftGui {
                     ui,
                     self.active_workspace == ActiveWorkspace::CryptoDerivatives,
                     "⚡",
-                    "Derivatives",
+                    tl!("ui.shell.desk.derivatives"),
                 ) {
                     self.active_workspace = ActiveWorkspace::CryptoDerivatives;
                     self.fetch_derivatives();
@@ -674,7 +671,7 @@ impl eframe::App for MoneyCraftGui {
                     ui,
                     self.active_workspace == ActiveWorkspace::FantasyTrading,
                     "🎮",
-                    "Paper Trading",
+                    tl!("ui.shell.desk.paper"),
                 ) {
                     self.active_workspace = ActiveWorkspace::FantasyTrading;
                     self.fetch_paper_account();
@@ -683,7 +680,7 @@ impl eframe::App for MoneyCraftGui {
                     ui,
                     self.active_workspace == ActiveWorkspace::AiWorkflows,
                     "AI",
-                    "AI Workflows",
+                    tl!("ui.shell.desk.ai"),
                 ) {
                     self.active_workspace = ActiveWorkspace::AiWorkflows;
                 }
@@ -691,7 +688,7 @@ impl eframe::App for MoneyCraftGui {
                     ui,
                     self.active_workspace == ActiveWorkspace::HoneypotAuditor,
                     "🛡",
-                    "Honeypot Auditor",
+                    tl!("ui.shell.desk.auditor"),
                 ) {
                     self.active_workspace = ActiveWorkspace::HoneypotAuditor;
                 }
@@ -699,7 +696,7 @@ impl eframe::App for MoneyCraftGui {
                     ui,
                     self.active_workspace == ActiveWorkspace::Backtester,
                     "🔬",
-                    "Backtester",
+                    tl!("ui.shell.desk.backtest"),
                 ) {
                     self.active_workspace = ActiveWorkspace::Backtester;
                 }
@@ -707,7 +704,7 @@ impl eframe::App for MoneyCraftGui {
                     ui,
                     self.active_workspace == ActiveWorkspace::DataSources,
                     "📡",
-                    "Data Sources",
+                    tl!("ui.shell.desk.sources"),
                 ) {
                     self.active_workspace = ActiveWorkspace::DataSources;
                 }
@@ -719,7 +716,7 @@ impl eframe::App for MoneyCraftGui {
             egui::Panel::top("finance_top_bar").show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.strong(
-                        egui::RichText::new("BLOOMBERG // MONEYCRAFT SOVEREIGN TERMINAL")
+                        egui::RichText::new(tl!("ui.shell.banner"))
                             .color(amber)
                             .monospace()
                             .size(15.0),
@@ -746,7 +743,7 @@ impl eframe::App for MoneyCraftGui {
                             let fmt_price = if is_forex {
                                 format!("{cur_price:.prec$}", prec = pip_precision)
                             } else if is_index {
-                                format!("{cur_price:.2} PTS")
+                                tlf!("ui.shell.price_points", price = format!("{cur_price:.2}"))
                             } else {
                                 format!("${cur_price:.2}")
                             };
@@ -770,23 +767,13 @@ impl eframe::App for MoneyCraftGui {
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         ui.label(
-                            egui::RichText::new(format!("PORT: {CONTROL_PORT}"))
+                            egui::RichText::new(tlf!("ui.shell.port", port = CONTROL_PORT))
                                 .monospace()
                                 .color(amber),
                         );
                         ui.separator();
 
-                        // Fleet Standard i18n Language Switcher
-                        let cur_loc = self.locale;
-                        let label = format!("{} {}", cur_loc.flag(), cur_loc.code().to_uppercase());
-                        egui::ComboBox::from_id_salt("topbar_locale_selector")
-                            .selected_text(label)
-                            .show_ui(ui, |ui| {
-                                for loc in moneycraft_core::i18n::AppLocale::all() {
-                                    let text = format!("{} {}", loc.flag(), loc.display_name());
-                                    let _ = ui.selectable_value(&mut self.locale, *loc, text);
-                                }
-                            });
+                        self.language_picker(ui);
                     });
                 });
             });
@@ -797,7 +784,7 @@ impl eframe::App for MoneyCraftGui {
             egui::Panel::top("breaking_news_ticker").show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.label(
-                        egui::RichText::new("⚡ NEWS WIRE:")
+                        egui::RichText::new(tl!("ui.shell.news_wire"))
                             .color(amber)
                             .monospace()
                             .strong(),
@@ -837,15 +824,13 @@ impl eframe::App for MoneyCraftGui {
                                         .strong(),
                                 );
 
-                                if ui.button("▶ Next Wire").clicked() {
+                                if ui.button(tl!("ui.shell.news_next")).clicked() {
                                     self.news_index = (self.news_index + 1) % headlines.len();
                                 }
                             }
                         }
                     } else {
-                        ui.label(
-                            egui::RichText::new("Connecting to sovereign news wire...").weak(),
-                        );
+                        ui.label(egui::RichText::new(tl!("ui.shell.news_connecting")).weak());
                     }
                 });
             });
@@ -858,13 +843,13 @@ impl eframe::App for MoneyCraftGui {
                     ui.label(egui::RichText::new(&self.status_message).weak().monospace());
                     ui.separator();
                     ui.label(
-                        egui::RichText::new("QUANT KERNEL: ACTIVE")
+                        egui::RichText::new(tl!("ui.shell.kernel_active"))
                             .color(green)
                             .monospace(),
                     );
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if ui.button("GO <ENTER>").clicked() {
+                        if ui.button(tl!("ui.shell.go")).clicked() {
                             let cmd_str = self.command_input.trim().to_uppercase();
                             if !cmd_str.is_empty() {
                                 self.selected_symbol = cmd_str.clone();
@@ -875,7 +860,7 @@ impl eframe::App for MoneyCraftGui {
                         }
                         ui.text_edit_singleline(&mut self.command_input);
                         ui.label(
-                            egui::RichText::new("TERMINAL CMD:")
+                            egui::RichText::new(tl!("ui.shell.command_prompt"))
                                 .color(amber)
                                 .monospace(),
                         );
@@ -887,217 +872,314 @@ impl eframe::App for MoneyCraftGui {
         // 4. Navigation Rail - every section collapsible + scrollable so the
         // rail never becomes a hundred vertical steps.
         if self.show_nav_rail {
-            egui::Panel::left("finance_nav_rail").min_size(230.0).show(ui, |ui| {
-            egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            ui.add_space(8.0);
-            egui::CollapsingHeader::new("TERMINAL FUNCTIONS")
-                .default_open(true)
+            egui::Panel::left("finance_nav_rail")
+                .min_size(230.0)
                 .show(ui, |ui| {
-            let nav_btn = |ui: &mut egui::Ui, active: bool, text: &str| -> bool {
-                let inactive = ui.visuals().text_color();
-                let rich =
-                    egui::RichText::new(text).color(if active { amber } else { inactive });
-                ui.selectable_label(active, rich).clicked()
-            };
+                    egui::ScrollArea::vertical()
+                        .auto_shrink([false, false])
+                        .show(ui, |ui| {
+                            ui.add_space(8.0);
+                            egui::CollapsingHeader::new(tl!("ui.nav.section_functions"))
+                                .default_open(true)
+                                .show(ui, |ui| {
+                                    let nav_btn =
+                                        |ui: &mut egui::Ui, active: bool, text: &str| -> bool {
+                                            let inactive = ui.visuals().text_color();
+                                            let rich = egui::RichText::new(text).color(if active {
+                                                amber
+                                            } else {
+                                                inactive
+                                            });
+                                            ui.selectable_label(active, rich).clicked()
+                                        };
 
-                let loc = self.locale;
-                use moneycraft_core::i18n::{t, I18nKey};
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::PersonalWealth,
+                                        tl!("ui.nav.wealth"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::PersonalWealth;
+                                        self.run_wealth_simulation();
+                                    }
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::Terminal,
+                                        tl!("ui.nav.terminal"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::Terminal;
+                                        self.fetch_market_feed();
+                                    }
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::DataSources,
+                                        tl!("ui.nav.sources"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::DataSources;
+                                    }
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::MultiComparison,
+                                        tl!("ui.nav.compare"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::MultiComparison;
+                                        self.fetch_multi_comparison();
+                                    }
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::CryptoDerivatives,
+                                        tl!("ui.nav.derivatives"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::CryptoDerivatives;
+                                        self.fetch_derivatives();
+                                    }
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::FantasyTrading,
+                                        tl!("ui.nav.fantasy"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::FantasyTrading;
+                                        self.fetch_paper_account();
+                                    }
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::AiWorkflows,
+                                        tl!("ui.nav.ai"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::AiWorkflows;
+                                    }
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::HoneypotAuditor,
+                                        tl!("ui.nav.auditor"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::HoneypotAuditor;
+                                    }
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::Backtester,
+                                        tl!("ui.nav.backtest"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::Backtester;
+                                    }
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::PortfolioLedger,
+                                        tl!("ui.nav.ledger"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::PortfolioLedger;
+                                        self.fetch_portfolio();
+                                    }
+                                    if nav_btn(
+                                        ui,
+                                        self.active_workspace == ActiveWorkspace::Help,
+                                        tl!("ui.nav.help"),
+                                    ) {
+                                        self.active_workspace = ActiveWorkspace::Help;
+                                    }
+                                });
 
-                if nav_btn(ui, self.active_workspace == ActiveWorkspace::PersonalWealth, t(I18nKey::NavPersonalWealth, loc)) {
-                    self.active_workspace = ActiveWorkspace::PersonalWealth;
-                    self.run_wealth_simulation();
-                }
-                if nav_btn(ui, self.active_workspace == ActiveWorkspace::Terminal, t(I18nKey::NavTerminal, loc)) {
-                    self.active_workspace = ActiveWorkspace::Terminal;
-                    self.fetch_market_feed();
-                }
-                if nav_btn(ui, self.active_workspace == ActiveWorkspace::DataSources, t(I18nKey::NavDataSources, loc)) {
-                    self.active_workspace = ActiveWorkspace::DataSources;
-                }
-                if nav_btn(ui, self.active_workspace == ActiveWorkspace::MultiComparison, t(I18nKey::NavMultiCompare, loc)) {
-                    self.active_workspace = ActiveWorkspace::MultiComparison;
-                    self.fetch_multi_comparison();
-                }
-                if nav_btn(ui, self.active_workspace == ActiveWorkspace::CryptoDerivatives, t(I18nKey::NavCryptoDerivatives, loc)) {
-                    self.active_workspace = ActiveWorkspace::CryptoDerivatives;
-                    self.fetch_derivatives();
-                }
-                if nav_btn(ui, self.active_workspace == ActiveWorkspace::FantasyTrading, t(I18nKey::NavFantasyTrading, loc)) {
-                    self.active_workspace = ActiveWorkspace::FantasyTrading;
-                    self.fetch_paper_account();
-                }
-                if nav_btn(ui, self.active_workspace == ActiveWorkspace::AiWorkflows, t(I18nKey::NavAiWorkflows, loc)) {
-                    self.active_workspace = ActiveWorkspace::AiWorkflows;
-                }
-                if nav_btn(ui, self.active_workspace == ActiveWorkspace::HoneypotAuditor, t(I18nKey::NavHoneypotAuditor, loc)) {
-                    self.active_workspace = ActiveWorkspace::HoneypotAuditor;
-                }
-                if nav_btn(ui, self.active_workspace == ActiveWorkspace::Backtester, t(I18nKey::NavBacktester, loc)) {
-                    self.active_workspace = ActiveWorkspace::Backtester;
-                }
-            if nav_btn(ui, self.active_workspace == ActiveWorkspace::PortfolioLedger, t(I18nKey::NavPortfolioLedger, loc)) {
-                self.active_workspace = ActiveWorkspace::PortfolioLedger;
-                self.fetch_portfolio();
-            }
-            if nav_btn(ui, self.active_workspace == ActiveWorkspace::Help, t(I18nKey::NavHelp, loc)) {
-                self.active_workspace = ActiveWorkspace::Help;
-            }
-            });
+                            egui::CollapsingHeader::new(tl!("ui.nav.section_indices"))
+                                .default_open(true)
+                                .show(ui, |ui| {
+                                    for (sym, name, _cat) in
+                                        moneycraft_feed::MarketFeed::index_universe()
+                                    {
+                                        let is_sel = self.selected_symbol == sym;
+                                        if ui
+                                            .selectable_label(is_sel, format!("{sym}  ·  {name}"))
+                                            .clicked()
+                                        {
+                                            self.selected_symbol = sym.to_string();
+                                            self.fetch_market_feed();
+                                            self.fetch_derivatives();
+                                        }
+                                    }
+                                });
 
-            egui::CollapsingHeader::new("GLOBAL INDICES - Yahoo 15m delayed")
-                .default_open(true)
-                .show(ui, |ui| {
-                for (sym, name, _cat) in moneycraft_feed::MarketFeed::index_universe() {
-                    let is_sel = self.selected_symbol == sym;
-                    if ui.selectable_label(is_sel, format!("{sym}  ·  {name}")).clicked() {
-                        self.selected_symbol = sym.to_string();
-                        self.fetch_market_feed();
-                        self.fetch_derivatives();
-                    }
-                }
-            });
+                            egui::CollapsingHeader::new(tl!("ui.nav.section_stocks"))
+                                .default_open(true)
+                                .show(ui, |ui| {
+                                    for (ticker, name, _cat) in
+                                        moneycraft_feed::MarketFeed::stock_universe()
+                                    {
+                                        let is_sel = self.selected_symbol == ticker;
+                                        if ui
+                                            .selectable_label(
+                                                is_sel,
+                                                format!("{ticker}  ·  {name}"),
+                                            )
+                                            .clicked()
+                                        {
+                                            self.selected_symbol = ticker.to_string();
+                                            self.fetch_market_feed();
+                                            self.fetch_derivatives();
+                                        }
+                                    }
+                                    ui.separator();
+                                    ui.label(egui::RichText::new(tl!("ui.nav.any_ticker")).small());
+                                    ui.horizontal(|ui| {
+                                        ui.text_edit_singleline(&mut self.custom_ticker);
+                                        if ui.button(tl!("ui.nav.load_ticker")).clicked() {
+                                            let t = self
+                                                .custom_ticker
+                                                .trim()
+                                                .to_uppercase()
+                                                .replace(' ', "");
+                                            if !t.is_empty() {
+                                                self.selected_symbol = t.clone();
+                                                self.fetch_market_feed();
+                                                self.fetch_derivatives();
+                                            }
+                                        }
+                                    });
+                                    ui.label(
+                                        egui::RichText::new(tl!("ui.nav.ticker_examples"))
+                                            .small()
+                                            .weak(),
+                                    );
+                                });
 
-            egui::CollapsingHeader::new("STOCKS - Yahoo 15m delayed")
-                .default_open(true)
-                .show(ui, |ui| {
-                for (ticker, name, _cat) in moneycraft_feed::MarketFeed::stock_universe() {
-                    let is_sel = self.selected_symbol == ticker;
-                    if ui.selectable_label(is_sel, format!("{ticker}  ·  {name}")).clicked() {
-                        self.selected_symbol = ticker.to_string();
-                        self.fetch_market_feed();
-                        self.fetch_derivatives();
-                    }
-                }
-                ui.separator();
-                ui.label(egui::RichText::new("Any Yahoo ticker:").small());
-                ui.horizontal(|ui| {
-                    ui.text_edit_singleline(&mut self.custom_ticker);
-                    if ui.button("Load").clicked() {
-                        let t = self.custom_ticker.trim().to_uppercase().replace(' ', "");
-                        if !t.is_empty() {
-                            self.selected_symbol = t.clone();
-                            self.fetch_market_feed();
-                            self.fetch_derivatives();
-                        }
-                    }
-                });
-                ui.label(egui::RichText::new("e.g. AAPL, MSFT, SAP.DE, ASML").small().weak());
-            });
+                            egui::CollapsingHeader::new(tl!("ui.nav.section_forex"))
+                                .default_open(true)
+                                .show(ui, |ui| {
+                                    ui.label(
+                                        egui::RichText::new(tl!("ui.nav.forex_direction_note"))
+                                            .small()
+                                            .weak(),
+                                    );
+                                    let majors = moneycraft_feed::MarketFeed::major_currencies();
+                                    let mut from = self.forex_from.clone();
+                                    let mut to = self.forex_to.clone();
+                                    ui.horizontal(|ui| {
+                                        ui.label(tl!("ui.nav.forex_from"));
+                                        egui::ComboBox::from_id_salt("forex_from_combo")
+                                            .selected_text(from.clone())
+                                            .show_ui(ui, |ui| {
+                                                for (code, name) in &majors {
+                                                    let _ = ui.selectable_value(
+                                                        &mut from,
+                                                        code.to_string(),
+                                                        format!("{code} - {name}"),
+                                                    );
+                                                }
+                                            });
+                                        if ui.button(tl!("ui.nav.forex_swap")).clicked() {
+                                            std::mem::swap(&mut from, &mut to);
+                                        }
+                                        ui.label(tl!("ui.nav.forex_to"));
+                                        egui::ComboBox::from_id_salt("forex_to_combo")
+                                            .selected_text(to.clone())
+                                            .show_ui(ui, |ui| {
+                                                for (code, name) in &majors {
+                                                    let _ = ui.selectable_value(
+                                                        &mut to,
+                                                        code.to_string(),
+                                                        format!("{code} - {name}"),
+                                                    );
+                                                }
+                                            });
+                                    });
+                                    let pair = format!("{from}/{to}");
+                                    let pair_invalid = from == to;
+                                    ui.horizontal(|ui| {
+                                        ui.label(egui::RichText::new(&pair).monospace().strong());
+                                        let load_btn = ui.add_enabled(
+                                            !pair_invalid,
+                                            egui::Button::new(tl!("ui.nav.forex_load_pair")),
+                                        );
+                                        if load_btn.clicked() {
+                                            self.forex_from = from.clone();
+                                            self.forex_to = to.clone();
+                                            self.selected_symbol = pair.clone();
+                                            self.fetch_market_feed();
+                                            self.fetch_derivatives();
+                                        }
+                                    });
+                                    if pair_invalid {
+                                        ui.colored_label(red, tl!("ui.nav.forex_must_differ"));
+                                    } else {
+                                        // Keep selectors in sync even without Load (for menu parity).
+                                        self.forex_from = from.clone();
+                                        self.forex_to = to.clone();
+                                    }
+                                    ui.separator();
+                                    ui.label(
+                                        egui::RichText::new(tl!("ui.nav.forex_quick_pairs"))
+                                            .small(),
+                                    );
+                                    for sym in moneycraft_feed::MarketFeed::popular_forex_pairs() {
+                                        let is_sel = self.selected_symbol == sym;
+                                        if ui.selectable_label(is_sel, sym).clicked() {
+                                            self.selected_symbol = sym.to_string();
+                                            // Reflect quick pick back into FROM/TO selectors.
+                                            let parts: Vec<&str> = sym.split('/').collect();
+                                            if parts.len() == 2 {
+                                                self.forex_from = parts[0].to_string();
+                                                self.forex_to = parts[1].to_string();
+                                            }
+                                            self.fetch_market_feed();
+                                            self.fetch_derivatives();
+                                        }
+                                    }
+                                });
 
-            egui::CollapsingHeader::new("FOREX DESK - FROM/TO + 20 majors")
-                .default_open(true)
-                .show(ui, |ui| {
-                ui.label(egui::RichText::new("Direction matters: EUR/USD != USD/EUR. Yahoo 15m, ECB daily.").small().weak());
-                let majors = moneycraft_feed::MarketFeed::major_currencies();
-                let mut from = self.forex_from.clone();
-                let mut to = self.forex_to.clone();
-                ui.horizontal(|ui| {
-                    ui.label("FROM:");
-                    egui::ComboBox::from_id_salt("forex_from_combo")
-                        .selected_text(from.clone())
-                        .show_ui(ui, |ui| {
-                            for (code, name) in &majors {
-                                let _ = ui.selectable_value(&mut from, code.to_string(), format!("{code} - {name}"));
-                            }
+                            egui::CollapsingHeader::new(tl!("ui.nav.section_papers"))
+                                .default_open(false)
+                                .show(ui, |ui| {
+                                    for (sym, desc) in &[
+                                        ("EIC", "ui.nav.paper.eic"),
+                                        ("UK_CONSOLS", "ui.nav.paper.uk_consols"),
+                                        ("SOUTH_SEA", "ui.nav.paper.south_sea"),
+                                    ] {
+                                        let desc = crate::i18n::tl(desc);
+                                        let is_sel = self.selected_symbol == *sym;
+                                        if ui
+                                            .selectable_label(is_sel, format!("{sym} - {desc}"))
+                                            .clicked()
+                                        {
+                                            self.selected_symbol = sym.to_string();
+                                            self.date_preset = DateRangePreset::Historic1850;
+                                            self.set_date_preset(DateRangePreset::Historic1850);
+                                            self.show_historic_panics = true;
+                                        }
+                                    }
+                                });
+
+                            egui::CollapsingHeader::new(tl!("ui.nav.section_panics"))
+                                .default_open(false)
+                                .show(ui, |ui| {
+                                    for (year, name) in &[
+                                        (1720, "ui.nav.panic.y1720"),
+                                        (1825, "ui.nav.panic.y1825"),
+                                        (1847, "ui.nav.panic.y1847"),
+                                        (1857, "ui.nav.panic.y1857"),
+                                        (1866, "ui.nav.panic.y1866"),
+                                        (1873, "ui.nav.panic.y1873"),
+                                        (1929, "ui.nav.panic.y1929"),
+                                        (1987, "ui.nav.panic.y1987"),
+                                        (2008, "ui.nav.panic.y2008"),
+                                        (2020, "ui.nav.panic.y2020"),
+                                    ] {
+                                        let name = crate::i18n::tl(name);
+                                        if ui.button(name.to_string()).clicked() {
+                                            self.show_historic_panics = true;
+                                            if *year < 1850 {
+                                                self.set_date_preset(DateRangePreset::AllTime1720);
+                                            } else if *year < 1990 {
+                                                self.set_date_preset(DateRangePreset::Historic1850);
+                                            } else {
+                                                self.set_date_preset(DateRangePreset::Max1990);
+                                            }
+                                            self.status_message = tlf!(
+                                                "ui.shell.status.crisis_year",
+                                                year = year,
+                                                name = name
+                                            );
+                                        }
+                                    }
+                                });
                         });
-                    if ui.button("⇄ Swap").clicked() {
-                        std::mem::swap(&mut from, &mut to);
-                    }
-                    ui.label("TO:");
-                    egui::ComboBox::from_id_salt("forex_to_combo")
-                        .selected_text(to.clone())
-                        .show_ui(ui, |ui| {
-                            for (code, name) in &majors {
-                                let _ = ui.selectable_value(&mut to, code.to_string(), format!("{code} - {name}"));
-                            }
-                        });
                 });
-                let pair = format!("{from}/{to}");
-                let pair_invalid = from == to;
-                ui.horizontal(|ui| {
-                    ui.label(egui::RichText::new(&pair).monospace().strong());
-                    let load_btn = ui.add_enabled(!pair_invalid, egui::Button::new("Load pair"));
-                    if load_btn.clicked() {
-                        self.forex_from = from.clone();
-                        self.forex_to = to.clone();
-                        self.selected_symbol = pair.clone();
-                        self.fetch_market_feed();
-                        self.fetch_derivatives();
-                    }
-                });
-                if pair_invalid {
-                    ui.colored_label(red, "FROM and TO must differ - pick a direction.");
-                } else {
-                    // Keep selectors in sync even without Load (for menu parity).
-                    self.forex_from = from.clone();
-                    self.forex_to = to.clone();
-                }
-                ui.separator();
-                ui.label(egui::RichText::new("Quick pairs:").small());
-                for sym in moneycraft_feed::MarketFeed::popular_forex_pairs() {
-                    let is_sel = self.selected_symbol == sym;
-                    if ui.selectable_label(is_sel, sym).clicked() {
-                        self.selected_symbol = sym.to_string();
-                        // Reflect quick pick back into FROM/TO selectors.
-                        let parts: Vec<&str> = sym.split('/').collect();
-                        if parts.len() == 2 {
-                            self.forex_from = parts[0].to_string();
-                            self.forex_to = parts[1].to_string();
-                        }
-                        self.fetch_market_feed();
-                        self.fetch_derivatives();
-                    }
-                }
-            });
-
-            egui::CollapsingHeader::new("📜 HISTORIC PAPERS (LONDON)")
-                .default_open(false)
-                .show(ui, |ui| {
-                for (sym, desc) in &[
-                    ("EIC", "Honourable East India Co. (1600-1874)"),
-                    ("UK_CONSOLS", "Bank of England 3% Consols (1751+)"),
-                    ("SOUTH_SEA", "South Sea Company (1711-1720)"),
-                ] {
-                    let is_sel = self.selected_symbol == *sym;
-                    if ui.selectable_label(is_sel, format!("{sym} - {desc}")).clicked() {
-                        self.selected_symbol = sym.to_string();
-                        self.date_preset = DateRangePreset::Historic1850;
-                        self.set_date_preset(DateRangePreset::Historic1850);
-                        self.show_historic_panics = true;
-                    }
-                }
-            });
-
-            egui::CollapsingHeader::new("🚩 HISTORIC PANICS")
-                .default_open(false)
-                .show(ui, |ui| {
-                for (year, name) in &[
-                    (1720, "1720: South Sea Bubble"),
-                    (1825, "1825: Latin American / Poyais"),
-                    (1847, "1847: Railway Mania"),
-                    (1857, "1857: Telegraph Panic"),
-                    (1866, "1866: Overend Gurney"),
-                    (1873, "1873: Gründerkrach"),
-                    (1929, "1929: Wall Street Crash"),
-                    (1987, "1987: Black Monday"),
-                    (2008, "2008: Global Financial Crisis"),
-                    (2020, "2020: Covid Liquidity Shock"),
-                ] {
-                    if ui.button(name.to_string()).clicked() {
-                        self.show_historic_panics = true;
-                        if *year < 1850 {
-                            self.set_date_preset(DateRangePreset::AllTime1720);
-                        } else if *year < 1990 {
-                            self.set_date_preset(DateRangePreset::Historic1850);
-                        } else {
-                            self.set_date_preset(DateRangePreset::Max1990);
-                        }
-                        self.status_message = format!("Inspecting Crisis Year {year}: {name}");
-                    }
-                }
-            });
-            });
-            });
         }
 
         // 4b. Optional Right AI Chat Dock (Ctrl+J)
@@ -1129,7 +1211,7 @@ impl eframe::App for MoneyCraftGui {
                 workspace: ws_name,
                 symbol: &self.selected_symbol,
                 data_source: &self.active_data_source,
-                locale: self.locale.code(),
+                locale: crate::i18n::active_code(),
             };
             egui::Panel::right("moneycraft_chat_dock")
                 .resizable(true)
@@ -1157,28 +1239,29 @@ impl eframe::App for MoneyCraftGui {
 
         // Modals
         if self.show_auth_modal {
-            egui::Window::new("🔑 Sovereign Trader Authentication")
+            egui::Window::new(tl!("ui.shell.auth.title"))
                 .collapsible(false)
                 .resizable(false)
                 .show(ui.ctx(), |ui| {
-                    ui.label("Enter credentials for institutional execution rights:");
+                    ui.label(tl!("ui.shell.auth.prompt"));
                     ui.horizontal(|ui| {
-                        ui.label("Username:");
+                        ui.label(tl!("ui.shell.auth.username"));
                         ui.text_edit_singleline(&mut self.auth_input_user);
                     });
                     ui.horizontal(|ui| {
-                        ui.label("Password:");
+                        ui.label(tl!("ui.shell.auth.password"));
                         ui.text_edit_singleline(&mut self.auth_input_pass);
                     });
                     ui.separator();
                     ui.horizontal(|ui| {
-                        if ui.button("Authenticate").clicked() {
+                        if ui.button(tl!("ui.shell.auth.authenticate")).clicked() {
                             self.is_authenticated = true;
                             self.auth_username = self.auth_input_user.clone();
                             self.show_auth_modal = false;
-                            self.status_message = format!("Signed in as {}", self.auth_username);
+                            self.status_message =
+                                tlf!("ui.shell.status.signed_in", name = self.auth_username);
                         }
-                        if ui.button("Cancel").clicked() {
+                        if ui.button(tl!("ui.shell.auth.cancel")).clicked() {
                             self.show_auth_modal = false;
                         }
                     });

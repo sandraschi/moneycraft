@@ -13,7 +13,6 @@
 #![deny(clippy::todo)]
 
 pub mod history;
-pub mod i18n;
 pub mod ledger;
 pub mod planner;
 pub mod skills;
