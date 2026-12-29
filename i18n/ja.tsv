@@ -992,3 +992,14 @@
 @id	ui.plan.retire.at.regular_age_hint	標準年金開始年齢：男性と1968年7月以降生まれの女性は65歳。1964年から1968年6月生まれの女性は60.5歳から64.5歳です。1964年1月から6月生まれは60.5歳で、以降は生まれた半年ごとに半年ずつ上がります。
 @id	ui.common.example_data	サンプルデータ：この画面は内蔵のサンプル数値を表示しており、実際の情報ではありません。これをもとに判断しないでください。
 @id	ui.shell.news_example	（サンプル）
+@id	ui.plan.retire.at.months	追加の月数
+@id	ui.plan.retire.at.birth_year	生まれた年
+@id	ui.plan.retire.at.birth_month	生まれた月
+@id	ui.plan.retire.at.earliest	最も早い開始時期
+@id	ui.plan.retire.at.age_value	{years}歳{months}か月
+@id	ui.plan.retire.at.corridor_hint	早期年金（Korridorpension）は1964年より前に生まれた人は62歳から始まり、生まれた四半期ごとに2か月ずつ上がり、1965年4月以降に生まれた人は63歳です。通常の年金開始年齢より前は1か月ごとに0.425 %減り、後は1か月ごとに0.425 %増えます（最大15.3 %）。保険加入月数と経過措置は確認しません。
+@id	ui.plan.future.title	別の種類の計画
+@id	ui.plan.future.text	このプランナーは現在の税と年金のルールで計算します。UbiCraftは別のアプリで、今後15年を試算します。ベーシックインカム、ロボット、AIが賃金、物価、仕事をどう変えうるかです。シナリオのツールであり、予測ではありません。
+@id	ui.plan.future.open	GitHubでUbiCraftを開く
+@id	dialog.palette.nav_planner	ナビゲーション: プランナー
+@id	dialog.palette.nav_planner_desc	個人向け資金プランナーを開く

@@ -994,3 +994,14 @@
 @id	ui.plan.retire.at.regular_age_hint	Regular pension age: 65 for men and for women born from July 1968. Women born 1964 to June 1968 have 60.5 to 64.5: 60.5 for January to June 1964, then half a year more for each later half-year of birth.
 @id	ui.common.example_data	Example data: this screen shows built-in sample figures, not live information. Do not base decisions on it.
 @id	ui.shell.news_example	(example)
+@id	ui.plan.retire.at.months	Extra months
+@id	ui.plan.retire.at.birth_year	Year of birth
+@id	ui.plan.retire.at.birth_month	Month of birth
+@id	ui.plan.retire.at.earliest	Earliest possible start
+@id	ui.plan.retire.at.age_value	{years} years, {months} months
+@id	ui.plan.retire.at.corridor_hint	The early pension (Korridorpension) starts at 62 for people born before 1964 and rises by two months per quarter of birth, to 63 for those born from April 1965. Each month before the regular age costs 0.425 %; each month after it adds 0.425 %, at most 15.3 %. Insurance months and the transition rules are not checked.
+@id	ui.plan.future.title	A different kind of planning
+@id	ui.plan.future.text	This planner uses today's tax and pension rules. UbiCraft is a separate app that plays through the next 15 years: what basic income, robots and AI could do to wages, prices and work. It is a scenario tool, not a forecast.
+@id	ui.plan.future.open	Open UbiCraft on GitHub
+@id	dialog.palette.nav_planner	Navigation: Planner
+@id	dialog.palette.nav_planner_desc	Open the personal finance planner

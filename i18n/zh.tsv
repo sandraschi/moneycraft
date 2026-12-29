@@ -992,3 +992,14 @@
 @id	ui.plan.retire.at.regular_age_hint	法定退休年龄：男性以及1968年7月及以后出生的女性为65岁。1964年至1968年6月出生的女性为60.5至64.5岁：1964年1月至6月出生为60.5岁，此后出生时间每晚半年增加半岁。
 @id	ui.common.example_data	示例数据：此界面显示的是内置的示例数字，不是实时信息。请勿据此做决定。
 @id	ui.shell.news_example	（示例）
+@id	ui.plan.retire.at.months	额外月数
+@id	ui.plan.retire.at.birth_year	出生年份
+@id	ui.plan.retire.at.birth_month	出生月份
+@id	ui.plan.retire.at.earliest	最早可开始的时间
+@id	ui.plan.retire.at.age_value	{years} 岁 {months} 个月
+@id	ui.plan.retire.at.corridor_hint	提前养老金（Korridorpension）对 1964 年以前出生的人从 62 岁开始，按出生季度每季度提高两个月，1965 年 4 月及以后出生的人为 63 岁。早于正常养老金年龄的每个月减少 0.425 %；晚于它的每个月增加 0.425 %，最多 15.3 %。不检查保险月数和过渡规定。
+@id	ui.plan.future.title	另一种规划
+@id	ui.plan.future.text	本规划器按今天的税收和养老金规则计算。UbiCraft 是一个独立的应用，推演未来 15 年：基本收入、机器人和人工智能可能给工资、物价和工作带来什么。它是情景工具，不是预测。
+@id	ui.plan.future.open	在 GitHub 上打开 UbiCraft
+@id	dialog.palette.nav_planner	导航：规划器
+@id	dialog.palette.nav_planner_desc	打开个人理财规划器

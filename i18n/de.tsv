@@ -992,3 +992,14 @@
 @id	ui.plan.retire.at.regular_age_hint	Regelpensionsalter: 65 für Männer und für Frauen, die ab Juli 1968 geboren sind. Frauen der Jahrgänge 1964 bis Juni 1968 haben 60,5 bis 64,5: 60,5 für Jänner bis Juni 1964, danach ein halbes Jahr mehr für jedes spätere Geburtshalbjahr.
 @id	ui.common.example_data	Beispieldaten: Dieser Bildschirm zeigt eingebaute Beispielwerte, keine aktuellen Informationen. Treffen Sie darauf keine Entscheidungen.
 @id	ui.shell.news_example	(Beispiel)
+@id	ui.plan.retire.at.months	Zusätzliche Monate
+@id	ui.plan.retire.at.birth_year	Geburtsjahr
+@id	ui.plan.retire.at.birth_month	Geburtsmonat
+@id	ui.plan.retire.at.earliest	Frühester möglicher Antritt
+@id	ui.plan.retire.at.age_value	{years} Jahre, {months} Monate
+@id	ui.plan.retire.at.corridor_hint	Die Korridorpension beginnt mit 62 für vor 1964 Geborene und steigt um zwei Monate pro Geburtsquartal, auf 63 für ab April 1965 Geborene. Jeder Monat vor dem Regelpensionsalter kostet 0,425 %; jeder Monat danach bringt 0,425 %, höchstens 15,3 %. Versicherungsmonate und die Schutzbestimmungen werden nicht geprüft.
+@id	ui.plan.future.title	Eine andere Art der Planung
+@id	ui.plan.future.text	Dieser Planer rechnet mit den heutigen Steuer- und Pensionsregeln. UbiCraft ist eine eigene App, die die nächsten 15 Jahre durchspielt: was Grundeinkommen, Roboter und KI mit Löhnen, Preisen und Arbeit machen könnten. Es ist ein Szenario-Werkzeug, keine Prognose.
+@id	ui.plan.future.open	UbiCraft auf GitHub öffnen
+@id	dialog.palette.nav_planner	Navigation: Planer
+@id	dialog.palette.nav_planner_desc	Den persönlichen Finanzplaner öffnen

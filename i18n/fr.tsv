@@ -992,3 +992,14 @@
 @id	ui.plan.retire.at.regular_age_hint	Âge légal de la retraite : 65 ans pour les hommes et pour les femmes nées à partir de juillet 1968. Les femmes nées de 1964 à juin 1968 ont de 60,5 à 64,5 ans : 60,5 pour janvier à juin 1964, puis six mois de plus pour chaque semestre de naissance suivant.
 @id	ui.common.example_data	Données d'exemple : cet écran affiche des chiffres d'exemple intégrés, pas des informations en direct. Ne fondez aucune décision dessus.
 @id	ui.shell.news_example	(exemple)
+@id	ui.plan.retire.at.months	Mois supplémentaires
+@id	ui.plan.retire.at.birth_year	Année de naissance
+@id	ui.plan.retire.at.birth_month	Mois de naissance
+@id	ui.plan.retire.at.earliest	Départ le plus tôt possible
+@id	ui.plan.retire.at.age_value	{years} ans, {months} mois
+@id	ui.plan.retire.at.corridor_hint	La retraite anticipée (Korridorpension) commence à 62 ans pour les personnes nées avant 1964 et augmente de deux mois par trimestre de naissance, jusqu'à 63 ans pour celles nées à partir d'avril 1965. Chaque mois avant l'âge normal coûte 0,425 % ; chaque mois après ajoute 0,425 %, au plus 15,3 %. Les mois d'assurance et les règles transitoires ne sont pas vérifiés.
+@id	ui.plan.future.title	Une autre forme de planification
+@id	ui.plan.future.text	Ce planificateur utilise les règles fiscales et de retraite d'aujourd'hui. UbiCraft est une application distincte qui explore les 15 prochaines années : ce que le revenu de base, les robots et l'IA pourraient changer pour les salaires, les prix et le travail. C'est un outil de scénarios, pas une prévision.
+@id	ui.plan.future.open	Ouvrir UbiCraft sur GitHub
+@id	dialog.palette.nav_planner	Navigation : Planificateur
+@id	dialog.palette.nav_planner_desc	Ouvrir le planificateur de finances personnelles

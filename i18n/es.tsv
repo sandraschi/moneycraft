@@ -993,3 +993,14 @@
 @id	ui.plan.retire.at.regular_age_hint	Edad ordinaria de jubilación: 65 años para los hombres y para las mujeres nacidas desde julio de 1968. Las mujeres nacidas de 1964 a junio de 1968 tienen de 60,5 a 64,5: 60,5 para enero a junio de 1964, y medio año más por cada semestre de nacimiento posterior.
 @id	ui.common.example_data	Datos de ejemplo: esta pantalla muestra cifras de ejemplo incorporadas, no información en tiempo real. No base decisiones en ellas.
 @id	ui.shell.news_example	(ejemplo)
+@id	ui.plan.retire.at.months	Meses adicionales
+@id	ui.plan.retire.at.birth_year	Año de nacimiento
+@id	ui.plan.retire.at.birth_month	Mes de nacimiento
+@id	ui.plan.retire.at.earliest	Inicio más temprano posible
+@id	ui.plan.retire.at.age_value	{years} años, {months} meses
+@id	ui.plan.retire.at.corridor_hint	La pensión anticipada (Korridorpension) empieza a los 62 para quienes nacieron antes de 1964 y sube dos meses por trimestre de nacimiento, hasta los 63 para quienes nacieron desde abril de 1965. Cada mes antes de la edad ordinaria cuesta un 0,425 %; cada mes después añade un 0,425 %, como máximo un 15,3 %. No se comprueban los meses de seguro ni las reglas transitorias.
+@id	ui.plan.future.title	Otro tipo de planificación
+@id	ui.plan.future.text	Este planificador usa las reglas fiscales y de pensiones de hoy. UbiCraft es una aplicación aparte que recorre los próximos 15 años: qué podrían hacer la renta básica, los robots y la IA con los salarios, los precios y el trabajo. Es una herramienta de escenarios, no un pronóstico.
+@id	ui.plan.future.open	Abrir UbiCraft en GitHub
+@id	dialog.palette.nav_planner	Navegación: Planificador
+@id	dialog.palette.nav_planner_desc	Abrir el planificador de finanzas personales
