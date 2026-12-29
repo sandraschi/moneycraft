@@ -10,7 +10,6 @@ moneycraft-feed = { path = "../moneycraft-feed" }
 moneycraft-broker = { path = "../moneycraft-broker" }
 serde.workspace = true
 serde_json.workspace = true
-thiserror.workspace = true
 chrono.workspace = true
 databasecraft-store.workspace = true
 web-time = "1"

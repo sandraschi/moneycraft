@@ -18,6 +18,7 @@ impl MoneyCraftGui {
                         .show(ui, |ui| {
                             ui.add_space(8.0);
                             egui::CollapsingHeader::new(tl!("ui.nav.section_functions"))
+                                .id_salt("ui.nav.section_functions")
                                 .default_open(true)
                                 .show(ui, |ui| {
                                     let nav_btn =
@@ -124,6 +125,7 @@ impl MoneyCraftGui {
                                 });
 
                             egui::CollapsingHeader::new(tl!("ui.nav.section_indices"))
+                                .id_salt("ui.nav.section_indices")
                                 .default_open(true)
                                 .show(ui, |ui| {
                                     for (sym, name, _cat) in
@@ -142,6 +144,7 @@ impl MoneyCraftGui {
                                 });
 
                             egui::CollapsingHeader::new(tl!("ui.nav.section_stocks"))
+                                .id_salt("ui.nav.section_stocks")
                                 .default_open(true)
                                 .show(ui, |ui| {
                                     for (ticker, name, _cat) in
@@ -185,6 +188,7 @@ impl MoneyCraftGui {
                                 });
 
                             egui::CollapsingHeader::new(tl!("ui.nav.section_forex"))
+                                .id_salt("ui.nav.section_forex")
                                 .default_open(true)
                                 .show(ui, |ui| {
                                     ui.label(
@@ -269,6 +273,7 @@ impl MoneyCraftGui {
                                 });
 
                             egui::CollapsingHeader::new(tl!("ui.nav.section_papers"))
+                                .id_salt("ui.nav.section_papers")
                                 .default_open(false)
                                 .show(ui, |ui| {
                                     for (sym, desc) in &[
@@ -291,6 +296,7 @@ impl MoneyCraftGui {
                                 });
 
                             egui::CollapsingHeader::new(tl!("ui.nav.section_panics"))
+                                .id_salt("ui.nav.section_panics")
                                 .default_open(false)
                                 .show(ui, |ui| {
                                     for (year, name) in &[

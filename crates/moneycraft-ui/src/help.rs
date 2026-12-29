@@ -31,6 +31,7 @@ impl MoneyCraftGui {
             ui.add_space(8.0);
 
             egui::CollapsingHeader::new(tl!("ui.help.around.heading"))
+                .id_salt("ui.help.around.heading")
                 .default_open(true)
                 .show(ui, |ui| {
                     ui.label(tl!("ui.help.around.sidebar"));
@@ -41,6 +42,7 @@ impl MoneyCraftGui {
                 });
 
             egui::CollapsingHeader::new(tl!("ui.help.chart.heading"))
+                .id_salt("ui.help.chart.heading")
                 .default_open(true)
                 .show(ui, |ui| {
                     ui.label(tl!("ui.help.chart.feed_source"));
@@ -53,6 +55,7 @@ impl MoneyCraftGui {
                 });
 
             egui::CollapsingHeader::new(tl!("ui.help.symbols.heading"))
+                .id_salt("ui.help.symbols.heading")
                 .default_open(true)
                 .show(ui, |ui| {
                     ui.label(tl!("ui.help.symbols.indices"));
@@ -63,6 +66,7 @@ impl MoneyCraftGui {
                 });
 
             egui::CollapsingHeader::new(tl!("ui.help.sources.heading"))
+                .id_salt("ui.help.sources.heading")
                 .default_open(false)
                 .show(ui, |ui| {
                     ui.label(tl!("ui.help.sources.synthetic"));
@@ -76,6 +80,7 @@ impl MoneyCraftGui {
                 });
 
             egui::CollapsingHeader::new(tl!("ui.help.compare.heading"))
+                .id_salt("ui.help.compare.heading")
                 .default_open(false)
                 .show(ui, |ui| {
                     ui.label(tl!("ui.help.compare.normalized"));
@@ -84,6 +89,7 @@ impl MoneyCraftGui {
                 });
 
             egui::CollapsingHeader::new(tl!("ui.help.derivatives.heading"))
+                .id_salt("ui.help.derivatives.heading")
                 .default_open(false)
                 .show(ui, |ui| {
                     ui.label(tl!("ui.help.derivatives.funding"));
@@ -92,6 +98,7 @@ impl MoneyCraftGui {
                 });
 
             egui::CollapsingHeader::new(tl!("ui.help.paper.heading"))
+                .id_salt("ui.help.paper.heading")
                 .default_open(false)
                 .show(ui, |ui| {
                     ui.label(tl!("ui.help.paper.orders"));
@@ -100,6 +107,7 @@ impl MoneyCraftGui {
                 });
 
             egui::CollapsingHeader::new(tl!("ui.help.ai.heading"))
+                .id_salt("ui.help.ai.heading")
                 .default_open(false)
                 .show(ui, |ui| {
                     ui.label(tl!("ui.help.ai.strategy_gen"));
@@ -110,6 +118,7 @@ impl MoneyCraftGui {
                 });
 
             egui::CollapsingHeader::new(tl!("ui.help.tools.heading"))
+                .id_salt("ui.help.tools.heading")
                 .default_open(false)
                 .show(ui, |ui| {
                     ui.label(tl!("ui.help.tools.auditor"));
@@ -118,6 +127,7 @@ impl MoneyCraftGui {
                 });
 
             egui::CollapsingHeader::new(tl!("ui.help.notes.heading"))
+                .id_salt("ui.help.notes.heading")
                 .default_open(false)
                 .show(ui, |ui| {
                     ui.label(tl!("ui.help.notes.mouse"));

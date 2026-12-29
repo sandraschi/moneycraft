@@ -154,7 +154,9 @@ impl MoneyCraftGui {
                         recompute = true;
                     }
                 });
-                cols[2].horizontal_wrapped(|ui| {
+                // Label and slider on separate lines: side by side they are wider
+                // than the column and push the whole screen past the right edge.
+                cols[2].vertical(|ui| {
                     ui.label(tl!("ui.wealth.simulate_forward"));
                     if ui
                         .add(

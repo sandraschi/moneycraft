@@ -13,6 +13,7 @@ impl MoneyCraftGui {
                 ActiveDialog::CommandPalette => {
                     let mut open = true;
                     egui::Window::new(tl!("dialog.palette.title"))
+                        .id(egui::Id::unique("dialog.palette.title"))
                         .open(&mut open)
                         .collapsible(false)
                         .resizable(false)
@@ -419,6 +420,7 @@ impl MoneyCraftGui {
                 ActiveDialog::KeyboardShortcuts => {
                     let mut open = true;
                     egui::Window::new(tl!("dialog.shortcuts.title"))
+                        .id(egui::Id::unique("dialog.shortcuts.title"))
                         .open(&mut open)
                         .collapsible(false)
                         .resizable(false)
@@ -555,7 +557,7 @@ impl MoneyCraftGui {
                 }
                 ActiveDialog::ProjectDocs => {
                     let mut open = true;
-                    egui::Window::new(tl!("dialog.help.title"))
+                    egui::Window::new(tl!("dialog.help.title")).id(egui::Id::unique("dialog.help.title"))
                         .open(&mut open)
                         .collapsible(false)
                         .resizable(true)
@@ -730,7 +732,7 @@ impl MoneyCraftGui {
                                             });
                                         }
                                         ui.add_space(6.0);
-                                        egui::CollapsingHeader::new(tl!("dialog.help.embedded_help"))
+                                        egui::CollapsingHeader::new(tl!("dialog.help.embedded_help")).id_salt("dialog.help.embedded_help")
                                             .default_open(false)
                                             .show(ui, |ui| {
                                                 ui.code(moneycraft_core::skills::HELP_MD);
@@ -760,6 +762,7 @@ impl MoneyCraftGui {
                 ActiveDialog::LicensesNotices => {
                     let mut open = true;
                     egui::Window::new(tl!("dialog.licenses.title"))
+                        .id(egui::Id::unique("dialog.licenses.title"))
                         .open(&mut open)
                         .collapsible(false)
                         .resizable(false)
@@ -801,6 +804,7 @@ impl MoneyCraftGui {
                 ActiveDialog::About => {
                     let mut open = true;
                     egui::Window::new(tl!("dialog.about.title"))
+                        .id(egui::Id::unique("dialog.about.title"))
                         .open(&mut open)
                         .collapsible(false)
                         .resizable(false)
@@ -830,6 +834,7 @@ impl MoneyCraftGui {
                 ActiveDialog::Preferences => {
                     let mut open = true;
                     egui::Window::new(tl!("dialog.prefs.title"))
+                        .id(egui::Id::unique("dialog.prefs.title"))
                         .open(&mut open)
                         .collapsible(false)
                         .resizable(false)

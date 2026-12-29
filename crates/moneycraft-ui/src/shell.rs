@@ -116,6 +116,7 @@ impl eframe::App for MoneyCraftGui {
         // Modals
         if self.show_auth_modal {
             egui::Window::new(tl!("ui.shell.auth.title"))
+                .id(egui::Id::unique("ui.shell.auth.title"))
                 .collapsible(false)
                 .resizable(false)
                 .show(ui.ctx(), |ui| {
