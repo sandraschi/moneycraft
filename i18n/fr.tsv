@@ -132,7 +132,7 @@
 @id	dialog.help.doc_help	Manuel complet du poste de travail (intégré ci-dessous)
 @id	dialog.help.doc_live_plan	Interface du trait Broker, matrice des plateformes et garde-fous du capital
 @id	dialog.help.doc_portfolio_spec	Registre FIFO souverain, estimation KESt et schéma DatabaseCraft
-@id	dialog.help.doc_prd	Exigences produit et spécifications
+@id	dialog.help.doc_prd	docs/PRD.md : exigences produit, en deux parties
 @id	dialog.help.doc_readme	Démarrage rapide, vue d'ensemble de l'espace de travail et principe du trading fictif
 @id	dialog.help.doc_spec	Mathématiques quantitatives, volatilité stochastique et indicateurs techniques
 @id	dialog.help.embedded_help	HELP.md intégré
@@ -152,16 +152,16 @@
 @id	dialog.help.skill_uri	URI : {uri}
 @id	dialog.help.skills_heading	Compétences intégrées (skills/*/SKILL.md)
 @id	dialog.help.skills_intro	Intégrées à moneycraft-core et exposées via MCP resources/list, resources/read et moneycraft_skill_read :
-@id	dialog.help.started_heading	Ce qu'est MoneyCraft et démarrage en 5 étapes
-@id	dialog.help.started_intro	MoneyCraft est un terminal de finance quantitative en pur Rust, conçu d'abord pour le hors-ligne, et un registre de portefeuille FIFO local (fictif uniquement ; live_armed: false).
-@id	dialog.help.step1	1. Lancer et examiner Patrimoine personnel
-@id	dialog.help.step1_desc	MoneyCraft s'ouvre sur Patrimoine personnel avec des flux de trésorerie par défaut en euros (Girokonto, Festgeld, Bausparer face à 3.8% d'inflation) et l'horizon de division par deux selon la règle de 72.
-@id	dialog.help.step2	2. Passer au terminal de séries temporelles
-@id	dialog.help.step2_desc	Cliquez sur Terminal dans la barre DESKS (ou Affichage -> Zone de graphique). Choisissez DJIA, SPX, DAX, KOSPI ou tout symbole Yahoo avec Chandeliers / Heikin-Ashi / Aire montagne et SMA/EMA/BBands/RSI.
-@id	dialog.help.step3	3. Comparer des actifs sur la base 0.0%
-@id	dialog.help.step3_desc	Ouvrez Multi-comparaison pour superposer les rendements normalisés en % sur des échelles de prix disparates.
-@id	dialog.help.step4	4. Enregistrer des positions ou trader en fictif
-@id	dialog.help.step4_desc	Utilisez Registre de portefeuille (moneycraft-ledger.db) pour de vraies actions/ETF/obligations/liquidités avec lots FIFO, ou Fantasy Trading pour des positions fictives sans risque de 1x-50x.
+@id	dialog.help.started_heading	Ce qu'est MoneyCraft, et cinq étapes pour démarrer
+@id	dialog.help.started_intro	MoneyCraft est un planificateur de finances personnelles pour l'Autriche et les États-Unis, un registre de portefeuille local et un terminal de marchés. Il fonctionne sur votre ordinateur et reste fictif uniquement : il ne peut pas déplacer d'argent réel (live_armed: false).
+@id	dialog.help.step1	1. Commencer par le Planificateur
+@id	dialog.help.step1_desc	Ouvrez Planificateur, choisissez Autriche ou États-Unis et l'année fiscale. Saisissez votre salaire brut dans l'onglet Revenus pour voir votre salaire net.
+@id	dialog.help.step2	2. Budget et sécurité
+@id	dialog.help.step2_desc	Dans Budget, saisissez vos dépenses. Dans Sécurité, fixez l'épargne de précaution et listez vos dettes. Vue d'ensemble indique alors quoi faire ensuite.
+@id	dialog.help.step3	3. Enregistrer ce que vous possédez
+@id	dialog.help.step3_desc	Utilisez Portefeuille (le registre dans moneycraft-ledger.db) pour de vraies actions, ETF, obligations et liquidités avec lots FIFO, ou Trading fictif pour des positions d'entraînement de 1x-50x sans argent réel.
+@id	dialog.help.step4	4. Suivre les marchés
+@id	dialog.help.step4_desc	Ouvrez Terminal et choisissez DJIA, SPX, DAX, KOSPI ou n'importe quel symbole Yahoo avec Chandeliers / Heikin-Ashi / Aire montagne et SMA/EMA/BBands/RSI. Multi-comparaison superpose les rendements en % de plusieurs actifs. Simulateur de patrimoine montre l'effet de l'inflation sur Girokonto, Festgeld et Bausparer.
 @id	dialog.help.step5	5. Panneau de chat IA et palette de commandes
 @id	dialog.help.step5_desc	Appuyez sur Ctrl+J pour le panneau de chat IA hors ligne, ou sur Ctrl+K / Ctrl+Shift+P pour la palette de commandes.
 @id	dialog.help.tab_crafts	Autres Crafts
@@ -967,3 +967,24 @@
 @id	ui.welcome.show_on_startup	Afficher cet écran d'accueil au démarrage
 @id	ui.welcome.help	Aide
 @id	ui.welcome.enter	Entrer dans MoneyCraft
+@id	dialog.help.tab_basics	Bases de l'argent
+@id	dialog.help.basics_heading	Les bases de l'argent : un ordre qui fonctionne
+@id	dialog.help.basics_intro	Les cinq mêmes étapes valent en Autriche et aux États-Unis. Le Planificateur fait les calculs ; choisissez le pays en haut du Planificateur.
+@id	dialog.help.basics_1	1. Connaître son salaire net
+@id	dialog.help.basics_1_desc	Le salaire brut n'est pas ce qui arrive sur le compte. L'onglet Revenus montre ce qui reste après impôt et cotisations.
+@id	dialog.help.basics_2	2. Dépenser moins que ce que l'on gagne
+@id	dialog.help.basics_2_desc	Répartissez le mois entre besoins, envies et épargne dans l'onglet Budget. Le repère 50/30/20 est un point de départ, pas une règle.
+@id	dialog.help.basics_3	3. Constituer une épargne de précaution
+@id	dialog.help.basics_3_desc	Gardez 3 à 6 mois de dépenses essentielles là où vous pouvez les retirer immédiatement. L'onglet Sécurité montre où vous en êtes.
+@id	dialog.help.basics_4	4. Rembourser les dettes coûteuses
+@id	dialog.help.basics_4_desc	Une dette à taux élevé coûte plus que ce que l'épargne rapporte. L'onglet Sécurité compare "taux le plus élevé d'abord" et "plus petit solde d'abord".
+@id	dialog.help.basics_5	5. Épargner pour le long terme
+@id	dialog.help.basics_5_desc	Les onglets Épargne et Retraite affichent les résultats après impôt et inflation, en argent d'aujourd'hui. Un rendement régulier est une hypothèse, pas une promesse.
+@id	dialog.help.basics_at_head	Autriche
+@id	dialog.help.basics_at_body	Les salaires sont versés 14 fois par an ; les 13e et 14e salaires sont imposés à un taux plus bas. Les gains et dividendes de titres sont imposés à 27.5 % de KESt, les intérêts bancaires à 25 %. La pension publique se constitue sur le compte de pension (Pensionskonto), et l'employeur cotise à une caisse d'indemnités de départ (Abfertigung neu). Plus de détails dans docs/MONEY_BASICS_AT.md.
+@id	dialog.help.basics_us_head	États-Unis
+@id	dialog.help.basics_us_body	L'impôt fédéral sur le revenu applique la déduction forfaitaire et des tranches selon la situation de déclaration ; les cotisations Social Security et Medicare sont prélevées sur chaque paie. Dans un 401(k) ou un IRA, l'épargne croît sans impôt annuel ; si l'employeur abonde les cotisations, obtenez d'abord l'abondement complet. La Social Security verse plus par mois si elle est demandée plus tard, entre 62 et 70 ans. Les impôts des États ne sont pas inclus. Plus de détails dans docs/MONEY_BASICS_US.md.
+@id	dialog.help.basics_note	Estimations d'après les règles publiées, pas un conseil fiscal. Chaque chiffre du Planificateur indique son année fiscale et ses sources.
+@id	dialog.help.doc_tools	Toutes les commandes CLI et tous les outils MCP, avec des exemples
+@id	dialog.help.doc_basics	Les bases de l'argent pour l'Autriche et les États-Unis, avec des exemples chiffrés
+@id	dialog.help.doc_tax	Chaque chiffre fiscal utilisé par le Planificateur, avec sa source officielle

@@ -132,7 +132,7 @@
 @id	dialog.help.doc_help	Manual completo de la estación de trabajo (integrado abajo)
 @id	dialog.help.doc_live_plan	Interfaz de trait Broker, matriz de mercados y barreras de seguridad del capital
 @id	dialog.help.doc_portfolio_spec	Libro mayor FIFO soberano, estimación de KESt y esquema de DatabaseCraft
-@id	dialog.help.doc_prd	Requisitos y especificaciones del producto
+@id	dialog.help.doc_prd	docs/PRD.md: requisitos del producto, en dos partes
 @id	dialog.help.doc_readme	Inicio rápido, visión general del espacio de trabajo y enfoque de trading simulado
 @id	dialog.help.doc_spec	Matemáticas cuantitativas, volatilidad estocástica y superposiciones técnicas
 @id	dialog.help.embedded_help	HELP.md integrado
@@ -152,16 +152,16 @@
 @id	dialog.help.skill_uri	URI: {uri}
 @id	dialog.help.skills_heading	Skills incluidas (skills/*/SKILL.md)
 @id	dialog.help.skills_intro	Integradas en moneycraft-core y expuestas mediante MCP resources/list, resources/read y moneycraft_skill_read:
-@id	dialog.help.started_heading	Qué es MoneyCraft y primeros pasos en 5 etapas
-@id	dialog.help.started_intro	MoneyCraft es un terminal de finanzas cuantitativas en Rust puro, pensado para funcionar sin conexión, y un libro mayor de cartera FIFO local (solo simulado; live_armed: false).
-@id	dialog.help.step1	1. Iniciar y revisar Patrimonio personal
-@id	dialog.help.step1_desc	MoneyCraft se abre en Patrimonio personal con valores predeterminados de flujo de caja en euros (Girokonto, Festgeld, Bausparer frente a una inflación del 3.8%) y el horizonte de reducción a la mitad según la Regla del 72.
-@id	dialog.help.step2	2. Cambiar al terminal de series temporales
-@id	dialog.help.step2_desc	Haga clic en Terminal en la barra MESAS (o Ver -> Lienzo del gráfico). Elija DJIA, SPX, DAX, KOSPI o cualquier símbolo de Yahoo con Velas / Heikin-Ashi / Área de montaña y SMA/EMA/BBands/RSI.
-@id	dialog.help.step3	3. Comparar activos sobre la línea base 0.0%
-@id	dialog.help.step3_desc	Abra Multicomparación para superponer rentabilidades normalizadas en % entre escalas de precios dispares.
-@id	dialog.help.step4	4. Anotar posiciones u operar en simulado
-@id	dialog.help.step4_desc	Use el Libro de cartera (moneycraft-ledger.db) para acciones/ETF/bonos/efectivo reales con lotes FIFO, o Fantasy Trading para posiciones simuladas 1x-50x sin riesgo.
+@id	dialog.help.started_heading	Qué es MoneyCraft y cinco pasos para empezar
+@id	dialog.help.started_intro	MoneyCraft es un planificador de finanzas personales para Austria y EE. UU., un libro de cartera local y un terminal de mercados. Funciona en su ordenador y es solo simulado: no puede mover dinero real (live_armed: false).
+@id	dialog.help.step1	1. Empiece por el Planificador
+@id	dialog.help.step1_desc	Abra Planificador, elija Austria o EE. UU. y el año fiscal. Introduzca su salario bruto en la pestaña Ingresos para ver su salario neto.
+@id	dialog.help.step2	2. Presupuesto y seguridad
+@id	dialog.help.step2_desc	En Presupuesto, introduzca lo que gasta. En Seguridad, fije el fondo de emergencia y anote sus deudas. Resumen muestra entonces qué hacer a continuación.
+@id	dialog.help.step3	3. Registre lo que posee
+@id	dialog.help.step3_desc	Use Cartera (el libro en moneycraft-ledger.db) para acciones, ETF, bonos y efectivo reales con lotes FIFO, o Trading simulado para posiciones de práctica 1x-50x sin dinero real.
+@id	dialog.help.step4	4. Siga los mercados
+@id	dialog.help.step4_desc	Abra Terminal y elija DJIA, SPX, DAX, KOSPI o cualquier símbolo de Yahoo con Velas / Heikin-Ashi / Área de montaña y SMA/EMA/BBands/RSI. Multicomparación superpone las rentabilidades en % de varios activos. Sim. patrimonio muestra lo que la inflación hace con Girokonto, Festgeld y Bausparer.
 @id	dialog.help.step5	5. Panel de chat de IA y paleta de comandos
 @id	dialog.help.step5_desc	Pulse Ctrl+J para el panel de chat de IA sin conexión, o Ctrl+K / Ctrl+Shift+P para la paleta de comandos.
 @id	dialog.help.tab_crafts	Otros Crafts
@@ -968,3 +968,24 @@
 @id	ui.welcome.show_on_startup	Mostrar esta pantalla de bienvenida al iniciar
 @id	ui.welcome.help	Ayuda
 @id	ui.welcome.enter	Entrar en MoneyCraft
+@id	dialog.help.tab_basics	Conceptos básicos del dinero
+@id	dialog.help.basics_heading	Conceptos básicos del dinero: un orden que funciona
+@id	dialog.help.basics_intro	Los mismos cinco pasos valen en Austria y en EE. UU. El Planificador hace las cuentas; elija el país en la parte superior del Planificador.
+@id	dialog.help.basics_1	1. Conozca su salario neto
+@id	dialog.help.basics_1_desc	El salario bruto no es lo que llega. La pestaña Ingresos muestra lo que queda después de impuestos y cotizaciones.
+@id	dialog.help.basics_2	2. Gaste menos de lo que gana
+@id	dialog.help.basics_2_desc	Reparta el mes entre necesidades, deseos y ahorro en la pestaña Presupuesto. La guía 50/30/20 es un punto de partida, no una regla.
+@id	dialog.help.basics_3	3. Cree un fondo de emergencia
+@id	dialog.help.basics_3_desc	Guarde de 3 a 6 meses de gastos esenciales donde pueda disponer de ellos de inmediato. La pestaña Seguridad muestra cuánto lleva.
+@id	dialog.help.basics_4	4. Pague las deudas caras
+@id	dialog.help.basics_4_desc	Una deuda con interés alto cuesta más de lo que rinde el ahorro. La pestaña Seguridad compara "primero el interés más alto" con "primero el saldo más pequeño".
+@id	dialog.help.basics_5	5. Ahorre a largo plazo
+@id	dialog.help.basics_5_desc	Las pestañas Ahorro y Jubilación muestran los resultados después de impuestos e inflación, en dinero de hoy. Una rentabilidad constante es un supuesto, no una promesa.
+@id	dialog.help.basics_at_head	Austria
+@id	dialog.help.basics_at_body	El salario se paga 14 veces al año; las pagas 13.ª y 14.ª tributan a un tipo más bajo. Las ganancias y los dividendos de valores tributan al 27.5 % de KESt, los intereses bancarios al 25 %. La pensión pública se acumula en la cuenta de pensión (Pensionskonto), y la empresa aporta a un fondo de indemnización (Abfertigung neu). Más información en docs/MONEY_BASICS_AT.md.
+@id	dialog.help.basics_us_head	EE. UU.
+@id	dialog.help.basics_us_body	El impuesto federal sobre la renta aplica la deducción estándar y tramos según el estado civil para la declaración; los impuestos de Social Security y Medicare se descuentan de cada nómina. En un 401(k) o un IRA, el ahorro crece sin impuesto anual; si la empresa iguala las aportaciones, obtenga primero toda la aportación de la empresa. Social Security paga más al mes cuanto más tarde se solicita, entre los 62 y los 70 años. Los impuestos estatales no están incluidos. Más información en docs/MONEY_BASICS_US.md.
+@id	dialog.help.basics_note	Estimaciones según las normas publicadas, no es asesoramiento fiscal. Cada cifra del Planificador muestra su año fiscal y sus fuentes.
+@id	dialog.help.doc_tools	Todos los comandos CLI y herramientas MCP, con ejemplos
+@id	dialog.help.doc_basics	Conceptos básicos del dinero para Austria y EE. UU., con ejemplos resueltos
+@id	dialog.help.doc_tax	Cada cifra fiscal que usa el Planificador, con su fuente oficial

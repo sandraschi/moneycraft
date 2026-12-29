@@ -132,7 +132,7 @@
 @id	dialog.help.doc_help	Vollständiges Workstation-Handbuch (unten eingebettet)
 @id	dialog.help.doc_live_plan	Broker-Trait-Schnittstelle, Handelsplatz-Matrix und Kapital-Sicherheitsschranken
 @id	dialog.help.doc_portfolio_spec	Souveränes FIFO-Hauptbuch, KESt-Schätzung und DatabaseCraft-Schema
-@id	dialog.help.doc_prd	Produktanforderungen und Spezifikationen
+@id	dialog.help.doc_prd	docs/PRD.md: Produktanforderungen, in zwei Teilen
 @id	dialog.help.doc_readme	Schnellstart, Workspace-Überblick und Paper-Trading-Ausrichtung
 @id	dialog.help.doc_spec	Quantitative Mathematik, stochastische Volatilität und technische Overlays
 @id	dialog.help.embedded_help	Eingebettete HELP.md
@@ -152,16 +152,16 @@
 @id	dialog.help.skill_uri	URI: {uri}
 @id	dialog.help.skills_heading	Mitgelieferte Skills (skills/*/SKILL.md)
 @id	dialog.help.skills_intro	In moneycraft-core eingebettet und über MCP resources/list, resources/read und moneycraft_skill_read bereitgestellt:
-@id	dialog.help.started_heading	Was MoneyCraft ist & Einstieg in 5 Schritten
-@id	dialog.help.started_intro	MoneyCraft ist ein Offline-First-Terminal für quantitative Finanzanalyse in reinem Rust und ein lokales FIFO-Portfolio-Hauptbuch (nur Paper-Trading; live_armed: false).
-@id	dialog.help.step1	1. Starten & Persönliches Vermögen ansehen
-@id	dialog.help.step1_desc	MoneyCraft öffnet in Persönliches Vermögen mit Euro-Cashflow-Vorgaben (Girokonto, Festgeld, Bausparer gegen 3.8% Inflation) und dem Halbierungshorizont nach der 72er-Regel.
-@id	dialog.help.step2	2. Zum Zeitreihen-Terminal wechseln
-@id	dialog.help.step2_desc	In der Leiste DESKS auf Terminal klicken (oder Ansicht -> Chart-Fläche). DJIA, SPX, DAX, KOSPI oder ein beliebiges Yahoo-Symbol wählen, mit Kerzenchart / Heikin-Ashi / Flächenchart und SMA/EMA/BBands/RSI.
-@id	dialog.help.step3	3. Anlagen an der 0.0%-Basislinie vergleichen
-@id	dialog.help.step3_desc	Mehrfachvergleich öffnen, um normalisierte %-Renditen über unterschiedliche Preisskalen hinweg übereinanderzulegen.
-@id	dialog.help.step4	4. Bestände buchen oder Paper-Trading
-@id	dialog.help.step4_desc	Das Portfolio-Hauptbuch (moneycraft-ledger.db) für echte Aktien/ETFs/Anleihen/Bargeld mit FIFO-Lots verwenden oder Fantasy-Trading für risikofreie Paper-Positionen mit Hebel 1x-50x.
+@id	dialog.help.started_heading	Was MoneyCraft ist, und fünf Schritte zum Einstieg
+@id	dialog.help.started_intro	MoneyCraft ist ein persönlicher Finanzplaner für Österreich und die USA, ein lokales Portfolio-Hauptbuch und ein Markt-Terminal. Es läuft auf dem eigenen Computer und ist auf Paper-Trading beschränkt: Es kann kein echtes Geld bewegen (live_armed: false).
+@id	dialog.help.step1	1. Mit dem Finanzplaner beginnen
+@id	dialog.help.step1_desc	Finanzplaner öffnen, Österreich oder USA und das Steuerjahr wählen. Im Tab Einkommen das Bruttogehalt eingeben, um das Nettogehalt zu sehen.
+@id	dialog.help.step2	2. Budget und Sicherheit
+@id	dialog.help.step2_desc	Unter Budget die Ausgaben eingeben. Unter Sicherheit den Notgroschen festlegen und die Schulden auflisten. Der Überblick zeigt dann, was als Nächstes zu tun ist.
+@id	dialog.help.step3	3. Besitz erfassen
+@id	dialog.help.step3_desc	Portfolio (das Hauptbuch in moneycraft-ledger.db) für echte Aktien, ETFs, Anleihen und Bargeld mit FIFO-Lots verwenden, oder Paper-Trading für Übungspositionen mit Hebel 1x-50x ohne echtes Geld.
+@id	dialog.help.step4	4. Die Märkte beobachten
+@id	dialog.help.step4_desc	Terminal öffnen und DJIA, SPX, DAX, KOSPI oder ein beliebiges Yahoo-Symbol wählen, mit Kerzenchart / Heikin-Ashi / Flächenchart und SMA/EMA/BBands/RSI. Der Mehrfachvergleich legt die %-Renditen mehrerer Anlagen übereinander. Die Vermögenssimulation zeigt, was die Inflation mit Girokonto, Festgeld und Bausparer macht.
 @id	dialog.help.step5	5. KI-Chat-Dock & Befehlspalette
 @id	dialog.help.step5_desc	Ctrl+J öffnet das Offline-KI-Chat-Dock, Ctrl+K / Ctrl+Shift+P die Befehlspalette.
 @id	dialog.help.tab_crafts	Andere Crafts
@@ -967,3 +967,24 @@
 @id	ui.welcome.show_on_startup	Diesen Willkommensbildschirm beim Start anzeigen
 @id	ui.welcome.help	Hilfe
 @id	ui.welcome.enter	MoneyCraft öffnen
+@id	dialog.help.tab_basics	Geld-Grundlagen
+@id	dialog.help.basics_heading	Geld-Grundlagen: eine Reihenfolge, die funktioniert
+@id	dialog.help.basics_intro	Dieselben fünf Schritte gelten in Österreich und in den USA. Der Finanzplaner rechnet; das Land wird oben im Finanzplaner gewählt.
+@id	dialog.help.basics_1	1. Das eigene Nettogehalt kennen
+@id	dialog.help.basics_1_desc	Das Bruttogehalt ist nicht das, was ankommt. Der Tab Einkommen zeigt, was nach Steuern und Abgaben übrig bleibt.
+@id	dialog.help.basics_2	2. Weniger ausgeben als einnehmen
+@id	dialog.help.basics_2_desc	Im Tab Budget den Monat in Notwendiges, Wünsche und Sparen aufteilen. Der 50/30/20-Richtwert ist ein Ausgangspunkt, keine Regel.
+@id	dialog.help.basics_3	3. Einen Notgroschen aufbauen
+@id	dialog.help.basics_3_desc	Die notwendigen Kosten von 3 bis 6 Monaten dort halten, wo sie sofort verfügbar sind. Der Tab Sicherheit zeigt, wie weit Sie sind.
+@id	dialog.help.basics_4	4. Teure Schulden tilgen
+@id	dialog.help.basics_4_desc	Schulden mit hohen Zinsen kosten mehr, als Sparen einbringt. Der Tab Sicherheit vergleicht "höchste Zinsen zuerst" mit "kleinster Betrag zuerst".
+@id	dialog.help.basics_5	5. Langfristig sparen
+@id	dialog.help.basics_5_desc	Die Tabs Sparen und Ruhestand zeigen Ergebnisse nach Steuern und Inflation, in heutiger Kaufkraft. Eine gleichmäßige Rendite ist eine Annahme, kein Versprechen.
+@id	dialog.help.basics_at_head	Österreich
+@id	dialog.help.basics_at_body	Das Gehalt wird 14-mal im Jahr ausgezahlt; das 13. und 14. Gehalt werden niedriger besteuert. Kursgewinne und Dividenden aus Wertpapieren werden mit 27.5 % KESt besteuert, Bankzinsen mit 25 %. Die gesetzliche Pension baut sich auf dem Pensionskonto auf, und der Arbeitgeber zahlt in eine Abfertigungskasse ein (Abfertigung neu). Mehr in docs/MONEY_BASICS_AT.md.
+@id	dialog.help.basics_us_head	USA
+@id	dialog.help.basics_us_body	Die Bundeseinkommensteuer verwendet den Standardabzug (Standard Deduction) und Steuerstufen je nach Veranlagungsstatus (Filing Status); die Abgaben für Social Security und Medicare werden von jeder Gehaltszahlung abgezogen. In einem 401(k) oder IRA wächst das Ersparte ohne jährliche Steuer; bezuschusst der Arbeitgeber die Beiträge, zuerst den vollen Zuschuss mitnehmen. Social Security zahlt pro Monat mehr, je später der Antrag gestellt wird, zwischen 62 und 70. Steuern der Bundesstaaten sind nicht enthalten. Mehr in docs/MONEY_BASICS_US.md.
+@id	dialog.help.basics_note	Schätzungen nach den veröffentlichten Regeln, keine Steuerberatung. Jede Zahl im Finanzplaner zeigt ihr Steuerjahr und ihre Quellen.
+@id	dialog.help.doc_tools	Jeder CLI-Befehl und jedes MCP-Tool, mit Beispielen
+@id	dialog.help.doc_basics	Geld-Grundlagen für Österreich und die USA, mit durchgerechneten Beispielen
+@id	dialog.help.doc_tax	Jede Steuerzahl, die der Finanzplaner verwendet, mit ihrer amtlichen Quelle

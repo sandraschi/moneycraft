@@ -132,7 +132,7 @@
 @id	dialog.help.doc_help	完整的工作站手册 (内嵌于下方)
 @id	dialog.help.doc_live_plan	Broker trait 接口、交易场所矩阵与资金安全护栏
 @id	dialog.help.doc_portfolio_spec	自主 FIFO 账本、KESt 估算与 DatabaseCraft 数据结构
-@id	dialog.help.doc_prd	产品需求与规格
+@id	dialog.help.doc_prd	docs/PRD.md：产品需求，分为两部分
 @id	dialog.help.doc_readme	快速入门、工作区概览与模拟交易定位
 @id	dialog.help.doc_spec	量化数学、随机波动率与技术叠加指标
 @id	dialog.help.embedded_help	内嵌的 HELP.md
@@ -152,16 +152,16 @@
 @id	dialog.help.skill_uri	URI: {uri}
 @id	dialog.help.skills_heading	内置技能 (skills/*/SKILL.md)
 @id	dialog.help.skills_intro	内嵌于 moneycraft-core，并通过 MCP resources/list、resources/read 和 moneycraft_skill_read 提供:
-@id	dialog.help.started_heading	MoneyCraft 是什么与 5 步入门
-@id	dialog.help.started_intro	MoneyCraft 是一款离线优先、纯 Rust 编写的量化金融终端和本地 FIFO 投资组合账本 (仅限模拟；live_armed: false)。
-@id	dialog.help.step1	1. 启动并查看个人财富
-@id	dialog.help.step1_desc	MoneyCraft 启动后进入个人财富，预设欧元现金流默认值 (Girokonto、Festgeld、Bausparer 对比 3.8% 通胀) 以及 72 法则的购买力减半年限。
-@id	dialog.help.step2	2. 切换到时间序列终端
-@id	dialog.help.step2_desc	点击工作台栏中的 终端 (或 视图 -> 图表画布)。选择 DJIA、SPX、DAX、KOSPI 或任意 Yahoo 标的，配合 K线图 / Heikin-Ashi / 山形面积图 以及 SMA/EMA/布林带/RSI。
-@id	dialog.help.step3	3. 在 0.0% 基准线上对比资产
-@id	dialog.help.step3_desc	打开多资产对比，在不同价格量级之间叠加归一化的百分比收益。
-@id	dialog.help.step4	4. 登记持仓或进行模拟交易
-@id	dialog.help.step4_desc	使用投资组合账本 (moneycraft-ledger.db) 以 FIFO 批次记录真实的股票/ETF/债券/现金，或使用虚拟交易建立 1x-50x 的零风险模拟仓位。
+@id	dialog.help.started_heading	MoneyCraft 是什么，以及入门的五个步骤
+@id	dialog.help.started_intro	MoneyCraft 是一款面向奥地利和美国的个人理财规划工具、本地投资组合账本和行情终端。它在你的电脑上运行，仅限模拟：无法动用真实资金 (live_armed: false)。
+@id	dialog.help.step1	1. 从理财规划开始
+@id	dialog.help.step1_desc	打开理财规划，选择奥地利或美国以及纳税年度。在收入标签页输入税前工资，即可看到净收入。
+@id	dialog.help.step2	2. 预算与保障
+@id	dialog.help.step2_desc	在预算中输入你的开销。在保障中设定应急资金并列出你的债务。概览随后会显示下一步该做什么。
+@id	dialog.help.step3	3. 记录你拥有的资产
+@id	dialog.help.step3_desc	使用投资组合 (moneycraft-ledger.db 中的账本) 以 FIFO 批次记录真实的股票、ETF、债券和现金，或使用模拟交易建立 1x-50x 的练习仓位，不涉及真实资金。
+@id	dialog.help.step4	4. 关注市场
+@id	dialog.help.step4_desc	打开终端，选择 DJIA、SPX、DAX、KOSPI 或任意 Yahoo 代码，搭配 K线图 / Heikin-Ashi / 山形面积图和 SMA/EMA/BBands/RSI。多资产对比叠加多种资产的百分比收益。财富模拟显示通货膨胀对 Girokonto、Festgeld 和 Bausparer 的影响。
 @id	dialog.help.step5	5. AI 聊天面板与命令面板
 @id	dialog.help.step5_desc	按 Ctrl+J 打开离线 AI 聊天面板，或按 Ctrl+K / Ctrl+Shift+P 打开命令面板。
 @id	dialog.help.tab_crafts	其他 Craft 应用
@@ -967,3 +967,24 @@
 @id	ui.welcome.show_on_startup	启动时显示此欢迎界面
 @id	ui.welcome.help	帮助
 @id	ui.welcome.enter	进入 MoneyCraft
+@id	dialog.help.tab_basics	理财基础
+@id	dialog.help.basics_heading	理财基础：一套行之有效的顺序
+@id	dialog.help.basics_intro	同样的五个步骤适用于奥地利和美国。计算由理财规划完成；请在理财规划顶部选择国家。
+@id	dialog.help.basics_1	1. 了解你的净收入
+@id	dialog.help.basics_1_desc	税前工资并不是实际到手的金额。收入标签页显示扣除税款和缴费后剩下多少。
+@id	dialog.help.basics_2	2. 花的比挣的少
+@id	dialog.help.basics_2_desc	在预算标签页把每月分为必需、想要和储蓄。50/30/20 参考比例只是一个起点，不是规则。
+@id	dialog.help.basics_3	3. 建立应急资金
+@id	dialog.help.basics_3_desc	把 3 到 6 个月的基本开支放在可以立即取用的地方。保障标签页显示你已完成多少。
+@id	dialog.help.basics_4	4. 还清高成本债务
+@id	dialog.help.basics_4_desc	高利率债务的成本高于储蓄带来的收益。保障标签页比较“先还利率最高的”和“先还余额最小的”。
+@id	dialog.help.basics_5	5. 为长期储蓄
+@id	dialog.help.basics_5_desc	储蓄和退休标签页显示扣除税款和通货膨胀后的结果，按今天的币值计算。稳定的回报率是一种假设，不是承诺。
+@id	dialog.help.basics_at_head	奥地利
+@id	dialog.help.basics_at_body	工资每年发放 14 次；第 13 和第 14 个月工资按较低的税率计税。证券的收益和股息按 27.5 % 缴纳 KESt，银行利息按 25 %。公共养老金在养老金账户 (Pensionskonto) 上累积，雇主向离职金基金 (Abfertigung neu) 缴款。更多内容见 docs/MONEY_BASICS_AT.md。
+@id	dialog.help.basics_us_head	美国
+@id	dialog.help.basics_us_body	联邦所得税采用标准扣除额和按报税身份划分的税级；社会保障税 (Social Security) 和联邦医疗保险税 (Medicare) 从每次工资中扣除。在 401(k) 或 IRA 中，储蓄增值无需每年缴税；如果雇主提供匹配供款，请先拿到全部匹配。社会保障金 (Social Security) 在 62 至 70 岁之间申领得越晚，每月领取的金额越高。不包括州税。更多内容见 docs/MONEY_BASICS_US.md。
+@id	dialog.help.basics_note	根据已公布的规则估算，不构成税务建议。理财规划中的每个数字都会显示其纳税年度和来源。
+@id	dialog.help.doc_tools	所有 CLI 命令和 MCP 工具，附示例
+@id	dialog.help.doc_basics	奥地利和美国的理财基础，附计算示例
+@id	dialog.help.doc_tax	理财规划使用的每个税务数字及其官方来源

@@ -132,7 +132,7 @@
 @id	dialog.help.doc_help	ワークステーションの完全なマニュアル（下に組み込み）
 @id	dialog.help.doc_live_plan	Broker トレイトの接合部、取引先マトリクス、資金保護の安全柵
 @id	dialog.help.doc_portfolio_spec	ソブリンFIFO台帳、KESt の概算、DatabaseCraft のスキーマ
-@id	dialog.help.doc_prd	製品の要求事項と仕様
+@id	dialog.help.doc_prd	docs/PRD.md: 製品の要求事項（2部構成）
 @id	dialog.help.doc_readme	クイックスタート、ワークスペースの概要、ペーパートレードの方針
 @id	dialog.help.doc_spec	数理ファイナンス、確率的ボラティリティ、テクニカルオーバーレイ
 @id	dialog.help.embedded_help	組み込みの HELP.md
@@ -152,16 +152,16 @@
 @id	dialog.help.skill_uri	URI: {uri}
 @id	dialog.help.skills_heading	同梱スキル (skills/*/SKILL.md)
 @id	dialog.help.skills_intro	moneycraft-core に組み込まれ、MCP の resources/list、resources/read、および moneycraft_skill_read を通じて公開されます:
-@id	dialog.help.started_heading	MoneyCraft とは & 5ステップで始める
-@id	dialog.help.started_intro	MoneyCraft は、オフラインファーストで純粋な Rust 製のクオンツ向け金融ターミナル兼ローカルFIFOポートフォリオ台帳です（ペーパー専用。live_armed: false）。
-@id	dialog.help.step1	1. 起動して個人資産を確認する
-@id	dialog.help.step1_desc	MoneyCraft は個人資産の画面で開き、ユーロ建てキャッシュフローの既定値（Girokonto、Festgeld、Bausparer 対 3.8% のインフレ）と、72の法則による半減までの期間が表示されます。
-@id	dialog.help.step2	2. 時系列ターミナルに切り替える
-@id	dialog.help.step2_desc	デスクバーのターミナルをクリックします（または 表示 -> チャートキャンバス）。DJIA、SPX、DAX、KOSPI、または任意の Yahoo 銘柄を選び、ローソク足 / 平均足 / マウンテンエリアと SMA/EMA/BBands/RSI で表示します。
-@id	dialog.help.step3	3. 0.0% の基準線で資産を比較する
-@id	dialog.help.step3_desc	マルチ比較を開くと、価格水準の異なる資産の正規化した騰落率を重ねて表示できます。
-@id	dialog.help.step4	4. 保有資産を記帳する、またはペーパートレードをする
-@id	dialog.help.step4_desc	実際の株式/ETF/債券/現金にはFIFOロット付きのポートフォリオ台帳（moneycraft-ledger.db）を、リスクのない 1x-50x のペーパーポジションにはファンタジートレードを使います。
+@id	dialog.help.started_heading	MoneyCraft とは、そして始めるための5つのステップ
+@id	dialog.help.started_intro	MoneyCraft は、オーストリアと米国向けの個人向け資金プランナー、ローカルのポートフォリオ台帳、マーケットターミナルです。お使いのコンピューター上で動作し、ペーパー専用です。実際のお金を動かすことはできません（live_armed: false）。
+@id	dialog.help.step1	1. プランナーから始める
+@id	dialog.help.step1_desc	プランナーを開き、オーストリアまたは米国と課税年度を選びます。「収入」タブに額面給与を入力すると、手取りが表示されます。
+@id	dialog.help.step2	2. 予算と備え
+@id	dialog.help.step2_desc	「予算」に支出を入力します。「備え」で緊急予備資金を設定し、借入を一覧にします。すると「概要」に次にすべきことが表示されます。
+@id	dialog.help.step3	3. 保有資産を記録する
+@id	dialog.help.step3_desc	実際の株式、ETF、債券、現金には FIFO ロット付きの「ポートフォリオ」（moneycraft-ledger.db 内の台帳）を、実際のお金を使わない 1x-50x の練習用ポジションには「ペーパートレード」を使います。
+@id	dialog.help.step4	4. 市場を見る
+@id	dialog.help.step4_desc	「ターミナル」を開き、DJIA、SPX、DAX、KOSPI、または任意の Yahoo シンボルを選び、ローソク足 / 平均足 / マウンテンエリアと SMA/EMA/BBands/RSI で表示します。「マルチ比較」は複数の資産の騰落率（%）を重ねて表示します。「資産シミュレーション」は、インフレが Girokonto、Festgeld、Bausparer に与える影響を示します。
 @id	dialog.help.step5	5. AIチャットドックとコマンドパレット
 @id	dialog.help.step5_desc	Ctrl+J でオフラインのAIチャットドックを、Ctrl+K / Ctrl+Shift+P でコマンドパレットを開きます。
 @id	dialog.help.tab_crafts	その他の Craft
@@ -967,3 +967,24 @@
 @id	ui.welcome.show_on_startup	起動時にこのようこそ画面を表示する
 @id	ui.welcome.help	ヘルプ
 @id	ui.welcome.enter	MoneyCraft を開始
+@id	dialog.help.tab_basics	お金の基本
+@id	dialog.help.basics_heading	お金の基本: うまくいく順序
+@id	dialog.help.basics_intro	同じ5つのステップがオーストリアでも米国でも当てはまります。計算はプランナーが行います。国はプランナーの上部で選んでください。
+@id	dialog.help.basics_1	1. 手取りを知る
+@id	dialog.help.basics_1_desc	額面給与がそのまま振り込まれるわけではありません。「収入」タブに、税金と保険料を引いた後に残る額が表示されます。
+@id	dialog.help.basics_2	2. 収入より少なく使う
+@id	dialog.help.basics_2_desc	「予算」タブで、1か月を必要な支出、欲しいもの、貯蓄に分けます。50/30/20 の目安は出発点であり、決まりではありません。
+@id	dialog.help.basics_3	3. 緊急予備資金をつくる
+@id	dialog.help.basics_3_desc	生活に欠かせない費用の 3 から 6 か月分を、すぐに引き出せる場所に置いておきます。「備え」タブで、どこまで貯まったかが分かります。
+@id	dialog.help.basics_4	4. 金利の高い借入を返す
+@id	dialog.help.basics_4_desc	金利の高い借入は、貯蓄で得られる額より多くの費用がかかります。「備え」タブでは「金利の高い順」と「残高の少ない順」を比較できます。
+@id	dialog.help.basics_5	5. 長期のために貯める
+@id	dialog.help.basics_5_desc	「貯蓄」タブと「老後」タブは、税金とインフレを差し引いた結果を現在のお金の価値で表示します。一定の利回りは仮定であり、約束ではありません。
+@id	dialog.help.basics_at_head	オーストリア
+@id	dialog.help.basics_at_body	給与は年 14 回支払われ、13 回目と 14 回目の給与には低い税率が適用されます。有価証券の値上がり益と配当には 27.5 % の KESt、銀行の利息には 25 % が課税されます。公的年金は年金口座（Pensionskonto）に積み上がり、雇用主は退職金基金（Abfertigung neu）に拠出します。詳しくは docs/MONEY_BASICS_AT.md をご覧ください。
+@id	dialog.help.basics_us_head	米国
+@id	dialog.help.basics_us_body	連邦所得税には、標準控除と申告資格ごとの税率区分が使われます。社会保障税（Social Security）とメディケア税（Medicare）は給与のたびに差し引かれます。401(k) や IRA では、貯蓄は毎年の課税なしで増えます。雇用主が拠出に上乗せ（マッチング）する場合は、まず満額の上乗せを受けてください。Social Security は、62 歳から 70 歳の間で受給開始が遅いほど月額が多くなります。州税は含まれていません。詳しくは docs/MONEY_BASICS_US.md をご覧ください。
+@id	dialog.help.basics_note	公表済みのルールに基づく概算であり、税務アドバイスではありません。プランナーのすべての数値には、課税年度と出典が表示されます。
+@id	dialog.help.doc_tools	すべての CLI コマンドと MCP ツール（例付き）
+@id	dialog.help.doc_basics	オーストリアと米国のお金の基本（計算例付き）
+@id	dialog.help.doc_tax	プランナーが使うすべての税務上の数値と、その公式の出典
