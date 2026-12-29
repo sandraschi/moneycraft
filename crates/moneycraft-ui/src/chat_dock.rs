@@ -7,7 +7,7 @@
 
 use crate::bridge::{Bridge, Reply};
 use crate::{tl, tlf};
-use eframe::egui::{self, Color32, Frame, Margin, RichText, ScrollArea, Stroke, Ui};
+use eframe::egui::{self, Frame, Margin, RichText, ScrollArea, Stroke, Ui};
 use moneycraft_core::skills::{skill_read, HELP_MD, SKILLS};
 use moneycraft_core::Command;
 
@@ -57,12 +57,8 @@ impl ChatDockState {
     }
 
     pub fn ui(&mut self, ui: &mut Ui, bridge: &Bridge, ctx_info: &ChatContext<'_>) {
-        let is_dark = ui.visuals().dark_mode;
-        let accent = if is_dark {
-            Color32::from_rgb(255, 179, 0)
-        } else {
-            Color32::from_rgb(155, 88, 0)
-        };
+        let pal = crate::skin::palette(ui.ctx());
+        let accent = pal.accent;
         let muted = ui.visuals().weak_text_color();
 
         ui.horizontal(|ui| {
@@ -131,32 +127,12 @@ impl ChatDockState {
             .show(ui, |ui| {
                 for msg in &self.messages {
                     let is_user = msg.role == "user";
-                    let (bg, border, title_color) = if is_dark {
-                        if is_user {
-                            (
-                                Color32::from_rgb(30, 42, 58),
-                                Color32::from_rgb(56, 72, 92),
-                                Color32::from_rgb(0, 229, 255),
-                            )
-                        } else {
-                            (
-                                Color32::from_rgb(20, 24, 34),
-                                Color32::from_rgb(48, 54, 68),
-                                accent,
-                            )
-                        }
-                    } else if is_user {
-                        (
-                            Color32::from_rgb(235, 244, 255),
-                            Color32::from_rgb(180, 205, 235),
-                            Color32::from_rgb(0, 110, 140),
-                        )
+                    // Both bubbles sit on the card colour, where every role
+                    // colour is readable; the border tells them apart.
+                    let (bg, border, title_color) = if is_user {
+                        (pal.card, pal.info, pal.info)
                     } else {
-                        (
-                            Color32::from_rgb(245, 246, 250),
-                            Color32::from_rgb(210, 214, 224),
-                            accent,
-                        )
+                        (pal.card, pal.border, accent)
                     };
                     let title = if is_user {
                         tl!("ui.chat.role_you")

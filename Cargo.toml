@@ -30,3 +30,5 @@ chrono = { version = "0.4", features = ["serde"] }
 databasecraft-store = { path = "../databasecraft/crates/databasecraft-store" }
 databasecraft-core = { path = "../databasecraft/crates/databasecraft-core" }
 craft-i18n = { git = "https://github.com/storytold/craft-libs", rev = "249a41bd9306a1b34330ac94e596a1a8b881378a" }
+# Shared craft skins, fonts and contrast helpers (native builds only; the browser build uses a plain palette).
+craft-biz-ui = { git = "https://github.com/sandraschi/craft-biz", rev = "77987aa97cf5a4dc7d3ab3f161d831f000d252b4", default-features = false }

@@ -27,11 +27,13 @@ use std::sync::Arc;
 mod actions;
 mod app;
 pub mod bridge;
+pub mod capture;
 mod chat_dock;
 mod dialogs;
 mod help;
 pub mod i18n;
 mod shell;
+pub mod skin;
 mod smoke;
 mod tofu_guard;
 mod ws_ai;
@@ -145,47 +147,27 @@ pub enum AiWorkflowMode {
 // uses the theme's own weak_text_color().
 // ---------------------------------------------------------------------------
 pub fn theme_amber(ui: &egui::Ui) -> Color32 {
-    if ui.visuals().dark_mode {
-        Color32::from_rgb(255, 179, 0) // Classic Bloomberg Orange
-    } else {
-        Color32::from_rgb(155, 88, 0) // Dark amber, readable on white
-    }
+    skin::palette(ui.ctx()).accent
 }
 
 pub fn theme_green(ui: &egui::Ui) -> Color32 {
-    if ui.visuals().dark_mode {
-        Color32::from_rgb(0, 230, 118) // Jade Bull Green
-    } else {
-        Color32::from_rgb(0, 120, 52) // Deep bull green, readable on white
-    }
+    skin::palette(ui.ctx()).good
 }
 
-pub fn theme_red() -> Color32 {
-    Color32::from_rgb(225, 25, 60) // Crimson Bear Red, passes on both themes
+pub fn theme_red(ui: &egui::Ui) -> Color32 {
+    skin::palette(ui.ctx()).bad
 }
 
 pub fn theme_cyan(ui: &egui::Ui) -> Color32 {
-    if ui.visuals().dark_mode {
-        Color32::from_rgb(0, 229, 255)
-    } else {
-        Color32::from_rgb(0, 110, 140) // Deep cyan, readable on white
-    }
+    skin::palette(ui.ctx()).info
 }
 
 pub fn theme_gold(ui: &egui::Ui) -> Color32 {
-    if ui.visuals().dark_mode {
-        Color32::from_rgb(255, 214, 0)
-    } else {
-        Color32::from_rgb(145, 100, 0) // Dark gold, readable on white
-    }
+    skin::palette(ui.ctx()).warn
 }
 
 pub fn theme_purple(ui: &egui::Ui) -> Color32 {
-    if ui.visuals().dark_mode {
-        Color32::from_rgb(179, 136, 255)
-    } else {
-        Color32::from_rgb(103, 55, 170) // Deep purple, readable on white
-    }
+    skin::palette(ui.ctx()).special
 }
 
 pub struct MoneyCraftGui {
@@ -262,7 +244,9 @@ pub struct MoneyCraftGui {
     pub status_message: String,
 
     // UI state
-    pub is_dark_theme: bool,
+    pub skin: skin::SkinHost,
+    /// Set by `--screenshot`: save one picture of the window, then close.
+    pub capture: Option<capture::Capture>,
     pub show_about_dialog: bool,
     pub show_auth_modal: bool,
     pub is_authenticated: bool,

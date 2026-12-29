@@ -62,7 +62,8 @@ impl MoneyCraftGui {
             backtest_result: None,
             portfolio_data: None,
             status_message: tl!("ui.app.status_feed_ready").to_string(),
-            is_dark_theme: true,
+            skin: crate::skin::SkinHost::load(),
+            capture: None,
             show_about_dialog: false,
             show_auth_modal: false,
             is_authenticated: false,
@@ -178,7 +179,8 @@ impl MoneyCraftGui {
             backtest_result: None,
             portfolio_data: None,
             status_message: tl!("ui.app.status_embedded_ready").to_string(),
-            is_dark_theme: true,
+            skin: crate::skin::SkinHost::unsaved(),
+            capture: None,
             show_about_dialog: false,
             show_auth_modal: false,
             is_authenticated: false,
@@ -216,6 +218,17 @@ impl MoneyCraftGui {
     pub fn load_language(&mut self) {
         let setting = crate::i18n::load_setting();
         self.set_language(&setting);
+    }
+
+    /// One selectable entry per skin. True when a skin was chosen.
+    pub(crate) fn skin_choices(&mut self, ui: &mut egui::Ui) -> bool {
+        let mut chosen = None;
+        for (key, name, selected) in self.skin.choices() {
+            if ui.selectable_label(selected, name).clicked() {
+                chosen = Some(key);
+            }
+        }
+        chosen.is_some_and(|key| self.skin.select(&key))
     }
 
     /// Kept for hosts that only know German and English.
@@ -262,7 +275,6 @@ impl MoneyCraftGui {
     /// Render the MoneyCraft workspaces inside a host panel (e.g. SMBCraft) without
     /// overriding host visuals or allocating top-level window panels.
     pub fn render_embedded(&mut self, ui: &mut egui::Ui) {
-        self.is_dark_theme = ui.visuals().dark_mode;
         self.drain_replies();
         ui.horizontal_wrapped(|ui| {
             let tabs = [

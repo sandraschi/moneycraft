@@ -2,39 +2,20 @@ use super::*;
 use crate::{tl, tlf};
 
 impl eframe::App for MoneyCraftGui {
+    /// The window is cleared to the skin's canvas, so no frame of the default
+    /// grey shows through while panels are laid out.
+    fn clear_color(&self, visuals: &egui::Visuals) -> [f32; 4] {
+        visuals.panel_fill.to_normalized_gamma_f32()
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.drain_replies();
-        if self.is_dark_theme {
-            let mut visuals = egui::Visuals::dark();
-            let ink = Color32::from_rgb(242, 246, 252);
-            visuals.override_text_color = Some(ink);
-            visuals.weak_text_color = Some(Color32::from_rgb(203, 213, 225));
-            visuals.panel_fill = Color32::from_rgb(10, 13, 20); // Bloomberg Obsidian
-            visuals.window_fill = Color32::from_rgb(8, 10, 16);
-            visuals.widgets.noninteractive.fg_stroke = egui::Stroke::new(1.0, ink);
-            visuals.widgets.inactive.fg_stroke = egui::Stroke::new(1.0, ink);
-            visuals.widgets.hovered.fg_stroke = egui::Stroke::new(1.5, Color32::WHITE);
-            visuals.widgets.active.fg_stroke = egui::Stroke::new(1.5, Color32::WHITE);
-            ui.ctx().set_visuals(visuals);
-        } else {
-            let mut visuals = egui::Visuals::light();
-            let ink = Color32::BLACK;
-            visuals.override_text_color = Some(ink);
-            visuals.weak_text_color = Some(ink);
-            visuals.panel_fill = Color32::WHITE;
-            visuals.window_fill = Color32::WHITE;
-            visuals.extreme_bg_color = Color32::WHITE;
-            visuals.faint_bg_color = Color32::WHITE;
-            visuals.widgets.noninteractive.fg_stroke = egui::Stroke::new(1.0, ink);
-            visuals.widgets.inactive.fg_stroke = egui::Stroke::new(1.0, ink);
-            visuals.widgets.hovered.fg_stroke = egui::Stroke::new(1.5, ink);
-            visuals.widgets.active.fg_stroke = egui::Stroke::new(1.5, ink);
-            ui.ctx().set_visuals(visuals);
-        }
+        self.skin.apply(ui.ctx());
+        crate::skin::wheel_zoom(ui.ctx());
 
-        let amber = theme_amber(ui); // Classic Bloomberg Orange
-        let green = theme_green(ui); // Jade Bull Green
-        let red = theme_red(); // Crimson Bear Red
+        let amber = theme_amber(ui);
+        let green = theme_green(ui);
+        let red = theme_red(ui);
 
         // Keyboard shortcuts
         ui.input(|i| {
@@ -309,18 +290,24 @@ impl eframe::App for MoneyCraftGui {
                     }
                     ui.separator();
                     ui.menu_button(tl!("menu.view.theme"), |ui| {
+                        let light = self.skin.is_light();
                         if ui
-                            .selectable_label(self.is_dark_theme, tl!("menu.view.theme_dark"))
+                            .selectable_label(!light, tl!("menu.view.theme_dark"))
                             .clicked()
                         {
-                            self.is_dark_theme = true;
+                            self.skin.set_light(false);
                             ui.close();
                         }
                         if ui
-                            .selectable_label(!self.is_dark_theme, tl!("menu.view.theme_light"))
+                            .selectable_label(light, tl!("menu.view.theme_light"))
                             .clicked()
                         {
-                            self.is_dark_theme = false;
+                            self.skin.set_light(true);
+                            ui.close();
+                        }
+                    });
+                    ui.menu_button(tl!("menu.view.skin"), |ui| {
+                        if self.skin_choices(ui) {
                             ui.close();
                         }
                     });
@@ -572,13 +559,13 @@ impl eframe::App for MoneyCraftGui {
 
                 // Top right status & theme controls
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let label = if self.is_dark_theme {
-                        tl!("ui.shell.theme_to_light")
-                    } else {
+                    let label = if self.skin.is_light() {
                         tl!("ui.shell.theme_to_dark")
+                    } else {
+                        tl!("ui.shell.theme_to_light")
                     };
                     if ui.small_button(label).clicked() {
-                        self.is_dark_theme = !self.is_dark_theme;
+                        self.skin.toggle_light();
                     }
 
                     if ui
@@ -597,7 +584,7 @@ impl eframe::App for MoneyCraftGui {
 
                     ui.label(
                         egui::RichText::new(tl!("ui.shell.safety_badge"))
-                            .color(Color32::from_rgb(0, 200, 100))
+                            .color(green)
                             .small(),
                     );
                 });
@@ -1275,5 +1262,9 @@ impl eframe::App for MoneyCraftGui {
 
         // Storytold Craft Standard: Render modal/popup dialogs (Help suite & Preferences)
         self.render_dialogs(ui.ctx());
+
+        if let Some(capture) = &mut self.capture {
+            capture.tick(ui.ctx());
+        }
     }
 }

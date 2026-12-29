@@ -4,16 +4,9 @@ use crate::{tl, tlf};
 impl MoneyCraftGui {
     /// Storytold Craft Standard: Render modal/popup dialogs (Help suite & Preferences)
     pub(crate) fn render_dialogs(&mut self, ctx: &egui::Context) {
-        let amber = if self.is_dark_theme {
-            Color32::from_rgb(255, 179, 0)
-        } else {
-            Color32::from_rgb(155, 88, 0)
-        };
-        let cyan = if self.is_dark_theme {
-            Color32::from_rgb(0, 229, 255)
-        } else {
-            Color32::from_rgb(0, 110, 140)
-        };
+        let palette = crate::skin::palette(ctx);
+        let amber = palette.accent;
+        let cyan = palette.info;
 
         if let Some(dialog) = self.active_dialog {
             match dialog {
@@ -318,7 +311,7 @@ impl MoneyCraftGui {
                                                         self.chart_style = ChartStyle::HeikinAshi;
                                                     }
                                                     "view_theme" => {
-                                                        self.is_dark_theme = !self.is_dark_theme;
+                                                        self.skin.toggle_light();
                                                     }
                                                     "view_zoom_reset" => {
                                                         self.chart_zoom_bars = None;
@@ -813,24 +806,23 @@ impl MoneyCraftGui {
                             ui.separator();
                             ui.horizontal(|ui| {
                                 ui.label(tl!("dialog.prefs.theme"));
+                                let light = self.skin.is_light();
                                 if ui
-                                    .selectable_label(
-                                        self.is_dark_theme,
-                                        tl!("dialog.prefs.theme_dark"),
-                                    )
+                                    .selectable_label(!light, tl!("dialog.prefs.theme_dark"))
                                     .clicked()
                                 {
-                                    self.is_dark_theme = true;
+                                    self.skin.set_light(false);
                                 }
                                 if ui
-                                    .selectable_label(
-                                        !self.is_dark_theme,
-                                        tl!("dialog.prefs.theme_light"),
-                                    )
+                                    .selectable_label(light, tl!("dialog.prefs.theme_light"))
                                     .clicked()
                                 {
-                                    self.is_dark_theme = false;
+                                    self.skin.set_light(true);
                                 }
+                            });
+                            ui.horizontal_wrapped(|ui| {
+                                ui.label(tl!("menu.view.skin"));
+                                self.skin_choices(ui);
                             });
                             ui.horizontal(|ui| {
                                 ui.label(tl!("dialog.prefs.data_source"));
