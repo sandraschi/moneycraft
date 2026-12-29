@@ -1,0 +1,40 @@
+# MoneyCraft
+
+> MoneyCraft is a Rust desktop app (egui) with a command-line tool and an MCP server. It is a personal finance planner for Austria and the USA (two separate modes), a holdings ledger, and a markets terminal with delayed quotes. Paper trading only: live orders are refused. Tax and money figures are estimates for the tax year named in each result, not advice. The window, the CLI and the MCP server share one command bus (`Command` and `dispatch` in `crates/moneycraft-core/src/lib.rs`).
+
+## Documents
+
+- [README.md](README.md): what the app is and its status
+- [HELP.md](HELP.md): how to use the app
+- [AGENTS.md](AGENTS.md): working rules for AI agents in this repo (read before changing anything)
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version
+- [docs/PRD.md](docs/PRD.md): product requirements
+- [docs/TIERED_PLAN.md](docs/TIERED_PLAN.md): the plan by tiers
+- [docs/TOOLS.md](docs/TOOLS.md): the MCP tools and CLI commands
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): crates, command bus, storage, network, translations, skins, browser build
+- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): build, test, lint, start flags, adding a UI text or a tax year
+- [docs/MONEY_BASICS_AT.md](docs/MONEY_BASICS_AT.md): money basics for Austria
+- [docs/MONEY_BASICS_US.md](docs/MONEY_BASICS_US.md): money basics for the USA
+- [docs/TAX_SOURCES_AT.md](docs/TAX_SOURCES_AT.md): Austrian tax and social insurance figures with quotes from the sources
+- [docs/TAX_SOURCES_US.md](docs/TAX_SOURCES_US.md): US federal tax and Social Security figures with quotes from the sources
+- [docs/i18n.md](docs/i18n.md): translations
+- [docs/gaps.md](docs/gaps.md): known gaps
+
+## Source entry points
+
+- [crates/moneycraft-core/src/lib.rs](crates/moneycraft-core/src/lib.rs): `Command` enum and `dispatch`, the command bus
+- [crates/moneycraft-core/src/planner/api.rs](crates/moneycraft-core/src/planner/api.rs): planner entry for the bus (topics, country, tax year)
+- [crates/moneycraft-core/src/planner/rules_at.rs](crates/moneycraft-core/src/planner/rules_at.rs) and [rules_us.rs](crates/moneycraft-core/src/planner/rules_us.rs): tax rule tables per year
+- [crates/moneycraft-core/src/ledger.rs](crates/moneycraft-core/src/ledger.rs): holdings ledger (SQLite)
+- [crates/moneycraft-feed/src/lib.rs](crates/moneycraft-feed/src/lib.rs): market data, the only runtime network code besides the Stripe mirror
+- [crates/moneycraft-mcp/src/main.rs](crates/moneycraft-mcp/src/main.rs): `moneycraft-cli`; `--mcp` runs the MCP server on stdio
+- [crates/moneycraft-ui/src/lib.rs](crates/moneycraft-ui/src/lib.rs): all screens; [bridge.rs](crates/moneycraft-ui/src/bridge.rs) connects them to the bus
+- [crates/moneycraft-app/src/main.rs](crates/moneycraft-app/src/main.rs): desktop binary `moneycraft` and its start flags
+- [apps/moneycraft-web/src/main.rs](apps/moneycraft-web/src/main.rs): browser build (wasm)
+
+## Test commands
+
+- Tests: `cargo test --workspace --exclude moneycraft-web`
+- Lint: `cargo clippy --workspace --all-targets --exclude moneycraft-web -- -D warnings`
+- Browser build check: `cargo check -p moneycraft-web --target wasm32-unknown-unknown` (needs clang, see docs/DEVELOPMENT.md)
+- Needs the sibling repo `../databasecraft` (path dependency). Short forms are in the `justfile` (`just check`).
