@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 pub const MAX_YEARS: u32 = 100;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct SavingsInput {
     pub start_amount: f64,
     /// Paid in at the end of each month.

@@ -4,6 +4,7 @@ use super::{clean, clean_rate};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GoalInput {
     /// What the goal costs in today's money.
     pub target_today: f64,

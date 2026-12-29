@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 pub const MAX_MONTHS: u32 = 1200;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Debt {
     pub name: String,
     pub balance: f64,
@@ -27,6 +28,7 @@ pub enum Strategy {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct DebtInput {
     pub debts: Vec<Debt>,
     /// Paid on top of the minimums every month.

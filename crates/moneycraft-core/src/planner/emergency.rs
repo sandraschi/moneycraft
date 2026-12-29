@@ -5,6 +5,7 @@ use super::clean;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct EmergencyInput {
     pub monthly_costs: f64,
     pub months_wanted: f64,

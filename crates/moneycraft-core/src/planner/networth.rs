@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Item {
     /// Free text chosen by the user: "Cash", "Home", "Mortgage".
     pub kind: String,
@@ -12,6 +13,7 @@ pub struct Item {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct NetWorthInput {
     pub assets: Vec<Item>,
     pub debts: Vec<Item>,

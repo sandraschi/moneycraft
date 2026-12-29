@@ -11,6 +11,7 @@ use super::rules_at::AtRules;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct AtSalaryInput {
     /// Monthly gross salary, paid 14 times a year.
     pub gross_monthly: f64,
