@@ -1,0 +1,443 @@
+# MoneyCraft tools reference
+
+Every CLI command and every MCP tool of MoneyCraft, for users and for LLM agents.
+Checked against the code and the built binary of version 0.7.0 on 2026-12-29.
+Sources: `crates/moneycraft-mcp/src/main.rs`, `Command` in `crates/moneycraft-core/src/lib.rs`,
+and `crates/moneycraft-core/src/planner/`.
+
+## 1. CLI and MCP server
+
+`moneycraft-cli` is one binary with two faces. As a CLI you run `moneycraft-cli <command>` and it
+prints the result. As an MCP server you run `moneycraft-cli --mcp`; it then reads JSON-RPC
+requests from stdin, one per line, and writes one answer per line to stdout, so an LLM client can
+call the same functions as tools. Both faces send a `Command` to the same `dispatch` function, so
+a CLI command and its MCP tool return the same JSON. From the repo root, without installing:
+`cargo run -q -p moneycraft-mcp --bin moneycraft-cli -- <command>`.
+
+Output format: there is no global `--json` switch. Every command already prints pretty-printed
+JSON. Two exceptions: `audit` prints only the `report` part, and running the binary with no
+command prints two lines of plain text. The only `--json` option belongs to `plan`, where it
+carries the input. Results carry `"success": true` or `"success": false` with an `error` and
+often a `hint`. Global options: `--mcp`, `--help`, `--version`.
+
+The MCP server answers `initialize`, `tools/list`, `tools/call`, `resources/list`,
+`resources/read`, `prompts/list` and `prompts/get`. It speaks protocol version 2026-07-28 and
+also accepts 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05. A tool result is the JSON as
+text in `result.content[0].text`.
+
+## 2. CLI commands
+
+32 commands (the `Commands` enum in `main.rs`, the same 32 that `--help` lists, not counting
+`help` itself). Examples omit options that have defaults.
+
+| Command | What it does | Example |
+|---|---|---|
+| `status` | App name, version, module list | `moneycraft-cli status` |
+| `sources` | Lists the market data sources and their delays | `moneycraft-cli sources` |
+| `ticker [SYMBOL]` | 60 price bars, indicators and a summary. `--source` default `synthetic` | `moneycraft-cli ticker AAPL --source yahoo` |
+| `audit <ADDRESS>` | Contract audit report. `--chain` default `Ethereum` | `moneycraft-cli audit 0xabc --chain Ethereum` |
+| `backtest <STRATEGY>` | Returns fixed demo figures scaled to `--capital` (see section 5) | `moneycraft-cli backtest Momentum --symbol BTC` |
+| `portfolio` | Values the default ledger with Yahoo prices | `moneycraft-cli portfolio` |
+| `panics` | List of historical financial crises | `moneycraft-cli panics` |
+| `historic-instruments` | List of historical papers and indices | `moneycraft-cli historic-instruments` |
+| `simulate-wealth` | Projects checking account, Festgeld and Bausparer against inflation | `moneycraft-cli simulate-wealth --income 2500 --years 5` |
+| `plan <TOPIC>` | Personal finance planner (section 4) | `moneycraft-cli plan rules --country at` |
+| `compare <SYMBOLS>` | Percent-return series for several symbols, comma-separated. `--bars` default 60 | `moneycraft-cli compare "DJIA,SPX,KOSPI"` |
+| `derivatives [SYMBOL]` | Funding rates and liquidation map from generated demo data | `moneycraft-cli derivatives BTC/USD` |
+| `news` | Headlines with sentiment tags from a built-in demo feed | `moneycraft-cli news` |
+| `ai <WORKFLOW>` | Fixed template for STRATEGY_GEN, STRESS_TEST, SENTIMENT_ALPHA or EXECUTION_ROUTER | `moneycraft-cli ai STRESS_TEST --asset EUR/USD` |
+| `paper-account` | Shows a fixed demo account with demo positions | `moneycraft-cli paper-account` |
+| `paper-open [SYMBOL]` | Computes a paper position (margin, liquidation price). Stores nothing | `moneycraft-cli paper-open BTC/USD --side LONG --leverage 5` |
+| `paper-close <ID>` | Confirms a close. Stateless, realized result is always 0 | `moneycraft-cli paper-close POS-101` |
+| `paper-reset` | Confirms a reset. `--balance` default 100000 | `moneycraft-cli paper-reset --balance 50000` |
+| `place-order [SYMBOL]` | Always refuses: there is no live order routing | `moneycraft-cli place-order AAPL --quantity 1` |
+| `ledger-add <SYMBOL>` | Books a buy or sale into the ledger. Needs `--quantity` and `--price` | `moneycraft-cli ledger-add SAP.DE --quantity 10 --price 180` |
+| `ledger-holdings` | Holdings with cost basis (first in, first out), no market prices | `moneycraft-cli ledger-holdings` |
+| `ledger-transactions` | Bookings, newest first. `--symbol`, `--limit` default 200 | `moneycraft-cli ledger-transactions --symbol SAP.DE` |
+| `ledger-import <PATH>` | Imports a broker or bank CSV export | `moneycraft-cli ledger-import export.csv --venue flatex` |
+| `ledger-valuation` | Holdings with prices, unrealized result, KESt estimate. `--source` default `yahoo` | `moneycraft-cli ledger-valuation --source synthetic` |
+| `stripe-status` | Says whether a Stripe key is set and its mode. Never prints the key | `moneycraft-cli stripe-status` |
+| `stripe-sync` | Copies Stripe objects into a local mirror. `--resource`, `--db`, `--fixtures` | `moneycraft-cli stripe-sync --fixtures fixtures-dir` |
+| `stripe-subscriptions` | Lists subscriptions by status. `--db`, `--fixtures` | `moneycraft-cli stripe-subscriptions --fixtures fixtures-dir` |
+| `stripe-reconcile` | Compares the mirror with fresh data, changes nothing | `moneycraft-cli stripe-reconcile --db mirror.db --fixtures fixtures-dir` |
+| `universe` | Every symbol you can query, plus 20 major currencies | `moneycraft-cli universe` |
+| `fx <AMOUNT>` | Offline currency conversion. `--from` default USD, `--to` default EUR | `moneycraft-cli fx 100 --from USD --to EUR` |
+| `brokers` | Lists broker venues and order limits | `moneycraft-cli brokers` |
+| `broker-place [SYMBOL]` | Paper order through the `paper` venue. `--dry-run` checks only | `moneycraft-cli broker-place AAPL --quantity 2 --dry-run` |
+
+The ledger commands take `--db <file>`. Without it they open `moneycraft-ledger.db` in the
+current directory and create it if it is missing. `portfolio` always uses that default file.
+`ledger-add` also takes `--side` (default BUY), `--asset-class`, `--currency` (default EUR),
+`--venue` (default manual), `--date` (YYYY-MM-DD or DD.MM.YYYY), `--fees` and `--note`.
+
+## 3. MCP tools
+
+33 tools. How counted: the entries of the `tools` array in the `tools/list` answer in
+`main.rs`, confirmed by sending `tools/list` to the running server (it returned 33 names). That
+is the 32 commands above plus `moneycraft_skill_read`. Every tool has a matching arm in
+`tools/call`. Note: the description of the MCP prompt `moneycraft-operator-manual` still says
+"all 25 MoneyCraft tools"; the code has 33.
+
+Arguments marked `*` are required by the schema. All others are optional.
+
+| Tool | Arguments | Returns |
+|---|---|---|
+| `finance_status` | none | App name, version, module list |
+| `finance_list_data_sources` | none | Data sources with delays |
+| `finance_ticker` | `symbol*` string, `source` string, `bar_count` integer | Bars, indicators, summary, `source`, `status_note`, `is_live` |
+| `finance_audit_contract` | `address*` string, `chain` string | `report` of the contract audit |
+| `finance_backtest` | `strategy*` string, `symbol` string, `capital` number | Fixed demo figures scaled to the capital |
+| `finance_portfolio` | none | Valuation of the default ledger with Yahoo prices |
+| `finance_stripe_status` | none | `configured`, `mode`, `base_url`; never the key |
+| `finance_stripe_sync` | `resource` string, `db` string, `fixtures` string | Sync report for the local mirror |
+| `finance_stripe_subscriptions` | `db` string, `fixtures` string | Subscriptions with a count per status |
+| `finance_stripe_reconcile` | `db` string, `fixtures` string, `fixtures_base` string | Missing and changed objects; changes nothing |
+| `finance_universe` | none | `symbols` (symbol, name, class) and `currencies` |
+| `finance_fx_convert` | `amount*` number, `from*` string, `to*` string | `rate` and `converted`, marked indicative |
+| `finance_brokers` | none | `brokers`, `limits`, `live_armed: false` |
+| `finance_broker_place` | `symbol*` string, `broker` string, `side` string, `order_type` string, `quantity` number, `leverage` number, `price` number, `dry_run` boolean | `ack` of the paper venue, or a refusal |
+| `finance_historic_panics` | none | List of historical crises |
+| `finance_historic_instruments` | none | List of historical instruments |
+| `finance_simulate_personal_wealth` | `income`, `living_costs`, `checking`, `festgeld`, `festgeld_interest`, `bausparer_monthly`, `bausparer_balance`, `inflation` numbers, `years` integer | `report` with the projection |
+| `finance_plan` | `topic*` string, `country` string (`at` or `us`), `year` integer, `input` object | Planner report (section 4) |
+| `finance_compare` | `symbols*` array of strings, `source` string, `bar_count` integer | One percent-return series per symbol |
+| `finance_derivatives` | `symbol*` string | `derivatives` demo data |
+| `finance_news` | none | `headlines` from the demo feed |
+| `finance_ai_workflow` | `workflow_type*` string, `prompt` string, `target_asset` string | Fixed template for the workflow |
+| `finance_paper_account` | none | Fixed demo `account` with positions |
+| `finance_paper_open` | `symbol*` string, `side` string, `order_type` string, `quantity` number, `leverage` number, `price` number | Computed paper `position` |
+| `finance_paper_close` | `position_id*` string | Confirmation, realized result 0 |
+| `finance_paper_reset` | `initial_balance` number | Confirmation with the balance |
+| `finance_place_order` | `symbol*` string, `side` string, `quantity` number, `price` number | Always `success: false` (live orders refused) |
+| `finance_ledger_add` | `symbol*` string, `quantity*` number, `price*` number, `side`, `asset_class`, `currency`, `venue`, `date`, `note`, `db` strings, `fees` number | `id` of the booking |
+| `finance_ledger_holdings` | `db` string | Holdings with cost basis |
+| `finance_ledger_transactions` | `symbol` string, `limit` integer, `db` string | Bookings, newest first |
+| `finance_ledger_import` | `path*` string, `venue` string, `db` string | Imported and skipped rows |
+| `finance_ledger_valuation` | `source` string, `db` string | Valuation with KESt estimate |
+| `moneycraft_skill_read` | `name*` string (`moneycraft-workflow` or `moneycraft-ledger`) | The bundled skill manual as markdown in `content` |
+
+Differences from the CLI worth knowing:
+
+- `finance_simulate_personal_wealth` also reads `festgeld_term` and `bausparer_interest`
+  (numbers), although the schema does not list them. Defaults are the same as the CLI defaults.
+- `finance_broker_place` defaults `quantity` to 0 when it is left out; the CLI defaults to 1.
+- `finance_plan` takes the inputs as the object `input`; the CLI takes them as text in `--json`.
+- The two skill manuals are also MCP resources (`skill://moneycraft-workflow/SKILL.md`,
+  `skill://moneycraft-ledger/SKILL.md`).
+
+## 4. Planner (`plan` / `finance_plan`)
+
+```
+moneycraft-cli plan <topic> [--country at|us] [--year N] [--json '{...}']
+```
+
+Nine topics: `budget`, `emergency`, `net_worth`, `goal`, `debt`, `savings`, `salary`,
+`retirement`, `rules`. The first six need no country and no year. `salary`, `retirement` and
+`rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`) and use a tax-year table.
+
+**Estimates, not advice.** Results of `salary`, `retirement` and `rules` are estimates for
+planning, computed from the published rules of the tax year named in the result (`tax_year`).
+They are not tax advice and not a pension statement. Each such result carries `estimate: true`,
+a `note` saying so, and the list of `sources`. The other six topics are plain arithmetic on your
+own numbers.
+
+**Tax years.** Tables exist for 2026 and 2027, for both countries. Without `--year` the newest
+table (2027) is used. Any other year is an error; figures of another year are never used in its
+place.
+
+**Out of scope, as the code says:**
+
+- USA: federal only. No state or local tax. Wages only, standard deduction, no credits, no
+  other income.
+- Austria, salary: an employee with 14 equal salaries, no children, no commuter allowance, no
+  benefits in kind. Only the monthly payroll; the yearly tax assessment is not included.
+- Austria, retirement: the pension is shown gross (`gross_pension_monthly`, 14 payments a
+  year). The code takes no tax or insurance off it. Only the Abfertigung payout is shown after
+  its flat tax.
+- Retirement figures are in today's money for both countries.
+
+**Input rules.** In PowerShell 7 pass JSON in single quotes, without backslashes:
+`--json '{"gross_monthly": 3500}'`. Every field is optional. A missing field counts as its
+default, which is 0 or an empty list unless the tables below say otherwise, so
+`plan retirement --country us` with no input succeeds and reports zeros. A field name the topic
+does not know is ignored without a message, so check your spelling. Negative amounts and
+non-numbers count as 0. Rates are fractions: 0.05 means 5 percent. Money is in EUR for `at` and
+USD for `us`.
+
+The example outputs below are real runs, shortened to the key fields.
+
+### budget
+
+| Field | Meaning | Default |
+|---|---|---|
+| `net_income` | Monthly income after tax | 0 |
+| `needs` | Rent, utilities, food, insurance, transport, minimum debt payments | 0 |
+| `wants` | Everything chosen, not required | 0 |
+| `saving` | Savings, investments and extra debt payments | 0 |
+
+`moneycraft-cli plan budget --json '{"net_income": 3000, "needs": 1500, "wants": 600, "saving": 400}'`
+
+```json
+{ "leftover": 500.0, "overspent": false, "savings_rate": 0.1333,
+  "split": [0.5, 0.2, 0.1333], "reference_50_30_20": [1500.0, 900.0, 600.0] }
+```
+
+### emergency
+
+| Field | Meaning | Default |
+|---|---|---|
+| `monthly_costs` | What a month costs you | 0 |
+| `months_wanted` | How many months the fund should cover | 0 |
+| `cash_now` | Cash on hand today | 0 |
+| `monthly_saving` | What you add each month | 0 |
+
+`moneycraft-cli plan emergency --json '{"monthly_costs": 1800, "months_wanted": 6, "cash_now": 2000, "monthly_saving": 300}'`
+
+```json
+{ "target": 10800.0, "gap": 8800.0, "months_covered": 1.11, "months_to_target": 30 }
+```
+
+### net_worth
+
+| Field | Meaning | Default |
+|---|---|---|
+| `assets` | List of `{"kind": text, "amount": number}`; `kind` is free text | empty |
+| `debts` | Same shape as `assets` | empty |
+| `previous_total` | Total of the last snapshot, to show the change | none |
+
+`moneycraft-cli plan net_worth --json '{"assets": [{"kind": "Savings", "amount": 12000}], "debts": []}'`
+
+```json
+{ "total": 12000.0, "assets_total": 12000.0, "assets_by_kind": [["Savings", 12000.0]], "change": null }
+```
+
+### goal
+
+| Field | Meaning | Default |
+|---|---|---|
+| `target_today` | What the goal costs in today's money | 0 |
+| `months` | Months until the money is needed; 0 or less means due now | 0 |
+| `start_amount` | What is already saved | 0 |
+| `annual_return` | Expected yearly return on the savings | 0 |
+| `annual_inflation` | Expected yearly price rise of the goal | 0 |
+
+`moneycraft-cli plan goal --json '{"target_today": 20000, "months": 60, "start_amount": 2000, "annual_return": 0.03, "annual_inflation": 0.025}'`
+
+```json
+{ "monthly_needed": 314.09, "target_nominal": 22628.16, "start_grows_to": 2323.23, "already_due": false }
+```
+
+### debt
+
+| Field | Meaning | Default |
+|---|---|---|
+| `debts` | List of `{"name", "balance", "apr", "minimum"}`: yearly rate and minimum monthly payment | empty |
+| `extra_monthly` | Paid on top of the minimums every month | 0 |
+| `strategy` | `"Avalanche"` (highest rate first) or `"Snowball"` (smallest balance first) | `"Avalanche"` |
+
+`moneycraft-cli plan debt --json '{"debts": [{"name": "Card", "balance": 3000, "apr": 0.19, "minimum": 90}], "extra_monthly": 100}'`
+
+```json
+{ "months": 19, "total_interest": 479.76, "monthly_payment": 190.0, "order": ["Card"], "never": null }
+```
+
+The report also holds `balances`, the total balance after each month.
+
+### savings
+
+| Field | Meaning | Default |
+|---|---|---|
+| `start_amount` | Balance today | 0 |
+| `monthly` | Paid in at the end of each month | 0 |
+| `years` | Whole years to project | 0 |
+| `annual_return` | Expected yearly return before tax | 0 |
+| `annual_inflation` | Expected yearly inflation | 0 |
+| `tax_on_gains` | Share of each year's gains taken as tax (0.275 is 27.5 percent); 0 for a tax-free account | 0 |
+
+`moneycraft-cli plan savings --json '{"start_amount": 5000, "monthly": 300, "years": 20, "annual_return": 0.05, "annual_inflation": 0.025, "tax_on_gains": 0.275}'`
+
+```json
+{ "end_balance": 116135.57, "end_balance_real": 70874.16, "paid_in": 77000.0,
+  "gains": 39135.57, "tax_paid": 14844.53 }
+```
+
+The report also holds `years`, one row per year. `end_balance_real` is in today's money.
+
+### salary
+
+Austria (`--country at`):
+
+| Field | Meaning | Default |
+|---|---|---|
+| `gross_monthly` | Monthly gross salary, paid 14 times a year | 0 |
+| `vienna` | The job is in Vienna | false |
+| `job_existed_2026` | The job already existed on 2026-12-31; matters only for low pay from 2027 on | true |
+
+`moneycraft-cli plan salary --country at --year 2026 --json '{"gross_monthly": 3500}'`
+
+```json
+{ "tax_year": 2026, "currency": "EUR", "estimate": true,
+  "report": {
+    "month": { "gross": 3500.0, "social_insurance": 632.45, "wage_tax": 406.72, "net": 2460.83 },
+    "thirteenth": { "net": 2765.6 }, "fourteenth": { "net": 2728.4 },
+    "gross_annual": 49000.0, "net_annual": 35023.96, "net_monthly_average": 2918.66,
+    "effective_rate": 0.2852 } }
+```
+
+Estimate for tax year 2026, not tax advice.
+
+USA (`--country us`):
+
+| Field | Meaning | Default |
+|---|---|---|
+| `gross_annual` | Yearly wages before anything is taken off | 0 |
+| `filing_status` | `"Single"`, `"MarriedJoint"` or `"HeadOfHousehold"` (spelled exactly so) | `"Single"` |
+| `k401_traditional` | Planned yearly pre-tax 401(k) contribution | 0 |
+| `age` | Age at the end of the year, for the 401(k) catch-up | 0 |
+
+`moneycraft-cli plan salary --country us --year 2026 --json '{"gross_annual": 85000}'`
+
+```json
+{ "tax_year": 2026, "currency": "USD", "estimate": true,
+  "report": { "taxable_income": 68900.0, "federal_income_tax": 9870.0, "social_security": 5270.0,
+    "medicare": 1232.5, "net_annual": 68627.5, "net_monthly": 5718.96, "marginal_rate": 0.22 } }
+```
+Estimate for tax year 2026, federal only, not tax advice.
+
+### retirement
+
+Austria (`--country at`). The retirement age is limited to 62 to 68.
+
+| Field | Meaning | Default |
+|---|---|---|
+| `age` | Age today | 0 |
+| `retire_age` | Planned retirement age | 0 (then limited to 62) |
+| `gross_monthly` | Gross monthly pay, paid 14 times a year | 0 |
+| `pension_credit_now` | "Gesamtgutschrift" from the Pensionskonto statement: yearly gross pension earned so far | 0 |
+| `bv_balance_now` | Balance of the Abfertigung neu | 0 |
+| `bv_return` | Yearly return of the Vorsorgekasse above inflation | 0 |
+
+`moneycraft-cli plan retirement --country at --json '{"age": 35, "retire_age": 65, "gross_monthly": 3500, "pension_credit_now": 4000}'`
+
+```json
+{ "tax_year": 2027, "currency": "EUR", "estimate": true,
+  "report": { "years_to_go": 30, "yearly_credit": 872.2, "gross_pension_monthly": 2154.71,
+    "gross_pension_yearly": 30166.0, "replacement_rate": 0.6156,
+    "bv_balance_at_retirement": 22491.0, "bv_lump_sum_net": 21141.54 } }
+```
+
+Estimate from the 2027 table. The pension is gross, per payment, 14 payments a year.
+
+USA (`--country us`). The claim age is limited to 62 to 70.
+
+| Field | Meaning | Default |
+|---|---|---|
+| `age` | Age today | 0 |
+| `retire_age` | Planned retirement age | 0 |
+| `salary` | Yearly pay before tax | 0 |
+| `balance_now` | 401(k) and IRA balances today | 0 |
+| `employee_contribution` | Own 401(k) contribution per year; limited to the legal maximum | 0 |
+| `employer_match` | Employer match per year | 0 |
+| `annual_return` | Expected yearly return | 0 |
+| `annual_inflation` | Expected yearly inflation | 0 |
+| `claim_age` | Age at which Social Security is claimed | 0 (then limited to 62) |
+
+`moneycraft-cli plan retirement --country us --json '{"age": 40, "retire_age": 67, "salary": 85000, "balance_now": 50000, "employee_contribution": 8000, "annual_return": 0.06, "annual_inflation": 0.025, "claim_age": 67}'`
+
+```json
+{ "tax_year": 2027, "currency": "USD", "estimate": true,
+  "report": { "years_to_go": 27, "contribution_used": 8000.0, "balance_at_retirement": 789334.64,
+    "balance_real": 405244.19, "savings_income_monthly": 1350.81,
+    "pia_monthly": 3043.7, "claim_factor": 1.0, "social_security_monthly": 3043.0 } }
+```
+
+Estimate from the 2027 table. `savings_income_monthly` is 4 percent of the real balance per
+year, in today's dollars, before tax. Run with no `--json`, the same command succeeds with every
+amount 0 and `claim_age` 62.
+
+### rules
+
+No input. Prints the whole rule table of one country and year, with its sources.
+Example: `moneycraft-cli plan rules --country at`
+
+```json
+{ "country": "AT", "currency": "EUR", "tax_year": 2027, "estimate": true,
+  "report": { "year": 2027, "brackets": [ { "over": 0.0, "rate": 0.0 }, { "over": 13846.0, "rate": 0.2 } ],
+    "geringfuegigkeitsgrenze": 551.1, "hoechstbeitragsgrundlage": 7410.0, "regelpensionsalter": 65 },
+  "sources": [ { "label": "...", "url": "..." } ] }
+```
+
+The quote and URL behind every figure are in `docs/TAX_SOURCES_AT.md` and
+`docs/TAX_SOURCES_US.md`.
+
+### Errors
+
+A problem never crashes the planner. It returns `success: false` with an `error` and a `hint`;
+a wrong input shape gets an example input.
+Example: `moneycraft-cli plan salary --country at --json '{"gross_monthly": "a lot"}'`
+
+```json
+{ "error": "The input does not fit this topic: invalid type: string \"a lot\", expected f64.",
+  "hint": "Example input: {\"gross_monthly\": 3500}", "success": false }
+```
+
+| Case | `error` | `hint` |
+|---|---|---|
+| No country for salary, retirement, rules | `This topic needs a country.` | `Add country "at" (Austria) or "us" (USA).` |
+| `--year 2020` | `No rule table for tax year 2020.` | `Available years: [2026, 2027]. Leave year out for 2027.` |
+| `plan pension` | `Unknown planner topic 'pension'.` | Lists the nine topics |
+| `--json 'not json'` | `--json is not valid JSON: ...` | An example `--json` value |
+
+## 5. Safety
+
+**Paper trading only.** No command and no tool sends a real order or moves real money.
+
+- `place-order` / `finance_place_order` always return `success: false` with
+  "Live order routing is not implemented - MoneyCraft is paper-trading only."
+- `broker-place` / `finance_broker_place` know one venue, `paper`. Any other venue is refused
+  ("not compiled into this binary"). `brokers` reports `live_armed: false` and the limits: at
+  most 5x leverage and 25000 notional per order.
+- `--dry-run` (MCP: `dry_run: true`) checks an order against the venue limits and stops there.
+  The answer has `status: "DRY_RUN"` and the note "Validated against venue limits. Nothing was
+  sent or booked." The price used is a built-in reference price, not a market quote.
+- `paper-account`, `paper-open`, `paper-close` and `paper-reset` are stateless demo calls. The
+  account and its positions are fixed values in the code; nothing is stored between calls.
+
+**Demo and fixed data.** Do not read these as market facts: `backtest` returns the same fixed
+figures for every strategy (only scaled to the capital), `ai` returns fixed templates and
+executes nothing, `news` and `derivatives` come from built-in generators, and `fx` uses built-in
+indicative rates (its answer says "not a tradable quote"). The `synthetic` data source is a
+price model, not real prices.
+
+**Network access.** Most commands work offline. These reach the network:
+
+| Command / tool | Contacts | When |
+|---|---|---|
+| `ticker`, `compare` | Binance, Yahoo Finance, Hyperliquid or the ECB | Only with `--source binance`, `yahoo`, `hyperliquid` or `ecb`. The default `synthetic` is offline |
+| `ledger-valuation` | The chosen price source, default Yahoo | Use `--source synthetic` to stay offline |
+| `portfolio` | Yahoo (fixed) | Always |
+| `stripe-sync`, `stripe-subscriptions`, `stripe-reconcile` | The Stripe API | Only without `--fixtures`, and only when a key is set. With `--fixtures` they read recorded JSON files |
+
+If a price source cannot be reached, the feed falls back to the price model and says so:
+`is_live` is false and `status_note` names the fallback. Quotes from Yahoo are delayed. The
+Stripe functions only read; the status output says write operations are not implemented. The
+planner reads no clock, file or network. The MCP server itself uses stdin and stdout only;
+`main.rs` opens no socket (the port 14117 in the status output is only reported there).
+
+**Files written.** Ledger commands create and write `moneycraft-ledger.db` in the current
+directory, or the file given with `--db`. Stripe commands write only to the file given with
+`--db`.
+
+**Environment variables.** All `env::var` reads in the code:
+
+| Variable | Read by | Purpose |
+|---|---|---|
+| `STRIPE_SECRET_KEY` | CLI and MCP (`moneycraft-core`) | Enables the live Stripe path. `stripe-status` reports only whether it is set and whether it is a test or live key |
+| `STRIPE_API_BASE` | CLI and MCP (`moneycraft-core`) | Replaces the default `https://api.stripe.com` |
+| `MONEYCRAFT_DB` | Desktop app only (`moneycraft-ui`) | Path of the app's database file; default `%LOCALAPPDATA%\moneycraft\moneycraft.db` |
+| `MONEYCRAFT_PSEUDO` | Desktop app only (`moneycraft-ui`) | Value `1` adds the pseudo-locales (test languages) to the language picker |
+| `LOCALAPPDATA` | Desktop app only (`moneycraft-ui`) | Base folder for the app's data (`%LOCALAPPDATA%\moneycraft`) |
+| `XDG_CONFIG_HOME` | Desktop app only (`moneycraft-ui`) | Used by the welcome screen when `LOCALAPPDATA` is not set |
+
+`CARGO_MANIFEST_DIR` and `OUT_DIR` are read only by a build script. The CLI and the MCP server
+read no variable for market data; the data sources used here need no key.

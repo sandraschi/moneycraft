@@ -67,3 +67,17 @@ In accordance with [`CRAFT_MENU_BAR_STANDARD.md`](../mcp-central-docs/standards/
   - `Window`: Reset Layout, Chart Viewport, Portfolio Inspector, Trade Journal, News Terminal.
   - `Help` (Mandatory 5-Dialog Suite): `Command Palette...` (`Ctrl+K`), `Keyboard Shortcuts...` (`F1`), `Project Files & Docs...`, `Licenses & Notices...`, `About MoneyCraft`.
 - **Behavioral Mechanics:** Smooth `switch_on_hover` between top-level menus, zero-unsafe immediate-mode rendering, and headless `--smoke` parity.
+
+## 5. Personal Finance Planner (added 2026-12-29)
+
+**Status 2026-12-29:** built for employees in Austria and the USA, tax years 2026 and 2027. Open points are listed in [`docs/gaps.md`](docs/gaps.md).
+
+1. **Two separate modes**: Austria (EUR) and USA (USD) behind a country switch. Each mode keeps its own numbers. There is no cross-border plan.
+2. **Tabs**: Overview with next steps, Income (net pay), Budget, Safety (emergency fund and debt payoff), Net worth, Goals, Savings, Retirement.
+3. **After tax and inflation**: long-term results are shown in today's money next to the nominal figure.
+4. **Tax figures**: for the chosen tax year only, each with year and official source shown in the window and listed in `docs/TAX_SOURCES_AT.md` and `docs/TAX_SOURCES_US.md`. An unknown year is an error, never a silent fallback.
+5. **Wording**: every result is labelled an estimate and not tax advice. The window says what a calculation leaves out.
+6. **One engine**: the sums live in `moneycraft-core`. The window calls them directly; `moneycraft-cli plan` and the MCP tool `finance_plan` reach them through the command bus. All three return the same numbers.
+7. **Privacy**: the plan is stored in `%LOCALAPPDATA%\moneycraft\planner.json` and is not sent anywhere.
+
+**Acceptance:** the Austrian net pay matches the Ministry of Finance calculator in the tested cases; the rule tables are covered by tests in `crates/moneycraft-core/tests/planner_*`; the catalog test finds no literal text in the planner screens.

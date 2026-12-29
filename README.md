@@ -1,6 +1,211 @@
-# MoneyCraft: Local-First Financial Intelligence & Quantitative Terminal
+# MoneyCraft
 
-**MoneyCraft** is an offline-first, pure-Rust quantitative finance studio, Bloomberg-grade time-series terminal, and local-first algorithmic workbench for the sandraschi fleet.
+A personal finance planner for Austria and the USA, a local ledger of what you own, and a
+markets terminal with delayed quotes, in one desktop app that keeps your numbers on your own
+computer.
+
+## Status
+
+Version 0.7.0 (pre-release). State of the source on 2026-12-29; the planner, the skins, the
+translations and the welcome screen were added after the v0.7.0 download was built and are
+listed under "Unreleased" in [CHANGELOG.md](CHANGELOG.md).
+
+- Works: the planner for employees in Austria and the USA (tax years 2026 and 2027), the
+  holdings ledger, charts with delayed quotes, paper trading, the CLI and the MCP server.
+- Sample data, not live: the news wire, the AI workflow desk, the crypto derivatives desk and
+  the backtester show built-in examples. They are marked Partial in the matrix below.
+- Not built: live trading (orders are always refused), US state taxes, the Austrian net
+  pension (the pension is shown before tax and health insurance).
+- All planner results are estimates from the published rules. They are not tax advice and not
+  financial advice.
+- Translations (German, French, Spanish, Japanese, Korean, Chinese) are machine-made and have
+  not been reviewed by a native speaker. Details: [docs/i18n.md](docs/i18n.md).
+- Known gaps: [docs/gaps.md](docs/gaps.md).
+
+## Is this real trading? No. (Read this first)
+
+If you installed this from the repo hoping to trade: **MoneyCraft cannot move real money.** There is no broker connection, no exchange account, no order routing. The trading desk is a **fantasy/paper sandbox** - it simulates fills against delayed or synthetic feeds so you can learn, test ideas, and bankrupt yourself with day trading only *in your imagination* (dark joke, real warning: the habits transfer, the profits don't).
+
+Concretely: `PaperOpen`/`PaperClose` never touch a venue, `PlaceOrder` refuses instead of faking a fill, and every live-data pipe in the building is read-only (Yahoo 15-min delayed, Binance/Hyperledger public klines, ECB daily fixing).
+
+**Going live is a defined, small job, not a rewrite.** The seams already exist: one `Command` enum, one `MarketFeed` abstraction, one set of `Paper*` arms that a broker adapter can replace 1:1. With an hour of Opus or Argon, a forker can wire a real venue behind each asset class and own a genuine little Bloomberg desk. See **[LIVE_TRADING_PLAN.md](LIVE_TRADING_PLAN.md)** for the venue-by-venue scaffold (stocks, forex, sovereign bonds, crypto), the safety rails it demands, and what to wire first.
+
+## Screenshots
+
+The numbers in the pictures are the worked example the planner starts with, not real data.
+
+![Planner overview, Austria](docs/screenshots/planner-overview-at.png)
+
+![Net pay for Austria: the three kinds of payslip](docs/screenshots/planner-income-at.png)
+
+![Retirement estimate, USA](docs/screenshots/planner-retirement-us.png)
+
+![Welcome screen in the light skin, German](docs/screenshots/welcome-light-de.png)
+
+## What it does
+
+- Shows what is left of your pay after tax and contributions: Austria with the 13th and 14th
+  salary, USA with federal tax, Social Security and Medicare.
+- Splits your month into needs, wants and saving, and tells you when the plan spends more than
+  comes in.
+- Tracks the emergency fund and says how long it takes to fill.
+- Works out when your debts are paid off, highest interest first or smallest balance first.
+- Adds up what you own and what you owe.
+- Shows long-term saving after tax and inflation, in today's money.
+- Estimates retirement income: the Austrian pension account and severance fund, or the US
+  401(k), IRA and Social Security.
+- Names the tax year and the official source next to every tax figure.
+- Keeps a ledger of your real holdings with FIFO cost basis, CSV import and valuation.
+- Charts indices, shares and currencies with quotes delayed by about 15 minutes.
+
+### Soul
+
+MoneyCraft should feel like a calm desk for your own money: numbers first, no sales talk, no
+promise of returns. Results are cautious on purpose and say what they leave out. The app starts
+in the "Battle Console" skin (dark, cyan accents), and its light partner is one click away
+under View > Skin; this replaces the fleet default skin because the charts were designed on a
+dark canvas. Every skin is checked for readable contrast by `tests/skin_contrast.rs`.
+
+## Feature matrix
+
+Checked against the code on 2026-12-29.
+
+| Feature | State | Notes |
+| :--- | :--- | :--- |
+| Planner: net pay, Austria | Implemented | Employee, no children; tax years 2026, 2027 |
+| Planner: net pay, USA | Implemented | Federal only; standard deduction; no state tax |
+| Planner: budget, emergency fund, debt payoff, net worth, goals, savings | Implemented | Same sums for both countries |
+| Planner: retirement, Austria | Partial | Pension shown gross; severance fund net of 6 % tax |
+| Planner: retirement, USA | Partial | Assumes 35 working years at today's pay; before tax |
+| Planner from the CLI and MCP (`plan`, `finance_plan`) | Implemented | [docs/TOOLS.md](docs/TOOLS.md) |
+| Holdings ledger (FIFO, CSV import, valuation, KESt estimate) | Implemented | No crypto; re-importing a file books it twice |
+| Charts, indices, forex, multi-asset compare | Implemented | Yahoo quotes delayed 15 minutes; ECB daily fixing |
+| Wealth and inflation simulator | Implemented | Girokonto, Festgeld, Bausparer |
+| Paper trading | Partial | Practice only; closing a position is a stateless demo |
+| Backtester | Partial | Returns the same example figures for every strategy |
+| Contract auditor | Partial | Not re-checked on 2026-12-29 |
+| News wire, AI workflows, crypto derivatives desk | Partial | Built-in sample data and templates, not live |
+| Stripe billing mirror (read only) | Partial | Tested against recorded files, not a real account |
+| Skins with light and dark partners, Ctrl + mouse wheel zoom | Implemented | 11 skins |
+| Languages: en, de, fr, es, ja, ko, zh | Partial | Machine translation, unreviewed |
+| Welcome screen | Implemented | Help > Welcome Screen... |
+| Browser build | Partial | Compiles (`wasm32`); plain skins, nothing saved |
+| Live trading | Planned | Orders are refused; see [LIVE_TRADING_PLAN.md](LIVE_TRADING_PLAN.md) |
+| US state taxes, Austrian net pension, family allowances | Planned | [docs/TIERED_PLAN.md](docs/TIERED_PLAN.md) |
+
+## Install
+
+From a local checkout (Windows):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-craft.ps1
+```
+
+Installs the Windows app and the CLI (Start Menu shortcut, CLI on the user PATH). `-RegisterClients` also registers the MCP exe with the IDEs that are installed. `-Clients cursor,claude-desktop` limits that list. `-Mcpb` installs the Claude Desktop extension bundle.
+
+The v0.7.0 pre-release on GitHub (2026-12-22) has these files for Windows x64. It does not
+contain the planner yet.
+
+- `moneycraft-0.7.0-setup.exe`: installer for your user account, no admin rights needed.
+- `moneycraft.exe`: the desktop window.
+- `moneycraft-cli.exe`: command line and MCP server.
+- `moneycraft-v0.7.0.mcpb`: extension for Claude Desktop.
+- `moneycraft-0.7.0-windows-x64-portable.zip`: the same programs in one folder.
+- `SHA256SUMS.txt`: checksums.
+
+The files are not code-signed. If Windows SmartScreen warns, choose More info > Run anyway.
+
+## Quick Start
+
+```powershell
+# Run desktop terminal
+cargo run -p moneycraft-app
+
+# Run CLI ticker
+cargo run -p moneycraft-mcp --bin moneycraft-cli -- ticker EUR/USD
+cargo run -p moneycraft-mcp --bin moneycraft-cli -- ticker USD/JPY
+
+# Run test suite
+cargo test --workspace
+```
+
+First steps in the window:
+
+1. Start MoneyCraft. The welcome screen offers three starts; choose "Plan my finances".
+2. Choose Austria or USA at the top of the Planner, then the tax year.
+3. On Income, enter your gross pay and read your net pay.
+4. On Budget and Safety, replace the example numbers with your own.
+5. Go back to Overview: it lists what to do next.
+
+The longer tour is in [HELP.md](HELP.md), and in the app under Help > Getting Started.
+
+## For agents (MCP)
+
+`moneycraft-cli --mcp` is an MCP server over stdio. A client entry looks like this (use the
+full path of the exe on your computer):
+
+```json
+{
+  "mcpServers": {
+    "moneycraft": { "command": "moneycraft-cli", "args": ["--mcp"] }
+  }
+}
+```
+
+Every tool and CLI command is listed in [docs/TOOLS.md](docs/TOOLS.md). The planner is the
+tool `finance_plan`; on the command line:
+
+```powershell
+moneycraft-cli plan salary --country at --year 2026 --json '{"gross_monthly": 3500}'
+```
+
+## Documentation
+
+| File | What it holds |
+| :--- | :--- |
+| [HELP.md](HELP.md) | The user guide; the same text is in the app's Help |
+| [docs/MONEY_BASICS_AT.md](docs/MONEY_BASICS_AT.md) | Money basics for Austria, with worked examples |
+| [docs/MONEY_BASICS_US.md](docs/MONEY_BASICS_US.md) | Money basics for the USA, with worked examples |
+| [docs/TAX_SOURCES_AT.md](docs/TAX_SOURCES_AT.md), [docs/TAX_SOURCES_US.md](docs/TAX_SOURCES_US.md) | Every tax figure with its official source |
+| [docs/TOOLS.md](docs/TOOLS.md) | Every CLI command and MCP tool |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Crates, data flow, where data is stored |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Build, test, screenshots, adding texts and tax years |
+| [docs/i18n.md](docs/i18n.md) | Languages, how texts are translated and checked |
+| [docs/gaps.md](docs/gaps.md) | What is missing or uncertain, dated |
+| [docs/TIERED_PLAN.md](docs/TIERED_PLAN.md) | The roadmap |
+| [PRD.md](PRD.md), [docs/PRD.md](docs/PRD.md) | Product requirements |
+| [CHANGELOG.md](CHANGELOG.md), [CHANGELOG_LATEST.md](CHANGELOG_LATEST.md) | What changed |
+| [LIVE_TRADING_PLAN.md](LIVE_TRADING_PLAN.md), [PORTFOLIO_SPEC.md](PORTFOLIO_SPEC.md), [SPEC.md](SPEC.md) | Earlier specifications |
+| [AGENTS.md](AGENTS.md), [llms.txt](llms.txt) | Rules and pointers for coding agents |
+
+## Part of the Craft family
+
+MoneyCraft stores its ledger with DatabaseCraft and shares its skins and its translation engine
+with the other craft apps. The table of sibling apps is in [HELP.md](HELP.md) under Other
+Crafts.
+
+## Lineage - the Storytold craft-app pattern
+
+Storytold ArtCraft ([storytold/artcraft](https://github.com/storytold/artcraft) - "the IDE for artists") was the starting point. The 16 craft apps in the Storytold stable each ship one binary that is both the human CLI and the agent MCP server (stdio), headless-first, with `run.json` + report artifacts. That modus operandi and harness is what this repo implements; the code here is independent, the pattern is shared.
+
+## Build from source
+
+The sibling repository `databasecraft` must be checked out next to this one.
+
+```powershell
+cargo build --workspace --exclude moneycraft-web
+cargo test --workspace --exclude moneycraft-web
+cargo run -p moneycraft-app
+```
+
+More in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md); `just --list` shows the recipes.
+
+## Earlier README text (kept)
+
+The sections below are the README as it was before 2026-12-29, kept word for word. Where they
+disagree with the Status and the feature matrix above, the sections above are right.
+
+**MoneyCraft** is an offline-first, pure-Rust quantitative finance studio, time-series terminal, and local-first algorithmic workbench for the sandraschi fleet.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -15,7 +220,7 @@
 │ 📈 Technical Indicators     | SMA 20, EMA 50, Bollinger Bands, Vol, RSI│
 │ 💱 Forex Desk     | Any FROM/TO cross of 20 majors (Yahoo 15m)  │
 │ 🔥 Crypto Derivatives Desk  | Hyperliquid Funding Arbitrage & Liq Map  │
-│ 🎮 Fantasy Paper Trading    | 1x–50x Leverage Futures & Spot Sandbox   │
+│ 🎮 Fantasy Paper Trading    | 1x-50x Leverage Futures & Spot Sandbox   │
 │ ⚡ Breaking News Wire       | Real-time Macro/FX wire with NLP Sentiment│
 │ 🧠 Agentic AI Quant Workflows| Strategy Gen, PORT Stress-Test, Alpha, SOR│
 │ 🛡️ EVM Honeypot Auditor    | Local Sandbox bytecode scam analyzer      │
@@ -23,24 +228,6 @@
 │ 💼 Local Tax Ledger     | Offline FIFO/LIFO private balance sheet   │
 └────────────────────────────────────────────────────────────────────────┘
 ```
-
-## Install
-
-From a local checkout (Windows):
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-craft.ps1
-```
-
-Installs the Windows app and the CLI (Start Menu shortcut, CLI on the user PATH). `-RegisterClients` also registers the MCP exe with the IDEs that are installed. `-Clients cursor,claude-desktop` limits that list. `-Mcpb` installs the Claude Desktop extension bundle.
-
-## Is this real trading? No. (Read this first)
-
-If you installed this from the repo hoping to trade: **MoneyCraft cannot move real money.** There is no broker connection, no exchange account, no order routing. The trading desk is a **fantasy/paper sandbox** - it simulates fills against delayed or synthetic feeds so you can learn, test ideas, and bankrupt yourself with day trading only *in your imagination* (dark joke, real warning: the habits transfer, the profits don't).
-
-Concretely: `PaperOpen`/`PaperClose` never touch a venue, `PlaceOrder` refuses instead of faking a fill, and every live-data pipe in the building is read-only (Yahoo 15-min delayed, Binance/Hyperledger public klines, ECB daily fixing).
-
-**Going live is a defined, small job, not a rewrite.** The seams already exist: one `Command` enum, one `MarketFeed` abstraction, one set of `Paper*` arms that a broker adapter can replace 1:1. With an hour of Opus or Argon, a forker can wire a real venue behind each asset class and own a genuine little Bloomberg desk. See **[LIVE_TRADING_PLAN.md](LIVE_TRADING_PLAN.md)** for the venue-by-venue scaffold (stocks, forex, sovereign bonds, crypto), the safety rails it demands, and what to wire first.
 
 ## Key Modules & Capabilities
 
@@ -98,20 +285,6 @@ Concretely: `PaperOpen`/`PaperClose` never touch a venue, `PlaceOrder` refuses i
 - `crates/moneycraft-mcp`: Line-delimited MCP stdio server + CLI (`moneycraft-cli`).
 - `crates/moneycraft-app`: Native desktop graphical terminal (`moneycraft`).
 
-## Quick Start
-
-```powershell
-# Run desktop terminal
-cargo run -p moneycraft-app
-
-# Run CLI ticker
-cargo run -p moneycraft-mcp --bin moneycraft-cli -- ticker EUR/USD
-cargo run -p moneycraft-mcp --bin moneycraft-cli -- ticker USD/JPY
-
-# Run test suite
-cargo test --workspace
-```
-
 ## Standard Port
 Assigned port: **14117** (registered in `mcp-central-docs/operations/WEBAPP_PORTS.md`).
 
@@ -128,10 +301,11 @@ lookahead); first democraft recipe on fixtures.
 **Non-goals:** not financial advice; no live-money trading - paper-only by
 default, no exceptions.
 
-## Lineage - the Storytold craft-app pattern
-
-Storytold ArtCraft ([storytold/artcraft](https://github.com/storytold/artcraft) - "the IDE for artists") was the starting point. The 16 craft apps in the Storytold stable each ship one binary that is both the human CLI and the agent MCP server (stdio), headless-first, with `run.json` + report artifacts. That modus operandi and harness is what this repo implements; the code here is independent, the pattern is shared.
-
 ## Product Requirements
 
 - [Product Requirements Document (PRD)](PRD.md) - plain-language overview (Part 1) and engineering specification (Part 2).
+
+## License
+
+MIT or Apache-2.0, at your option. See [LICENSE-MIT](LICENSE-MIT) and
+[LICENSE-APACHE](LICENSE-APACHE).

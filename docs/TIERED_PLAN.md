@@ -46,3 +46,22 @@ Tier 1: Core Engine ──> Tier 2: MCP / CLI ──> Tier 3: Desktop UI ──>
 - [x] Tofu Guard verification (100% font glyph coverage, zero tofu placeholder boxes).
 - [x] Headless `--smoke` parity validation.
 - [ ] Standalone release binary packaging and NSIS installer.
+
+### Tier 5 - Personal finance planner, translations, skins (added 2026-12-29)
+- [x] 2026-12-29: Planner core in `moneycraft-core` (`planner`): budget, emergency fund, net worth, goal, debt payoff, savings after tax and inflation; 52 tests.
+- [x] 2026-12-29: Rule tables for Austria and the USA, tax years 2026 and 2027, each figure with its source (`docs/TAX_SOURCES_AT.md`, `docs/TAX_SOURCES_US.md`).
+- [x] 2026-12-29: Net pay for Austria (14 salaries) and the USA (federal); retirement estimates for both.
+- [x] 2026-12-29: `moneycraft-cli plan` and the MCP tool `finance_plan`.
+- [x] 2026-12-29: Planner workspace with a country switch; plan saved per country.
+- [x] 2026-12-29: All screens read their texts from a catalog; de, fr, es, ja, ko, zh machine-translated (unreviewed); two pseudo-locales.
+- [x] 2026-12-29: Shared craft skins with light and dark partners; Ctrl + mouse wheel zoom; contrast test.
+- [x] 2026-12-29: Welcome screen on the 3-3-1 pattern.
+- [x] 2026-12-29: README stack: feature matrix, screenshots, changelog, tool reference, architecture, development, money basics, gaps.
+- [ ] US state income taxes.
+- [ ] Austrian net pension (health insurance and wage tax on the pension).
+- [ ] Austrian family bonus, commuter allowance and special expenses.
+- [ ] Self-employed income in both countries.
+- [ ] Several goals at once; a yearly net worth history.
+- [ ] Review of the six translations by native speakers.
+- [ ] `HELP.md` headings as the menu bar standard spells them, and `PRD.md` merged into `docs/PRD.md` (both wait for Sandra's approval of the documentation hook).
+- [ ] Replace the sample data of the news wire, AI desk, backtester and derivatives desk with real sources, or label the desks as examples in the window.

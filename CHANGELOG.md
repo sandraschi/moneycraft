@@ -1,0 +1,69 @@
+# Changelog
+
+Every release, newest first. The notes of the newest release are also in
+[CHANGELOG_LATEST.md](CHANGELOG_LATEST.md).
+
+## Unreleased
+
+Work of 2026-12-29, in the source but not in a download yet.
+
+### Added
+
+- Planner workspace for personal finance in Austria and the USA, as separate modes with their
+  own numbers: overview with next steps, net pay, budget, emergency fund, debt payoff, net
+  worth, goals, long-term saving after tax and inflation, and a retirement estimate.
+- Rule tables for the tax years 2026 and 2027 for both countries. Every figure has its official
+  source and quote in `docs/TAX_SOURCES_AT.md` and `docs/TAX_SOURCES_US.md`.
+- The planner on the command line (`moneycraft-cli plan`) and as the MCP tool `finance_plan`.
+- Translations: every screen reads its texts from a catalog (`i18n/en.tsv`, 981 rows). German,
+  French, Spanish, Japanese, Korean and Chinese catalogs, machine-translated and not yet
+  reviewed. Language picker with an automatic setting.
+- 11 skins shared with the other craft apps, each with a light and a dark partner
+  (View > Skin). Charts and all screens take their colours from the skin. Ctrl + mouse wheel
+  zooms the window.
+- Welcome screen: three starts (planner, portfolio, terminal), three readiness checks, a
+  remembered "show on startup" choice. Help > Welcome Screen... opens it again.
+- Help: a Money Basics tab with the five steps and a short summary per country.
+- Start options for the desktop app: `--workspace`, `--country`, `--plan-tab`, `--skin`,
+  `--lang`, `--welcome`, `--screenshot`.
+- Documents: `docs/TOOLS.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT.md`,
+  `docs/MONEY_BASICS_AT.md`, `docs/MONEY_BASICS_US.md`, `docs/i18n.md`, `docs/gaps.md`,
+  `llms.txt`, a `justfile`, and this changelog.
+
+### Changed
+
+- The app starts on the Planner (before: the wealth simulator).
+- The README has a dated status, a feature matrix (Implemented / Partial / Planned) and
+  screenshots. The earlier README text is kept in the file.
+- The window title and the banner say MoneyCraft; the name of another company's terminal was
+  removed from the interface texts.
+- The UI code is split into one module per screen.
+
+### Fixed
+
+- The status bar no longer overlaps its own text, and toolbars wrap on narrow windows.
+- The Austrian monthly tax base uses the unrounded social insurance amount, which matches the
+  Ministry of Finance calculator to the cent in the tested cases.
+
+## 0.7.0 - 2026-12-22 (pre-release)
+
+Changes since v0.1.0.
+
+### Added
+
+- Paper trading only. Live orders are refused, and nothing here is financial advice.
+- Your real holdings in a local ledger, with import and valuation.
+- Stock universe, 20 currencies, and Yahoo prices delayed by 15 minutes.
+- Paper broker in the core, the CLI and MCP.
+- Menu bar, Help, operator manual, and a readable light theme.
+- An MCP bundle for Claude Desktop.
+- First per-user installer.
+
+### Changed
+
+- MCP server: the protocol version is negotiated with the client instead of being hardcoded,
+  so clients on an older protocol can connect.
+
+## 0.1.0 - 2026-11-06 (alpha, pre-release)
+
+First published version. Its contents were not recorded in a changelog.

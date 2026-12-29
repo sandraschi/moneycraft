@@ -7,16 +7,28 @@
 
 ## 1. What MoneyCraft Is & Does
 
-MoneyCraft is an offline-first, pure-Rust quantitative finance workstation, time-series terminal, and personal portfolio ledger built with `egui 0.37` and backed by `DatabaseCraft` SQLite B-Trees. It combines institutional-style market analysis (global indices, G10 forex crosses, multi-asset normalized comparison, 1720–2026 historical panic archives, Monte Carlo backtesting, and EVM honeypot bytecode auditing) with beginner-friendly personal finance tools (inflation erosion simulator for Girokonto/Festgeld/Bausparer and a local FIFO portfolio ledger with Austrian KESt estimation).
+MoneyCraft is an offline-first, pure-Rust quantitative finance workstation, time-series terminal, and personal portfolio ledger built with `egui 0.37` and backed by `DatabaseCraft` SQLite B-Trees. It combines institutional-style market analysis (global indices, G10 forex crosses, multi-asset normalized comparison, 1720-2026 historical panic archives, Monte Carlo backtesting, and EVM honeypot bytecode auditing) with beginner-friendly personal finance tools (inflation erosion simulator for Girokonto/Festgeld/Bausparer and a local FIFO portfolio ledger with Austrian KESt estimation).
 
 **MoneyCraft cannot move real money.** `PlaceOrder` (`finance_place_order`) always refuses; only the `paper` broker venue is compiled (`finance_brokers`), and all live feeds are read-only.
+
+Since 2026-12-29 MoneyCraft also has a **Planner** for personal finance in Austria and the USA (separate modes, tax years 2026 and 2027). It is the screen the app starts on. Planner results are estimates from the published rules, not tax advice.
+
+### Planner first (5 steps)
+
+1. **Open the Planner**: it is the first desk in the DESKS bar, and the "Plan my finances" card on the welcome screen. Choose **Austria (EUR)** or **USA (USD)** and the tax year at the top. Each country keeps its own numbers.
+2. **Income**: enter your gross pay. Austria shows the three kinds of payslip (regular month, 13th and 14th salary); the USA shows federal income tax, Social Security and Medicare. "Use this net income in the budget" carries the result over.
+3. **Budget and Safety**: replace the example numbers with your own. Safety holds the emergency fund and the debt list with two payoff orders.
+4. **Net worth, Goals, Savings, Retirement**: each tab shows the result after tax and inflation where that applies, and the Retirement tab lists the official sources for the year.
+5. **Overview**: six tiles and a short list of what to do next. The plan is saved in `%LOCALAPPDATA%\moneycraft\planner.json` on this computer only.
+
+Money basics for each country, with worked examples: `docs/MONEY_BASICS_AT.md` and `docs/MONEY_BASICS_US.md`; in the app under Help > Getting Started > Money Basics.
 
 ### Get Started (5-Step First-Run Tour)
 
 1. **Launch & Inspect Personal Wealth**: Run `cargo run -p moneycraft-app` (or `moneycraft`). MoneyCraft opens in **Personal Wealth** with pre-populated Euro cashflow defaults (Girokonto, Festgeld, Bausparer, and 3.8% inflation) so you immediately see nominal vs. real purchasing power.
 2. **Switch to the Time-Series Terminal**: Click **Terminal** in the top quick-accelerator bar (or `View -> Chart Canvas`). Pick a global index (`DJIA`, `SPX`, `DAX`, `KOSPI`) or any Yahoo symbol, toggle `Candlestick` / `Heikin-Ashi` / `Mountain Area`, and enable `SMA 20`, `EMA 50`, `BBands`, `Vol`, `RSI`, or `Panics`.
 3. **Compare Assets on a Zero Baseline**: Open **Multi-Comparison** to overlay normalized `%` returns (`(P_t - P_0) / P_0 * 100`) across disparate scales (e.g., `DJIA` vs `KOSPI` vs `EUR/USD`).
-4. **Book Real Holdings or Run Paper Trades**: Use **Portfolio Ledger** (backed by `moneycraft-ledger.db`) for real stocks, ETFs, bonds, and cash with FIFO cost basis, or **Fantasy Trading** for risk-free `1x–50x` leveraged paper simulations.
+4. **Book Real Holdings or Run Paper Trades**: Use **Portfolio Ledger** (backed by `moneycraft-ledger.db`) for real stocks, ETFs, bonds, and cash with FIFO cost basis, or **Fantasy Trading** for risk-free `1x-50x` leveraged paper simulations.
 5. **Open the AI Chat Dock & Help Center**: Press `Ctrl+J` to toggle the offline **AI Chat Dock** for instant local queries, or `Ctrl+K` / `Ctrl+Shift+P` for the **Command Palette**.
 
 ---
@@ -30,13 +42,15 @@ MoneyCraft is structured as a 6-crate Rust workspace plus a WebAssembly build (`
 | `moneycraft-core` | Headless `Command::dispatch` bus, personal wealth projection engine, `ledger` FIFO SQLite module, `history` (19 panics & sovereign instruments), `i18n` (7 locales), and embedded `skills` + `HELP.md`. |
 | `moneycraft-feed` | Market data connectors (`yahoo`, `binance`, `hyperliquid`, `ecb`, `synthetic`), technical indicators (`SMA`, `EMA`, `Bollinger`, `RSI`), FX cross math, and sandbox EVM bytecode auditor. |
 | `moneycraft-broker` | `Broker` trait (`PaperBroker` only by default), risk/leverage limit validation, and `dry_run` order verification. |
-| `moneycraft-mcp` | Dual-mode binary (`moneycraft-cli`): human CLI subcommands and MCP `2026-07-28` `stdio` server (28 tools + `resources/list` / `resources/read` + `prompts/list`). |
+| `moneycraft-mcp` | Dual-mode binary (`moneycraft-cli`): human CLI subcommands and MCP `2026-07-28` `stdio` server (33 tools + `resources/list` / `resources/read` + `prompts/list`). |
 | `moneycraft-ui` | Shared `egui 0.37` terminal UI, universal 8-menu bar with `switch_on_hover`, `Ctrl+J` AI Chat Dock, and `tofu_guard`. |
 | `moneycraft-app` | Native desktop runner (`moneycraft`) with `--smoke` headless verification. |
 
 ### Key Capabilities
+- **Planner (Austria and USA)**: net pay, budget against the 50/30/20 guide, emergency fund, debt payoff (highest interest first or smallest balance first), net worth, savings goals, long-term saving after tax and inflation, and a retirement estimate (Austria: pension account and Abfertigung neu; USA: 401(k), IRA and Social Security). The sums live in `moneycraft-core` (`planner`), so the window, `moneycraft-cli plan` and the MCP tool `finance_plan` give the same numbers. Every tax figure is listed with its source in `docs/TAX_SOURCES_AT.md` and `docs/TAX_SOURCES_US.md`.
+- **Skins, languages and the welcome screen**: 11 skins with light and dark partners (View > Skin), Ctrl + mouse wheel zoom, seven languages (the six translations are machine-made and unreviewed), and a welcome screen with three starts and three readiness checks (Help > Welcome Screen...).
 - **Personal Wealth & Inflation Simulator**: Models monthly net income, living costs, Girokonto (`0%`), Festgeld (`3.0%` 3-year), and Bausparvertrag (`1.5%`) against macro inflation, computing net real yield and the Rule of 72 purchasing-power halving horizon.
-- **Time-Series Terminal & 19 Historic Panics (1720–2022)**: 10 global indices, 15 quick stocks + custom Yahoo tickers, G10 forex (`FROM`/`TO` across 20 majors), and deep-archive series (`EIC`, `UK_CONSOLS`, `SOUTH_SEA`) with interactive crisis annotations.
+- **Time-Series Terminal & 19 Historic Panics (1720-2022)**: 10 global indices, 15 quick stocks + custom Yahoo tickers, G10 forex (`FROM`/`TO` across 20 majors), and deep-archive series (`EIC`, `UK_CONSOLS`, `SOUTH_SEA`) with interactive crisis annotations.
 - **Sovereign Portfolio Ledger (`moneycraft-ledger.db`)**: Local SQLite FIFO lot accounting, multi-currency totals, broker/bank CSV import (German/English headers, `;`/`,` delimiters, UTF-8/`cp1252`), and Austrian KESt (`27.5%`) realized-gain estimates.
 - **Monte Carlo Backtester & EVM Honeypot Auditor**: 10,000-path strategy simulation (Sharpe, max drawdown, win rate) and local EVM bytecode inspection for transfer-tax traps, blacklists, and unrenounced mint privileges.
 - **Fleet-Standard i18n**: Zero-disk-I/O compile-time localization across `EN`, `DE`, `FR`, `ES`, `JA`, `KO`, and `ZH`.
@@ -50,8 +64,15 @@ MoneyCraft is structured as a 6-crate Rust workspace plus a WebAssembly build (`
 - **Headless Smoke Gate**: `cargo run -p moneycraft-app -- --smoke` (verifies `Command::Status`, control port `14117`, market feed dispatch, and `tofu_guard` with zero window creation).
 - **Menu & Keyboard**: `Ctrl+K` / `Ctrl+Shift+P` (Command Palette), `F1` / `Ctrl+/` (Keyboard Shortcuts), `Ctrl+J` (AI Chat Dock), `Ctrl+,` (Preferences), mouse wheel over chart (pure view zoom without refetching).
 
+- **Start options**: `--workspace NAME` (planner, terminal, wealth, ...), `--country at|us`, `--plan-tab NAME`, `--skin NAME`, `--lang CODE`, `--welcome`, and `--screenshot PATH` to save one picture and exit. `moneycraft --help` lists them. They change one run only; nothing is saved.
+
 ### CLI (`moneycraft-cli`)
 ```powershell
+# Planner: topics budget, emergency, net_worth, goal, debt, savings, salary, retirement, rules
+cargo run -p moneycraft-mcp --bin moneycraft-cli -- plan rules --country at
+cargo run -p moneycraft-mcp --bin moneycraft-cli -- plan salary --country at --year 2026 --json '{"gross_monthly": 3500}'
+cargo run -p moneycraft-mcp --bin moneycraft-cli -- plan retirement --country us
+
 # Runtime status & ticker universe
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- status
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- universe
@@ -79,12 +100,18 @@ Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 - **Analysis & Sandbox Tools**: `finance_simulate_personal_wealth`, `finance_backtest`, `finance_ai_workflow`, `finance_audit_contract`, `finance_brokers`, `finance_broker_place`, `finance_paper_account`, `finance_paper_open`, `finance_paper_close`, `finance_paper_reset`, `finance_place_order`.
 - **Ledger Tools**: `finance_ledger_add`, `finance_ledger_holdings`, `finance_ledger_transactions`, `finance_ledger_import`, `finance_ledger_valuation`, `finance_portfolio`.
 - **Stripe Tools** (read only): `finance_stripe_status`, `finance_stripe_sync`, `finance_stripe_subscriptions`, `finance_stripe_reconcile`.
+- **Planner Tool**: `finance_plan` with `topic`, `country` (`at` or `us`), `year` and `input`. A wrong input is answered with an example of the right one. All tools and commands: `docs/TOOLS.md`.
 - **Bundled Skills**: `moneycraft_skill_read` tool plus `resources/list` and `resources/read` (`skill://moneycraft-workflow/SKILL.md`, `skill://moneycraft-ledger/SKILL.md`).
 
 ---
 
 ## 4. Tips & Tricks
 
+- **Start the Budget From Your Real Net Pay**: on the Planner's Income tab, "Use this net income in the budget" copies the calculated net pay, so the budget does not rest on a guess.
+- **Compare Both Debt Orders**: on Safety, switch between highest interest first and smallest balance first and read the interest you will pay. The first costs least; the second clears one debt soonest.
+- **Use a Low Return for Near Goals**: for a goal under five years, set the expected return on the Goals tab near the savings rate. Money you need soon does not belong in shares.
+- **Set Tax to 0 Inside a 401(k) or IRA**: the Savings tab taxes gains every year, which fits a taxable account. For US retirement accounts set the tax on gains to 0.
+- **Zoom the Whole Window**: hold Ctrl and turn the mouse wheel. View > Skin switches the skin; each has a light and a dark partner.
 - **Use `finance_universe` First**: Before querying `finance_ticker` or `finance_compare`, call `finance_universe` to see exact supported indices, equities, 20 major currencies, and historic instruments.
 - **Dry-Run Broker Orders**: Pass `--dry-run` (CLI) or `"dry_run": true` (`finance_broker_place`) to validate venue limits, leverage caps, and margin math without booking a position.
 - **Airplane Mode & Deterministic Testing**: Switch feed source to `synthetic` for zero-latency offline random-walk bars that work without network access.
@@ -95,6 +122,12 @@ Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 
 ## 5. Common Pitfalls & Safety
 
+- **Planner Results Are Estimates, Not Advice**: they follow the published rules for the tax year shown and cover an employee with no special circumstances. Austria: no family bonus, commuter allowance or special expenses. USA: federal tax with the standard deduction only; state and local income taxes, credits and health premiums are not included.
+- **The Austrian Pension Is Shown Gross**: health insurance and wage tax still come off it. The net pension is not calculated.
+- **US Social Security Is a Rough Figure**: it assumes 35 working years at today's pay. Your statement at ssa.gov has the figure from your real record.
+- **A Steady Return Is an Assumption**: the Savings and Retirement tabs use one return for every year. Real markets fall in some years, and nobody can promise a return.
+- **Some Desks Show Sample Data**: the news wire, the AI workflow desk, the crypto derivatives desk and the backtester show built-in examples and templates, not live information. Do not act on them.
+- **Translations Are Unreviewed**: the German, French, Spanish, Japanese, Korean and Chinese texts are machine-made. Where a translated tax term is unclear, switch to English.
 - **Ledger Reconciliation & Insufficient FIFO Lots**: `moneycraft-core::ledger` enforces strict FIFO lot accounting. A `SELL` whose quantity exceeds held lots is **refused** rather than fabricating negative inventory. Always reconcile partial fills and splits before booking sells.
 - **Currency & Floating-Point Rounding**: `ledger` stores prices and quantities as SQLite `REAL` (`f64`) and aggregates `totals_by_currency` separately per currency (`EUR`, `USD`, etc.) without silently mixing currencies. Use `finance_fx_convert` only for indicative math - it is not a tradable FX quote.
 - **CSV Import Duplicates & Encoding**: `finance_ledger_import` supports `;`/`,` and UTF-8/`cp1252` with German/English headers, and skips malformed or crypto rows cleanly. However, **re-importing the same CSV file does not deduplicate previously booked rows**. Always check `finance_ledger_transactions` first to avoid double-counting.
@@ -111,6 +144,7 @@ Per `LIVE_TRADING_PLAN.md`, the `moneycraft-broker` trait seam is in place (`Pap
 - **Feature-Gated Live Broker Adapters**: `broker-oanda` (OANDA v20 FX practice -> live), `broker-alpaca` (US equities), `broker-ibkr` (IBKR Client Portal Gateway for EU/US stocks, FX, and sovereign bonds), and `broker-kraken` / Hyperliquid perps - all disabled in default builds and gated behind explicit `dry_run` + confirmation rails.
 - **Enhanced Ledger Deduplication & Reconciliation**: Optional idempotency keys / import-hash tracking for repeated CSV/OFX statements.
 - **Interactive Multi-Panel Layout Persistence**: Saving custom dock/panel visibility across sessions.
+- **Planner Extensions** (as in `docs/TIERED_PLAN.md`, Tier 5): US state income taxes; the Austrian net pension (health insurance and wage tax on the pension); Austrian family bonus, commuter allowance and special expenses; self-employed income in both countries; several goals at once; a yearly net worth history; a review of the six translations by native speakers.
 
 ---
 
