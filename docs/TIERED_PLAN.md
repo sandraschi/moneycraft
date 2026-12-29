@@ -63,5 +63,5 @@ Tier 1: Core Engine ──> Tier 2: MCP / CLI ──> Tier 3: Desktop UI ──>
 - [ ] Self-employed income in both countries.
 - [ ] Several goals at once; a yearly net worth history.
 - [ ] Review of the six translations by native speakers.
-- [ ] `HELP.md` headings as the menu bar standard spells them, and `PRD.md` merged into `docs/PRD.md` (both wait for Sandra's approval of the documentation hook).
+- [x] 2026-12-29: `HELP.md` headings as the menu bar standard spells them, and `PRD.md` merged into `docs/PRD.md` (Sandra approved both in the session).
 - [ ] Replace the sample data of the news wire, AI desk, backtester and derivatives desk with real sources, or label the desks as examples in the window.

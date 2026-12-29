@@ -5,7 +5,7 @@
 
 ---
 
-## 1. What MoneyCraft Is & Does
+## Get Started
 
 MoneyCraft is an offline-first, pure-Rust quantitative finance workstation, time-series terminal, and personal portfolio ledger built with `egui 0.37` and backed by `DatabaseCraft` SQLite B-Trees. It combines institutional-style market analysis (global indices, G10 forex crosses, multi-asset normalized comparison, 1720-2026 historical panic archives, Monte Carlo backtesting, and EVM honeypot bytecode auditing) with beginner-friendly personal finance tools (inflation erosion simulator for Girokonto/Festgeld/Bausparer and a local FIFO portfolio ledger with Austrian KESt estimation).
 
@@ -33,7 +33,7 @@ Money basics for each country, with worked examples: `docs/MONEY_BASICS_AT.md` a
 
 ---
 
-## 2. Functions & Workspace Architecture
+## Functions
 
 MoneyCraft is structured as a 6-crate Rust workspace plus a WebAssembly build (`apps/moneycraft-web`):
 
@@ -57,16 +57,20 @@ MoneyCraft is structured as a 6-crate Rust workspace plus a WebAssembly build (`
 
 ---
 
-## 3. Usage (GUI, CLI & MCP)
+## Usage (GUI, CLI & MCP)
 
-### Desktop GUI (`moneycraft-app`)
+### In the window
+
+The desktop program is `moneycraft` (crate `moneycraft-app`).
 - **Launch**: `cargo run -p moneycraft-app`
 - **Headless Smoke Gate**: `cargo run -p moneycraft-app -- --smoke` (verifies `Command::Status`, control port `14117`, market feed dispatch, and `tofu_guard` with zero window creation).
 - **Menu & Keyboard**: `Ctrl+K` / `Ctrl+Shift+P` (Command Palette), `F1` / `Ctrl+/` (Keyboard Shortcuts), `Ctrl+J` (AI Chat Dock), `Ctrl+,` (Preferences), mouse wheel over chart (pure view zoom without refetching).
 
 - **Start options**: `--workspace NAME` (planner, terminal, wealth, ...), `--country at|us`, `--plan-tab NAME`, `--skin NAME`, `--lang CODE`, `--welcome`, and `--screenshot PATH` to save one picture and exit. `moneycraft --help` lists them. They change one run only; nothing is saved.
 
-### CLI (`moneycraft-cli`)
+### On the command line
+
+The command line program is `moneycraft-cli`.
 ```powershell
 # Planner: topics budget, emergency, net_worth, goal, debt, savings, salary, retirement, rules
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- plan rules --country at
@@ -94,7 +98,9 @@ cargo run -p moneycraft-mcp --bin moneycraft-cli -- stripe-reconcile --db billin
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- broker-place --broker paper AAPL --dry-run
 ```
 
-### MCP `2026-07-28` Server (`moneycraft-cli --mcp`)
+### For agents (MCP)
+
+The MCP server (protocol `2026-07-28`) is started with `moneycraft-cli --mcp`.
 Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 - **Discovery & Market Tools**: `finance_status`, `finance_universe`, `finance_list_data_sources`, `finance_ticker`, `finance_compare`, `finance_derivatives`, `finance_news`, `finance_historic_panics`, `finance_historic_instruments`, `finance_fx_convert`.
 - **Analysis & Sandbox Tools**: `finance_simulate_personal_wealth`, `finance_backtest`, `finance_ai_workflow`, `finance_audit_contract`, `finance_brokers`, `finance_broker_place`, `finance_paper_account`, `finance_paper_open`, `finance_paper_close`, `finance_paper_reset`, `finance_place_order`.
@@ -105,7 +111,7 @@ Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 
 ---
 
-## 4. Tips & Tricks
+## Tips & Tricks
 
 - **Start the Budget From Your Real Net Pay**: on the Planner's Income tab, "Use this net income in the budget" copies the calculated net pay, so the budget does not rest on a guess.
 - **Compare Both Debt Orders**: on Safety, switch between highest interest first and smallest balance first and read the interest you will pay. The first costs least; the second clears one debt soonest.
@@ -120,7 +126,7 @@ Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 
 ---
 
-## 5. Common Pitfalls & Safety
+## Common Pitfalls & Safety
 
 - **Planner Results Are Estimates, Not Advice**: they follow the published rules for the tax year shown and cover an employee with no special circumstances. Austria: no family bonus, commuter allowance or special expenses. USA: federal tax with the standard deduction only; state and local income taxes, credits and health premiums are not included.
 - **The Austrian Pension Is Shown Gross**: health insurance and wage tax still come off it. The net pension is not calculated.
@@ -138,7 +144,7 @@ Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 
 ---
 
-## 6. Planned Extensions
+## Planned Extensions
 
 Per `LIVE_TRADING_PLAN.md`, the `moneycraft-broker` trait seam is in place (`PaperBroker` only). Planned extensions include:
 - **Feature-Gated Live Broker Adapters**: `broker-oanda` (OANDA v20 FX practice -> live), `broker-alpaca` (US equities), `broker-ibkr` (IBKR Client Portal Gateway for EU/US stocks, FX, and sovereign bonds), and `broker-kraken` / Hyperliquid perps - all disabled in default builds and gated behind explicit `dry_run` + confirmation rails.
@@ -148,7 +154,7 @@ Per `LIVE_TRADING_PLAN.md`, the `moneycraft-broker` trait seam is in place (`Pap
 
 ---
 
-## 7. Other Crafts
+## Other Crafts
 
 | Craft App | Role & Boundary | Handoff / Integration with MoneyCraft |
 |---|---|---|

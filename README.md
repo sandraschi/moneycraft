@@ -173,7 +173,7 @@ moneycraft-cli plan salary --country at --year 2026 --json '{"gross_monthly": 35
 | [docs/i18n.md](docs/i18n.md) | Languages, how texts are translated and checked |
 | [docs/gaps.md](docs/gaps.md) | What is missing or uncertain, dated |
 | [docs/TIERED_PLAN.md](docs/TIERED_PLAN.md) | The roadmap |
-| [PRD.md](PRD.md), [docs/PRD.md](docs/PRD.md) | Product requirements |
+| [docs/PRD.md](docs/PRD.md) | Product requirements |
 | [CHANGELOG.md](CHANGELOG.md), [CHANGELOG_LATEST.md](CHANGELOG_LATEST.md) | What changed |
 | [LIVE_TRADING_PLAN.md](LIVE_TRADING_PLAN.md), [PORTFOLIO_SPEC.md](PORTFOLIO_SPEC.md), [SPEC.md](SPEC.md) | Earlier specifications |
 | [AGENTS.md](AGENTS.md), [llms.txt](llms.txt) | Rules and pointers for coding agents |

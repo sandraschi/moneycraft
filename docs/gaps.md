@@ -45,8 +45,8 @@ gets a date and stays in the list.
 
 | Gap | Effect | State |
 | :--- | :--- | :--- |
-| `HELP.md` keeps its numbered headings | The menu bar standard wants seven headings spelled exactly (`## Get Started`, ...). Renaming them is blocked by the documentation hook until Sandra approves it. | Waiting for a decision |
-| `PRD.md` is still at the repo root | The README stack standard wants it merged into `docs/PRD.md` with a pointer. Blocked by the same hook. | Waiting for a decision |
+| `HELP.md` kept its numbered headings | The seven headings are now spelled as the menu bar standard wants. | Closed 2026-12-29 |
+| `PRD.md` was at the repo root | Merged into `docs/PRD.md`; the root file is a one-line pointer. | Closed 2026-12-29 |
 | The README is longer than 250 lines | The earlier README text is kept in the file instead of being moved out. | Open |
 | The in-app help is not rendered from `HELP.md` | It reads translated rows from the catalog, so the two can drift apart. | Open |
 | The documents name a control port 14117 | No port is opened: the number is only a constant shown in the status. The MCP server uses stdio. | Open |
