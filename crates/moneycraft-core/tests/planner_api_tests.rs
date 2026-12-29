@@ -98,3 +98,17 @@ fn the_command_bus_reaches_the_planner() {
         .unwrap_or_default();
     assert!(end > 13_000.0 && real < end, "{end} {real}");
 }
+
+#[test]
+fn a_misspelled_input_field_is_refused() {
+    let store = DatabaseStore::open_in_memory().expect("in-memory store");
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    let command: Command = serde_json::from_value(json!({
+        "command": "Plan",
+        "params": { "topic": "savings", "input": { "start_amount": 1000.0, "montly": 100.0 } }
+    }))
+    .expect("command parses");
+    let out = rt.block_on(dispatch(command, &store));
+    assert_eq!(out["success"], false, "{out}");
+    assert!(out.to_string().contains("montly"), "{out}");
+}

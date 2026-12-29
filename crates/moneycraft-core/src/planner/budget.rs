@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 /// Monthly amounts after tax.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, deny_unknown_fields)]
 pub struct BudgetInput {
     pub net_income: f64,
     /// Rent, utilities, food, insurance, transport, minimum debt payments.

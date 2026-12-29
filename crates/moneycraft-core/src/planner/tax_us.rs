@@ -9,7 +9,7 @@ use super::rules_us::{FilingStatus, UsRules};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(default, deny_unknown_fields)]
 pub struct UsTakeHomeInput {
     /// Yearly wages before anything is taken off.
     pub gross_annual: f64,
