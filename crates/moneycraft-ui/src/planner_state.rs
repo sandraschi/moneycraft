@@ -216,7 +216,7 @@ pub fn newest_year(country: Country) -> u16 {
 
 /// The calendar year from the computer's clock (UTC), or `None` where there
 /// is no clock to read (the browser build).
-fn clock_year() -> Option<u16> {
+pub fn clock_year() -> Option<u16> {
     #[cfg(not(target_arch = "wasm32"))]
     {
         let seconds = std::time::SystemTime::now()
@@ -288,6 +288,18 @@ impl PlannerState {
             .unwrap_or_else(|_| std::path::PathBuf::from("."))
             .join("moneycraft")
             .join("planner.json")
+    }
+
+    /// Whether a plan file exists on this computer.
+    pub fn is_saved() -> bool {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            Self::path().exists()
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            false
+        }
     }
 
     /// The saved plan, or the worked example when nothing usable is saved.

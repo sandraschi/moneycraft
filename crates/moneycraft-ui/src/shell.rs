@@ -511,6 +511,10 @@ impl eframe::App for MoneyCraftGui {
                         ui.close();
                     }
                     ui.separator();
+                    if ui.button(tl!("menu.help.welcome")).clicked() {
+                        self.welcome.open = true;
+                        ui.close();
+                    }
                     if ui.button(tl!("menu.help.getting_started")).clicked() {
                         self.help_tab = HelpTab::GettingStarted;
                         self.active_dialog = Some(ActiveDialog::ProjectDocs);
@@ -1290,6 +1294,7 @@ impl eframe::App for MoneyCraftGui {
 
         // Storytold Craft Standard: Render modal/popup dialogs (Help suite & Preferences)
         self.render_dialogs(ui.ctx());
+        self.render_welcome(ui.ctx());
 
         if let Some(capture) = &mut self.capture {
             capture.tick(ui.ctx());

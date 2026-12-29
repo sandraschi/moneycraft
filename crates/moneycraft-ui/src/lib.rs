@@ -39,6 +39,7 @@ mod shell;
 pub mod skin;
 mod smoke;
 mod tofu_guard;
+pub mod welcome;
 mod ws_ai;
 mod ws_auditor;
 mod ws_backtest;
@@ -254,6 +255,7 @@ pub struct MoneyCraftGui {
     pub capture: Option<capture::Capture>,
     /// The personal finance plan, and the copy last written to disk.
     pub planner: planner_state::PlannerState,
+    pub welcome: welcome::WelcomeState,
     pub(crate) planner_saved: planner_state::PlannerState,
     pub show_about_dialog: bool,
     pub show_auth_modal: bool,

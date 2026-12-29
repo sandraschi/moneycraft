@@ -17,7 +17,8 @@ use moneycraft_core::planner::{
 
 /// Left and right side by side when there is room, stacked otherwise.
 pub(crate) fn two(ui: &mut Ui, left: impl FnOnce(&mut Ui), right: impl FnOnce(&mut Ui)) {
-    if ui.available_width() > 780.0 {
+    // Below this width the longer translations no longer fit side by side.
+    if ui.available_width() > 900.0 {
         ui.columns(2, |cols| {
             if let [a, b] = cols {
                 left(a);

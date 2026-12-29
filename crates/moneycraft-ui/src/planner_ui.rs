@@ -18,7 +18,9 @@ pub(crate) fn card(ui: &mut Ui, title: &str, add: impl FnOnce(&mut Ui)) {
             ui.set_width(ui.available_width());
             ui.label(RichText::new(title).color(pal.accent).strong().size(16.0));
             ui.add_space(6.0);
-            add(ui);
+            // Content wider than the card scrolls inside it and never runs
+            // off the window.
+            egui::ScrollArea::horizontal().id_salt(title).show(ui, add);
         });
     ui.add_space(10.0);
 }

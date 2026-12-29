@@ -24,6 +24,7 @@ Usage: moneycraft [options]
   --country CODE       start the planner for a country: at, us
   --plan-tab NAME      start on a planner tab: overview, income, budget, safety,
                        networth, goals, savings, retirement
+  --welcome            open the welcome screen, also when it was turned off
   --skin NAME         start with a skin for this run (names as in View > Skin)
   --lang CODE          start in a language for this run (en, de, fr, es, ja, ko, zh)
   -h, --help           show this text
@@ -41,6 +42,7 @@ struct Args {
     language: Option<String>,
     country: Option<String>,
     plan_tab: Option<String>,
+    welcome: bool,
 }
 
 impl Args {
@@ -54,6 +56,7 @@ impl Args {
             match flag.as_str() {
                 "-h" | "--help" => args.help = true,
                 "--smoke" => {}
+                "--welcome" => args.welcome = true,
                 "--screenshot" => args.screenshot = Some(value("--screenshot")?.into()),
                 "--workspace" => {
                     let name = value("--workspace")?;
@@ -99,6 +102,13 @@ impl Args {
             eprintln!("{message}");
             std::process::exit(2);
         }
+        // The welcome screen opens on a plain start, not when a screen was named.
+        let named = self.workspace.is_some() || self.plan_tab.is_some() || self.country.is_some();
+        if self.welcome {
+            gui.welcome.open = true;
+        } else if !named && self.screenshot.is_none() {
+            gui.welcome.open_on_startup();
+        }
         if let Some(path) = &self.screenshot {
             gui.capture = Some(moneycraft_ui::capture::Capture::new(path.clone()));
         }
@@ -132,7 +142,7 @@ fn main() -> Result<(), eframe::Error> {
 
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([1280.0, 840.0])
+            .with_inner_size([1400.0, 880.0])
             .with_min_inner_size([960.0, 600.0])
             .with_title("MoneyCraft"),
         ..Default::default()
