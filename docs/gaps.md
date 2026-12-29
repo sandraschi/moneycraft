@@ -16,17 +16,20 @@ gets a date and stays in the list.
 | Austria: uncertain or missing items | Items marked as not confirmed in `docs/TAX_SOURCES_AT.md` (for example the 2027 premium for the state-sponsored pension plan). | Open |
 | Savings tax is charged every year | Right for Austrian accumulating funds only as an approximation; too cautious for US taxable accounts, where tax is due on sale. | Open |
 | One return for every year | No bad years, no sequence risk. | Open |
-| A misspelled input field is ignored | `plan` and `finance_plan` fill missing fields with zero, so a typo gives a result for the wrong input without an error. | Open |
+| A misspelled input field was ignored | Unknown fields are now refused with an error that names them. A field left out is still read as zero. | Closed 2026-12-29 |
+| Austria: one regular pension age for everyone | The Retirement tab and `regular_age` now take the lower age of women born 1964 to June 1968; it is entered by hand, not worked out from a date of birth. | Closed 2026-12-29 |
+| Austria: retirement only in whole years | Deduction and bonus are counted per full year between the retirement age and the regular age. | Open |
+| USA: Social Security uses the bend points of the chosen tax year and a full retirement age of 67 | Right for people born 1960 or later, in today's money; the real bend points are those of the year a person turns 62. | Open |
 | One goal, no history | The Goals tab holds one goal; net worth has no yearly history. | Open |
 
 ## Other screens
 
 | Gap | Effect | State |
 | :--- | :--- | :--- |
-| News wire shows built-in headlines | The headlines and the time next to them are examples, not news. | Open |
-| AI workflow desk returns templates | No model is called; the text is illustrative. | Open |
-| Backtester returns the same figures for every strategy | The result says nothing about the strategy entered. | Open |
-| Crypto derivatives desk uses example data | Funding rates and the liquidation map are not live. | Open |
+| News wire shows built-in headlines | The headlines and the time next to them are examples, not news. Since 2026-12-29 the wire is marked "(example)" in the window. | Open, labelled |
+| AI workflow desk returns templates | No model is called; the text is illustrative. The screen carries an example-data note since 2026-12-29. | Open, labelled |
+| Backtester returns the same figures for every strategy | The result says nothing about the strategy entered. The screen carries an example-data note since 2026-12-29. | Open, labelled |
+| Crypto derivatives desk uses example data | Funding rates and the liquidation map are not live. The screen carries an example-data note since 2026-12-29. | Open, labelled |
 | Paper trading: closing a position is a stateless demo | The paper account does not keep a history. | Open |
 | Ledger: importing the same CSV twice books it twice | Check the transactions before importing. | Open |
 | Stripe mirror not tested against a real account | Only against recorded files and a local stand-in server. | Open |
@@ -49,7 +52,7 @@ gets a date and stays in the list.
 | `PRD.md` was at the repo root | Merged into `docs/PRD.md`; the root file is a one-line pointer. | Closed 2026-12-29 |
 | The README is longer than 250 lines | The earlier README text is kept in the file instead of being moved out. | Open |
 | The in-app help is not rendered from `HELP.md` | It reads translated rows from the catalog, so the two can drift apart. | Open |
-| The documents name a control port 14117 | No port is opened: the number is only a constant shown in the status. The MCP server uses stdio. | Open |
-| The ledger file is created in the folder the program was started from | `moneycraft-ledger.db` is not under `%LOCALAPPDATA%\moneycraft`, so starting from another folder shows an empty ledger. | Open |
-| Two source files are over 800 lines | `crates/moneycraft-ui/src/shell.rs` and `crates/moneycraft-mcp/src/main.rs`. | Open |
+| The window and the CLI named a control port 14117 | The header label and the CLI messages are gone; About and `status` call it reserved and say nothing listens on it. Older text in the README and HELP.md still mentions the port. | Closed 2026-12-29 |
+| The ledger file was created in the folder the program was started from | A new ledger now goes to `%LOCALAPPDATA%\moneycraft`. A ledger file already in the start folder still wins, so old ledgers keep working; `status` shows which file is used. | Closed 2026-12-29 |
+| Two source files were over 800 lines | `crates/moneycraft-ui/src/shell.rs` and `crates/moneycraft-mcp/src/main.rs` were split into modules. | Closed 2026-12-29 |
 | The installer download (v0.7.0) is older than the source | It has no planner, skins or translations. | Open |

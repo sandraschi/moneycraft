@@ -27,8 +27,9 @@ year, no children, and the default settings of the Finance Ministry's Brutto-Net
   more to low earners, for example through the Zuschlag zum Verkehrsabsetzbetrag. Only the
   monthly payroll is modelled.
 - The net pension. The pension is shown gross; health insurance and wage tax still come off.
-- The step-by-step rise of the retirement age for women born 1964 to 1968. The calculator uses
-  65 for everyone.
+- The step-by-step rise of the retirement age for women born 1964 to 1968 is not worked out
+  from a date of birth: enter your own regular pension age on the Retirement tab (65 unless
+  you change it).
 - Self-employment, several jobs, and anything outside a plain employment contract.
 
 In MoneyCraft: the Overview tab shows your results side by side and what to do next.
@@ -258,8 +259,10 @@ The Pensionskonto (pension account) is your personal record with the public pens
 ### Retirement age, deductions and bonuses
 
 - The Regelpensionsalter (regular retirement age) is 65 for men and for women born from 1 July
-  1968. For women born 1964 to 1968 it rises in half-year steps from 60 to 65. The calculator
-  does not model these steps.
+  1968. For women born 1964 to 1968 it rises in half-year steps from 60 to 65: 60.5 for those
+  born January to June 1964, then half a year more for each later half-year of birth. Since
+  2026-12-29 the Retirement tab has a field "Your regular pension age" for this (on the
+  command line: `regular_age`); deduction and bonus are measured from it.
 - Retiring early costs up to 5.1 % of the pension for each 12 months before the regular age.
   Retiring late adds 5.1 % a year, at most 15.3 %.
 - The calculator covers retirement ages 62 to 68; 62 is the start of the Korridorpension

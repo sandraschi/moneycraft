@@ -9,7 +9,7 @@ Use this skill when recording real-world holdings (stocks, ETFs, bonds, cash, co
 
 ## 1. Ledger Honesty & Safety Gates
 
-- **Default database**: `moneycraft-ledger.db` (DatabaseCraft/SQLite) in the working directory, overridable via `db` / `--db`.
+- **Default database**: `moneycraft-ledger.db` (DatabaseCraft/SQLite): the file in the working directory if one exists there, otherwise the app data folder (`%LOCALAPPDATA%\moneycraft` on Windows; `finance_status` reports the path as `ledger_file`), overridable via `db` / `--db`.
 - **Empty ledger = empty portfolio**: `finance_portfolio` and `finance_ledger_valuation` never fabricate demo holdings.
 - **Crypto is refused**: Real ledger bookings and CSV imports refuse crypto symbols (`BTC`, `ETH`, `SOL`, `BTC/USD`, etc.) - keep crypto experiments in the fantasy paper desk (`finance_paper_open`).
 - **Insufficient FIFO lots**: `SELL` orders exceeding held quantity are refused, never auto-invented.

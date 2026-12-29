@@ -65,8 +65,10 @@ text in `result.content[0].text`.
 | `brokers` | Lists broker venues and order limits | `moneycraft-cli brokers` |
 | `broker-place [SYMBOL]` | Paper order through the `paper` venue. `--dry-run` checks only | `moneycraft-cli broker-place AAPL --quantity 2 --dry-run` |
 
-The ledger commands take `--db <file>`. Without it they open `moneycraft-ledger.db` in the
-current directory and create it if it is missing. `portfolio` always uses that default file.
+The ledger commands take `--db <file>`. Without it they open the default ledger: `moneycraft-ledger.db` in the
+current directory if that file exists, otherwise `%LOCALAPPDATA%\moneycraft\moneycraft-ledger.db`
+(on other systems `$XDG_DATA_HOME/moneycraft` or `~/.local/share/moneycraft`), created if it is
+missing. `status` prints the path as `ledger_file`. `portfolio` always uses that default file.
 `ledger-add` also takes `--side` (default BUY), `--asset-class`, `--currency` (default EUR),
 `--venue` (default manual), `--date` (YYYY-MM-DD or DD.MM.YYYY), `--fees` and `--note`.
 
@@ -160,7 +162,8 @@ place.
 `--json '{"gross_monthly": 3500}'`. Every field is optional. A missing field counts as its
 default, which is 0 or an empty list unless the tables below say otherwise, so
 `plan retirement --country us` with no input succeeds and reports zeros. A field name the topic
-does not know is ignored without a message, so check your spelling. Negative amounts and
+does not know is refused with an error that names it and shows an example input (since
+2026-12-29; before that it was ignored). Negative amounts and
 non-numbers count as 0. Rates are fractions: 0.05 means 5 percent. Money is in EUR for `at` and
 USD for `us`.
 
@@ -424,8 +427,9 @@ Stripe functions only read; the status output says write operations are not impl
 planner reads no clock, file or network. The MCP server itself uses stdin and stdout only;
 `main.rs` opens no socket (the port 14117 in the status output is only reported there).
 
-**Files written.** Ledger commands create and write `moneycraft-ledger.db` in the current
-directory, or the file given with `--db`. Stripe commands write only to the file given with
+**Files written.** Ledger commands create and write the default ledger file described above
+(the current directory if a ledger is already there, otherwise the app data folder), or the
+file given with `--db`. Stripe commands write only to the file given with
 `--db`.
 
 **Environment variables.** All `env::var` reads in the code:

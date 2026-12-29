@@ -96,7 +96,7 @@ per tax year, each with its list of sources. The quotes behind the figures are i
 
 | What | Where | Written by |
 |---|---|---|
-| Holdings ledger | `moneycraft-ledger.db` (SQLite) in the working directory of the process, or the file given with `--db` / `db_path` | `ledger::open_ledger_db` in `moneycraft-core`, on every ledger command |
+| Holdings ledger | `moneycraft-ledger.db` (SQLite): the file in the working directory if one exists there, otherwise `%LOCALAPPDATA%\moneycraft\` (`ledger::default_ledger_path`), or the file given with `--db` / `db_path` | `ledger::open_ledger_db` in `moneycraft-core`, on every ledger command |
 | Planner inputs, country, open tab | `%LOCALAPPDATA%\moneycraft\planner.json` | `planner_state.rs` |
 | Language choice | key `lang` in `%LOCALAPPDATA%\moneycraft\settings.json` | `i18n.rs` (`load_setting`, `save_setting`) |
 | Skin choice | `%LOCALAPPDATA%\moneycraft\skin.json` | craft-biz-ui `SkinState`, called from `skin.rs` |
@@ -148,7 +148,8 @@ MoneyCraft does not listen on any port.
 
 - The MCP server uses standard input and output only.
 - `CONTROL_PORT` (14117, `moneycraft-core/src/lib.rs`) is a constant that appears in the
-  `Status` reply and is shown in the window (`shell.rs`). No code binds it.
+  `Status` reply (with a note that nothing listens on it) and in the About dialog as a
+  reserved port. No code binds it.
 - The only `TcpListener` in the source is inside a unit test of `stripe.rs` (a throwaway
   local port).
 - `apps/moneycraft-web/Trunk.toml` sets `127.0.0.1:11271` for `trunk serve`. That is the

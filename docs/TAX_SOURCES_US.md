@@ -304,3 +304,12 @@ Oddities and places where sources differ in wording (no numeric disagreement was
   describe it as the limitation "that applies for individuals who attain age 60, 61, 62, or 63".
 - The Saver's Credit is replaced by the Saver's Match for tax years beginning after December 31,
   2026 (footnote 2 of Notice 2026-66). Not requested, but relevant to a 2027 planner.
+
+## Addendum 2026-12-29: bank interest
+
+| Item | Value | Source | Quote |
+| :--- | :--- | :--- | :--- |
+| Interest on bank accounts | taxable income in the year it becomes available | IRS Topic no. 403, Interest received, https://www.irs.gov/taxtopics/tc403 (page last reviewed or updated 25-Nov-2026) | "is taxable income in the year it becomes available to you." |
+
+The page does not use the words "ordinary income". The app text of the US emergency fund hint
+was changed on 2026-12-29 to say "taxable income", which is what the source states.

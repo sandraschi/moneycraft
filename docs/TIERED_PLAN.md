@@ -65,3 +65,4 @@ Tier 1: Core Engine ──> Tier 2: MCP / CLI ──> Tier 3: Desktop UI ──>
 - [ ] Review of the six translations by native speakers.
 - [x] 2026-12-29: `HELP.md` headings as the menu bar standard spells them, and `PRD.md` merged into `docs/PRD.md` (Sandra approved both in the session).
 - [ ] Replace the sample data of the news wire, AI desk, backtester and derivatives desk with real sources, or label the desks as examples in the window.
+- [x] 2026-12-29: Planner inputs refuse unknown fields; regular pension age for Austrian women born 1964 to June 1968; ledger in the app data folder; example-data notes on the sample desks; port label removed; `shell.rs` and the MCP `main.rs` split into modules.

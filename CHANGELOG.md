@@ -32,6 +32,15 @@ Work of 2026-12-29, in the source but not in a download yet.
 
 ### Changed
 
+- Planner inputs on the command line and over MCP refuse a field name they do not know.
+- Austria, retirement: a field for the regular pension age (women born 1964 to June 1968 have
+  60.5 to 64.5); the bonus for working longer stops after three years.
+- A new ledger is created in the app data folder, not in the folder the program was started
+  from. A ledger already in the start folder is still used. `status` shows the file.
+- The AI workflow, backtester and derivatives screens and the news wire say in the window that
+  they show example data.
+- The header no longer shows a port. Nothing listens on port 14117.
+- `HELP.md` uses the seven standard headings; `PRD.md` moved into `docs/PRD.md`.
 - The app starts on the Planner (before: the wealth simulator).
 - The README has a dated status, a feature matrix (Implemented / Partial / Planned) and
   screenshots. The earlier README text is kept in the file.
