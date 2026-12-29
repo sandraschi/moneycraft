@@ -15,6 +15,7 @@
 pub mod history;
 pub mod i18n;
 pub mod ledger;
+pub mod planner;
 pub mod skills;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod stripe;
