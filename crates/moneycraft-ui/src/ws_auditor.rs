@@ -5,7 +5,7 @@ impl MoneyCraftGui {
     pub(crate) fn render_honeypot_auditor(&mut self, ui: &mut egui::Ui) {
         let amber = theme_amber(ui);
         let green = theme_green(ui);
-        let red = theme_red();
+        let red = theme_red(ui);
 
         ui.heading(egui::RichText::new(tl!("ui.auditor.title")).color(amber));
         ui.label(tl!("ui.auditor.intro"));

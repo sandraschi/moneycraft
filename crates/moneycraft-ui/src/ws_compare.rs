@@ -7,14 +7,11 @@ impl MoneyCraftGui {
         let cyan = theme_cyan(ui);
         let gold = theme_gold(ui);
         let green = theme_green(ui);
-        let red = theme_red();
+        let red = theme_red(ui);
         let purple = theme_purple(ui);
-        // Deep orange for the 6th series: readable on white and dark canvas.
-        let orange = if ui.visuals().dark_mode {
-            Color32::from_rgb(255, 128, 0)
-        } else {
-            Color32::from_rgb(190, 78, 0)
-        };
+        let pal = crate::skin::palette(ui.ctx());
+        // Orange for the 6th series, adjusted to read on the active skin.
+        let orange = crate::skin::palette(ui.ctx()).readable(Color32::from_rgb(255, 128, 0));
         let colors = [cyan, gold, green, red, purple, orange];
 
         ui.heading(egui::RichText::new(tl!("ui.compare.title")).color(amber));
@@ -99,11 +96,11 @@ impl MoneyCraftGui {
         );
         let rect = response.rect;
 
-        painter.rect_filled(rect, 4.0, Color32::from_rgb(6, 8, 12));
+        painter.rect_filled(rect, 4.0, pal.card);
         painter.rect_stroke(
             rect,
             4.0,
-            Stroke::new(1.0, Color32::from_rgb(33, 41, 54)),
+            Stroke::new(1.0, pal.border),
             egui::StrokeKind::Inside,
         );
 
@@ -113,7 +110,7 @@ impl MoneyCraftGui {
                 egui::Align2::CENTER_CENTER,
                 tl!("ui.compare.loading"),
                 egui::FontId::proportional(16.0),
-                Color32::WHITE,
+                pal.text,
             );
             return;
         };
@@ -172,14 +169,14 @@ impl MoneyCraftGui {
                 Pos2::new(rect.left() + margin_left, y_zero),
                 Pos2::new(rect.right() - margin_right, y_zero),
             ],
-            Stroke::new(1.2, Color32::from_rgb(100, 115, 140)),
+            Stroke::new(1.2, pal.text_dim),
         );
         painter.text(
             Pos2::new(rect.right() - margin_right + 6.0, y_zero),
             egui::Align2::LEFT_CENTER,
             tl!("ui.compare.baseline"),
             egui::FontId::monospace(10.0),
-            Color32::from_rgb(180, 190, 210),
+            pal.text_dim,
         );
 
         // Horizontal Grid Lines & Percent Labels
@@ -193,7 +190,7 @@ impl MoneyCraftGui {
                     Pos2::new(rect.left() + margin_left, y),
                     Pos2::new(rect.right() - margin_right, y),
                 ],
-                Stroke::new(0.8, Color32::from_rgb(20, 26, 36)),
+                Stroke::new(0.8, crate::skin::alpha(pal.border, 90)),
             );
 
             painter.text(
@@ -201,7 +198,7 @@ impl MoneyCraftGui {
                 egui::Align2::LEFT_CENTER,
                 format!("{val:+.1}%"),
                 egui::FontId::monospace(10.0),
-                Color32::from_rgb(140, 150, 165),
+                pal.text_dim,
             );
         }
 

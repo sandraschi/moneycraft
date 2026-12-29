@@ -5,7 +5,7 @@ impl MoneyCraftGui {
     pub(crate) fn render_portfolio_ledger(&mut self, ui: &mut egui::Ui) {
         let amber = theme_amber(ui);
         let green = theme_green(ui);
-        let red = theme_red();
+        let red = theme_red(ui);
 
         ui.heading(egui::RichText::new(tl!("ui.ledger.title")).color(amber));
         ui.label(tl!("ui.ledger.intro"));

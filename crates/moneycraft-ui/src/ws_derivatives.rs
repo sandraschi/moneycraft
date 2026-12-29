@@ -5,7 +5,7 @@ impl MoneyCraftGui {
     pub(crate) fn render_crypto_derivatives(&mut self, ui: &mut egui::Ui) {
         let amber = theme_amber(ui);
         let green = theme_green(ui);
-        let red = theme_red();
+        let red = theme_red(ui);
         let cyan = theme_cyan(ui);
 
         ui.heading(egui::RichText::new(tl!("ui.derivatives.title")).color(amber));

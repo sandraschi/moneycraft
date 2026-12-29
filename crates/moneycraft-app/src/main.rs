@@ -11,6 +11,83 @@ use eframe::egui;
 use moneycraft_ui::{Bridge, MoneyCraftGui};
 use std::sync::Arc;
 
+const USAGE: &str = "\
+MoneyCraft
+
+Usage: moneycraft [options]
+
+  --smoke              check the commands without a window, exit 0 when all pass
+  --screenshot PATH    draw the window, save one PNG to PATH, exit
+  --workspace NAME     start on a workspace: terminal, sources, wealth, compare,
+                       derivatives, paper, ai, auditor, backtest, ledger, help
+  --skin NAME          start with a skin for this run (names as in View > Skin)
+  --lang CODE          start in a language for this run (en, de, fr, es, ja, ko, zh)
+  -h, --help           show this text
+
+--skin and --lang change this run only; nothing is saved.";
+
+/// What the command line asked for.
+#[derive(Debug, Default, PartialEq)]
+struct Args {
+    help: bool,
+    screenshot: Option<std::path::PathBuf>,
+    workspace: Option<moneycraft_ui::ActiveWorkspace>,
+    skin: Option<String>,
+    language: Option<String>,
+}
+
+impl Args {
+    fn parse(mut argv: impl Iterator<Item = String>) -> Result<Self, String> {
+        let mut args = Self::default();
+        while let Some(flag) = argv.next() {
+            let mut value = |name: &str| {
+                argv.next()
+                    .ok_or_else(|| format!("{name} needs a value after it."))
+            };
+            match flag.as_str() {
+                "-h" | "--help" => args.help = true,
+                "--smoke" => {}
+                "--screenshot" => args.screenshot = Some(value("--screenshot")?.into()),
+                "--workspace" => {
+                    let name = value("--workspace")?;
+                    let found = moneycraft_ui::ActiveWorkspace::from_key(&name);
+                    args.workspace = Some(found.ok_or_else(|| {
+                        format!(
+                            "Unknown workspace '{name}'. Use one of: {}.",
+                            moneycraft_ui::ActiveWorkspace::KEYS.join(", ")
+                        )
+                    })?);
+                }
+                "--skin" => args.skin = Some(value("--skin")?),
+                "--lang" => args.language = Some(value("--lang")?),
+                other => return Err(format!("Unknown option '{other}'.")),
+            }
+        }
+        Ok(args)
+    }
+
+    /// Applies the options to a freshly built window.
+    fn apply(&self, gui: &mut MoneyCraftGui) {
+        if let Some(workspace) = self.workspace {
+            gui.active_workspace = workspace;
+        }
+        if self.skin.is_some() || self.screenshot.is_some() {
+            // A one-off run must not overwrite the saved skin.
+            let saved = gui.skin.key();
+            gui.skin = moneycraft_ui::skin::SkinHost::unsaved();
+            let wanted = self.skin.clone().unwrap_or(saved);
+            if !gui.skin.select(&wanted) {
+                let names: Vec<String> = gui.skin.choices().into_iter().map(|c| c.0).collect();
+                eprintln!("Unknown skin '{wanted}'. Use one of: {}.", names.join(", "));
+                std::process::exit(2);
+            }
+        }
+        if let Some(path) = &self.screenshot {
+            gui.capture = Some(moneycraft_ui::capture::Capture::new(path.clone()));
+        }
+    }
+}
+
 fn main() -> Result<(), eframe::Error> {
     let rt = tokio::runtime::Runtime::new().unwrap_or_else(|e| {
         eprintln!("Failed to create Tokio runtime: {e}");
@@ -22,6 +99,15 @@ fn main() -> Result<(), eframe::Error> {
         std::process::exit(code);
     }
 
+    let args = Args::parse(std::env::args().skip(1)).unwrap_or_else(|message| {
+        eprintln!("{message}\n\n{USAGE}");
+        std::process::exit(2);
+    });
+    if args.help {
+        println!("{USAGE}");
+        return Ok(());
+    }
+
     let store = DatabaseStore::open_in_memory().unwrap_or_else(|e| {
         eprintln!("Failed to initialize local SQLite store: {e}");
         std::process::exit(1);
@@ -31,19 +117,61 @@ fn main() -> Result<(), eframe::Error> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1280.0, 840.0])
             .with_min_inner_size([960.0, 600.0])
-            .with_title("MoneyCraft Bloomberg Sovereign Terminal"),
+            .with_title("MoneyCraft"),
         ..Default::default()
     };
 
     let bridge = Bridge::native(Arc::new(store), Arc::new(rt));
     eframe::run_native(
-        "MoneyCraft Bloomberg Sovereign Terminal",
+        "MoneyCraft",
         options,
-        Box::new(move |_cc| {
-            // Before the window is built, so its first texts are already in
-            // the saved language.
-            moneycraft_ui::i18n::set_active(&moneycraft_ui::i18n::load_setting());
-            Ok(Box::new(MoneyCraftGui::new(bridge)))
+        Box::new(move |cc| {
+            // Fonts and language before the window is built, so its first
+            // frame already has the right glyphs and texts.
+            let cjk_font = moneycraft_ui::skin::install_fonts(&cc.egui_ctx);
+            let language = args
+                .language
+                .clone()
+                .unwrap_or_else(moneycraft_ui::i18n::load_setting);
+            moneycraft_ui::i18n::set_active(&language);
+            let mut gui = MoneyCraftGui::new(bridge);
+            gui.cjk_font = cjk_font;
+            args.apply(&mut gui);
+            Ok(Box::new(gui))
         }),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Args;
+
+    fn parse(line: &str) -> Result<Args, String> {
+        Args::parse(line.split_whitespace().map(str::to_string))
+    }
+
+    #[test]
+    fn no_options_is_a_normal_start() {
+        assert_eq!(parse(""), Ok(Args::default()));
+    }
+
+    #[test]
+    fn reads_every_option() {
+        let args = parse("--screenshot a.png --workspace wealth --skin BaroqueGold --lang de");
+        let args = args.unwrap_or_default();
+        assert_eq!(args.screenshot, Some("a.png".into()));
+        assert_eq!(
+            args.workspace,
+            Some(moneycraft_ui::ActiveWorkspace::PersonalWealth)
+        );
+        assert_eq!(args.skin.as_deref(), Some("BaroqueGold"));
+        assert_eq!(args.language.as_deref(), Some("de"));
+    }
+
+    #[test]
+    fn says_what_is_wrong() {
+        assert!(parse("--bogus").is_err_and(|m| m.contains("--bogus")));
+        assert!(parse("--workspace nowhere").is_err_and(|m| m.contains("terminal")));
+        assert!(parse("--screenshot").is_err_and(|m| m.contains("needs a value")));
+    }
 }

@@ -5,7 +5,7 @@ impl MoneyCraftGui {
     pub(crate) fn render_personal_wealth(&mut self, ui: &mut egui::Ui) {
         let amber = theme_amber(ui);
         let green = theme_green(ui);
-        let red = theme_red();
+        let red = theme_red(ui);
         let cyan = theme_cyan(ui);
 
         ui.heading(egui::RichText::new(tl!("ui.wealth.title")).color(amber));
@@ -237,7 +237,7 @@ impl MoneyCraftGui {
                 ui.add_space(4.0);
                 egui::Frame::group(ui.style())
                     .fill(ui.visuals().faint_bg_color)
-                    .stroke(egui::Stroke::new(1.5, theme_red()))
+                    .stroke(egui::Stroke::new(1.5, theme_red(ui)))
                     .show(ui, |ui| {
                         ui.colored_label(
                             red,

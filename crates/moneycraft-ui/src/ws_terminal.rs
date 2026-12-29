@@ -5,10 +5,11 @@ impl MoneyCraftGui {
     pub(crate) fn render_bloomberg_terminal(&mut self, ui: &mut egui::Ui) {
         let amber = theme_amber(ui);
         let green = theme_green(ui);
-        let red = theme_red();
+        let red = theme_red(ui);
         let cyan = theme_cyan(ui);
         let gold = theme_gold(ui);
         let purple = theme_purple(ui);
+        let pal = crate::skin::palette(ui.ctx());
 
         // Top Toolbar: Data Feed Source Selector & Real/Delayed Status
         ui.horizontal(|ui| {
@@ -339,7 +340,14 @@ impl MoneyCraftGui {
             .and_then(|c| c.as_array())
             .map_or(0, |a| a.len());
         if response.hovered() && loaded_bars > 10 {
-            let wheel = ui.input(|i| i.smooth_scroll_delta.y);
+            // Ctrl + wheel is the interface zoom, not the chart zoom.
+            let wheel = ui.input(|i| {
+                if i.modifiers.command {
+                    0.0
+                } else {
+                    i.smooth_scroll_delta.y
+                }
+            });
             if wheel != 0.0 {
                 let cur = self
                     .chart_zoom_bars
@@ -360,11 +368,11 @@ impl MoneyCraftGui {
         }
 
         // Black Obsidian Canvas Background
-        painter.rect_filled(rect, 4.0, Color32::from_rgb(6, 8, 12));
+        painter.rect_filled(rect, 4.0, pal.card);
         painter.rect_stroke(
             rect,
             4.0,
-            Stroke::new(1.0, Color32::from_rgb(33, 41, 54)),
+            Stroke::new(1.0, pal.border),
             egui::StrokeKind::Inside,
         );
 
@@ -374,7 +382,7 @@ impl MoneyCraftGui {
                 egui::Align2::CENTER_CENTER,
                 tl!("ui.terminal.no_data"),
                 egui::FontId::proportional(16.0),
-                Color32::WHITE,
+                pal.text,
             );
             return;
         };
@@ -470,7 +478,7 @@ impl MoneyCraftGui {
                     Pos2::new(rect.left() + margin_left, y),
                     Pos2::new(rect.right() - margin_right, y),
                 ],
-                Stroke::new(0.8, Color32::from_rgb(20, 26, 36)),
+                Stroke::new(0.8, crate::skin::alpha(pal.border, 90)),
             );
 
             let is_fx = self.selected_symbol.contains("EUR")
@@ -492,7 +500,7 @@ impl MoneyCraftGui {
                 egui::Align2::LEFT_CENTER,
                 label,
                 egui::FontId::monospace(10.0),
-                Color32::from_rgb(140, 150, 165),
+                pal.text_dim,
             );
         }
 
@@ -522,22 +530,16 @@ impl MoneyCraftGui {
                             let p4 = points_lower[i];
                             painter.add(egui::Shape::convex_polygon(
                                 vec![p1, p2, p3, p4],
-                                Color32::from_rgba_unmultiplied(179, 136, 255, 20),
+                                crate::skin::alpha(pal.special, 20),
                                 Stroke::NONE,
                             ));
                             painter.line_segment(
                                 [p1, p2],
-                                Stroke::new(
-                                    1.0,
-                                    Color32::from_rgba_unmultiplied(179, 136, 255, 90),
-                                ),
+                                Stroke::new(1.0, crate::skin::alpha(pal.special, 90)),
                             );
                             painter.line_segment(
                                 [p4, p3],
-                                Stroke::new(
-                                    1.0,
-                                    Color32::from_rgba_unmultiplied(179, 136, 255, 90),
-                                ),
+                                Stroke::new(1.0, crate::skin::alpha(pal.special, 90)),
                             );
                         }
                     }
@@ -562,7 +564,7 @@ impl MoneyCraftGui {
                     let base2 = Pos2::new(p2.x, main_bottom);
                     painter.add(egui::Shape::convex_polygon(
                         vec![p1, p2, base2, base1],
-                        Color32::from_rgba_unmultiplied(0, 230, 118, 30),
+                        crate::skin::alpha(pal.good, 30),
                         Stroke::NONE,
                     ));
                     painter.line_segment([p1, p2], Stroke::new(2.0, green));
@@ -649,14 +651,14 @@ impl MoneyCraftGui {
                     Pos2::new(rect.left(), vol_top),
                     Pos2::new(rect.right(), vol_top),
                 ],
-                Stroke::new(1.0, Color32::from_rgb(25, 32, 44)),
+                Stroke::new(1.0, pal.border),
             );
             painter.text(
                 Pos2::new(rect.left() + 6.0, vol_top + 4.0),
                 egui::Align2::LEFT_TOP,
                 tl!("ui.terminal.panel.volume"),
                 egui::FontId::monospace(10.0),
-                Color32::from_rgb(140, 150, 165),
+                pal.text_dim,
             );
 
             let safe_max_vol = max_vol.max(1.0);
@@ -667,9 +669,9 @@ impl MoneyCraftGui {
                 let close = c["close"].as_f64().unwrap_or(0.0);
                 let is_bull = close >= open;
                 let c_color = if is_bull {
-                    Color32::from_rgba_unmultiplied(0, 230, 118, 120)
+                    crate::skin::alpha(pal.good, 120)
                 } else {
-                    Color32::from_rgba_unmultiplied(255, 23, 68, 120)
+                    crate::skin::alpha(pal.bad, 120)
                 };
 
                 let h = ((v / safe_max_vol) as f32 * (vol_height - 6.0)).max(1.0);
@@ -703,7 +705,7 @@ impl MoneyCraftGui {
                     // Crimson vertical line with marker flag at top
                     painter.line_segment(
                         [Pos2::new(px, main_top), Pos2::new(px, main_bottom)],
-                        Stroke::new(1.0, Color32::from_rgba_unmultiplied(255, 23, 68, 160)),
+                        Stroke::new(1.0, crate::skin::alpha(pal.bad, 160)),
                     );
 
                     // Panic Badge Banner
@@ -711,13 +713,13 @@ impl MoneyCraftGui {
                         Pos2::new(px - 16.0, main_top + 4.0),
                         Vec2::new(32.0, 14.0),
                     );
-                    painter.rect_filled(badge_rect, 2.0, Color32::from_rgb(180, 15, 45));
+                    painter.rect_filled(badge_rect, 2.0, pal.bad);
                     painter.text(
                         badge_rect.center(),
                         egui::Align2::CENTER_CENTER,
                         format!("{}", p.year),
                         egui::FontId::monospace(9.0),
-                        Color32::WHITE,
+                        pal.canvas,
                     );
 
                     // Hover tooltip trigger if mouse is near vertical marker line
@@ -734,15 +736,11 @@ impl MoneyCraftGui {
                                 Vec2::new(tip_w, tip_h),
                             );
 
-                            painter.rect_filled(
-                                tip_rect,
-                                4.0,
-                                Color32::from_rgba_unmultiplied(15, 18, 26, 245),
-                            );
+                            painter.rect_filled(tip_rect, 4.0, crate::skin::alpha(pal.panel, 245));
                             painter.rect_stroke(
                                 tip_rect,
                                 4.0,
-                                Stroke::new(1.0, Color32::from_rgb(255, 23, 68)),
+                                Stroke::new(1.0, pal.bad),
                                 egui::StrokeKind::Inside,
                             );
 
@@ -760,7 +758,7 @@ impl MoneyCraftGui {
                                 egui::Align2::LEFT_TOP,
                                 tip_txt,
                                 egui::FontId::proportional(11.0),
-                                Color32::WHITE,
+                                pal.text,
                             );
                         }
                     }
@@ -775,14 +773,14 @@ impl MoneyCraftGui {
                     Pos2::new(rect.left(), rsi_top),
                     Pos2::new(rect.right(), rsi_top),
                 ],
-                Stroke::new(1.0, Color32::from_rgb(25, 32, 44)),
+                Stroke::new(1.0, pal.border),
             );
             painter.text(
                 Pos2::new(rect.left() + 6.0, rsi_top + 4.0),
                 egui::Align2::LEFT_TOP,
                 tl!("ui.terminal.panel.rsi"),
                 egui::FontId::monospace(10.0),
-                Color32::from_rgb(140, 150, 165),
+                pal.text_dim,
             );
 
             // Threshold bands: 70 and 30
@@ -798,14 +796,14 @@ impl MoneyCraftGui {
                     Pos2::new(rect.left() + margin_left, y70),
                     Pos2::new(rect.right() - margin_right, y70),
                 ],
-                Stroke::new(0.8, Color32::from_rgb(45, 55, 75)),
+                Stroke::new(0.8, pal.border),
             );
             painter.line_segment(
                 [
                     Pos2::new(rect.left() + margin_left, y30),
                     Pos2::new(rect.right() - margin_right, y30),
                 ],
-                Stroke::new(0.8, Color32::from_rgb(45, 55, 75)),
+                Stroke::new(0.8, pal.border),
             );
 
             if let Some(inds) = mkt.get("indicators") {
@@ -840,7 +838,7 @@ impl MoneyCraftGui {
                         Pos2::new(cross_x, rect.top()),
                         Pos2::new(cross_x, rect.bottom()),
                     ],
-                    Stroke::new(1.0, Color32::from_rgb(80, 95, 120)),
+                    Stroke::new(1.0, pal.text_dim),
                 );
 
                 // Horizontal Crosshair line in main chart
@@ -850,7 +848,7 @@ impl MoneyCraftGui {
                             Pos2::new(rect.left() + margin_left, mouse_pos.y),
                             Pos2::new(rect.right() - margin_right, mouse_pos.y),
                         ],
-                        Stroke::new(1.0, Color32::from_rgb(80, 95, 120)),
+                        Stroke::new(1.0, pal.text_dim),
                     );
                 }
 
@@ -866,15 +864,11 @@ impl MoneyCraftGui {
                         Pos2::new(rect.left() + margin_left + 8.0, main_top + 8.0),
                         Vec2::new(260.0, 95.0),
                     );
-                    painter.rect_filled(
-                        hud_rect,
-                        4.0,
-                        Color32::from_rgba_unmultiplied(12, 16, 24, 230),
-                    );
+                    painter.rect_filled(hud_rect, 4.0, crate::skin::alpha(pal.panel, 235));
                     painter.rect_stroke(
                         hud_rect,
                         4.0,
-                        Stroke::new(1.0, Color32::from_rgb(45, 55, 75)),
+                        Stroke::new(1.0, pal.border),
                         egui::StrokeKind::Inside,
                     );
 
@@ -892,7 +886,7 @@ impl MoneyCraftGui {
                         egui::Align2::LEFT_TOP,
                         hud_txt,
                         egui::FontId::monospace(11.0),
-                        Color32::WHITE,
+                        pal.text,
                     );
                 }
             }
