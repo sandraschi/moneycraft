@@ -1,4 +1,5 @@
 use super::*;
+use crate::{tl, tlf};
 
 impl MoneyCraftGui {
     pub(crate) fn render_portfolio_ledger(&mut self, ui: &mut egui::Ui) {
@@ -6,12 +7,12 @@ impl MoneyCraftGui {
         let green = theme_green(ui);
         let red = theme_red();
 
-        ui.heading(egui::RichText::new("SOVEREIGN PORTFOLIO LEDGER").color(amber));
-        ui.label("Your real holdings - FIFO cost basis, live valuation, Austrian KESt estimate. No crypto, no mannequins.");
+        ui.heading(egui::RichText::new(tl!("ui.ledger.title")).color(amber));
+        ui.label(tl!("ui.ledger.intro"));
 
         ui.add_space(8.0);
         let Some(ref p) = self.portfolio_data else {
-            ui.label("Open this workspace to load the ledger.");
+            ui.label(tl!("ui.ledger.not_loaded"));
             return;
         };
         if let Some(err) = p.get("valuation_error").and_then(|v| v.as_str()) {
@@ -19,15 +20,13 @@ impl MoneyCraftGui {
         }
         let empty = p["count"].as_u64().unwrap_or(0) == 0;
         if empty {
-            ui.label(
-                egui::RichText::new("Ledger is empty - nothing you own is tracked yet.").strong(),
-            );
-            ui.label("Add your first position from a terminal:");
+            ui.label(egui::RichText::new(tl!("ui.ledger.empty")).strong());
+            ui.label(tl!("ui.ledger.add_first"));
             ui.monospace("moneycraft-mcp ledger-add SAP.DE --side BUY --quantity 10 --price 228 --venue flatex");
             ui.monospace(
                 "moneycraft-mcp ledger-add EUR --side BUY --quantity 3500 --price 1 --venue george",
             );
-            ui.label("Or import a broker CSV (semicolon/comma, German/English headers):");
+            ui.label(tl!("ui.ledger.import_csv"));
             ui.monospace("moneycraft-mcp ledger-import ~/export.csv --venue flatex");
             return;
         }
@@ -45,7 +44,7 @@ impl MoneyCraftGui {
                         );
                         ui.colored_label(
                             if up >= 0.0 { green } else { red },
-                            format!("({up:+.2} unrealized)"),
+                            tlf!("ui.ledger.unrealized", amount = format!("{up:+.2}")),
                         );
                     });
                 }
@@ -58,14 +57,14 @@ impl MoneyCraftGui {
                 .striped(true)
                 .min_col_width(80.0)
                 .show(ui, |ui| {
-                    ui.strong("Symbol");
-                    ui.strong("Class");
-                    ui.strong("Ccy");
-                    ui.strong("Quantity");
-                    ui.strong("Avg cost");
-                    ui.strong("Current");
-                    ui.strong("Market value");
-                    ui.strong("PnL");
+                    ui.strong(tl!("ui.ledger.col_symbol"));
+                    ui.strong(tl!("ui.ledger.col_class"));
+                    ui.strong(tl!("ui.ledger.col_currency"));
+                    ui.strong(tl!("ui.ledger.col_quantity"));
+                    ui.strong(tl!("ui.ledger.col_avg_cost"));
+                    ui.strong(tl!("ui.ledger.col_current"));
+                    ui.strong(tl!("ui.ledger.col_market_value"));
+                    ui.strong(tl!("ui.ledger.col_pnl"));
                     ui.end_row();
 
                     for pos in positions {
@@ -85,7 +84,7 @@ impl MoneyCraftGui {
                         ui.label(format!("{avg:.4}"));
                         match cur {
                             Some(c) => ui.label(format!("{c:.4}")).highlight(),
-                            None => ui.weak("no quote"),
+                            None => ui.weak(tl!("ui.ledger.no_quote")),
                         };
                         match mv {
                             Some(m) => ui.label(format!("{m:.2}")).highlight(),
@@ -108,17 +107,18 @@ impl MoneyCraftGui {
             for (ccy, k) in kest {
                 let realized = k["realized_ytd"].as_f64().unwrap_or(0.0);
                 let est = k["kest_estimate"].as_f64().unwrap_or(0.0);
-                ui.label(format!(
-                    "Realized YTD ({ccy}): {realized:+.2} → KESt estimate: {est:.2}"
+                ui.label(tlf!(
+                    "ui.ledger.realized_ytd",
+                    currency = ccy,
+                    realized = format!("{realized:+.2}"),
+                    estimate = format!("{est:.2}")
                 ));
             }
         }
         ui.label(
-            egui::RichText::new(
-                "KESt estimate only: 27.5% flat on realized YTD gains. Not tax advice - talk to a Steuerberater.",
-            )
-            .small()
-            .weak(),
+            egui::RichText::new(tl!("ui.ledger.kest_disclaimer"))
+                .small()
+                .weak(),
         );
     }
 }

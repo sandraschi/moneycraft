@@ -1,4 +1,5 @@
 use super::*;
+use crate::{tl, tlf};
 
 impl MoneyCraftGui {
     pub(crate) fn render_fantasy_trading(&mut self, ui: &mut egui::Ui) {
@@ -7,11 +8,8 @@ impl MoneyCraftGui {
         let red = theme_red();
         let cyan = theme_cyan(ui);
 
-        ui.heading(
-            egui::RichText::new("🎮 FANTASY PAPER TRADING ARENA (SPOT & 1x-50x LEVERAGED PERPS)")
-                .color(amber),
-        );
-        ui.label("Risk-free sovereign paper trading sandbox with realistic margin calls and simulated execution:");
+        ui.heading(egui::RichText::new(tl!("ui.fantasy.title")).color(amber));
+        ui.label(tl!("ui.fantasy.intro"));
 
         ui.add_space(8.0);
 
@@ -33,23 +31,29 @@ impl MoneyCraftGui {
                 egui::Frame::group(ui.style()).show(ui, |ui| {
                     ui.horizontal(|ui| {
                         ui.label(
-                            egui::RichText::new(format!("EQUITY: ${equity:.2}"))
-                                .size(15.0)
-                                .strong(),
+                            egui::RichText::new(tlf!(
+                                "ui.fantasy.equity",
+                                amount = format!("{equity:.2}")
+                            ))
+                            .size(15.0)
+                            .strong(),
                         );
                         ui.colored_label(
                             if un_pnl >= 0.0 { green } else { red },
-                            format!("(PnL: {un_pnl:+.2})"),
+                            tlf!("ui.fantasy.account_pnl", amount = format!("{un_pnl:+.2}")),
                         );
                         ui.separator();
-                        ui.label(format!("AVAILABLE: ${avail:.2}"));
-                        ui.label(format!("MARGIN USED: ${margin:.2}"));
+                        ui.label(tlf!("ui.fantasy.available", amount = format!("{avail:.2}")));
+                        ui.label(tlf!(
+                            "ui.fantasy.margin_used",
+                            amount = format!("{margin:.2}")
+                        ));
                         ui.separator();
-                        ui.colored_label(green, format!("WINS: {wins}"));
-                        ui.colored_label(red, format!("LOSSES: {losses}"));
+                        ui.colored_label(green, tlf!("ui.fantasy.wins", count = wins));
+                        ui.colored_label(red, tlf!("ui.fantasy.losses", count = losses));
 
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if ui.button("🔄 Reset Account ($100k)").clicked() {
+                            if ui.button(tl!("ui.fantasy.reset_account")).clicked() {
                                 do_reset = true;
                             }
                         });
@@ -59,17 +63,17 @@ impl MoneyCraftGui {
                 ui.add_space(10.0);
                 // Order Placement Ticket
                 egui::Frame::group(ui.style()).show(ui, |ui| {
-                    ui.strong(egui::RichText::new("NEW ORDER ENTRY TICKET").color(amber));
+                    ui.strong(egui::RichText::new(tl!("ui.fantasy.ticket_title")).color(amber));
                     ui.horizontal(|ui| {
-                        ui.label("Target Asset:");
+                        ui.label(tl!("ui.fantasy.target_asset"));
                         ui.colored_label(cyan, &self.selected_symbol);
                         ui.separator();
 
-                        ui.label("Side:");
+                        ui.label(tl!("ui.fantasy.side"));
                         if ui
                             .selectable_label(
                                 self.paper_order_side == "LONG",
-                                egui::RichText::new("LONG / BUY").color(green),
+                                egui::RichText::new(tl!("ui.fantasy.side_long")).color(green),
                             )
                             .clicked()
                         {
@@ -78,7 +82,7 @@ impl MoneyCraftGui {
                         if ui
                             .selectable_label(
                                 self.paper_order_side == "SHORT",
-                                egui::RichText::new("🔴 SHORT / SELL").color(red),
+                                egui::RichText::new(tl!("ui.fantasy.side_short")).color(red),
                             )
                             .clicked()
                         {
@@ -86,18 +90,21 @@ impl MoneyCraftGui {
                         }
 
                         ui.separator();
-                        ui.label("Type:");
+                        ui.label(tl!("ui.fantasy.order_type"));
                         if ui
                             .selectable_label(
                                 self.paper_order_type == "PERP_FUTURES",
-                                "Perp Futures",
+                                tl!("ui.fantasy.type_perp"),
                             )
                             .clicked()
                         {
                             self.paper_order_type = "PERP_FUTURES".to_string();
                         }
                         if ui
-                            .selectable_label(self.paper_order_type == "SPOT", "Spot")
+                            .selectable_label(
+                                self.paper_order_type == "SPOT",
+                                tl!("ui.fantasy.type_spot"),
+                            )
                             .clicked()
                         {
                             self.paper_order_type = "SPOT".to_string();
@@ -105,7 +112,7 @@ impl MoneyCraftGui {
                     });
 
                     ui.horizontal(|ui| {
-                        ui.label("Order Size:");
+                        ui.label(tl!("ui.fantasy.order_size"));
                         ui.add(
                             egui::DragValue::new(&mut self.paper_quantity)
                                 .range(0.01..=1_000_000.0)
@@ -114,19 +121,19 @@ impl MoneyCraftGui {
 
                         if self.paper_order_type == "PERP_FUTURES" {
                             ui.separator();
-                            ui.label("Leverage Slider:");
+                            ui.label(tl!("ui.fantasy.leverage_slider"));
                             ui.add(
                                 egui::Slider::new(&mut self.paper_leverage, 1.0..=50.0)
-                                    .text("x Leverage"),
+                                    .text(tl!("ui.fantasy.leverage_unit")),
                             );
                         }
 
                         ui.separator();
                         if ui
                             .button(
-                                egui::RichText::new(format!(
-                                    "⚡ EXECUTE FANTASY {} ORDER",
-                                    self.paper_order_side
+                                egui::RichText::new(tlf!(
+                                    "ui.fantasy.execute_order",
+                                    side = self.paper_order_side
                                 ))
                                 .color(amber)
                                 .strong(),
@@ -140,22 +147,22 @@ impl MoneyCraftGui {
 
                 ui.add_space(10.0);
                 // Active Positions Table
-                ui.strong(egui::RichText::new("ACTIVE FANTASY POSITIONS").color(amber));
+                ui.strong(egui::RichText::new(tl!("ui.fantasy.positions_title")).color(amber));
                 if let Some(positions) = acc["positions"].as_array() {
                     egui::Grid::new("paper_positions_grid")
                         .striped(true)
                         .show(ui, |ui| {
-                            ui.strong("ID");
-                            ui.strong("Symbol");
-                            ui.strong("Side");
-                            ui.strong("Leverage");
-                            ui.strong("Size");
-                            ui.strong("Entry");
-                            ui.strong("Mark");
-                            ui.strong("Liq Price");
-                            ui.strong("Margin");
-                            ui.strong("PnL (USD / %)");
-                            ui.strong("Action");
+                            ui.strong(tl!("ui.fantasy.col_id"));
+                            ui.strong(tl!("ui.fantasy.col_symbol"));
+                            ui.strong(tl!("ui.fantasy.col_side"));
+                            ui.strong(tl!("ui.fantasy.col_leverage"));
+                            ui.strong(tl!("ui.fantasy.col_size"));
+                            ui.strong(tl!("ui.fantasy.col_entry"));
+                            ui.strong(tl!("ui.fantasy.col_mark"));
+                            ui.strong(tl!("ui.fantasy.col_liq_price"));
+                            ui.strong(tl!("ui.fantasy.col_margin"));
+                            ui.strong(tl!("ui.fantasy.col_pnl"));
+                            ui.strong(tl!("ui.fantasy.col_action"));
                             ui.end_row();
 
                             for pos in positions {
@@ -185,7 +192,7 @@ impl MoneyCraftGui {
                                     format!("{pnl:+.2} ({pnl_pct:+.1}%)"),
                                 );
 
-                                if ui.small_button("❌ Close").clicked() {
+                                if ui.small_button(tl!("ui.fantasy.close_position")).clicked() {
                                     close_id = Some(pid.to_string());
                                 }
                                 ui.end_row();

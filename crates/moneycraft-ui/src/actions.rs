@@ -1,4 +1,5 @@
 use super::*;
+use crate::tl;
 
 impl MoneyCraftGui {
     pub fn fetch_market_feed(&mut self) {
@@ -78,7 +79,7 @@ impl MoneyCraftGui {
                 price: None,
             },
             Reply::PaperAction {
-                fallback: "Fantasy position placed",
+                fallback: tl!("ui.status.paper_position_placed"),
             },
         );
     }
@@ -89,7 +90,7 @@ impl MoneyCraftGui {
                 position_id: pos_id.to_string(),
             },
             Reply::PaperAction {
-                fallback: "Position closed",
+                fallback: tl!("ui.status.paper_position_closed"),
             },
         );
     }
@@ -100,7 +101,7 @@ impl MoneyCraftGui {
                 initial_balance: Some(100_000.0),
             },
             Reply::PaperAction {
-                fallback: "Account reset",
+                fallback: tl!("ui.status.paper_account_reset"),
             },
         );
     }
@@ -157,7 +158,6 @@ impl MoneyCraftGui {
     pub fn run_wealth_simulation(&mut self) {
         let rep = compute_personal_wealth_projection(&self.wealth_config);
         self.wealth_report = Some(serde_json::to_value(&rep).unwrap_or(Value::Null));
-        self.status_message =
-            "Personal wealth & inflation erosion simulation recalculated".to_string();
+        self.status_message = tl!("ui.status.wealth_recalculated").to_string();
     }
 }

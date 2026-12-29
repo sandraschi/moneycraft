@@ -6,6 +6,7 @@
 #![forbid(unsafe_code)]
 
 use crate::bridge::{Bridge, Reply};
+use crate::{tl, tlf};
 use eframe::egui::{self, Color32, Frame, Margin, RichText, ScrollArea, Stroke, Ui};
 use moneycraft_core::skills::{skill_read, HELP_MD, SKILLS};
 use moneycraft_core::Command;
@@ -39,7 +40,7 @@ impl Default for ChatDockState {
             input: String::new(),
             messages: vec![ChatMessage {
                 role: "assistant",
-                content: "MoneyCraft Local Quant Assistant (100% offline, 0 external AI calls).\nAsk about terminal status, ticker universe, data sources, FIFO ledger, KESt tax, or bundled skills. Try:\n• \"status\"\n• \"universe\"\n• \"sources\"\n• \"ledger\"\n• \"skills\"\n• \"pitfalls\"".into(),
+                content: tl!("ui.chat.welcome").into(),
                 snippet: None,
             }],
         }
@@ -65,29 +66,36 @@ impl ChatDockState {
         let muted = ui.visuals().weak_text_color();
 
         ui.horizontal(|ui| {
-            ui.heading(RichText::new("MoneyCraft AI Chat (Ctrl+J)").color(accent));
+            ui.heading(RichText::new(tl!("ui.chat.title")).color(accent));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui
                     .small_button("X")
-                    .on_hover_text("Close Chat Dock")
+                    .on_hover_text(tl!("ui.chat.close_tip"))
                     .clicked()
                 {
                     self.open = false;
                 }
-                let max_label = if self.maximized { "Restore" } else { "Expand" };
+                let max_label = if self.maximized {
+                    tl!("ui.chat.restore")
+                } else {
+                    tl!("ui.chat.expand")
+                };
                 if ui.small_button(max_label).clicked() {
                     self.maximized = !self.maximized;
                 }
-                if ui.small_button("Clear").clicked() {
+                if ui.small_button(tl!("ui.chat.clear")).clicked() {
                     self.messages.truncate(1);
                 }
             });
         });
 
         ui.label(
-            RichText::new(format!(
-                "Local-First • {} • {} ({}) • {}",
-                ctx_info.workspace, ctx_info.symbol, ctx_info.data_source, ctx_info.locale,
+            RichText::new(tlf!(
+                "ui.chat.context_line",
+                workspace = ctx_info.workspace,
+                symbol = ctx_info.symbol,
+                source = ctx_info.data_source,
+                locale = ctx_info.locale,
             ))
             .small()
             .color(muted),
@@ -96,19 +104,19 @@ impl ChatDockState {
 
         // Quick local inspection chips
         ui.horizontal_wrapped(|ui| {
-            if ui.small_button("Status").clicked() {
+            if ui.small_button(tl!("ui.chat.chip_status")).clicked() {
                 self.run_local_query("status", bridge, ctx_info);
             }
-            if ui.small_button("Universe").clicked() {
+            if ui.small_button(tl!("ui.chat.chip_universe")).clicked() {
                 self.run_local_query("universe", bridge, ctx_info);
             }
-            if ui.small_button("Sources").clicked() {
+            if ui.small_button(tl!("ui.chat.chip_sources")).clicked() {
                 self.run_local_query("sources", bridge, ctx_info);
             }
-            if ui.small_button("Ledger").clicked() {
+            if ui.small_button(tl!("ui.chat.chip_ledger")).clicked() {
                 self.run_local_query("ledger", bridge, ctx_info);
             }
-            if ui.small_button("Bundled Skills").clicked() {
+            if ui.small_button(tl!("ui.chat.chip_skills")).clicked() {
                 self.run_local_query("skills", bridge, ctx_info);
             }
         });
@@ -150,7 +158,11 @@ impl ChatDockState {
                             accent,
                         )
                     };
-                    let title = if is_user { "You" } else { "MoneyCraft Local" };
+                    let title = if is_user {
+                        tl!("ui.chat.role_you")
+                    } else {
+                        tl!("ui.chat.role_local")
+                    };
 
                     Frame::new()
                         .fill(bg)
@@ -164,7 +176,7 @@ impl ChatDockState {
                                 ui.add_space(4.0);
                                 ui.horizontal(|ui| {
                                     ui.code(snippet);
-                                    if ui.small_button("Copy").clicked() {
+                                    if ui.small_button(tl!("ui.chat.copy")).clicked() {
                                         ui.ctx().copy_text(snippet.clone());
                                     }
                                 });
@@ -178,13 +190,12 @@ impl ChatDockState {
         ui.horizontal(|ui| {
             let resp = ui.add(
                 egui::TextEdit::singleline(&mut self.input)
-                    .hint_text(
-                        "Ask locally (status, universe, sources, ledger, skills, pitfalls...)",
-                    )
+                    .hint_text(tl!("ui.chat.input_hint"))
                     .desired_width((ui.available_width() - 62.0).max(120.0)),
             );
             let enter = resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-            if (ui.button("Send").clicked() || enter) && !self.input.trim().is_empty() {
+            if (ui.button(tl!("ui.chat.send")).clicked() || enter) && !self.input.trim().is_empty()
+            {
                 let q = self.input.trim().to_string();
                 self.input.clear();
                 self.run_local_query(&q, bridge, ctx_info);
@@ -205,7 +216,7 @@ impl ChatDockState {
             bridge.submit(
                 Command::Status,
                 Reply::ChatQuery {
-                    title: "MoneyCraft Runtime Status",
+                    title: tl!("ui.chat.title_status"),
                     snippet: Some("moneycraft-cli status"),
                 },
             );
@@ -213,7 +224,7 @@ impl ChatDockState {
             bridge.submit(
                 Command::Universe,
                 Reply::ChatQuery {
-                    title: "Queryable Symbol Universe",
+                    title: tl!("ui.chat.title_universe"),
                     snippet: Some("moneycraft-cli universe"),
                 },
             );
@@ -225,7 +236,7 @@ impl ChatDockState {
             bridge.submit(
                 Command::ListDataSources,
                 Reply::ChatQuery {
-                    title: "Market Data Sources & Delay Matrix",
+                    title: tl!("ui.chat.title_sources"),
                     snippet: Some("moneycraft-cli sources"),
                 },
             );
@@ -238,7 +249,7 @@ impl ChatDockState {
             bridge.submit(
                 Command::LedgerHoldings { db_path: None },
                 Reply::ChatQuery {
-                    title: "FIFO Ledger Holdings (moneycraft-ledger.db)",
+                    title: tl!("ui.chat.title_ledger"),
                     snippet: Some("moneycraft-cli ledger-holdings"),
                 },
             );
@@ -250,23 +261,31 @@ impl ChatDockState {
             bridge.submit(
                 Command::GetHistoricPanics,
                 Reply::ChatQuery {
-                    title: "Historic Financial Panics (1720-2022)",
+                    title: tl!("ui.chat.title_panics"),
                     snippet: Some("moneycraft-cli panics"),
                 },
             );
         } else if q.contains("skill") {
             let list: Vec<String> = SKILLS
                 .iter()
-                .map(|s| format!("• {} ({}) - {}", s.name, s.uri, s.description))
+                .map(|s| {
+                    tlf!(
+                        "ui.chat.skill_item",
+                        name = s.name,
+                        uri = s.uri,
+                        description = s.description
+                    )
+                })
                 .collect();
             let preview = skill_read("moneycraft-workflow")
                 .ok()
                 .and_then(|v| v.get("uri").and_then(|u| u.as_str()).map(str::to_string))
                 .unwrap_or_else(|| "skill://moneycraft-workflow/SKILL.md".into());
             self.push_assistant_reply(
-                format!(
-                    "Bundled Skills (Help -> Bundled Skills... / MCP resources/list):\n{}\nExample URI: {preview}",
-                    list.join("\n")
+                tlf!(
+                    "ui.chat.skills_reply",
+                    list = list.join("\n"),
+                    preview = preview
                 ),
                 Some("moneycraft_skill_read {\"name\": \"moneycraft-workflow\"}".to_string()),
             );
@@ -276,20 +295,20 @@ impl ChatDockState {
             || q.contains("backup")
         {
             self.push_assistant_reply(
-                "Key Safety Gates & Pitfalls:\n• Paper-only: finance_place_order always refuses; only the 'paper' broker venue is compiled.\n• Ledger FIFO: SELL exceeding held lots is refused; crypto is refused in the real ledger.\n• CSV Imports: Back up moneycraft-ledger.db before bulk imports; re-importing the same CSV does not deduplicate rows.\n• KESt 27.5%: Estimate only, not tax advice.".into(),
+                tl!("ui.chat.pitfalls").into(),
                 Some("moneycraft-cli ledger-transactions --limit 20".to_string()),
             );
         } else if q.contains("help") || q.contains("manual") || q.contains("doc") {
             let lines = HELP_MD.lines().count();
-            self.push_assistant_reply(
-                format!("HELP.md is embedded ({lines} lines). Open Help -> Getting Started... or Help -> Project Files & Docs... to browse all 7 sections."),
-                None,
-            );
+            self.push_assistant_reply(tlf!("ui.chat.help_embedded", lines = lines), None);
         } else {
             self.push_assistant_reply(
-                format!(
-                    "Active context: {} | Symbol: {} | Feed: {} | Locale: {}.\nTry asking about: status, universe, sources, ledger, panics, skills, or pitfalls - or open Help -> Project Files & Docs... for the full manual.",
-                    ctx_info.workspace, ctx_info.symbol, ctx_info.data_source, ctx_info.locale,
+                tlf!(
+                    "ui.chat.fallback_reply",
+                    workspace = ctx_info.workspace,
+                    symbol = ctx_info.symbol,
+                    source = ctx_info.data_source,
+                    locale = ctx_info.locale,
                 ),
                 None,
             );

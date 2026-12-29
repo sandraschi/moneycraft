@@ -1,4 +1,5 @@
 use super::*;
+use crate::{tl, tlf};
 
 impl MoneyCraftGui {
     pub(crate) fn render_crypto_derivatives(&mut self, ui: &mut egui::Ui) {
@@ -7,10 +8,8 @@ impl MoneyCraftGui {
         let red = theme_red();
         let cyan = theme_cyan(ui);
 
-        ui.heading(
-            egui::RichText::new("🔥 CRYPTO PERPETUAL FUTURES & LIQUIDATION HEATMAP").color(amber),
-        );
-        ui.label("Institutional order flow, forward-looking liquidation cascades, and Hyperliquid funding arbitrage:");
+        ui.heading(egui::RichText::new(tl!("ui.derivatives.title")).color(amber));
+        ui.label(tl!("ui.derivatives.intro"));
 
         ui.add_space(8.0);
         if let Some(ref d_json) = self.derivatives_data {
@@ -24,13 +23,20 @@ impl MoneyCraftGui {
                 egui::Frame::group(ui.style()).show(ui, |ui| {
                     ui.horizontal(|ui| {
                         ui.label(
-                            egui::RichText::new("⚡ DELTA-NEUTRAL FUNDING ARBITRAGE SPREAD:")
+                            egui::RichText::new(tl!("ui.derivatives.arb_spread"))
                                 .strong()
                                 .color(amber),
                         );
-                        ui.colored_label(green, format!("+{arb_apr:.2}% APR Yield"));
+                        ui.colored_label(
+                            green,
+                            tlf!("ui.derivatives.arb_yield", apr = format!("{arb_apr:.2}")),
+                        );
                         ui.separator();
-                        ui.label(format!("Strategy: Long {arb_long} / Short {arb_short}"));
+                        ui.label(tlf!(
+                            "ui.derivatives.arb_strategy",
+                            long_venue = arb_long,
+                            short_venue = arb_short
+                        ));
                     });
                 });
 
@@ -38,18 +44,17 @@ impl MoneyCraftGui {
                 ui.columns(2, |columns| {
                     // Left Column: Multi-Exchange Funding Rates
                     columns[0].strong(
-                        egui::RichText::new("PERP VENUE FUNDING RATES (8H / ANNUALIZED)")
-                            .color(amber),
+                        egui::RichText::new(tl!("ui.derivatives.funding_rates")).color(amber),
                     );
                     columns[0].add_space(4.0);
                     if let Some(rates) = d["funding_rates"].as_array() {
                         egui::Grid::new("funding_rates_grid").striped(true).show(
                             &mut columns[0],
                             |ui| {
-                                ui.strong("Venue");
-                                ui.strong("8h Rate");
-                                ui.strong("Annual APR");
-                                ui.strong("Open Interest");
+                                ui.strong(tl!("ui.derivatives.col_venue"));
+                                ui.strong(tl!("ui.derivatives.col_rate_8h"));
+                                ui.strong(tl!("ui.derivatives.col_annual_apr"));
+                                ui.strong(tl!("ui.derivatives.col_open_interest"));
                                 ui.end_row();
 
                                 for r in rates {
@@ -80,17 +85,17 @@ impl MoneyCraftGui {
 
                     // Right Column: Liquidation Heatmap Clusters
                     columns[1].strong(
-                        egui::RichText::new("FORWARD-LOOKING LIQUIDATION HEATMAP").color(amber),
+                        egui::RichText::new(tl!("ui.derivatives.liq_heatmap")).color(amber),
                     );
                     columns[1].add_space(4.0);
                     if let Some(bands) = d["liquidation_heatmap"].as_array() {
                         egui::Grid::new("liq_heatmap_grid").striped(true).show(
                             &mut columns[1],
                             |ui| {
-                                ui.strong("Price Level");
-                                ui.strong("Cluster Type");
-                                ui.strong("Cascade Notional");
-                                ui.strong("Distance");
+                                ui.strong(tl!("ui.derivatives.col_price_level"));
+                                ui.strong(tl!("ui.derivatives.col_cluster_type"));
+                                ui.strong(tl!("ui.derivatives.col_cascade_notional"));
+                                ui.strong(tl!("ui.derivatives.col_distance"));
                                 ui.end_row();
 
                                 for b in bands {
@@ -100,9 +105,9 @@ impl MoneyCraftGui {
                                     let dist = b["distance_pct"].as_f64().unwrap_or(0.0);
 
                                     let (label, col) = if side == "SHORT_LIQ" {
-                                        ("🔥 SHORT SQUEEZE", red)
+                                        (tl!("ui.derivatives.short_squeeze"), red)
                                     } else {
-                                        ("LONG FLUSH", green)
+                                        (tl!("ui.derivatives.long_flush"), green)
                                     };
 
                                     ui.label(format!("${p:.2}"));
@@ -121,10 +126,13 @@ impl MoneyCraftGui {
 
                 ui.add_space(12.0);
                 ui.label(
-                    egui::RichText::new(format!("CURRENT MARK PRICE: ${mark:.2}"))
-                        .size(14.0)
-                        .strong()
-                        .color(amber),
+                    egui::RichText::new(tlf!(
+                        "ui.derivatives.mark_price",
+                        price = format!("{mark:.2}")
+                    ))
+                    .size(14.0)
+                    .strong()
+                    .color(amber),
                 );
             }
         }
