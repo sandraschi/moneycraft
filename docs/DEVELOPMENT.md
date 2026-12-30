@@ -89,6 +89,9 @@ From `USAGE` in `crates/moneycraft-app/src/main.rs` (`moneycraft --help` prints 
 | `--workspace NAME` | Start on a workspace: `planner`, `terminal`, `sources`, `wealth`, `compare`, `derivatives`, `paper`, `ai`, `auditor`, `backtest`, `ledger`, `help` |
 | `--country CODE` | Start the planner for a country: `at`, `us` |
 | `--plan-tab NAME` | Start on a planner tab: `overview`, `income`, `budget`, `safety`, `networth`, `goals`, `savings`, `retirement` |
+| `--export-plan PATH` | Write the saved plan as a report to PATH and exit; kinds and needs in [EXPORTS.md](EXPORTS.md) |
+| `--designed` | With `--export-plan` and a `.pdf`: the DesignCraft layout |
+| `--example` | With `--export-plan`: the worked example, not the saved plan |
 | `--welcome` | Open the welcome screen, also when it was turned off |
 | `--skin NAME` | Start with a skin for this run (names as in View > Skin) |
 | `--lang CODE` | Start in a language for this run: `en`, `de`, `fr`, `es`, `ja`, `ko`, `zh` |

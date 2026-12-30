@@ -80,6 +80,9 @@ Checked against the code on 2026-12-29.
 | Planner: retirement, Austria | Partial | Pension shown gross; severance fund net of 6 % tax |
 | Planner: retirement, USA | Partial | Assumes 35 working years at today's pay; before tax |
 | Planner from the CLI and MCP (`plan`, `finance_plan`) | Implemented | [docs/TOOLS.md](docs/TOOLS.md) |
+| Planner report as a web page (Planner > Export report, `--export-plan`) | Implemented | No other app needed; [docs/EXPORTS.md](docs/EXPORTS.md) |
+| Planner report as PDF, Word, Excel workbook and DesignCraft layout | Partial | Made by WordCraft, GridCraft and DesignCraft when they are installed; tried with one version of each; no charts; designed layout has plain tables |
+| Housing planner (rent or buy, running costs, public and cooperative housing) | Planned | [docs/HOUSING_PLAN.md](docs/HOUSING_PLAN.md); nothing built, no figure sourced |
 | Holdings ledger (FIFO, CSV import, valuation, KESt estimate) | Implemented | No crypto; re-importing a file books it twice |
 | Charts, indices, forex, multi-asset compare | Implemented | Yahoo quotes delayed 15 minutes; ECB daily fixing |
 | Wealth and inflation simulator | Implemented | Girokonto, Festgeld, Bausparer |
@@ -171,6 +174,8 @@ moneycraft-cli plan salary --country at --year 2026 --json '{"gross_monthly": 35
 | [docs/MONEY_BASICS_US.md](docs/MONEY_BASICS_US.md) | Money basics for the USA, with worked examples |
 | [docs/TAX_SOURCES_AT.md](docs/TAX_SOURCES_AT.md), [docs/TAX_SOURCES_US.md](docs/TAX_SOURCES_US.md) | Every tax figure with its official source |
 | [docs/TOOLS.md](docs/TOOLS.md) | Every CLI command and MCP tool |
+| [docs/EXPORTS.md](docs/EXPORTS.md) | The plan report: kinds, the craft apps that make them, command line, limits |
+| [docs/HOUSING_PLAN.md](docs/HOUSING_PLAN.md), [docs/HOUSING_APP_ALTERNATIVE.md](docs/HOUSING_APP_ALTERNATIVE.md) | Plan for a housing planner inside MoneyCraft, and the alternative as its own app |
 | [docs/commands.md](docs/commands.md) | The Command Palette commands |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Crates, data flow, where data is stored |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Build, test, screenshots, adding texts and tax years |

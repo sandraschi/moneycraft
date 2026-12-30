@@ -69,6 +69,7 @@ The desktop program is `moneycraft` (crate `moneycraft-app`).
 - **Menu & Keyboard**: `Ctrl+K` / `Ctrl+Shift+P` (Command Palette), `F1` / `Ctrl+/` (Keyboard Shortcuts), `Ctrl+J` (AI Chat Dock), `Ctrl+,` (Preferences), mouse wheel over chart (pure view zoom without refetching).
 
 - **Start options**: `--workspace NAME` (planner, terminal, wealth, ...), `--country at|us`, `--plan-tab NAME`, `--skin NAME`, `--lang CODE`, `--welcome`, and `--screenshot PATH` to save one picture and exit. `moneycraft --help` lists them. They change one run only; nothing is saved.
+- **Export report**: Planner > **Export report** writes the whole plan to `Documents\MoneyCraft\`: as a web page by MoneyCraft itself, and as PDF or Word (WordCraft), Excel workbook (GridCraft) or designed layout (DesignCraft) when those apps are installed. An entry is greyed out when its app is missing. From the command line: `moneycraft --export-plan plan.pdf` (add `--designed` for the DesignCraft layout, `--example` for the worked example). Details and limits: `docs/EXPORTS.md`.
 
 ### On the command line
 

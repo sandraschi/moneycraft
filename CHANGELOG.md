@@ -35,6 +35,16 @@ Work of 2026-12-29, in the source but not in a download yet.
   bar and the index list are hidden, so the plan has the whole window. The language picker
   sits in the menu bar there, and a plan that cannot be saved is reported at the top of the
   Planner. The other desks are unchanged. `--screenshot` opens the window maximised.
+- Plan report, 2026-12-30: Planner > Export report writes the whole plan, in the window's
+  language, to `Documents\MoneyCraft\`. The web page is written by MoneyCraft; PDF and Word are
+  made by WordCraft, the Excel workbook (one sheet per section, amounts as numbers) by
+  GridCraft, the designed PDF and the DesignCraft document by DesignCraft, each through the
+  app's command-line tool and only when the app is installed. Also from the command line:
+  `moneycraft --export-plan PATH [--designed] [--example]`. Kinds, how the apps are found and
+  the limits: `docs/EXPORTS.md`.
+- Plans, 2026-12-30, nothing built: `docs/HOUSING_PLAN.md` (a housing planner inside
+  MoneyCraft, in eleven slices) and `docs/HOUSING_APP_ALTERNATIVE.md` (the same as its own
+  app). No figure in them is sourced yet.
 - Planner, USA: a Health tab and the topic `health` (`moneycraft-cli plan health --country us`,
   MCP `finance_plan`), added 2026-12-30. From the plan's premium, deductible, coinsurance and
   out-of-pocket maximum it shows a typical year and the worst year, checks whether the plan
