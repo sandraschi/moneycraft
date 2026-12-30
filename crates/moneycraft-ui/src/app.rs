@@ -67,6 +67,7 @@ impl MoneyCraftGui {
             welcome: crate::welcome::WelcomeState::load(),
             planner: crate::planner_state::PlannerState::load(),
             planner_saved: crate::planner_state::PlannerState::load(),
+            planner_save_error: None,
             show_about_dialog: false,
             show_auth_modal: false,
             is_authenticated: false,
@@ -187,6 +188,7 @@ impl MoneyCraftGui {
             welcome: crate::welcome::WelcomeState::closed(),
             planner: crate::planner_state::PlannerState::load(),
             planner_saved: crate::planner_state::PlannerState::load(),
+            planner_save_error: None,
             show_about_dialog: false,
             show_auth_modal: false,
             is_authenticated: false,
@@ -262,10 +264,16 @@ impl MoneyCraftGui {
     /// The Planner workspace. The plan is written to disk when it changed
     /// and no drag is in progress.
     pub(crate) fn render_planner(&mut self, ui: &mut egui::Ui) {
+        if let Some(error) = &self.planner_save_error {
+            let pal = crate::skin::palette(ui.ctx());
+            ui.label(egui::RichText::new(error).color(pal.bad).strong());
+        }
         crate::ws_planner::render(ui, &mut self.planner);
         if self.planner != self.planner_saved && !ui.input(|i| i.pointer.any_down()) {
+            self.planner_save_error = None;
             if let Err(error) = self.planner.save() {
                 self.status_message = tlf!("ui.plan.save_failed", error = error);
+                self.planner_save_error = Some(self.status_message.clone());
             }
             self.planner_saved = self.planner.clone();
         }

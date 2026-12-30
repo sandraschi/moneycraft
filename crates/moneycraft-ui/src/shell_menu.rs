@@ -463,6 +463,10 @@ impl MoneyCraftGui {
 
                 // Top right status & theme controls
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    // Its usual place, the header ribbon, is hidden there.
+                    if self.active_workspace == ActiveWorkspace::Planner {
+                        self.language_picker(ui);
+                    }
                     let label = if self.skin.is_light() {
                         tl!("ui.shell.theme_to_dark")
                     } else {

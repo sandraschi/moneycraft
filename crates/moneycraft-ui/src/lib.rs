@@ -267,6 +267,9 @@ pub struct MoneyCraftGui {
     pub planner: planner_state::PlannerState,
     pub welcome: welcome::WelcomeState,
     pub(crate) planner_saved: planner_state::PlannerState,
+    /// Why the plan could not be written, shown in the Planner, which has
+    /// no status bar.
+    pub(crate) planner_save_error: Option<String>,
     pub show_about_dialog: bool,
     pub show_auth_modal: bool,
     pub is_authenticated: bool,

@@ -107,10 +107,15 @@ impl eframe::App for MoneyCraftGui {
         // panel takes its space from what the ones before it left.
         self.shell_menu_bar(ui);
         self.shell_desks(ui);
-        self.shell_header(ui);
-        self.shell_news_wire(ui);
-        self.shell_status_bar(ui);
-        self.shell_nav(ui);
+        // The Planner is for personal planning: the market ribbon, the news
+        // wire, the command bar and the index list stay out of its way. The
+        // language picker moves to the menu bar while they are hidden.
+        if self.active_workspace != ActiveWorkspace::Planner {
+            self.shell_header(ui);
+            self.shell_news_wire(ui);
+            self.shell_status_bar(ui);
+            self.shell_nav(ui);
+        }
         self.shell_central(ui);
 
         // Modals

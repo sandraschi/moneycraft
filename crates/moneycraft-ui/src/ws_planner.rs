@@ -151,7 +151,7 @@ fn tiles(ui: &mut Ui, pal: &Palette, items: &[(&str, String, egui::Color32, Opti
                     .show(ui, |ui| {
                         // Frame margin and stroke on both sides.
                         ui.set_width(width - 2.0 * MARGIN - 2.0);
-                        ui.set_min_height(68.0);
+                        ui.set_min_height(74.0);
                         ui.vertical(|ui| {
                             ui.label(RichText::new(*label).weak());
                             ui.label(RichText::new(value).color(*color).strong().size(24.0));
