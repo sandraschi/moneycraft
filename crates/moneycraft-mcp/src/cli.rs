@@ -73,7 +73,7 @@ pub(crate) enum Commands {
         years: usize,
     },
     /// Personal finance planner: budget, emergency, net_worth, goal, debt,
-    /// savings, salary, retirement, health (USA), rules
+    /// savings, salary, retirement, health (USA), student_loan (USA), rules
     Plan {
         /// Topic to calculate
         topic: String,
