@@ -12,9 +12,12 @@ pub mod api;
 pub mod budget;
 pub mod debt;
 pub mod emergency;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod export;
 pub mod goals;
 pub mod health_us;
 pub mod networth;
+pub mod report;
 pub mod retirement;
 pub mod rules;
 pub mod rules_at;
@@ -43,6 +46,7 @@ pub use emergency::{emergency_fund, EmergencyInput, EmergencyReport};
 pub use goals::{goal, GoalInput, GoalReport};
 pub use health_us::{us_health, Coverage, UsHealthInput, UsHealthReport};
 pub use networth::{net_worth, Item, NetWorthInput, NetWorthReport};
+pub use report::{Cell, PlanReport, ReportSection, ReportTable};
 pub use student_loan_us::{
     rap_monthly, student_interest_deduction, tiered_years, us_student_loan, FederalLoanRates,
     PlanCost, RepaymentPlan, UsStudentLoanInput, UsStudentLoanReport, FEDERAL_RATES,
