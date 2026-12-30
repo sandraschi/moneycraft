@@ -38,6 +38,8 @@ pub(crate) fn render(ui: &mut Ui, state: &mut PlannerState) {
         .auto_shrink(false)
         .show(ui, |ui| {
             header(ui, state, &pal);
+            #[cfg(not(target_arch = "wasm32"))]
+            crate::planner_export::status_line(ui, &pal);
             ui.add_space(6.0);
             if !state.tab.shown_for(state.country) {
                 state.tab = PlanTab::Overview;
@@ -105,6 +107,11 @@ fn header(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                     ui.selectable_value(&mut plan.year, *year, year.to_string());
                 }
             });
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            ui.separator();
+            crate::planner_export::menu(ui, state);
+        }
     });
 }
 

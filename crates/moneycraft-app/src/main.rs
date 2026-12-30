@@ -25,6 +25,12 @@ Usage: moneycraft [options]
   --plan-tab NAME      start on a planner tab: overview, income, budget, safety,
                        health (USA), loans (USA), networth, goals, savings,
                        retirement
+  --export-plan PATH   write the saved plan as a report to PATH and exit; the ending
+                       picks the kind: .html (no other app needed), .pdf and
+                       .docx (through WordCraft), .xlsx (through GridCraft),
+                       .designcraft (through DesignCraft)
+  --designed           with --export-plan and a .pdf: the DesignCraft layout
+  --example            with --export-plan: the worked example, not your plan
   --welcome            open the welcome screen, also when it was turned off
   --skin NAME         start with a skin for this run (names as in View > Skin)
   --lang CODE          start in a language for this run (en, de, fr, es, ja, ko, zh)
@@ -44,6 +50,9 @@ struct Args {
     country: Option<String>,
     plan_tab: Option<String>,
     welcome: bool,
+    export_plan: Option<std::path::PathBuf>,
+    designed: bool,
+    example: bool,
 }
 
 impl Args {
@@ -58,6 +67,9 @@ impl Args {
                 "-h" | "--help" => args.help = true,
                 "--smoke" => {}
                 "--welcome" => args.welcome = true,
+                "--designed" => args.designed = true,
+                "--example" => args.example = true,
+                "--export-plan" => args.export_plan = Some(value("--export-plan")?.into()),
                 "--screenshot" => args.screenshot = Some(value("--screenshot")?.into()),
                 "--workspace" => {
                     let name = value("--workspace")?;
@@ -134,6 +146,31 @@ fn main() -> Result<(), eframe::Error> {
     if args.help {
         println!("{USAGE}");
         return Ok(());
+    }
+    if let Some(out) = &args.export_plan {
+        // No window: the report is written in the chosen language and the
+        // program ends.
+        let language = args
+            .language
+            .clone()
+            .unwrap_or_else(moneycraft_ui::i18n::load_setting);
+        moneycraft_ui::i18n::set_active(&language);
+        let result = moneycraft_ui::planner_export::export_to(
+            out,
+            args.designed,
+            args.country.as_deref(),
+            args.example,
+        );
+        match result {
+            Ok(()) => {
+                println!("wrote {}", out.display());
+                return Ok(());
+            }
+            Err(message) => {
+                eprintln!("{message}");
+                std::process::exit(1);
+            }
+        }
     }
 
     let store = DatabaseStore::open_in_memory().unwrap_or_else(|e| {

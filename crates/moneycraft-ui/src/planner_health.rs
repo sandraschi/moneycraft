@@ -26,7 +26,7 @@ fn coverage_id(coverage: Coverage) -> &'static str {
 
 /// The health plan with wages, filing status, 401(k) and age from the Income
 /// tab, where they are entered once.
-fn filled_input(state: &PlannerState) -> UsHealthInput {
+pub(crate) fn filled_input(state: &PlannerState) -> UsHealthInput {
     UsHealthInput {
         gross_annual: state.us_salary.gross_annual,
         filing_status: state.us_salary.filing_status,

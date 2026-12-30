@@ -11,12 +11,12 @@ use crate::ws_planner::{symbol, two};
 use crate::{tl, tlf};
 use egui::{RichText, Ui};
 use moneycraft_core::planner::{
-    us_rules, us_student_loan, us_take_home, PlanCost, RepaymentPlan, UsStudentLoanInput,
+    us_rules, us_student_loan, us_take_home, PlanCost, RepaymentPlan, UsRules, UsStudentLoanInput,
     UsStudentLoanReport, FEDERAL_RATES,
 };
 
 /// The plan's name, with the period of the Tiered Standard Plan.
-fn plan_name(plan: RepaymentPlan, tiered_years: u32) -> String {
+pub(crate) fn plan_name(plan: RepaymentPlan, tiered_years: u32) -> String {
     match plan {
         RepaymentPlan::Standard => tl!("ui.plan.loan.plan.standard").to_string(),
         RepaymentPlan::TieredStandard => tlf!("ui.plan.loan.plan.tiered", years = tiered_years),
@@ -25,13 +25,13 @@ fn plan_name(plan: RepaymentPlan, tiered_years: u32) -> String {
     }
 }
 
-pub(crate) fn loans_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
-    let year = state.us.year;
-    let Some(rules) = us_rules(year) else {
-        warning(ui, pal, tlf!("ui.plan.no_rules", year = year));
-        return;
-    };
-    let sym = symbol(state);
+/// The plan comparison for the loan entered, for the tab and the report.
+pub(crate) fn loan_report(state: &PlannerState, rules: &UsRules) -> UsStudentLoanReport {
+    us_student_loan(&filled_loan_input(state, rules), rules)
+}
+
+/// The loan input with income and filing status from the Income tab.
+fn filled_loan_input(state: &PlannerState, rules: &UsRules) -> UsStudentLoanInput {
     // Income and filing status are entered once, on the Income tab: wages
     // less the 401(k), a pre-tax health premium and the HSA contribution.
     let pay_input = crate::planner_health::us_pay_input(state, rules);
@@ -43,11 +43,22 @@ pub(crate) fn loans_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     };
     let agi = (pay_input.gross_annual - pay.k401_counted - pretax_premium - pay.hsa_contribution)
         .max(0.0);
-    let filled = UsStudentLoanInput {
+    UsStudentLoanInput {
         agi,
         filing_status: state.us_salary.filing_status,
         ..state.us_loan.clone()
+    }
+}
+
+pub(crate) fn loans_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
+    let year = state.us.year;
+    let Some(rules) = us_rules(year) else {
+        warning(ui, pal, tlf!("ui.plan.no_rules", year = year));
+        return;
     };
+    let sym = symbol(state);
+    let filled = filled_loan_input(state, rules);
+    let agi = filled.agi;
     let report = us_student_loan(&filled, rules);
     let input = &mut state.us_loan;
     two(

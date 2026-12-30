@@ -34,9 +34,12 @@ mod dialogs;
 mod dialogs_tests;
 mod help;
 pub mod i18n;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod planner_export;
 mod planner_guide;
 mod planner_health;
 mod planner_loans;
+pub mod planner_report;
 pub mod planner_state;
 mod planner_tabs;
 mod planner_ui;
