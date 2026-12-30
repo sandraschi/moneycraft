@@ -27,8 +27,9 @@ statuses: Single, Married filing jointly, Head of household. Not covered:
   and hospital bills is not taken off the pay and belongs in the budget.
 - In health insurance: copays, care outside the network, premium tax credits for Marketplace
   plans, Medicare, Medicaid, dental and vision plans, and state rules.
-- Student loan rules. A student loan can be entered as a debt in the Safety tab; repayment
-  plans and forgiveness are not calculated.
+- In student loans: parent PLUS and consolidation loans, the PAYE and ICR plans, Public Service
+  Loan Forgiveness, pauses in repayment and private loans. The Student loans tab compares four
+  federal repayment plans and works out the interest deduction (section 5, Federal student loans).
 - The cost of care in old age (help at home, assisted living, nursing homes).
 - The extra deductions for people aged 65 or older. The source file lists them; the calculator
   does not apply them.
@@ -233,6 +234,57 @@ which a debt counts as expensive. If your payments do not even cover the interes
 says so and shows how much is missing each month.
 
 In MoneyCraft: the Safety tab compares both orders and shows the interest you will pay.
+
+### Federal student loans
+
+A federal student loan has a fixed interest rate, set by law for the year it is first paid out.
+For loans first paid out from July 1, 2026 to June 30, 2027 the rates are 6.52 % for
+undergraduates, 8.07 % for graduate and professional students and 9.07 % for PLUS loans. A loan
+fee is taken from each payout: 1.057 %, or 4.228 % for PLUS loans.
+
+What you pay each month depends on the repayment plan. The law of July 4, 2025 changed the plans:
+
+| Plan | Monthly payment | How long | Who may use it |
+|---|---|---|---|
+| Standard | Fixed, at least 50 | 10 years | Loans from before July 1, 2026 |
+| Tiered Standard | Fixed, at least 50 | 10 years under 25,000 owed, 15 under 50,000, 20 under 100,000, 25 from 100,000 | All Direct Loan borrowers |
+| Repayment Assistance Plan (RAP) | 1 % to 10 % of your adjusted gross income, divided by 12, less 50 per dependent, at least 10 | Until repaid; what is left after 360 payments is forgiven | Most Direct Loan borrowers, not parent PLUS loans |
+| Income-Based Repayment (IBR) | 10 % of income above 150 % of the poverty guideline (15 % if you borrowed before July 1, 2014), never more than the 10-year Standard payment | 20 years (25 if you borrowed before July 1, 2014), then the rest is forgiven | Loans from before July 1, 2026 |
+
+If even one of your loans was first paid out on or after July 1, 2026, only the Tiered Standard
+Plan and RAP are open, for all your Direct Loans. The older PAYE and ICR plans end by July 1, 2028.
+
+RAP takes a larger share the more you earn: 1 % of income above 10,000, one point more for each
+further 10,000, and 10 % above 100,000. At 55,000 that is 5 %: 2,750 a year, 229.17 a month.
+On RAP, when your payment does not cover the month's interest, the government waives the rest of
+the interest, and it tops up your payment so that the principal falls by at least 50 a month (or
+by your payment, if that is under 50). So the balance does not grow while you pay in full and on
+time.
+
+Worked example: 30,000 owed at 6.52 %, income 55,000, Single, 2026.
+
+| Plan | Per month at first | Months | Total paid | Interest |
+|---|---|---|---|---|
+| Standard | 340.95 | 120 | 40,913.92 | 10,913.92 |
+| Tiered Standard (15 years) | 261.66 | 180 | 47,099.19 | 17,099.19 |
+| RAP | 229.17 | 230 | 52,538.81 | 22,538.81 |
+| IBR | 258.83 | 184 | 47,460.54 | 17,460.54 |
+
+The lowest payment is not the cheapest plan: RAP asks 112 less a month than Standard at first
+and costs 11,625 more in the end. A lower payment helps when money is tight; a higher one saves
+interest.
+
+The student loan interest deduction: you may deduct the interest you paid, up to 2,500 a year,
+without itemizing. In 2026 it shrinks from 85,000 of income and is gone at 100,000 (175,000 to
+205,000 on a joint return); in 2027 from 90,000 to 105,000 (180,000 to 210,000). It is not allowed
+for married filing separately or if someone claims you as a dependent. In the example the first
+year's interest on the Standard plan is 1,891.02; deducting it saves 226.92 of federal income tax
+(12 % bracket).
+
+A balance that is forgiven at the end may count as taxable income under current IRS rules.
+
+In MoneyCraft: the Student loans tab compares the four plans for your balance and income and
+shows the deduction. It takes your income and filing status from the Income tab.
 
 ## 6. Net worth
 

@@ -385,6 +385,106 @@ Oddities and places where sources differ in wording (no numeric disagreement was
 - The Saver's Credit is replaced by the Saver's Match for tax years beginning after December 31,
   2026 (footnote 2 of Notice 2026-66). Not requested, but relevant to a 2027 planner.
 
+## 10. Federal student loans
+
+Read on 2026-12-30. The StudentAid.gov and HHS pages were read in a browser as page text (two
+StudentAid.gov sections sit in collapsed panels and were read from the page's text content).
+IRS Rev. Proc. 2026-35 was read as PDF text; the 2026 revenue procedure, Topic 456 and
+Publication 970 were read through a fetch agent that reported the quotes as verbatim page text.
+
+Sources:
+
+| Code | Document | URL |
+|---|---|---|
+| FSA-RATES | Federal Student Aid, Interest Rates and Fees for Federal Student Loans | https://studentaid.gov/understand-aid/types/loans/interest-rates |
+| FSA-OBBBA | Federal Student Aid, One Big Beautiful Bill Act - Important Definitions ("last updated on Oct. 30, 2026") | https://studentaid.gov/announcements-events/big-updates/definitions |
+| FSA-IDR | Federal Student Aid, Income-Driven Repayment Plans | https://studentaid.gov/manage-loans/repayment/plans/income-driven |
+| FSA-STD | Federal Student Aid, Standard Repayment Plan | https://studentaid.gov/manage-loans/repayment/plans/standard |
+| FSA-DISC | Federal Student Aid, glossary: Discretionary Income | https://studentaid.gov/help-center/answers/article/discretionary-income |
+| HHS-POV | HHS, Poverty Guidelines for 2026 | https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines |
+| RP-2026 | IRS Rev. Proc. 2025-32, section 4.29 (Internal Revenue Bulletin 2025-45) | https://www.irs.gov/irb/2025-45_IRB |
+| RP-2027 | IRS Rev. Proc. 2026-35, section .31 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf |
+| TC456 | IRS Topic no. 456, Student loan interest deduction ("Page Last Reviewed or Updated: 24-Sep-2026") | https://www.irs.gov/taxtopics/tc456 |
+| P970 | IRS Publication 970 (2025), Tax Benefits for Education, chapter 4 | https://www.irs.gov/publications/p970 |
+
+Interest rates and fees:
+
+| Item | Applies to | Value | Source | Quote |
+|---|---|---|---|---|
+| Direct Subsidized and Unsubsidized Loans, undergraduate | First disbursed on or after July 1, 2026, and before July 1, 2027 | 6.52 % | FSA-RATES | Table "Interest Rates for Direct Loans First Disbursed on or After July 1, 2026, and Before July 1, 2027": "Undergraduate 6.52%" |
+| Direct Unsubsidized Loans, graduate or professional | same | 8.07 % | FSA-RATES | "Graduate or Professional 8.07%" |
+| Direct PLUS Loans | same | 9.07 % | FSA-RATES | "Parents and Graduate or Professional Students 9.07%" |
+| The rate is fixed | all | n/a | FSA-RATES | "A fixed rate will not change for the life of the loan." |
+| Loan fee, Subsidized and Unsubsidized | First disbursed on or after 10/1/20 and before 10/1/27 | 1.057 % | FSA-RATES | "On or after 10/1/20 and before 10/1/27 1.057%" |
+| Loan fee, PLUS | same | 4.228 % | FSA-RATES | "On or after 10/1/20 and before 10/1/27 4.228%" |
+
+Repayment plans:
+
+| Item | Value | Source | Quote |
+|---|---|---|---|
+| Standard plan: period | Up to 10 years | FSA-STD | "Payments are fixed and made for up to 10 years (between 10 and 30 years for consolidation loans)." |
+| Standard plan: lowest payment | $50 | FSA-STD | "your monthly payments are a fixed amount of at least $50 each month" |
+| Standard plan closed for new loans | Loans from July 1, 2026 | FSA-STD | "Direct Loans disbursed on or after July 1, 2026, aren't eligible for the Standard Repayment Plan." |
+| Only two plans with a new loan | RAP and Tiered Standard | FSA-OBBBA | "then you have access to only RAP and/or the Tiered Standard Plan as repayment options for all of your Direct Loans, including any type of Direct Loan first disbursed before July 1, 2026" |
+| Tiered Standard: period by balance | 10 / 15 / 20 / 25 years | FSA-OBBBA | Table "Maximum Repayment Period": "Less than $25,000 10 years", "Equal to or greater than $25,000 but less than $50,000 15 years", "Equal to or greater than $50,000 but less than $100,000 20 years", "Equal to or greater than $100,000 25 years" |
+| Tiered Standard: lowest payment | $50 | FSA-OBBBA | "Your payments must be at least $50 a month" |
+| RAP: payment | Share of AGI / 12, less $50 per dependent, at least $10 | FSA-OBBBA | "Your monthly payment amount is then reduced by $50 for each dependent you claim on your federal tax return; however, your monthly payment may not be less than $10 a month." |
+| RAP: base payment by AGI | $120 up to $10,000; 1 % above $10,000, one point more per $10,000; 10 % above $100,000 | FSA-OBBBA | Table "Repayment Assistance Plan base payment percentage": "Not more than $10,000 $120", "More than $10,000 and not more than $20,000 1% of your AGI" ... "More than $90,000 and not more than $100,000 9% of your AGI", "More than $100,000 10% of your AGI" |
+| RAP: unpaid interest | Waived for the month | FSA-OBBBA | "Borrowers whose full, on-time monthly payments are less than the interest accrued between the previous due date and the current payment date will have their unpaid interest for that month subsidized." |
+| RAP: principal match | Up to $50 a month | FSA-OBBBA | "When a borrower's on-time payment reduces their principal by less than $50, we make a matching payment to ensure the principal is reduced by $50 for the month. However, if the borrower's scheduled monthly payment is less than $50, we make a matching payment to ensure the principal is reduced by an amount equal to the borrower's payment." |
+| RAP: discharge | After 360 payments | FSA-OBBBA | "any remaining loan balance may be discharged after you've satisfied 360 qualifying monthly payments over a period of at least 30 years" |
+| RAP: no cap | n/a | FSA-IDR | "There is no cap on your monthly payment amount under RAP." |
+| IBR: share and period | 10 % for 20 years; 15 % for 25 years if borrowed before July 1, 2014 | FSA-IDR | Table "Compare IDR Plans": "IBR Plan (first borrowed after July 1, 2014, and before July 1, 2026) 10% of discretionary income 20", "IBR Plan (borrowed before July 1, 2014) 15% of discretionary income 25" |
+| IBR: discretionary income | Income above 150 % of the poverty guideline | FSA-DISC | "discretionary income is the difference between your annual income and 150% of the poverty guideline for your family size and state of residence" |
+| IBR: cap | 10-year Standard payment | FSA-IDR | "Under these plans, your monthly payment will never be more than the 10-year Standard Repayment Plan amount." |
+| PAYE and ICR end | No later than July 1, 2028 | FSA-IDR | "OBBBA eliminates the ICR and PAYE Plans in the future (no later than July 1, 2028)." |
+| Forgiven balance and tax | n/a | FSA-IDR | "under current Internal Revenue Service (IRS) rules, you might be required to pay income tax on any amount that's discharged" |
+| Poverty guideline 2026, 48 states and D.C. | $15,960 for one person, $5,680 for each further person | HHS-POV | "1 $15,960", "2 $21,640", "add $5,680 for each additional person" |
+
+Student loan interest deduction:
+
+| Item | Tax year | Filing status | Value | Source | Quote |
+|---|---|---|---|---|---|
+| Highest deduction | n/a | All | $2,500, or the interest paid if less | TC456 | "You may deduct the lesser of $2,500 or the amount of interest you actually paid during the year." |
+| No itemizing needed | n/a | All | n/a | TC456 | "You claim this deduction as an adjustment to income, so you don't need to itemize your deductions." |
+| Phase-out | 2026 | Other than joint / joint | $85,000 to $100,000 / $175,000 to $205,000 | RP-2026 | "for taxpayers with modified adjusted gross income in excess of $85,000 ($175,000 for joint returns)" and "is completely phased out for taxpayers with modified adjusted gross income of $100,000 or more ($205,000 or more for joint returns)" |
+| Phase-out | 2027 | Other than joint / joint | $90,000 to $105,000 / $180,000 to $210,000 | RP-2027 | "begins to phase out under § 221(b)(2)(B), as adjusted for inflation, for taxpayers with modified adjusted gross income in excess of $90,000 ($180,000 for joint returns), and is completely phased out for taxpayers with modified adjusted gross income of $105,000 or more ($210,000 or more for joint returns)" |
+| How the phase-out works | 2025 edition | All | Deduction times (MAGI minus start) / (end minus start) is taken off | P970 | "To figure the phaseout, multiply your interest deduction (before the phaseout but not more than $2,500) by a fraction." |
+| Not allowed | n/a | Married filing separately | n/a | TC456 | "Your filing status isn't married filing separately;" |
+
+How the calculator uses these (`crates/moneycraft-core/src/planner/student_loan_us.rs`):
+
+- Interest is charged monthly at one twelfth of the yearly rate; the daily interest of the real
+  loans is not reproduced.
+- RAP and IBR payments are recalculated every twelve months from the income, which rises by the
+  rate the user enters.
+- On IBR, unpaid interest stays owed and earns no interest; it is not added to the principal.
+- The deduction uses the interest paid in the first twelve months of a plan. The income entered
+  stands for the modified adjusted gross income. The tax saved is the federal income tax on the
+  income with and without the deduction.
+
+Not confirmed or not used:
+
+- Whether the RAP income bands, the $50 and the $10 are adjusted for inflation in later years:
+  NOT READ from a source. The calculator holds them at the published values.
+- The poverty guideline for 2027: not published on the read date. The 2026 guideline is used for
+  both tax years and for every later year of a projection. Alaska and Hawaii have higher
+  guidelines, which are not used.
+- Rates for loans first disbursed from July 1, 2027: not published on the read date.
+- The FSA-RATES page still lists Direct PLUS for "Parents and Graduate or Professional
+  Students", while FSA-OBBBA says "Direct PLUS Loans for graduate borrowers are no longer
+  avail..." (the text was cut off where the reading stopped). Who may still take a PLUS loan
+  was not followed up; the calculator does not depend on it.
+- Borrowing limits (annual, aggregate, lifetime): on FSA-OBBBA, read only in part, not used.
+- Whether a borrower must show a partial financial hardship to enter IBR: not read. The
+  calculator only applies the cap at the 10-year Standard payment.
+- The IBR interest subsidy on subsidized loans in the first three years: named on FSA-OBBBA,
+  not applied.
+- The phase-out formula is from the 2025 edition of Publication 970; the 2026 and 2027 revenue
+  procedures give the two incomes but no formula.
+- Topic 456 also bars the deduction for a taxpayer claimed as a dependent; the calculator does
+  not ask.
+
 ## Addendum 2026-12-29: bank interest
 
 | Item | Value | Source | Quote |

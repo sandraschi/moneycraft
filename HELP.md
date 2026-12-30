@@ -19,6 +19,7 @@ Since 2026-12-29 MoneyCraft also has a **Planner** for personal finance in Austr
 2. **Income**: enter your gross pay. Austria shows the three kinds of payslip (regular month, 13th and 14th salary); the USA shows federal income tax, Social Security and Medicare. "Use this net income in the budget" carries the result over.
 3. **Budget and Safety**: replace the example numbers with your own. Safety holds the emergency fund and the debt list with two payoff orders.
    **Health (USA only)**: enter your plan's premium, deductible, coinsurance and out-of-pocket maximum. The tab shows a typical year, the worst year, the HSA limit and the tax a pre-tax premium and an HSA save. In Austria health insurance is part of the social insurance on the Income tab, so the tab is not shown.
+   **Student loans (USA only)**: enter what you owe on federal student loans and the interest rate. The tab compares four repayment plans (Standard, Tiered Standard, RAP, IBR) by payment now, years, total paid and interest, marks the plans that are closed to you, and shows the student loan interest deduction. Income and filing status come from the Income tab.
 4. **Net worth, Goals, Savings, Retirement**: each tab shows the result after tax and inflation where that applies, and the Retirement tab lists the official sources for the year.
 5. **Overview**: six tiles and a short list of what to do next. The plan is saved in `%LOCALAPPDATA%\moneycraft\planner.json` on this computer only.
 
@@ -73,7 +74,7 @@ The desktop program is `moneycraft` (crate `moneycraft-app`).
 
 The command line program is `moneycraft-cli`.
 ```powershell
-# Planner: topics budget, emergency, net_worth, goal, debt, savings, salary, retirement, health (USA), rules
+# Planner: topics budget, emergency, net_worth, goal, debt, savings, salary, retirement, health (USA), student_loan (USA), rules
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- plan rules --country at
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- plan salary --country at --year 2026 --json '{"gross_monthly": 3500}'
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- plan retirement --country us

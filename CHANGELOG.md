@@ -38,6 +38,16 @@ Work of 2026-12-29, in the source but not in a download yet.
   off. The pre-tax treatment of the premium is now sourced from IRS Publication 15-B (2026),
   and IRS Notice 2026-5 is cited for bronze and catastrophic Marketplace plans counting for an
   HSA from 2026 (`docs/TAX_SOURCES_US.md`, section 7a).
+- Planner, USA, 2026-12-30: a Student loans tab and the topic `student_loan`
+  (`moneycraft-cli plan student_loan --country us`, MCP `finance_plan`). For one balance, rate
+  and income it compares four federal repayment plans (Standard, Tiered Standard, Repayment
+  Assistance Plan, Income-Based Repayment): payment now, months, total paid, interest, and any
+  balance forgiven at the end. It shows which plans are closed to borrowers with a loan from
+  July 1, 2026 on, and works out the student loan interest deduction with its income limits
+  for 2026 and 2027. Figures are from StudentAid.gov, the HHS poverty guidelines, IRS Rev.
+  Proc. 2025-32 and 2026-35 (`docs/TAX_SOURCES_US.md`, section 10). Not calculated: parent PLUS
+  and consolidation loans, PAYE, ICR, Public Service Loan Forgiveness, private loans. The tab
+  is hidden for Austria.
 - Planner overview: a card that points to UbiCraft, in all seven languages.
 - Command Palette: an entry that opens the Planner.
 - Help: a Money Basics tab with the five steps and a short summary per country.

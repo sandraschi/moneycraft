@@ -133,12 +133,12 @@ Differences from the CLI worth knowing:
 moneycraft-cli plan <topic> [--country at|us] [--year N] [--json '{...}']
 ```
 
-Ten topics: `budget`, `emergency`, `net_worth`, `goal`, `debt`, `savings`, `salary`,
-`retirement`, `health`, `rules`. The first six need no country and no year. `salary`,
+Eleven topics: `budget`, `emergency`, `net_worth`, `goal`, `debt`, `savings`, `salary`,
+`retirement`, `health`, `student_loan`, `rules`. The first six need no country and no year. `salary`,
 `retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`) and use a
-tax-year table. `health` is for `--country us` only.
+tax-year table. `health` and `student_loan` are for `--country us` only.
 
-**Estimates, not advice.** Results of `salary`, `retirement`, `health` and `rules` are estimates for
+**Estimates, not advice.** Results of `salary`, `retirement`, `health`, `student_loan` and `rules` are estimates for
 planning, computed from the published rules of the tax year named in the result (`tax_year`).
 They are not tax advice and not a pension statement. Each such result carries `estimate: true`,
 a `note` saying so, and the list of `sources`. The other six topics are plain arithmetic on your
@@ -151,8 +151,9 @@ place.
 **Out of scope, as the code says:**
 
 - USA: federal only. No state or local tax. Wages only, standard deduction, no credits, no
-  other income. `salary` does not take health premiums or HSA contributions off the pay;
-  `health` reports the tax they save on its own.
+  other income. `salary` takes a health premium and an HSA contribution off the pay when its
+  four health fields are filled; `health` reports the tax they save on its own. `student_loan`
+  covers federal Direct Loans on four repayment plans; see its section for what it leaves out.
 - Austria, salary: an employee with 14 equal salaries, no children, no commuter allowance, no
   benefits in kind. Only the monthly payroll; the yearly tax assessment is not included.
 - Austria, retirement: the pension is shown gross (`gross_pension_monthly`, 14 payments a
@@ -410,6 +411,48 @@ legal limits of the tax year. With `--country at` it returns an error whose hint
 deductible and maximum pass the two HDHP thresholds of the year, or when `hsa_eligible_stated`
 is true; otherwise no HSA contribution is counted. Not calculated: copays, care outside the
 network, premium tax credits, Medicare, Medicaid, dental and vision plans, state rules.
+
+### student_loan
+
+USA only (`--country us`). What four federal repayment plans cost for one balance, and the
+student loan interest deduction. With `--country at` the result is an error whose hint points to
+`debt`.
+
+| Field | Meaning | Default |
+|---|---|---|
+| `balance` | What is owed today on federal Direct Loans | 0 |
+| `rate` | Yearly interest rate, `0.0652` for 6.52 % | 0 (then the newest undergraduate rate is used and `rate_assumed` is true) |
+| `agi` | Adjusted gross income of the year, with the spouse's on a joint return | 0 |
+| `filing_status` | `"Single"`, `"MarriedJoint"` or `"HeadOfHousehold"` | `"Single"` |
+| `dependents` | Dependents on the tax return; RAP takes 50 a month off per dependent | 0 |
+| `family_size` | People in the household, for IBR | 0 (then the borrower, a spouse on a joint return, and the dependents) |
+| `new_loan_from_july_2026` | Any loan was first disbursed on or after July 1, 2026: only the Tiered Standard Plan and RAP are open | false |
+| `borrowed_before_july_2014` | The first loan is from before July 1, 2014: IBR takes 15 % for 25 years instead of 10 % for 20 | false |
+| `income_growth` | Expected yearly rise of the income, `0.03` for 3 % | 0 |
+
+The report lists four plans (`Standard`, `TieredStandard`, `Rap`, `Ibr`), each with `available`,
+`monthly_first`, `monthly_last`, `months`, `total_paid`, `total_interest`, `forgiven`,
+`interest_waived` and `principal_matched` (RAP), `first_year_interest`, `deduction` and
+`tax_saved`. It also gives `lowest_total` and `lowest_payment` among the open plans,
+`tiered_years`, `ibr_protected_income`, `federal_rates`, `deduction_max` and
+`deduction_phase_out`.
+
+`moneycraft-cli plan student_loan --country us --year 2026 --json '{"balance": 30000, "rate": 0.0652, "agi": 55000}'`
+
+| Plan | `monthly_first` | `months` | `total_paid` | `total_interest` | `forgiven` |
+|---|---|---|---|---|---|
+| `Standard` | 340.95 | 120 | 40913.92 | 10913.92 | 0 |
+| `TieredStandard` (15 years) | 261.66 | 180 | 47099.19 | 17099.19 | 0 |
+| `Rap` | 229.17 | 230 | 52538.81 | 22538.81 | 0 |
+| `Ibr` | 258.83 | 184 | 47460.54 | 17460.54 | 0 |
+
+`lowest_total` is `Standard`, `lowest_payment` is `Rap`. On the Standard plan the first year's
+interest is 1891.02, all of it deductible at this income, which saves 226.92 of federal income tax.
+
+Not calculated: parent PLUS and consolidation loans, the PAYE and ICR plans, Graduated and
+Extended plans, Public Service Loan Forgiveness, deferment, forbearance, default, private loans,
+tax on a forgiven balance, and the higher poverty guidelines of Alaska and Hawaii. The income
+bands of RAP and the poverty guideline are held at their 2026 values for every later year.
 
 ### rules
 
