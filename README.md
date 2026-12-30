@@ -133,7 +133,8 @@ cargo test --workspace
 
 First steps in the window:
 
-1. Start MoneyCraft. The welcome screen offers three starts; choose "Plan my finances".
+1. Start MoneyCraft. The welcome screen offers three starts; on "Plan my finances" choose Austria or USA.
+   The Planner opens with a three-step guide: your pay, your month, your cushion and debts.
 2. Choose Austria or USA at the top of the Planner, then the tax year.
 3. On Income, enter your gross pay and read your net pay.
 4. On Budget and Safety, replace the example numbers with your own.

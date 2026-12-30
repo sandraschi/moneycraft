@@ -15,7 +15,7 @@ Since 2026-12-29 MoneyCraft also has a **Planner** for personal finance in Austr
 
 ### Planner first (5 steps)
 
-1. **Open the Planner**: it is the first desk in the DESKS bar, and the "Plan my finances" card on the welcome screen. Choose **Austria (EUR)** or **USA (USD)** and the tax year at the top. Each country keeps its own numbers.
+1. **Open the Planner**: it is the first desk in the DESKS bar, and the "Plan my finances" card on the welcome screen. Choose **Austria (EUR)** or **USA (USD)** and the tax year at the top. The welcome card asks for the country and opens the Planner for it. Each country keeps its own numbers. On the Overview, the guide "Make this plan yours" leads through three steps (your pay, your month, your cushion and debts); a step is ticked when its numbers differ from the worked example, and "Hide this guide" puts it away for good.
 2. **Income**: enter your gross pay. Austria shows the three kinds of payslip (regular month, 13th and 14th salary); the USA shows federal income tax, Social Security and Medicare. "Use this net income in the budget" carries the result over.
 3. **Budget and Safety**: replace the example numbers with your own. Safety holds the emergency fund and the debt list with two payoff orders.
    **Health (USA only)**: enter your plan's premium, deductible, coinsurance and out-of-pocket maximum. The tab shows a typical year, the worst year, the HSA limit and the tax a pre-tax premium and an HSA save. In Austria health insurance is part of the social insurance on the Income tab, so the tab is not shown.

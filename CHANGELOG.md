@@ -23,6 +23,14 @@ Work of 2026-12-29, in the source but not in a download yet.
   zooms the window.
 - Welcome screen: three starts (planner, portfolio, terminal), three readiness checks, a
   remembered "show on startup" choice. Help > Welcome Screen... opens it again.
+- Welcome screen and first steps, 2026-12-30: the welcome screen has a header band with a
+  drawn chart, a picture on each starter card and filled main buttons; the "Plan my finances"
+  card asks for the country (Austria or USA) and opens the Planner for it. The pills and the
+  Enter button stay in view when the window is small. The Planner Overview starts with the
+  guide "Make this plan yours": three steps (pay, month, cushion and debts), each ticked when
+  its numbers differ from the worked example, with a button to its tab and a "Hide this guide"
+  choice that is saved with the plan. The overview tiles fill the width in even rows, carry a
+  colour stripe, and the emergency fund tile shows a progress bar.
 - Planner, USA: a Health tab and the topic `health` (`moneycraft-cli plan health --country us`,
   MCP `finance_plan`), added 2026-12-30. From the plan's premium, deductible, coinsurance and
   out-of-pocket maximum it shows a typical year and the worst year, checks whether the plan
