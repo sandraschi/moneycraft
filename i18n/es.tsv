@@ -1096,3 +1096,22 @@
 @id	ui.plan.guide.open	Abrir {tab}
 @id	ui.plan.guide.hide	Ocultar esta guía
 @id	ui.plan.guide.private	Sus cifras se guardan solo en este ordenador.
+@id	ui.plan.report.title	Mi plan {year}, {country}
+@id	ui.plan.report.subtitle	Escrito por MoneyCraft el {date}. Una estimación, no es asesoramiento fiscal ni legal.
+@id	ui.plan.report.item	Concepto
+@id	ui.plan.report.value	Valor
+@id	ui.plan.report.year	Año
+@id	ui.plan.export.button	Exportar informe
+@id	ui.plan.export.html	Página web (HTML)
+@id	ui.plan.export.pdf	PDF, creado por WordCraft
+@id	ui.plan.export.word	Documento de Word, creado por WordCraft
+@id	ui.plan.export.workbook	Libro de Excel, creado por GridCraft
+@id	ui.plan.export.designed	PDF maquetado, creado por DesignCraft
+@id	ui.plan.export.design_file	Documento de DesignCraft, para seguir maquetando
+@id	ui.plan.export.missing	{app} no está instalado en este equipo.
+@id	ui.plan.export.hint	La página web la escribe MoneyCraft. Los demás formatos los crean aplicaciones Craft instaladas en este equipo.
+@id	ui.plan.export.working	Escribiendo el informe ...
+@id	ui.plan.export.done	Informe guardado: {path}
+@id	ui.plan.export.open	Abrir
+@id	ui.plan.export.folder	Mostrar en la carpeta
+@id	ui.plan.export.failed	No se pudo escribir el informe: {error}

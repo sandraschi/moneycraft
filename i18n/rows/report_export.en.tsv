@@ -1,0 +1,19 @@
+ui.plan.report.title	My plan {year}, {country}
+ui.plan.report.subtitle	Written by MoneyCraft on {date}. An estimate, not tax or legal advice.
+ui.plan.report.item	Item
+ui.plan.report.value	Value
+ui.plan.report.year	Year
+ui.plan.export.button	Export report
+ui.plan.export.html	Web page (HTML)
+ui.plan.export.pdf	PDF, made by WordCraft
+ui.plan.export.word	Word document, made by WordCraft
+ui.plan.export.workbook	Excel workbook, made by GridCraft
+ui.plan.export.designed	Designed PDF, made by DesignCraft
+ui.plan.export.design_file	DesignCraft document, to go on designing
+ui.plan.export.missing	{app} is not installed on this computer.
+ui.plan.export.hint	The web page is written by MoneyCraft. The other kinds are made by craft apps installed on this computer.
+ui.plan.export.working	Writing the report ...
+ui.plan.export.done	Report saved: {path}
+ui.plan.export.open	Open
+ui.plan.export.folder	Show in folder
+ui.plan.export.failed	The report could not be written: {error}

@@ -1095,3 +1095,22 @@
 @id	ui.plan.guide.open	打开{tab}
 @id	ui.plan.guide.hide	隐藏此指引
 @id	ui.plan.guide.private	您的数字只保存在这台电脑上。
+@id	ui.plan.report.title	我的计划 {year}，{country}
+@id	ui.plan.report.subtitle	由 MoneyCraft 于 {date} 生成。这是估算，不是税务或法律建议。
+@id	ui.plan.report.item	项目
+@id	ui.plan.report.value	数值
+@id	ui.plan.report.year	年份
+@id	ui.plan.export.button	导出报告
+@id	ui.plan.export.html	网页 (HTML)
+@id	ui.plan.export.pdf	PDF，由 WordCraft 生成
+@id	ui.plan.export.word	Word 文档，由 WordCraft 生成
+@id	ui.plan.export.workbook	Excel 工作簿，由 GridCraft 生成
+@id	ui.plan.export.designed	排版 PDF，由 DesignCraft 生成
+@id	ui.plan.export.design_file	DesignCraft 文档，可继续排版
+@id	ui.plan.export.missing	这台电脑上没有安装 {app}。
+@id	ui.plan.export.hint	网页由 MoneyCraft 自己写出。其他格式由这台电脑上安装的 Craft 应用生成。
+@id	ui.plan.export.working	正在写报告 ...
+@id	ui.plan.export.done	报告已保存：{path}
+@id	ui.plan.export.open	打开
+@id	ui.plan.export.folder	在文件夹中显示
+@id	ui.plan.export.failed	无法写出报告：{error}

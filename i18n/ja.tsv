@@ -1095,3 +1095,22 @@
 @id	ui.plan.guide.open	{tab}を開く
 @id	ui.plan.guide.hide	このガイドを隠す
 @id	ui.plan.guide.private	数字はこのコンピューターにのみ保存されます。
+@id	ui.plan.report.title	私のプラン {year}、{country}
+@id	ui.plan.report.subtitle	MoneyCraft が {date} に作成。概算であり、税務や法律の助言ではありません。
+@id	ui.plan.report.item	項目
+@id	ui.plan.report.value	値
+@id	ui.plan.report.year	年
+@id	ui.plan.export.button	レポートを書き出す
+@id	ui.plan.export.html	ウェブページ (HTML)
+@id	ui.plan.export.pdf	PDF (WordCraft で作成)
+@id	ui.plan.export.word	Word 文書 (WordCraft で作成)
+@id	ui.plan.export.workbook	Excel ブック (GridCraft で作成)
+@id	ui.plan.export.designed	デザインされた PDF (DesignCraft で作成)
+@id	ui.plan.export.design_file	DesignCraft 文書 (続けてデザインできます)
+@id	ui.plan.export.missing	{app} はこのコンピューターにインストールされていません。
+@id	ui.plan.export.hint	ウェブページは MoneyCraft が書き出します。他の形式は、このコンピューターにインストールされた Craft アプリが作成します。
+@id	ui.plan.export.working	レポートを書き出しています ...
+@id	ui.plan.export.done	レポートを保存しました: {path}
+@id	ui.plan.export.open	開く
+@id	ui.plan.export.folder	フォルダーに表示
+@id	ui.plan.export.failed	レポートを書き出せませんでした: {error}

@@ -1095,3 +1095,22 @@
 @id	ui.plan.guide.open	{tab} öffnen
 @id	ui.plan.guide.hide	Diese Anleitung ausblenden
 @id	ui.plan.guide.private	Ihre Zahlen werden nur auf diesem Computer gespeichert.
+@id	ui.plan.report.title	Mein Plan {year}, {country}
+@id	ui.plan.report.subtitle	Von MoneyCraft am {date} erstellt. Eine Schätzung, keine Steuer- oder Rechtsberatung.
+@id	ui.plan.report.item	Posten
+@id	ui.plan.report.value	Wert
+@id	ui.plan.report.year	Jahr
+@id	ui.plan.export.button	Bericht exportieren
+@id	ui.plan.export.html	Webseite (HTML)
+@id	ui.plan.export.pdf	PDF, erstellt von WordCraft
+@id	ui.plan.export.word	Word-Dokument, erstellt von WordCraft
+@id	ui.plan.export.workbook	Excel-Arbeitsmappe, erstellt von GridCraft
+@id	ui.plan.export.designed	Gestaltetes PDF, erstellt von DesignCraft
+@id	ui.plan.export.design_file	DesignCraft-Dokument zum Weitergestalten
+@id	ui.plan.export.missing	{app} ist auf diesem Computer nicht installiert.
+@id	ui.plan.export.hint	Die Webseite schreibt MoneyCraft selbst. Die anderen Formate erstellen Craft-Apps, die auf diesem Computer installiert sind.
+@id	ui.plan.export.working	Der Bericht wird geschrieben ...
+@id	ui.plan.export.done	Bericht gespeichert: {path}
+@id	ui.plan.export.open	Öffnen
+@id	ui.plan.export.folder	Im Ordner anzeigen
+@id	ui.plan.export.failed	Der Bericht konnte nicht geschrieben werden: {error}

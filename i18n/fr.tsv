@@ -1095,3 +1095,22 @@
 @id	ui.plan.guide.open	Ouvrir {tab}
 @id	ui.plan.guide.hide	Masquer ce guide
 @id	ui.plan.guide.private	Vos chiffres sont enregistrés sur cet ordinateur uniquement.
+@id	ui.plan.report.title	Mon plan {year}, {country}
+@id	ui.plan.report.subtitle	Rédigé par MoneyCraft le {date}. Une estimation, pas un conseil fiscal ou juridique.
+@id	ui.plan.report.item	Poste
+@id	ui.plan.report.value	Valeur
+@id	ui.plan.report.year	Année
+@id	ui.plan.export.button	Exporter le rapport
+@id	ui.plan.export.html	Page web (HTML)
+@id	ui.plan.export.pdf	PDF, créé par WordCraft
+@id	ui.plan.export.word	Document Word, créé par WordCraft
+@id	ui.plan.export.workbook	Classeur Excel, créé par GridCraft
+@id	ui.plan.export.designed	PDF mis en page, créé par DesignCraft
+@id	ui.plan.export.design_file	Document DesignCraft, pour poursuivre la mise en page
+@id	ui.plan.export.missing	{app} n'est pas installé sur cet ordinateur.
+@id	ui.plan.export.hint	La page web est écrite par MoneyCraft. Les autres formats sont créés par des applications Craft installées sur cet ordinateur.
+@id	ui.plan.export.working	Écriture du rapport ...
+@id	ui.plan.export.done	Rapport enregistré : {path}
+@id	ui.plan.export.open	Ouvrir
+@id	ui.plan.export.folder	Afficher dans le dossier
+@id	ui.plan.export.failed	Le rapport n'a pas pu être écrit : {error}

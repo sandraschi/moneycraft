@@ -1096,3 +1096,22 @@
 @id	ui.plan.guide.open	{tab} 열기
 @id	ui.plan.guide.hide	이 안내 숨기기
 @id	ui.plan.guide.private	숫자는 이 컴퓨터에만 저장됩니다.
+@id	ui.plan.report.title	나의 계획 {year}, {country}
+@id	ui.plan.report.subtitle	MoneyCraft가 {date}에 작성했습니다. 추정치이며 세무 또는 법률 자문이 아닙니다.
+@id	ui.plan.report.item	항목
+@id	ui.plan.report.value	값
+@id	ui.plan.report.year	연도
+@id	ui.plan.export.button	보고서 내보내기
+@id	ui.plan.export.html	웹 페이지 (HTML)
+@id	ui.plan.export.pdf	PDF (WordCraft로 작성)
+@id	ui.plan.export.word	Word 문서 (WordCraft로 작성)
+@id	ui.plan.export.workbook	Excel 통합 문서 (GridCraft로 작성)
+@id	ui.plan.export.designed	디자인된 PDF (DesignCraft로 작성)
+@id	ui.plan.export.design_file	DesignCraft 문서 (이어서 디자인할 수 있음)
+@id	ui.plan.export.missing	{app}이(가) 이 컴퓨터에 설치되어 있지 않습니다.
+@id	ui.plan.export.hint	웹 페이지는 MoneyCraft가 직접 씁니다. 다른 형식은 이 컴퓨터에 설치된 Craft 앱이 만듭니다.
+@id	ui.plan.export.working	보고서를 쓰는 중 ...
+@id	ui.plan.export.done	보고서 저장됨: {path}
+@id	ui.plan.export.open	열기
+@id	ui.plan.export.folder	폴더에서 보기
+@id	ui.plan.export.failed	보고서를 쓸 수 없습니다: {error}
