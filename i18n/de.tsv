@@ -1043,3 +1043,41 @@
 @id	ui.plan.income.us.health_in_pay	Krankenversicherungsprämie und meine HSA-Einzahlung aus dem Tab Gesundheit vom Gehalt abziehen
 @id	ui.plan.income.us.health_premium	Krankenversicherungsprämie
 @id	ui.plan.income.us.hsa	HSA-Einzahlung
+@id	ui.plan.tab.loans	Studienkredite
+@id	ui.plan.loan.inputs	Ihre staatlichen Studienkredite (USA)
+@id	ui.plan.loan.balance	Offener Betrag
+@id	ui.plan.loan.rate	Zinssatz
+@id	ui.plan.loan.dependents	Unterhaltsberechtigte in Ihrer Steuererklärung
+@id	ui.plan.loan.growth	Einkommensanstieg pro Jahr
+@id	ui.plan.loan.income_line	Angerechnetes Einkommen (aus dem Tab Einkommen)
+@id	ui.plan.loan.new_loan	Ich habe einen Kredit, der am 1. Juli 2026 oder später erstmals ausgezahlt wurde
+@id	ui.plan.loan.before_2014	Mein erster Kredit stammt aus der Zeit vor dem 1. Juli 2014
+@id	ui.plan.loan.rate_assumed	Kein Zinssatz eingegeben: Es gilt der Satz für Bachelor-Studierende von {rate}.
+@id	ui.plan.loan.rates_hint	Zinssätze neuer staatlicher Kredite mit Auszahlung vom 1. Juli 2026 bis 30. Juni 2027: {undergraduate} für Bachelor-Studierende, {graduate} für Graduierte, {plus} für PLUS-Kredite. Der Zinssatz eines Kredits bleibt fest.
+@id	ui.plan.loan.result	Günstigster Plan, der Ihnen offensteht
+@id	ui.plan.loan.none	Geben Sie einen Betrag ein, um die Pläne zu vergleichen.
+@id	ui.plan.loan.lowest_total	Niedrigste Gesamtsumme: {plan}, derzeit pro Monat
+@id	ui.plan.loan.lowest_payment	Niedrigste Rate derzeit: {plan}
+@id	ui.plan.loan.first_year_interest	Gezahlte Zinsen im ersten Jahr
+@id	ui.plan.loan.deduction	Abzug für Studienkreditzinsen
+@id	ui.plan.loan.tax_saved	Ersparte Bundeseinkommensteuer
+@id	ui.plan.loan.deduction_hint	Sie können bis zu {max} Studienkreditzinsen pro Jahr abziehen, auch ohne Einzelnachweis der Abzüge. {year} sinkt der Abzug ab einem Einkommen von {start} und entfällt ab {end}. Bei getrennter Veranlagung Verheirateter ist er nicht erlaubt.
+@id	ui.plan.loan.table	Was jeder Plan kostet
+@id	ui.plan.loan.col.plan	Plan
+@id	ui.plan.loan.col.month	Derzeit pro Monat
+@id	ui.plan.loan.col.years	Jahre
+@id	ui.plan.loan.col.total	Gesamt gezahlt
+@id	ui.plan.loan.col.interest	Gezahlte Zinsen
+@id	ui.plan.loan.col.forgiven	Am Ende erlassen
+@id	ui.plan.loan.plan.standard	Standard (10 Jahre)
+@id	ui.plan.loan.plan.tiered	Gestufter Standardplan ({years} Jahre)
+@id	ui.plan.loan.plan.rap	Repayment Assistance Plan (RAP)
+@id	ui.plan.loan.plan.ibr	Income-Based Repayment (IBR)
+@id	ui.plan.loan.closed	steht Ihnen nicht offen
+@id	ui.plan.loan.rap_help	Im RAP erlässt der Staat {waived} an Zinsen, die Ihre Raten nicht decken, und zahlt {matched} auf Ihre Kreditsumme dazu, solange Sie vollständig und pünktlich zahlen.
+@id	ui.plan.loan.month_hint	Raten, die sich nach Ihrem Einkommen richten (RAP, IBR), ändern sich jedes Jahr mit Ihrem Einkommen; die Tabelle zeigt den ersten Monat.
+@id	ui.plan.loan.notes	Gut zu wissen
+@id	ui.plan.loan.new_rule	Mit einem Kredit, der am 1. Juli 2026 oder später erstmals ausgezahlt wurde, stehen nur der gestufte Standardplan und der RAP offen, und zwar für alle Ihre Direct Loans.
+@id	ui.plan.loan.ibr_hint	IBR lässt {protected} Ihres Einkommens bei der Rate außer Acht: 150 % der Armutsrichtlinie für einen Haushalt mit {size} Personen.
+@id	ui.plan.loan.forgiven_hint	Ein erlassener Restbetrag kann nach den derzeitigen Regeln der Steuerbehörde IRS als steuerpflichtiges Einkommen zählen. Diese Steuer wird hier nicht berechnet.
+@id	ui.plan.loan.scope	Nur staatliche Direct Loans. Nicht berechnet: Eltern-PLUS-Kredite und Konsolidierungskredite, die Pläne PAYE und ICR (beide enden bis 1. Juli 2028), die Pläne Graduated und Extended, der Schuldenerlass für den öffentlichen Dienst (PSLF), Zahlungspausen und private Kredite.

@@ -1043,3 +1043,41 @@
 @id	ui.plan.income.us.health_in_pay	从工资中扣除“医疗”标签页中的保费和我的 HSA 供款
 @id	ui.plan.income.us.health_premium	医疗保险保费
 @id	ui.plan.income.us.hsa	HSA 供款
+@id	ui.plan.tab.loans	学生贷款
+@id	ui.plan.loan.inputs	您的联邦学生贷款
+@id	ui.plan.loan.balance	未还余额
+@id	ui.plan.loan.rate	利率
+@id	ui.plan.loan.dependents	报税表上的受抚养人
+@id	ui.plan.loan.growth	收入年增长率
+@id	ui.plan.loan.income_line	计入的收入(来自“收入”标签页)
+@id	ui.plan.loan.new_loan	我有一笔在 2026 年 7 月 1 日或之后首次发放的贷款
+@id	ui.plan.loan.before_2014	我的第一笔贷款早于 2014 年 7 月 1 日
+@id	ui.plan.loan.rate_assumed	未填写利率:使用本科生利率 {rate}。
+@id	ui.plan.loan.rates_hint	2026 年 7 月 1 日至 2027 年 6 月 30 日发放的新联邦贷款利率:本科生 {undergraduate},研究生 {graduate},PLUS 贷款 {plus}。贷款利率固定不变。
+@id	ui.plan.loan.result	您可用的最省钱计划
+@id	ui.plan.loan.none	请输入余额以比较各计划。
+@id	ui.plan.loan.lowest_total	总额最低:{plan},目前每月
+@id	ui.plan.loan.lowest_payment	目前月供最低:{plan}
+@id	ui.plan.loan.first_year_interest	第一年支付的利息
+@id	ui.plan.loan.deduction	学生贷款利息扣除
+@id	ui.plan.loan.tax_saved	节省的联邦所得税
+@id	ui.plan.loan.deduction_hint	学生贷款利息每年最多可扣除 {max},无需逐项列举扣除。{year} 年扣除额从收入 {start} 起递减,到 {end} 为零。已婚分别申报者不可使用。
+@id	ui.plan.loan.table	各计划的费用
+@id	ui.plan.loan.col.plan	计划
+@id	ui.plan.loan.col.month	目前每月
+@id	ui.plan.loan.col.years	年数
+@id	ui.plan.loan.col.total	还款总额
+@id	ui.plan.loan.col.interest	支付的利息
+@id	ui.plan.loan.col.forgiven	期末免除
+@id	ui.plan.loan.plan.standard	标准(10 年)
+@id	ui.plan.loan.plan.tiered	分级标准({years} 年)
+@id	ui.plan.loan.plan.rap	Repayment Assistance Plan (RAP)
+@id	ui.plan.loan.plan.ibr	Income-Based Repayment (IBR)
+@id	ui.plan.loan.closed	您不可用
+@id	ui.plan.loan.rap_help	在 RAP 下,只要您按时足额还款,政府会免除您的还款未能覆盖的利息 {waived},并为您的本金补足 {matched}。
+@id	ui.plan.loan.month_hint	随收入而定的月供(RAP、IBR)每年随您的收入变化;表中显示第一个月。
+@id	ui.plan.loan.notes	须知
+@id	ui.plan.loan.new_rule	如果有一笔在 2026 年 7 月 1 日或之后首次发放的贷款,您的所有 Direct Loan 只能使用分级标准计划和 RAP。
+@id	ui.plan.loan.ibr_hint	IBR 在计算月供时不计入您收入中的 {protected}:{size} 口之家贫困线的 150 %。
+@id	ui.plan.loan.forgiven_hint	按现行 IRS 规定,被免除的余额可能算作应税收入。此处不计算这笔税。
+@id	ui.plan.loan.scope	仅限联邦 Direct Loan。未计算:家长 PLUS 贷款和合并贷款、PAYE 和 ICR 计划(两者最迟于 2028 年 7 月 1 日结束)、Graduated 和 Extended 计划、公共服务贷款免除(PSLF)、暂停还款以及私人贷款。

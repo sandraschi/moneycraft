@@ -1043,3 +1043,41 @@
 @id	ui.plan.income.us.health_in_pay	「医療」タブの保険料と自分のHSA拠出額を手取りから差し引く
 @id	ui.plan.income.us.health_premium	医療保険料
 @id	ui.plan.income.us.hsa	HSA拠出額
+@id	ui.plan.tab.loans	学生ローン
+@id	ui.plan.loan.inputs	連邦学生ローン
+@id	ui.plan.loan.balance	残高
+@id	ui.plan.loan.rate	金利
+@id	ui.plan.loan.dependents	確定申告上の扶養家族
+@id	ui.plan.loan.growth	収入の年間上昇率
+@id	ui.plan.loan.income_line	計算に使う収入(「収入」タブから)
+@id	ui.plan.loan.new_loan	2026年7月1日以降に初めて実行されたローンがある
+@id	ui.plan.loan.before_2014	最初のローンは2014年7月1日より前のもの
+@id	ui.plan.loan.rate_assumed	金利が未入力のため、学部生向け金利 {rate} を使います。
+@id	ui.plan.loan.rates_hint	2026年7月1日から2027年6月30日までに実行される新規連邦ローンの金利: 学部生 {undergraduate}、大学院生 {graduate}、PLUSローン {plus}。ローンの金利は固定です。
+@id	ui.plan.loan.result	利用できる最も安いプラン
+@id	ui.plan.loan.none	プランを比べるには残高を入力してください。
+@id	ui.plan.loan.lowest_total	総額が最も少ない: {plan}、現在の月額
+@id	ui.plan.loan.lowest_payment	現在の月額が最も少ない: {plan}
+@id	ui.plan.loan.first_year_interest	最初の1年に支払う利息
+@id	ui.plan.loan.deduction	学生ローン利息控除
+@id	ui.plan.loan.tax_saved	節約できる連邦所得税
+@id	ui.plan.loan.deduction_hint	学生ローンの利息は、項目別控除をしなくても年 {max} まで控除できます。{year}年は収入 {start} から控除が減り、{end} でなくなります。夫婦個別申告では使えません。
+@id	ui.plan.loan.table	各プランの費用
+@id	ui.plan.loan.col.plan	プラン
+@id	ui.plan.loan.col.month	現在の月額
+@id	ui.plan.loan.col.years	年数
+@id	ui.plan.loan.col.total	支払総額
+@id	ui.plan.loan.col.interest	支払利息
+@id	ui.plan.loan.col.forgiven	最後に免除される額
+@id	ui.plan.loan.plan.standard	標準(10年)
+@id	ui.plan.loan.plan.tiered	段階制標準({years}年)
+@id	ui.plan.loan.plan.rap	Repayment Assistance Plan (RAP)
+@id	ui.plan.loan.plan.ibr	Income-Based Repayment (IBR)
+@id	ui.plan.loan.closed	利用できません
+@id	ui.plan.loan.rap_help	RAPでは、全額を期日どおりに支払う限り、支払いで賄えない利息 {waived} を政府が免除し、元本に {matched} を上乗せして返済します。
+@id	ui.plan.loan.month_hint	収入に連動する月額(RAP、IBR)は毎年収入に応じて変わります。表は最初の月を示します。
+@id	ui.plan.loan.notes	知っておきたいこと
+@id	ui.plan.loan.new_rule	2026年7月1日以降に初めて実行されたローンがあると、すべてのDirect Loanについて段階制標準プランとRAPだけが利用できます。
+@id	ui.plan.loan.ibr_hint	IBRは収入のうち {protected} を月額の計算から除きます({size}人世帯の貧困ガイドラインの150 %)。
+@id	ui.plan.loan.forgiven_hint	免除された残高は、現在のIRSの規則では課税所得になることがあります。その税はここでは計算しません。
+@id	ui.plan.loan.scope	連邦Direct Loanのみ。計算しないもの: 親向けPLUSローンと統合ローン、PAYEとICR(どちらも2028年7月1日までに終了)、GraduatedとExtendedの各プラン、公務員向け免除(PSLF)、返済の一時停止、民間ローン。

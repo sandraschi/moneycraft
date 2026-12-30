@@ -1044,3 +1044,41 @@
 @id	ui.plan.income.us.health_in_pay	건강 탭의 보험료와 내 HSA 납입액을 급여에서 빼기
 @id	ui.plan.income.us.health_premium	건강보험료
 @id	ui.plan.income.us.hsa	HSA 납입액
+@id	ui.plan.tab.loans	학자금 대출
+@id	ui.plan.loan.inputs	연방 학자금 대출
+@id	ui.plan.loan.balance	남은 잔액
+@id	ui.plan.loan.rate	이자율
+@id	ui.plan.loan.dependents	세금 신고서의 부양가족
+@id	ui.plan.loan.growth	연간 소득 상승률
+@id	ui.plan.loan.income_line	계산에 쓰는 소득(소득 탭에서)
+@id	ui.plan.loan.new_loan	2026년 7월 1일 이후 처음 지급된 대출이 있음
+@id	ui.plan.loan.before_2014	첫 대출이 2014년 7월 1일 이전의 것임
+@id	ui.plan.loan.rate_assumed	이자율을 입력하지 않아 학부생 이자율 {rate}을(를) 사용합니다.
+@id	ui.plan.loan.rates_hint	2026년 7월 1일부터 2027년 6월 30일까지 지급되는 신규 연방 대출의 이자율: 학부생 {undergraduate}, 대학원생 {graduate}, PLUS 대출 {plus}. 대출 이자율은 고정입니다.
+@id	ui.plan.loan.result	이용할 수 있는 가장 저렴한 플랜
+@id	ui.plan.loan.none	플랜을 비교하려면 잔액을 입력하십시오.
+@id	ui.plan.loan.lowest_total	총액이 가장 적음: {plan}, 현재 월 납입액
+@id	ui.plan.loan.lowest_payment	현재 월 납입액이 가장 적음: {plan}
+@id	ui.plan.loan.first_year_interest	첫해에 내는 이자
+@id	ui.plan.loan.deduction	학자금 대출 이자 공제
+@id	ui.plan.loan.tax_saved	절약되는 연방 소득세
+@id	ui.plan.loan.deduction_hint	학자금 대출 이자는 항목별 공제를 하지 않아도 연 {max}까지 공제할 수 있습니다. {year}년에는 소득 {start}부터 공제가 줄고 {end}에서 없어집니다. 부부 별도 신고에는 허용되지 않습니다.
+@id	ui.plan.loan.table	플랜별 비용
+@id	ui.plan.loan.col.plan	플랜
+@id	ui.plan.loan.col.month	현재 월 납입액
+@id	ui.plan.loan.col.years	기간(년)
+@id	ui.plan.loan.col.total	총 납입액
+@id	ui.plan.loan.col.interest	납입 이자
+@id	ui.plan.loan.col.forgiven	마지막에 탕감되는 금액
+@id	ui.plan.loan.plan.standard	표준(10년)
+@id	ui.plan.loan.plan.tiered	단계형 표준({years}년)
+@id	ui.plan.loan.plan.rap	Repayment Assistance Plan (RAP)
+@id	ui.plan.loan.plan.ibr	Income-Based Repayment (IBR)
+@id	ui.plan.loan.closed	이용할 수 없음
+@id	ui.plan.loan.rap_help	RAP에서는 전액을 제때 내는 한, 납입액으로 충당되지 않는 이자 {waived}을(를) 정부가 면제하고 원금 상환에 {matched}을(를) 보태 줍니다.
+@id	ui.plan.loan.month_hint	소득에 따르는 납입액(RAP, IBR)은 해마다 소득에 맞춰 바뀝니다. 표는 첫 달을 보여 줍니다.
+@id	ui.plan.loan.notes	알아 둘 점
+@id	ui.plan.loan.new_rule	2026년 7월 1일 이후 처음 지급된 대출이 있으면 모든 Direct Loan에 단계형 표준 플랜과 RAP만 이용할 수 있습니다.
+@id	ui.plan.loan.ibr_hint	IBR은 소득 중 {protected}을(를) 납입액 계산에서 뺍니다({size}인 가구 빈곤 기준의 150 %).
+@id	ui.plan.loan.forgiven_hint	탕감된 잔액은 현행 IRS 규정상 과세 소득이 될 수 있습니다. 그 세금은 여기에서 계산하지 않습니다.
+@id	ui.plan.loan.scope	연방 Direct Loan만 다룹니다. 계산하지 않는 것: 부모 PLUS 대출과 통합 대출, PAYE와 ICR 플랜(둘 다 2028년 7월 1일까지 종료), Graduated와 Extended 플랜, 공공 서비스 대출 탕감(PSLF), 상환 유예, 민간 대출.

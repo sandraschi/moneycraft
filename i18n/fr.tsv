@@ -1043,3 +1043,41 @@
 @id	ui.plan.income.us.health_in_pay	Déduire du salaire la prime d'assurance santé et mon versement HSA de l'onglet Santé
 @id	ui.plan.income.us.health_premium	Prime d'assurance santé
 @id	ui.plan.income.us.hsa	Versement HSA
+@id	ui.plan.tab.loans	Prêts étudiants
+@id	ui.plan.loan.inputs	Vos prêts étudiants fédéraux
+@id	ui.plan.loan.balance	Solde dû
+@id	ui.plan.loan.rate	Taux d'intérêt
+@id	ui.plan.loan.dependents	Personnes à charge sur votre déclaration de revenus
+@id	ui.plan.loan.growth	Hausse du revenu par an
+@id	ui.plan.loan.income_line	Revenu pris en compte (onglet Revenus)
+@id	ui.plan.loan.new_loan	J'ai un prêt versé pour la première fois le 1er juillet 2026 ou après
+@id	ui.plan.loan.before_2014	Mon premier prêt date d'avant le 1er juillet 2014
+@id	ui.plan.loan.rate_assumed	Aucun taux saisi : le taux de premier cycle de {rate} est utilisé.
+@id	ui.plan.loan.rates_hint	Taux des nouveaux prêts fédéraux versés du 1er juillet 2026 au 30 juin 2027 : {undergraduate} pour le premier cycle, {graduate} pour les cycles supérieurs, {plus} pour les prêts PLUS. Le taux d'un prêt reste fixe.
+@id	ui.plan.loan.result	Plan le moins cher qui vous est ouvert
+@id	ui.plan.loan.none	Saisissez un solde pour comparer les plans.
+@id	ui.plan.loan.lowest_total	Total le plus bas : {plan}, par mois actuellement
+@id	ui.plan.loan.lowest_payment	Mensualité la plus basse actuellement : {plan}
+@id	ui.plan.loan.first_year_interest	Intérêts payés la première année
+@id	ui.plan.loan.deduction	Déduction des intérêts de prêt étudiant
+@id	ui.plan.loan.tax_saved	Impôt fédéral sur le revenu économisé
+@id	ui.plan.loan.deduction_hint	Vous pouvez déduire jusqu'à {max} d'intérêts de prêt étudiant par an, sans détailler vos déductions. En {year}, la déduction diminue à partir de {start} de revenu et disparaît à {end}. Elle n'est pas permise aux personnes mariées déclarant séparément.
+@id	ui.plan.loan.table	Ce que coûte chaque plan
+@id	ui.plan.loan.col.plan	Plan
+@id	ui.plan.loan.col.month	Par mois actuellement
+@id	ui.plan.loan.col.years	Années
+@id	ui.plan.loan.col.total	Total payé
+@id	ui.plan.loan.col.interest	Intérêts payés
+@id	ui.plan.loan.col.forgiven	Effacé à la fin
+@id	ui.plan.loan.plan.standard	Standard (10 ans)
+@id	ui.plan.loan.plan.tiered	Standard par paliers ({years} ans)
+@id	ui.plan.loan.plan.rap	Repayment Assistance Plan (RAP)
+@id	ui.plan.loan.plan.ibr	Income-Based Repayment (IBR)
+@id	ui.plan.loan.closed	ne vous est pas ouvert
+@id	ui.plan.loan.rap_help	Avec le RAP, l'État efface {waived} d'intérêts que vos mensualités ne couvrent pas et ajoute {matched} à votre capital remboursé, tant que vous payez en totalité et à temps.
+@id	ui.plan.loan.month_hint	Les mensualités qui suivent votre revenu (RAP, IBR) changent chaque année avec votre revenu ; le tableau montre le premier mois.
+@id	ui.plan.loan.notes	Bon à savoir
+@id	ui.plan.loan.new_rule	Avec un prêt versé pour la première fois le 1er juillet 2026 ou après, seuls le plan Standard par paliers et le RAP sont ouverts, pour tous vos Direct Loans.
+@id	ui.plan.loan.ibr_hint	L'IBR laisse {protected} de votre revenu hors du calcul : 150 % du seuil de pauvreté pour un foyer de {size} personnes.
+@id	ui.plan.loan.forgiven_hint	Un solde effacé peut compter comme revenu imposable selon les règles actuelles de l'IRS. Cet impôt n'est pas calculé ici.
+@id	ui.plan.loan.scope	Prêts fédéraux Direct Loans uniquement. Non calculés : les prêts PLUS des parents et les prêts de consolidation, les plans PAYE et ICR (tous deux prennent fin au plus tard le 1er juillet 2028), les plans Graduated et Extended, l'effacement pour le service public (PSLF), les pauses de remboursement et les prêts privés.

@@ -1045,3 +1045,41 @@
 @id	ui.plan.income.us.health_in_pay	Take the health premium and my HSA contribution from the Health tab off the pay
 @id	ui.plan.income.us.health_premium	Health insurance premium
 @id	ui.plan.income.us.hsa	HSA contribution
+@id	ui.plan.tab.loans	Student loans
+@id	ui.plan.loan.inputs	Your federal student loans
+@id	ui.plan.loan.balance	Balance owed
+@id	ui.plan.loan.rate	Interest rate
+@id	ui.plan.loan.dependents	Dependents on your tax return
+@id	ui.plan.loan.growth	Income rise per year
+@id	ui.plan.loan.income_line	Income counted (from the Income tab)
+@id	ui.plan.loan.new_loan	I have a loan first paid out on or after July 1, 2026
+@id	ui.plan.loan.before_2014	My first loan is from before July 1, 2014
+@id	ui.plan.loan.rate_assumed	No rate entered: the undergraduate rate of {rate} is used.
+@id	ui.plan.loan.rates_hint	Rates of new federal loans paid out from July 1, 2026 to June 30, 2027: {undergraduate} for undergraduates, {graduate} for graduate students, {plus} for PLUS loans. The rate of a loan stays fixed.
+@id	ui.plan.loan.result	Cheapest plan open to you
+@id	ui.plan.loan.none	Enter a balance to compare the plans.
+@id	ui.plan.loan.lowest_total	Lowest total: {plan}, per month now
+@id	ui.plan.loan.lowest_payment	Lowest payment now: {plan}
+@id	ui.plan.loan.first_year_interest	Interest paid in the first year
+@id	ui.plan.loan.deduction	Student loan interest deduction
+@id	ui.plan.loan.tax_saved	Federal income tax saved
+@id	ui.plan.loan.deduction_hint	You may deduct up to {max} of student loan interest a year without itemizing. In {year} the deduction shrinks from {start} of income and ends at {end}. It is not allowed for married filing separately.
+@id	ui.plan.loan.table	What each plan costs
+@id	ui.plan.loan.col.plan	Plan
+@id	ui.plan.loan.col.month	Per month now
+@id	ui.plan.loan.col.years	Years
+@id	ui.plan.loan.col.total	Total paid
+@id	ui.plan.loan.col.interest	Interest paid
+@id	ui.plan.loan.col.forgiven	Forgiven at the end
+@id	ui.plan.loan.plan.standard	Standard (10 years)
+@id	ui.plan.loan.plan.tiered	Tiered Standard ({years} years)
+@id	ui.plan.loan.plan.rap	Repayment Assistance Plan (RAP)
+@id	ui.plan.loan.plan.ibr	Income-Based Repayment (IBR)
+@id	ui.plan.loan.closed	not open to you
+@id	ui.plan.loan.rap_help	On RAP the government waives {waived} of interest your payments do not cover and adds {matched} to your principal, as long as you pay in full and on time.
+@id	ui.plan.loan.month_hint	Payments that follow your income (RAP, IBR) change every year with your income; the table shows the first month.
+@id	ui.plan.loan.notes	Good to know
+@id	ui.plan.loan.new_rule	With a loan first paid out on or after July 1, 2026, only the Tiered Standard Plan and RAP are open, for all your Direct Loans.
+@id	ui.plan.loan.ibr_hint	IBR leaves {protected} of your income out of the payment: 150 % of the poverty guideline for a household of {size}.
+@id	ui.plan.loan.forgiven_hint	A forgiven balance may count as taxable income under current IRS rules. That tax is not calculated here.
+@id	ui.plan.loan.scope	Federal Direct Loans only. Not calculated: parent PLUS and consolidation loans, the PAYE and ICR plans (both end by July 1, 2028), Graduated and Extended plans, Public Service Loan Forgiveness, pauses in repayment, and private loans.

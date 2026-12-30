@@ -1044,3 +1044,41 @@
 @id	ui.plan.income.us.health_in_pay	Descontar del sueldo la prima del seguro médico y mi aportación a la HSA de la pestaña Salud
 @id	ui.plan.income.us.health_premium	Prima del seguro médico
 @id	ui.plan.income.us.hsa	Aportación a la HSA
+@id	ui.plan.tab.loans	Préstamos estudiantiles
+@id	ui.plan.loan.inputs	Sus préstamos estudiantiles federales
+@id	ui.plan.loan.balance	Saldo pendiente
+@id	ui.plan.loan.rate	Tipo de interés
+@id	ui.plan.loan.dependents	Dependientes en su declaración de impuestos
+@id	ui.plan.loan.growth	Aumento de ingresos por año
+@id	ui.plan.loan.income_line	Ingresos considerados (de la pestaña Ingresos)
+@id	ui.plan.loan.new_loan	Tengo un préstamo desembolsado por primera vez el 1 de julio de 2026 o después
+@id	ui.plan.loan.before_2014	Mi primer préstamo es anterior al 1 de julio de 2014
+@id	ui.plan.loan.rate_assumed	No se indicó un tipo: se usa el tipo de pregrado de {rate}.
+@id	ui.plan.loan.rates_hint	Tipos de los nuevos préstamos federales desembolsados del 1 de julio de 2026 al 30 de junio de 2027: {undergraduate} para pregrado, {graduate} para posgrado, {plus} para préstamos PLUS. El tipo de un préstamo se mantiene fijo.
+@id	ui.plan.loan.result	El plan más barato disponible para usted
+@id	ui.plan.loan.none	Indique un saldo para comparar los planes.
+@id	ui.plan.loan.lowest_total	Total más bajo: {plan}, por mes ahora
+@id	ui.plan.loan.lowest_payment	Cuota más baja ahora: {plan}
+@id	ui.plan.loan.first_year_interest	Intereses pagados el primer año
+@id	ui.plan.loan.deduction	Deducción por intereses de préstamos estudiantiles
+@id	ui.plan.loan.tax_saved	Impuesto federal sobre la renta ahorrado
+@id	ui.plan.loan.deduction_hint	Puede deducir hasta {max} de intereses de préstamos estudiantiles al año sin detallar sus deducciones. En {year} la deducción se reduce a partir de {start} de ingresos y desaparece en {end}. No se permite a casados que declaran por separado.
+@id	ui.plan.loan.table	Lo que cuesta cada plan
+@id	ui.plan.loan.col.plan	Plan
+@id	ui.plan.loan.col.month	Por mes ahora
+@id	ui.plan.loan.col.years	Años
+@id	ui.plan.loan.col.total	Total pagado
+@id	ui.plan.loan.col.interest	Intereses pagados
+@id	ui.plan.loan.col.forgiven	Condonado al final
+@id	ui.plan.loan.plan.standard	Estándar (10 años)
+@id	ui.plan.loan.plan.tiered	Estándar por tramos ({years} años)
+@id	ui.plan.loan.plan.rap	Repayment Assistance Plan (RAP)
+@id	ui.plan.loan.plan.ibr	Income-Based Repayment (IBR)
+@id	ui.plan.loan.closed	no disponible para usted
+@id	ui.plan.loan.rap_help	En el RAP el Estado condona {waived} de intereses que sus cuotas no cubren y añade {matched} a su capital amortizado, siempre que usted pague completo y a tiempo.
+@id	ui.plan.loan.month_hint	Las cuotas que siguen sus ingresos (RAP, IBR) cambian cada año con sus ingresos; la tabla muestra el primer mes.
+@id	ui.plan.loan.notes	Conviene saber
+@id	ui.plan.loan.new_rule	Con un préstamo desembolsado por primera vez el 1 de julio de 2026 o después, solo están disponibles el plan Estándar por tramos y el RAP, para todos sus Direct Loans.
+@id	ui.plan.loan.ibr_hint	El IBR deja {protected} de sus ingresos fuera de la cuota: el 150 % del umbral de pobreza para un hogar de {size} personas.
+@id	ui.plan.loan.forgiven_hint	Un saldo condonado puede contar como ingreso gravable según las normas actuales del IRS. Ese impuesto no se calcula aquí.
+@id	ui.plan.loan.scope	Solo préstamos federales Direct Loans. No se calculan: los préstamos PLUS para padres y los de consolidación, los planes PAYE e ICR (ambos terminan a más tardar el 1 de julio de 2028), los planes Graduated y Extended, la condonación por servicio público (PSLF), las pausas en los pagos y los préstamos privados.
