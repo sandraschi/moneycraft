@@ -63,6 +63,7 @@ pub(crate) fn render(ui: &mut Ui, state: &mut PlannerState) {
                 PlanTab::Budget => crate::planner_tabs::budget_tab(ui, state, &pal),
                 PlanTab::Safety => crate::planner_tabs::safety_tab(ui, state, &pal),
                 PlanTab::Health => crate::planner_health::health_tab(ui, state, &pal),
+                PlanTab::Loans => crate::planner_loans::loans_tab(ui, state, &pal),
                 PlanTab::NetWorth => crate::planner_tabs::net_worth_tab(ui, state, &pal),
                 PlanTab::Goals => crate::planner_tabs::goals_tab(ui, state, &pal),
                 PlanTab::Savings => crate::planner_tabs::savings_tab(ui, state, &pal),

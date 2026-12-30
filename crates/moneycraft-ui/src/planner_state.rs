@@ -6,7 +6,7 @@ use crate::tl;
 use moneycraft_core::planner::{
     AtRetirementInput, AtSalaryInput, BudgetInput, Country, Debt, DebtInput, EmergencyInput,
     FilingStatus, GoalInput, Item, NetWorthInput, SavingsInput, Strategy, UsHealthInput,
-    UsRetirementInput, UsTakeHomeInput, AT_YEARS, US_YEARS,
+    UsRetirementInput, UsStudentLoanInput, UsTakeHomeInput, AT_YEARS, US_YEARS,
 };
 use serde::{Deserialize, Serialize};
 
@@ -19,6 +19,8 @@ pub enum PlanTab {
     Safety,
     /// Health insurance costs. USA only: see [`PlanTab::shown_for`].
     Health,
+    /// Federal student loans. USA only.
+    Loans,
     NetWorth,
     Goals,
     Savings,
@@ -26,12 +28,13 @@ pub enum PlanTab {
 }
 
 impl PlanTab {
-    pub const ALL: [Self; 9] = [
+    pub const ALL: [Self; 10] = [
         Self::Overview,
         Self::Income,
         Self::Budget,
         Self::Safety,
         Self::Health,
+        Self::Loans,
         Self::NetWorth,
         Self::Goals,
         Self::Savings,
@@ -39,12 +42,13 @@ impl PlanTab {
     ];
 
     /// Command-line names, in the order of [`PlanTab::ALL`].
-    pub const KEYS: [&'static str; 9] = [
+    pub const KEYS: [&'static str; 10] = [
         "overview",
         "income",
         "budget",
         "safety",
         "health",
+        "loans",
         "networth",
         "goals",
         "savings",
@@ -60,13 +64,14 @@ impl PlanTab {
     /// Whether the tab exists for a country. In Austria health insurance is
     /// part of the social insurance on the Income tab.
     pub fn shown_for(self, country: Country) -> bool {
-        self != Self::Health || country == Country::Us
+        !matches!(self, Self::Health | Self::Loans) || country == Country::Us
     }
 
     /// Catalog id of the tab's name.
     pub fn label_id(self) -> &'static str {
         match self {
             Self::Health => "ui.plan.tab.health",
+            Self::Loans => "ui.plan.tab.loans",
             Self::Overview => "ui.plan.tab.overview",
             Self::Income => "ui.plan.tab.income",
             Self::Budget => "ui.plan.tab.budget",
@@ -183,6 +188,8 @@ pub struct PlannerState {
     /// The Income tab takes the health premium and the HSA contribution
     /// from the Health tab off the take-home pay.
     pub us_health_in_pay: bool,
+    /// Income and filing status are taken from the Income tab.
+    pub us_loan: UsStudentLoanInput,
 }
 
 impl Default for PlannerState {
@@ -238,6 +245,11 @@ impl Default for PlannerState {
                 ..Default::default()
             },
             us_health_in_pay: true,
+            us_loan: UsStudentLoanInput {
+                balance: 30_000.0,
+                rate: 0.0652,
+                ..Default::default()
+            },
         }
     }
 }

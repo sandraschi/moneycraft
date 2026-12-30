@@ -35,6 +35,7 @@ mod dialogs_tests;
 mod help;
 pub mod i18n;
 mod planner_health;
+mod planner_loans;
 pub mod planner_state;
 mod planner_tabs;
 mod planner_ui;
