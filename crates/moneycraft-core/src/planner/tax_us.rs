@@ -18,6 +18,17 @@ pub struct UsTakeHomeInput {
     pub k401_traditional: f64,
     /// Age at the end of the year, for the 401(k) catch-up.
     pub age: u32,
+    /// Yearly health insurance premium the worker pays.
+    pub health_premium: f64,
+    /// The premium is taken from pay before tax (a cafeteria plan): it is
+    /// free of income tax, Social Security and Medicare tax.
+    pub health_premium_pretax: bool,
+    /// Yearly HSA contribution of the worker, already within the legal
+    /// limit (the health topic works that out). Free of income tax.
+    pub hsa_contribution: f64,
+    /// The HSA contribution goes through payroll, which also frees it of
+    /// Social Security and Medicare tax.
+    pub hsa_via_payroll: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -33,7 +44,11 @@ pub struct UsTakeHomeReport {
     pub social_security: f64,
     /// Medicare including the additional 0.9 % on high wages.
     pub medicare: f64,
-    /// Wages minus 401(k), federal income tax, Social Security and Medicare.
+    /// The health premium and the HSA contribution taken off the pay.
+    pub health_premium: f64,
+    pub hsa_contribution: f64,
+    /// Wages minus 401(k), federal income tax, Social Security, Medicare,
+    /// the health premium and the HSA contribution.
     pub net_annual: f64,
     pub net_monthly: f64,
     /// Income tax plus FICA as a share of gross wages.
@@ -88,13 +103,23 @@ pub fn us_take_home(input: &UsTakeHomeInput, rules: &UsRules) -> UsTakeHomeRepor
     let planned = clean(input.k401_traditional);
     let k401 = planned.min(rules.k401_limit_at_age(input.age)).min(gross);
     let brackets = rules.brackets(status);
+    // Health costs can take no more than the pay left after the 401(k).
+    let premium = clean(input.health_premium).min(gross - k401);
+    let hsa = clean(input.hsa_contribution).min(gross - k401 - premium);
+    let pretax_premium = if input.health_premium_pretax {
+        premium
+    } else {
+        0.0
+    };
+    let fica_cut = pretax_premium + if input.hsa_via_payroll { hsa } else { 0.0 };
     let WageTaxes {
         taxable,
         income_tax,
         social_security,
         medicare,
-    } = wage_taxes(gross, k401, 0.0, 0.0, status, rules);
-    let net = gross - k401 - income_tax - social_security - medicare;
+    } = wage_taxes(gross, k401, pretax_premium + hsa, fica_cut, status, rules);
+    // Costs paid after tax can exceed what the taxes leave; the pay ends at zero.
+    let net = (gross - k401 - income_tax - social_security - medicare - premium - hsa).max(0.0);
     UsTakeHomeReport {
         tax_year: rules.year,
         k401_counted: k401,
@@ -103,6 +128,8 @@ pub fn us_take_home(input: &UsTakeHomeInput, rules: &UsRules) -> UsTakeHomeRepor
         federal_income_tax: income_tax,
         social_security,
         medicare,
+        health_premium: premium,
+        hsa_contribution: hsa,
         net_annual: net,
         net_monthly: net / 12.0,
         effective_rate: if gross > 0.0 {

@@ -58,6 +58,7 @@ fn take_home_single_100k_2026() {
             filing_status: FilingStatus::Single,
             k401_traditional: 0.0,
             age: 35,
+            ..Default::default()
         },
         rules,
     );
@@ -80,6 +81,7 @@ fn k401_lowers_income_tax_but_not_fica_and_is_capped() {
         filing_status: FilingStatus::Single,
         k401_traditional: 10_000.0,
         age: 35,
+        ..Default::default()
     };
     let r = us_take_home(&input, rules);
     assert!(close(r.taxable_income, 73_900.0));
@@ -107,6 +109,7 @@ fn high_wages_stop_social_security_and_add_medicare() {
             filing_status: FilingStatus::Single,
             k401_traditional: 0.0,
             age: 40,
+            ..Default::default()
         },
         rules,
     );
@@ -147,6 +150,7 @@ fn awkward_inputs_stay_finite() {
                         filing_status: status,
                         k401_traditional: k,
                         age: 0,
+                        ..Default::default()
                     },
                     rules,
                 );
@@ -159,4 +163,94 @@ fn awkward_inputs_stay_finite() {
             }
         }
     }
+}
+
+#[test]
+fn health_costs_come_off_the_pay_and_match_the_health_topic() {
+    use moneycraft_core::planner::{us_health, UsHealthInput};
+    let rules = us_rules(2026).expect("2026");
+    let base = UsTakeHomeInput {
+        gross_annual: 85_000.0,
+        filing_status: FilingStatus::Single,
+        k401_traditional: 6_000.0,
+        age: 35,
+        ..Default::default()
+    };
+    let without = us_take_home(&base, rules);
+    for (pretax, payroll) in [(true, true), (true, false), (false, true), (false, false)] {
+        let health = us_health(
+            &UsHealthInput {
+                premium_monthly: 150.0,
+                premium_pretax: pretax,
+                deductible: 2_000.0,
+                coinsurance: 0.2,
+                out_of_pocket_max: 6_000.0,
+                expected_care: 3_000.0,
+                hsa_own: 1_500.0,
+                hsa_via_payroll: payroll,
+                gross_annual: 85_000.0,
+                filing_status: FilingStatus::Single,
+                k401_traditional: 6_000.0,
+                age: 35,
+                ..Default::default()
+            },
+            rules,
+        );
+        let with = us_take_home(
+            &UsTakeHomeInput {
+                health_premium: 1_800.0,
+                health_premium_pretax: pretax,
+                hsa_contribution: 1_500.0,
+                hsa_via_payroll: payroll,
+                ..base.clone()
+            },
+            rules,
+        );
+        assert!(close(with.health_premium, 1_800.0) && close(with.hsa_contribution, 1_500.0));
+        // The pay falls by the costs, less the tax the health topic says is saved.
+        assert!(close(
+            with.net_annual,
+            without.net_annual - 3_300.0 + health.tax_saved
+        ));
+    }
+    // Pre-tax premium and payroll HSA: 3,300 less wages for income tax and FICA.
+    let both = us_take_home(
+        &UsTakeHomeInput {
+            health_premium: 1_800.0,
+            health_premium_pretax: true,
+            hsa_contribution: 1_500.0,
+            hsa_via_payroll: true,
+            ..base.clone()
+        },
+        rules,
+    );
+    assert!(close(both.taxable_income, without.taxable_income - 3_300.0));
+    assert!(close(both.social_security, (85_000.0 - 3_300.0) * 0.062));
+    assert!(close(
+        both.net_annual,
+        without.net_annual - 3_300.0 + 978.45
+    ));
+    // An after-tax premium changes no tax.
+    let after_tax = us_take_home(
+        &UsTakeHomeInput {
+            health_premium: 1_800.0,
+            ..base.clone()
+        },
+        rules,
+    );
+    assert!(close(
+        after_tax.federal_income_tax,
+        without.federal_income_tax
+    ));
+    assert!(close(after_tax.net_annual, without.net_annual - 1_800.0));
+    // Costs above the pay cannot make the pay negative.
+    let huge = us_take_home(
+        &UsTakeHomeInput {
+            health_premium: 1e9,
+            hsa_contribution: f64::NAN,
+            ..base
+        },
+        rules,
+    );
+    assert!(huge.net_annual.is_finite() && huge.net_annual >= 0.0);
 }
