@@ -69,6 +69,11 @@ pub struct UsRules {
     /// Maximum annual limitation on cost sharing under the Affordable Care
     /// Act, self-only and other coverage.
     pub aca_max_out_of_pocket: (f64, f64),
+    /// Highest student loan interest deduction of a year.
+    pub student_interest_max: f64,
+    /// Income (start, end) over which the student loan interest deduction
+    /// shrinks to nothing, by filing status.
+    pub student_interest_phase_out: [(f64, f64); 3],
     /// Social Security benefit formula bend points for people turning 62 in
     /// this year.
     pub pia_bend_points: (f64, f64),
@@ -97,6 +102,10 @@ impl UsRules {
 
     pub fn additional_medicare_threshold(&self, status: FilingStatus) -> f64 {
         self.additional_medicare_threshold[status.index()]
+    }
+
+    pub fn student_interest_phase_out(&self, status: FilingStatus) -> (f64, f64) {
+        self.student_interest_phase_out[status.index()]
     }
 
     pub fn roth_ira_phase_out(&self, status: FilingStatus) -> (f64, f64) {
@@ -147,6 +156,19 @@ const fn b(over: f64, rate: f64) -> Bracket {
     Bracket { over, rate }
 }
 
+const STUDENT_AID_RATES: Source = Source {
+    label: "Federal Student Aid: interest rates and fees for Direct Loans first disbursed July 1, 2026 to June 30, 2027",
+    url: "https://studentaid.gov/understand-aid/types/loans/interest-rates",
+};
+const STUDENT_AID_PLANS: Source = Source {
+    label: "Federal Student Aid: Repayment Assistance Plan, Tiered Standard Plan, Income-Based Repayment (page updated Oct. 30, 2026)",
+    url: "https://studentaid.gov/announcements-events/big-updates/definitions",
+};
+const POVERTY_GUIDELINES: Source = Source {
+    label: "HHS poverty guidelines for 2026 (used for Income-Based Repayment)",
+    url: "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+};
+
 const SOURCES_2026: &[Source] = &[
     Source {
         label: "IRS Rev. Proc. 2025-32 (Internal Revenue Bulletin 2025-45): 2026 brackets, standard deduction, capital gains",
@@ -164,6 +186,13 @@ const SOURCES_2026: &[Source] = &[
         label: "CMS guidance of January 29, 2026: maximum annual limitation on cost sharing, 2026 and 2027",
         url: "https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf",
     },
+    Source {
+        label: "IRS Rev. Proc. 2025-32, section 4.29: 2026 student loan interest deduction phase-out",
+        url: "https://www.irs.gov/irb/2025-45_IRB",
+    },
+    STUDENT_AID_RATES,
+    STUDENT_AID_PLANS,
+    POVERTY_GUIDELINES,
     Source {
         label: "SSA 2027 COLA fact sheet (2026 column): wage base and rates",
         url: "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
@@ -195,6 +224,13 @@ const SOURCES_2027: &[Source] = &[
         label: "CMS guidance of January 29, 2026: maximum annual limitation on cost sharing, 2026 and 2027",
         url: "https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf",
     },
+    Source {
+        label: "IRS Rev. Proc. 2026-35, section 4.31: 2027 student loan interest deduction phase-out",
+        url: "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+    },
+    STUDENT_AID_RATES,
+    STUDENT_AID_PLANS,
+    POVERTY_GUIDELINES,
     Source {
         label: "SSA 2027 COLA fact sheet and contribution and benefit base",
         url: "https://www.ssa.gov/oact/cola/cbb.html",
@@ -265,6 +301,12 @@ pub static US_2026: UsRules = UsRules {
     hdhp_min_deductible: (1_700.0, 3_400.0),
     hdhp_max_out_of_pocket: (8_500.0, 17_000.0),
     aca_max_out_of_pocket: (10_600.0, 21_200.0),
+    student_interest_max: 2_500.0,
+    student_interest_phase_out: [
+        (85_000.0, 100_000.0),
+        (175_000.0, 205_000.0),
+        (85_000.0, 100_000.0),
+    ],
     pia_bend_points: (1_286.0, 7_749.0),
     sources: SOURCES_2026,
 };
@@ -325,6 +367,12 @@ pub static US_2027: UsRules = UsRules {
     hdhp_min_deductible: (1_750.0, 3_500.0),
     hdhp_max_out_of_pocket: (8_700.0, 17_400.0),
     aca_max_out_of_pocket: (12_000.0, 24_000.0),
+    student_interest_max: 2_500.0,
+    student_interest_phase_out: [
+        (90_000.0, 105_000.0),
+        (180_000.0, 210_000.0),
+        (90_000.0, 105_000.0),
+    ],
     pia_bend_points: (1_340.0, 8_077.0),
     sources: SOURCES_2027,
 };

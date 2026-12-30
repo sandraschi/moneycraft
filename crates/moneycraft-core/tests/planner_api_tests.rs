@@ -10,9 +10,11 @@ fn every_topic_answers_with_empty_input() {
     for topic in TOPICS {
         let out = run(topic, Some("at"), None, json!({}));
         // Health costs are a USA topic; Austria gets a hint, not a sum.
-        if topic == "health" {
+        if topic == "health" || topic == "student_loan" {
             assert_eq!(out["success"], false, "{out}");
-            assert!(out["hint"].as_str().is_some_and(|h| h.contains("salary")));
+            assert!(out["hint"]
+                .as_str()
+                .is_some_and(|h| h.contains("salary") || h.contains("debt")));
         } else {
             assert_eq!(out["success"], true, "{topic}: {out}");
         }

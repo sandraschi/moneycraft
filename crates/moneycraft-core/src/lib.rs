@@ -125,8 +125,8 @@ pub enum Command {
         config: PersonalWealthConfig,
     },
     /// Personal finance planner. Topics: budget, emergency, net_worth, goal,
-    /// debt, savings, salary, retirement, health, rules. Salary, retirement
-    /// and rules need a country ("at" or "us"); health is for "us" only. Year
+    /// debt, savings, salary, retirement, health, student_loan, rules. Salary, retirement
+    /// and rules need a country ("at" or "us"); health and student_loan are for "us" only. Year
     /// defaults to the newest rule table.
     Plan {
         topic: String,
