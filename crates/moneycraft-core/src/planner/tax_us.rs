@@ -42,19 +42,58 @@ pub struct UsTakeHomeReport {
     pub marginal_rate: f64,
 }
 
+/// Federal income tax and FICA on one year's wages.
+pub(crate) struct WageTaxes {
+    pub taxable: f64,
+    pub income_tax: f64,
+    pub social_security: f64,
+    pub medicare: f64,
+}
+
+impl WageTaxes {
+    pub fn total(&self) -> f64 {
+        self.income_tax + self.social_security + self.medicare
+    }
+}
+
+/// Taxes on `gross` wages after a 401(k) deferral of `k401`. `income_cut` is
+/// further pay that is free of income tax (a pre-tax health premium, an HSA
+/// contribution); `fica_cut` is the part of it that is also free of Social
+/// Security and Medicare tax.
+pub(crate) fn wage_taxes(
+    gross: f64,
+    k401: f64,
+    income_cut: f64,
+    fica_cut: f64,
+    status: FilingStatus,
+    rules: &UsRules,
+) -> WageTaxes {
+    let taxable = (gross - k401 - income_cut - rules.standard_deduction(status)).max(0.0);
+    // FICA is due on wages before the 401(k) deferral.
+    let fica_wages = (gross - fica_cut).max(0.0);
+    WageTaxes {
+        taxable,
+        income_tax: bracket_tax(rules.brackets(status), taxable),
+        social_security: fica_wages.min(rules.social_security_wage_base)
+            * rules.social_security_rate,
+        medicare: fica_wages * rules.medicare_rate
+            + (fica_wages - rules.additional_medicare_threshold(status)).max(0.0)
+                * rules.additional_medicare_rate,
+    }
+}
+
 pub fn us_take_home(input: &UsTakeHomeInput, rules: &UsRules) -> UsTakeHomeReport {
     let gross = clean(input.gross_annual);
     let status = input.filing_status;
     let planned = clean(input.k401_traditional);
     let k401 = planned.min(rules.k401_limit_at_age(input.age)).min(gross);
-    let taxable = (gross - k401 - rules.standard_deduction(status)).max(0.0);
     let brackets = rules.brackets(status);
-    let income_tax = bracket_tax(brackets, taxable);
-    // FICA is due on wages before the 401(k) deferral.
-    let social_security = gross.min(rules.social_security_wage_base) * rules.social_security_rate;
-    let medicare = gross * rules.medicare_rate
-        + (gross - rules.additional_medicare_threshold(status)).max(0.0)
-            * rules.additional_medicare_rate;
+    let WageTaxes {
+        taxable,
+        income_tax,
+        social_security,
+        medicare,
+    } = wage_taxes(gross, k401, 0.0, 0.0, status, rules);
     let net = gross - k401 - income_tax - social_security - medicare;
     UsTakeHomeReport {
         tax_year: rules.year,

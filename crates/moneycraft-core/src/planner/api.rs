@@ -7,11 +7,11 @@ use serde_json::{json, Value};
 
 use super::{
     at_net_salary, at_retirement, at_rules, budget, debt_payoff, emergency_fund, goal, net_worth,
-    savings, us_retirement, us_rules, us_take_home, Country, AT_YEARS, US_YEARS,
+    savings, us_health, us_retirement, us_rules, us_take_home, Country, AT_YEARS, US_YEARS,
 };
 
-/// Every topic [`run`] accepts.
-pub const TOPICS: [&str; 9] = [
+/// Every topic [`run`] accepts. `health` is for the USA only.
+pub const TOPICS: [&str; 10] = [
     "budget",
     "emergency",
     "net_worth",
@@ -20,6 +20,7 @@ pub const TOPICS: [&str; 9] = [
     "savings",
     "salary",
     "retirement",
+    "health",
     "rules",
 ];
 
@@ -185,6 +186,26 @@ fn run_inner(
                     &read(
                         input,
                         r#"{"age": 40, "retire_age": 67, "salary": 85000, "balance_now": 50000, "employee_contribution": 8000, "annual_return": 0.06, "annual_inflation": 0.025, "claim_age": 67}"#,
+                    )?,
+                    rules,
+                );
+                with_rules(topic, Country::Us, year, report, rules.sources)
+            }
+        },
+        "health" => match parse_country(country)? {
+            Country::At => {
+                return Err(fail(
+                    "The health topic covers the USA only.".to_string(),
+                    "In Austria health insurance is part of the social insurance taken from pay: see topic \"salary\" with country \"at\".",
+                ))
+            }
+            Country::Us => {
+                let year = pick_year(year, &US_YEARS)?;
+                let rules = us_rules(year).ok_or_else(|| missing(year))?;
+                let report = us_health(
+                    &read(
+                        input,
+                        r#"{"coverage": "SelfOnly", "premium_monthly": 150, "premium_pretax": true, "deductible": 2000, "coinsurance": 0.2, "out_of_pocket_max": 6000, "expected_care": 3000, "hsa_own": 1500, "hsa_via_payroll": true, "age": 35, "gross_annual": 85000}"#,
                     )?,
                     rules,
                 );

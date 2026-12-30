@@ -57,6 +57,18 @@ pub struct UsRules {
     pub roth_ira_phase_out: [(f64, f64); 3],
     /// HSA limit for self-only and family coverage.
     pub hsa_limit: (f64, f64),
+    /// Extra HSA contribution from age 55. Set in the law, not indexed; read
+    /// from the 2025 edition of IRS Publication 969.
+    pub hsa_catch_up_55: f64,
+    /// Lowest yearly deductible of a high deductible health plan, self-only
+    /// and family coverage.
+    pub hdhp_min_deductible: (f64, f64),
+    /// Highest yearly out-of-pocket expenses of a high deductible health
+    /// plan, self-only and family coverage.
+    pub hdhp_max_out_of_pocket: (f64, f64),
+    /// Maximum annual limitation on cost sharing under the Affordable Care
+    /// Act, self-only and other coverage.
+    pub aca_max_out_of_pocket: (f64, f64),
     /// Social Security benefit formula bend points for people turning 62 in
     /// this year.
     pub pia_bend_points: (f64, f64),
@@ -145,8 +157,12 @@ const SOURCES_2026: &[Source] = &[
         url: "https://www.irs.gov/pub/irs-drop/n-25-67.pdf",
     },
     Source {
-        label: "IRS Rev. Proc. 2025-19: 2026 HSA limits",
+        label: "IRS Rev. Proc. 2025-19: 2026 HSA limits and high deductible health plan",
         url: "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+    },
+    Source {
+        label: "CMS guidance of January 29, 2026: maximum annual limitation on cost sharing, 2026 and 2027",
+        url: "https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf",
     },
     Source {
         label: "SSA 2027 COLA fact sheet (2026 column): wage base and rates",
@@ -172,8 +188,12 @@ const SOURCES_2027: &[Source] = &[
         url: "https://www.irs.gov/pub/irs-drop/n-26-66.pdf",
     },
     Source {
-        label: "IRS Rev. Proc. 2026-24: 2027 HSA limits",
+        label: "IRS Rev. Proc. 2026-24: 2027 HSA limits and high deductible health plan",
         url: "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+    },
+    Source {
+        label: "CMS guidance of January 29, 2026: maximum annual limitation on cost sharing, 2026 and 2027",
+        url: "https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf",
     },
     Source {
         label: "SSA 2027 COLA fact sheet and contribution and benefit base",
@@ -241,6 +261,10 @@ pub static US_2026: UsRules = UsRules {
         (153_000.0, 168_000.0),
     ],
     hsa_limit: (4_400.0, 8_750.0),
+    hsa_catch_up_55: 1_000.0,
+    hdhp_min_deductible: (1_700.0, 3_400.0),
+    hdhp_max_out_of_pocket: (8_500.0, 17_000.0),
+    aca_max_out_of_pocket: (10_600.0, 21_200.0),
     pia_bend_points: (1_286.0, 7_749.0),
     sources: SOURCES_2026,
 };
@@ -297,6 +321,10 @@ pub static US_2027: UsRules = UsRules {
         (158_000.0, 173_000.0),
     ],
     hsa_limit: (4_500.0, 9_000.0),
+    hsa_catch_up_55: 1_000.0,
+    hdhp_min_deductible: (1_750.0, 3_500.0),
+    hdhp_max_out_of_pocket: (8_700.0, 17_400.0),
+    aca_max_out_of_pocket: (12_000.0, 24_000.0),
     pia_bend_points: (1_340.0, 8_077.0),
     sources: SOURCES_2027,
 };
