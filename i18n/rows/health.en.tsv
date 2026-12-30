@@ -1,0 +1,37 @@
+ui.plan.tab.health	Health
+ui.plan.health.plan	Your health plan
+ui.plan.health.coverage	Who is covered
+ui.plan.health.coverage.self	Only me
+ui.plan.health.coverage.family	Family
+ui.plan.health.premium	Premium per month (your share)
+ui.plan.health.premium_pretax	The premium is taken from my pay before tax
+ui.plan.health.deductible	Deductible per year
+ui.plan.health.coinsurance	Coinsurance after the deductible
+ui.plan.health.oop_max	Out-of-pocket maximum per year
+ui.plan.health.care	Medical bills you expect per year
+ui.plan.health.plan_hint	These numbers are in the plan's Summary of Benefits and Coverage. Copays and care outside the network are not calculated.
+ui.plan.health.hsa	Health savings account (HSA)
+ui.plan.health.hsa_own	Your HSA contribution per year
+ui.plan.health.hsa_employer	Employer HSA contribution per year
+ui.plan.health.hsa_payroll	My contribution goes through payroll
+ui.plan.health.hsa_stated	The plan's documents say it is HSA-eligible
+ui.plan.health.hsa_limit	HSA limit {year} for this coverage and age: {limit}. The employer's share counts toward it.
+ui.plan.health.hdhp_rule	In {year} a plan counts for an HSA with a deductible of at least {deductible} and an out-of-pocket maximum of at most {max}.
+ui.plan.health.wages_hint	Wages, filing status, 401(k) and age come from the Income tab.
+ui.plan.health.result	A year of health costs
+ui.plan.health.typical_month	Plan for this per month
+ui.plan.health.premiums_year	Premiums per year
+ui.plan.health.expected	Your share of the expected bills
+ui.plan.health.typical_year	Typical year
+ui.plan.health.worst_year	Worst year: premiums plus the maximum
+ui.plan.health.tax_saved	Tax saved by the pre-tax premium and the HSA
+ui.plan.health.after_tax	Typical year after the tax saved
+ui.plan.health.hsa_total	Into the HSA this year, employer included
+ui.plan.health.notes	Good to know
+ui.plan.health.max_assumed	No out-of-pocket maximum entered. The legal limit for Marketplace plans in {year}, {limit}, is used.
+ui.plan.health.max_above	The maximum you entered is above the legal limit for Marketplace plans in {year}, {limit}. Check the number in your plan documents.
+ui.plan.health.not_eligible	By its deductible and maximum this plan does not count for an HSA, so no HSA contribution is counted. Tick the box if the plan's documents say it is HSA-eligible.
+ui.plan.health.hsa_capped	Your HSA contribution is above the limit. Only {amount} is counted.
+ui.plan.health.worst_hint	Keep the worst year within reach, in savings, in the HSA, or both. Premiums do not count toward the out-of-pocket maximum.
+ui.plan.health.budget_hint	The Income tab does not take the premium off your pay. Put the monthly amount above into Needs in your budget.
+ui.plan.health.scope	Not calculated: copays, care outside the network, premium tax credits, Medicare, Medicaid, dental and vision plans, and state rules.

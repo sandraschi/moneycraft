@@ -1003,3 +1003,40 @@
 @id	ui.plan.future.open	GitHubでUbiCraftを開く
 @id	dialog.palette.nav_planner	ナビゲーション: プランナー
 @id	dialog.palette.nav_planner_desc	個人向け資金プランナーを開く
+@id	ui.plan.tab.health	医療
+@id	ui.plan.health.plan	加入している医療保険
+@id	ui.plan.health.coverage	保険の対象
+@id	ui.plan.health.coverage.self	本人のみ
+@id	ui.plan.health.coverage.family	家族
+@id	ui.plan.health.premium	保険料（月額、自己負担分）
+@id	ui.plan.health.premium_pretax	保険料は税引き前の給与から差し引かれる
+@id	ui.plan.health.deductible	免責額（年額）
+@id	ui.plan.health.coinsurance	免責額を超えた後の自己負担割合
+@id	ui.plan.health.oop_max	自己負担の上限（年額）
+@id	ui.plan.health.care	1 年間に見込む医療費
+@id	ui.plan.health.plan_hint	これらの数字は保険の給付概要書（Summary of Benefits and Coverage）に記載されています。定額の窓口負担（コペイ）とネットワーク外の診療は計算していません。
+@id	ui.plan.health.hsa	医療貯蓄口座（HSA）
+@id	ui.plan.health.hsa_own	ご自身の HSA 拠出額（年額）
+@id	ui.plan.health.hsa_employer	雇用主の HSA 拠出額（年額）
+@id	ui.plan.health.hsa_payroll	自分の拠出は給与天引きで行う
+@id	ui.plan.health.hsa_stated	保険の書類に HSA 対象と記載されている
+@id	ui.plan.health.hsa_limit	{year} 年の HSA 上限（この対象と年齢）：{limit}。雇用主の拠出分も上限に含まれます。
+@id	ui.plan.health.hdhp_rule	{year} 年は、免責額が {deductible} 以上、自己負担の上限が {max} 以下の保険が HSA の対象になります。
+@id	ui.plan.health.wages_hint	給与、申告資格、401(k)、年齢は「収入」タブの値を使います。
+@id	ui.plan.health.result	1 年間の医療費
+@id	ui.plan.health.typical_month	毎月見込んでおく額
+@id	ui.plan.health.premiums_year	保険料（年額）
+@id	ui.plan.health.expected	見込む医療費のうち自己負担分
+@id	ui.plan.health.typical_year	通常の年
+@id	ui.plan.health.worst_year	最悪の年：保険料と自己負担の上限
+@id	ui.plan.health.tax_saved	税引き前の保険料と HSA による節税額
+@id	ui.plan.health.after_tax	節税後の通常の年
+@id	ui.plan.health.hsa_total	今年 HSA に入る額（雇用主分を含む）
+@id	ui.plan.health.notes	知っておきたいこと
+@id	ui.plan.health.max_assumed	自己負担の上限が入力されていません。{year} 年のマーケットプレイス保険の法定上限 {limit} を使います。
+@id	ui.plan.health.max_above	入力した上限は、{year} 年のマーケットプレイス保険の法定上限 {limit} を超えています。保険の書類で数字を確認してください。
+@id	ui.plan.health.not_eligible	免責額と上限から見て、この保険は HSA の対象ではないため、HSA 拠出は計算に入れていません。保険の書類に HSA 対象と記載されている場合は、チェックを入れてください。
+@id	ui.plan.health.hsa_capped	HSA 拠出額が上限を超えています。計算に入れるのは {amount} までです。
+@id	ui.plan.health.worst_hint	最悪の年の額を、貯蓄か HSA、またはその両方で払えるようにしておきましょう。保険料は自己負担の上限に含まれません。
+@id	ui.plan.health.budget_hint	「収入」タブでは保険料を給与から差し引いていません。上の月額を予算の「必要な支出」に入れてください。
+@id	ui.plan.health.scope	計算していないもの：定額の窓口負担（コペイ）、ネットワーク外の診療、保険料の税額控除、メディケア、メディケイド、歯科と眼科の保険、州ごとの規則。

@@ -1003,3 +1003,40 @@
 @id	ui.plan.future.open	在 GitHub 上打开 UbiCraft
 @id	dialog.palette.nav_planner	导航：规划器
 @id	dialog.palette.nav_planner_desc	打开个人理财规划器
+@id	ui.plan.tab.health	医疗
+@id	ui.plan.health.plan	你的医疗保险
+@id	ui.plan.health.coverage	承保对象
+@id	ui.plan.health.coverage.self	仅本人
+@id	ui.plan.health.coverage.family	家庭
+@id	ui.plan.health.premium	每月保费（你承担的部分）
+@id	ui.plan.health.premium_pretax	保费从我的税前工资中扣除
+@id	ui.plan.health.deductible	每年免赔额
+@id	ui.plan.health.coinsurance	超过免赔额后的自付比例
+@id	ui.plan.health.oop_max	每年自付上限
+@id	ui.plan.health.care	预计每年的医疗费用
+@id	ui.plan.health.plan_hint	这些数字写在保险的福利与承保摘要（Summary of Benefits and Coverage）里。定额自付（copay）和网络外就医不在计算范围内。
+@id	ui.plan.health.hsa	健康储蓄账户（HSA）
+@id	ui.plan.health.hsa_own	你每年的 HSA 供款
+@id	ui.plan.health.hsa_employer	雇主每年的 HSA 供款
+@id	ui.plan.health.hsa_payroll	我的供款通过工资扣缴
+@id	ui.plan.health.hsa_stated	保险文件写明可以搭配 HSA
+@id	ui.plan.health.hsa_limit	{year} 年 HSA 上限（按此承保对象和年龄）：{limit}。雇主的供款也计入上限。
+@id	ui.plan.health.hdhp_rule	{year} 年，免赔额不低于 {deductible} 且自付上限不高于 {max} 的保险可以搭配 HSA。
+@id	ui.plan.health.wages_hint	工资、报税身份、401(k) 和年龄取自“收入”标签页。
+@id	ui.plan.health.result	一年的医疗开支
+@id	ui.plan.health.typical_month	每月应预留
+@id	ui.plan.health.premiums_year	每年保费
+@id	ui.plan.health.expected	预计费用中你自付的部分
+@id	ui.plan.health.typical_year	普通年份
+@id	ui.plan.health.worst_year	最坏年份：保费加自付上限
+@id	ui.plan.health.tax_saved	税前保费和 HSA 省下的税
+@id	ui.plan.health.after_tax	扣除节税后的普通年份
+@id	ui.plan.health.hsa_total	今年存入 HSA 的金额（含雇主）
+@id	ui.plan.health.notes	需要知道的事
+@id	ui.plan.health.max_assumed	没有填写自付上限。这里使用 {year} 年 Marketplace 保险的法定上限 {limit}。
+@id	ui.plan.health.max_above	你填写的上限高于 {year} 年 Marketplace 保险的法定上限 {limit}。请核对保险文件中的数字。
+@id	ui.plan.health.not_eligible	按免赔额和自付上限，这份保险不能搭配 HSA，因此没有计入 HSA 供款。如果保险文件写明可以搭配 HSA，请勾选该选项。
+@id	ui.plan.health.hsa_capped	你的 HSA 供款超过上限。只计入 {amount}。
+@id	ui.plan.health.worst_hint	要让最坏年份的开支付得起：用储蓄、HSA，或两者一起。保费不计入自付上限。
+@id	ui.plan.health.budget_hint	“收入”标签页没有从工资中扣除保费。请把上面的每月金额填入预算的“必需”。
+@id	ui.plan.health.scope	未计算：定额自付（copay）、网络外就医、保费税收抵免、Medicare、Medicaid、牙科和眼科保险，以及各州的规定。

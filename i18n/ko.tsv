@@ -1004,3 +1004,40 @@
 @id	ui.plan.future.open	GitHub에서 UbiCraft 열기
 @id	dialog.palette.nav_planner	탐색: 플래너
 @id	dialog.palette.nav_planner_desc	개인 재무 플래너 열기
+@id	ui.plan.tab.health	의료
+@id	ui.plan.health.plan	가입한 건강보험
+@id	ui.plan.health.coverage	보장 대상
+@id	ui.plan.health.coverage.self	본인만
+@id	ui.plan.health.coverage.family	가족
+@id	ui.plan.health.premium	월 보험료(본인 부담분)
+@id	ui.plan.health.premium_pretax	보험료가 세전 급여에서 공제됩니다
+@id	ui.plan.health.deductible	연간 공제액(디덕터블)
+@id	ui.plan.health.coinsurance	공제액 이후 본인 부담 비율
+@id	ui.plan.health.oop_max	연간 본인 부담 상한액
+@id	ui.plan.health.care	연간 예상 의료비
+@id	ui.plan.health.plan_hint	이 숫자들은 보험의 보장 요약서(Summary of Benefits and Coverage)에 있습니다. 정액 본인 부담금(코페이)과 네트워크 밖 진료는 계산하지 않습니다.
+@id	ui.plan.health.hsa	의료 저축 계좌(HSA)
+@id	ui.plan.health.hsa_own	연간 본인 HSA 납입액
+@id	ui.plan.health.hsa_employer	연간 고용주 HSA 납입액
+@id	ui.plan.health.hsa_payroll	내 납입액은 급여에서 바로 납입됩니다
+@id	ui.plan.health.hsa_stated	보험 서류에 HSA 대상이라고 적혀 있습니다
+@id	ui.plan.health.hsa_limit	{year}년 HSA 한도(이 보장 대상과 나이): {limit}. 고용주 납입액도 한도에 포함됩니다.
+@id	ui.plan.health.hdhp_rule	{year}년에는 공제액이 {deductible} 이상이고 본인 부담 상한액이 {max} 이하인 보험이 HSA 대상입니다.
+@id	ui.plan.health.wages_hint	급여, 납세자 신고 유형, 401(k), 나이는 소득 탭의 값을 사용합니다.
+@id	ui.plan.health.result	1년 의료비
+@id	ui.plan.health.typical_month	매달 잡아 둘 금액
+@id	ui.plan.health.premiums_year	연간 보험료
+@id	ui.plan.health.expected	예상 의료비 중 본인 부담
+@id	ui.plan.health.typical_year	보통의 해
+@id	ui.plan.health.worst_year	최악의 해: 보험료와 본인 부담 상한액
+@id	ui.plan.health.tax_saved	세전 보험료와 HSA로 줄어든 세금
+@id	ui.plan.health.after_tax	절세 후 보통의 해
+@id	ui.plan.health.hsa_total	올해 HSA에 들어가는 금액(고용주 포함)
+@id	ui.plan.health.notes	알아 두면 좋은 점
+@id	ui.plan.health.max_assumed	본인 부담 상한액을 입력하지 않았습니다. {year}년 마켓플레이스 보험의 법정 한도 {limit}을(를) 사용합니다.
+@id	ui.plan.health.max_above	입력한 상한액이 {year}년 마켓플레이스 보험의 법정 한도 {limit}보다 높습니다. 보험 서류에서 숫자를 확인하세요.
+@id	ui.plan.health.not_eligible	공제액과 상한액으로 보면 이 보험은 HSA 대상이 아니므로 HSA 납입액을 계산에 넣지 않았습니다. 보험 서류에 HSA 대상이라고 적혀 있으면 확인란을 선택하세요.
+@id	ui.plan.health.hsa_capped	HSA 납입액이 한도를 넘습니다. {amount}까지만 계산에 넣습니다.
+@id	ui.plan.health.worst_hint	최악의 해에 드는 금액을 저축이나 HSA, 또는 둘 다로 감당할 수 있게 해 두세요. 보험료는 본인 부담 상한액에 포함되지 않습니다.
+@id	ui.plan.health.budget_hint	소득 탭은 급여에서 보험료를 빼지 않습니다. 위의 월 금액을 예산의 필수 지출에 넣으세요.
+@id	ui.plan.health.scope	계산하지 않는 항목: 정액 본인 부담금(코페이), 네트워크 밖 진료, 보험료 세액 공제, 메디케어, 메디케이드, 치과 및 안과 보험, 주별 규정.

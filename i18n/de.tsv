@@ -1003,3 +1003,40 @@
 @id	ui.plan.future.open	UbiCraft auf GitHub öffnen
 @id	dialog.palette.nav_planner	Navigation: Planer
 @id	dialog.palette.nav_planner_desc	Den persönlichen Finanzplaner öffnen
+@id	ui.plan.tab.health	Gesundheit
+@id	ui.plan.health.plan	Ihre Krankenversicherung
+@id	ui.plan.health.coverage	Wer versichert ist
+@id	ui.plan.health.coverage.self	Nur ich
+@id	ui.plan.health.coverage.family	Familie
+@id	ui.plan.health.premium	Prämie pro Monat (Ihr Anteil)
+@id	ui.plan.health.premium_pretax	Die Prämie wird vor Steuern vom Gehalt abgezogen
+@id	ui.plan.health.deductible	Selbstbehalt pro Jahr (Deductible)
+@id	ui.plan.health.coinsurance	Eigenanteil nach dem Selbstbehalt (Coinsurance)
+@id	ui.plan.health.oop_max	Höchstbetrag der Eigenkosten pro Jahr (Out-of-Pocket Maximum)
+@id	ui.plan.health.care	Erwartete Arztrechnungen pro Jahr
+@id	ui.plan.health.plan_hint	Diese Zahlen stehen in der Leistungsübersicht des Tarifs (Summary of Benefits and Coverage). Feste Zuzahlungen (Copays) und Behandlungen außerhalb des Netzwerks werden nicht berechnet.
+@id	ui.plan.health.hsa	Gesundheitssparkonto (HSA)
+@id	ui.plan.health.hsa_own	Ihre HSA-Einzahlung pro Jahr
+@id	ui.plan.health.hsa_employer	HSA-Einzahlung des Arbeitgebers pro Jahr
+@id	ui.plan.health.hsa_payroll	Meine Einzahlung läuft über die Gehaltsabrechnung
+@id	ui.plan.health.hsa_stated	Laut Tarifunterlagen ist der Tarif HSA-fähig
+@id	ui.plan.health.hsa_limit	HSA-Höchstbetrag {year} für diese Versicherung und dieses Alter: {limit}. Der Anteil des Arbeitgebers zählt mit.
+@id	ui.plan.health.hdhp_rule	{year} gilt ein Tarif als HSA-fähig mit einem Selbstbehalt von mindestens {deductible} und einem Höchstbetrag der Eigenkosten von höchstens {max}.
+@id	ui.plan.health.wages_hint	Gehalt, Veranlagungsstatus, 401(k) und Alter kommen aus dem Tab Einkommen.
+@id	ui.plan.health.result	Ein Jahr Gesundheitskosten
+@id	ui.plan.health.typical_month	Pro Monat einplanen
+@id	ui.plan.health.premiums_year	Prämien pro Jahr
+@id	ui.plan.health.expected	Ihr Anteil an den erwarteten Rechnungen
+@id	ui.plan.health.typical_year	Typisches Jahr
+@id	ui.plan.health.worst_year	Schlimmstes Jahr: Prämien plus Höchstbetrag
+@id	ui.plan.health.tax_saved	Steuerersparnis durch Prämie vor Steuern und HSA
+@id	ui.plan.health.after_tax	Typisches Jahr nach Steuerersparnis
+@id	ui.plan.health.hsa_total	In das HSA in diesem Jahr, mit Arbeitgeber
+@id	ui.plan.health.notes	Gut zu wissen
+@id	ui.plan.health.max_assumed	Kein Höchstbetrag der Eigenkosten eingegeben. Verwendet wird die gesetzliche Grenze für Marketplace-Tarife {year}: {limit}.
+@id	ui.plan.health.max_above	Der eingegebene Höchstbetrag liegt über der gesetzlichen Grenze für Marketplace-Tarife {year}: {limit}. Bitte die Zahl in den Tarifunterlagen prüfen.
+@id	ui.plan.health.not_eligible	Nach Selbstbehalt und Höchstbetrag ist dieser Tarif nicht HSA-fähig, daher wird keine HSA-Einzahlung gezählt. Das Kästchen ankreuzen, wenn die Tarifunterlagen ihn als HSA-fähig ausweisen.
+@id	ui.plan.health.hsa_capped	Ihre HSA-Einzahlung liegt über dem Höchstbetrag. Gezählt werden nur {amount}.
+@id	ui.plan.health.worst_hint	Das schlimmste Jahr sollte bezahlbar bleiben: aus Ersparnissen, aus dem HSA oder aus beidem. Prämien zählen nicht zum Höchstbetrag der Eigenkosten.
+@id	ui.plan.health.budget_hint	Der Tab Einkommen zieht die Prämie nicht vom Gehalt ab. Den Monatsbetrag oben im Budget unter Notwendiges eintragen.
+@id	ui.plan.health.scope	Nicht berechnet: feste Zuzahlungen (Copays), Behandlungen außerhalb des Netzwerks, Prämienzuschüsse (Premium Tax Credits), Medicare, Medicaid, Zahn- und Sehtarife sowie Regeln der Bundesstaaten.

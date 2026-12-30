@@ -1004,3 +1004,40 @@
 @id	ui.plan.future.open	Abrir UbiCraft en GitHub
 @id	dialog.palette.nav_planner	Navegación: Planificador
 @id	dialog.palette.nav_planner_desc	Abrir el planificador de finanzas personales
+@id	ui.plan.tab.health	Salud
+@id	ui.plan.health.plan	Su seguro de salud
+@id	ui.plan.health.coverage	Quién está cubierto
+@id	ui.plan.health.coverage.self	Solo yo
+@id	ui.plan.health.coverage.family	Familia
+@id	ui.plan.health.premium	Prima al mes (su parte)
+@id	ui.plan.health.premium_pretax	La prima se descuenta de mi salario antes de impuestos
+@id	ui.plan.health.deductible	Deducible al año
+@id	ui.plan.health.coinsurance	Coaseguro después del deducible
+@id	ui.plan.health.oop_max	Gasto máximo de su bolsillo al año (out-of-pocket maximum)
+@id	ui.plan.health.care	Gastos médicos que espera al año
+@id	ui.plan.health.plan_hint	Estas cifras están en el resumen de beneficios y cobertura del plan (Summary of Benefits and Coverage). Los copagos y la atención fuera de la red no se calculan.
+@id	ui.plan.health.hsa	Cuenta de ahorros para la salud (HSA)
+@id	ui.plan.health.hsa_own	Su aportación a la HSA al año
+@id	ui.plan.health.hsa_employer	Aportación de la empresa a la HSA al año
+@id	ui.plan.health.hsa_payroll	Mi aportación se hace por nómina
+@id	ui.plan.health.hsa_stated	Los documentos del plan dicen que es compatible con una HSA
+@id	ui.plan.health.hsa_limit	Límite de la HSA en {year} para esta cobertura y edad: {limit}. La parte de la empresa cuenta para el límite.
+@id	ui.plan.health.hdhp_rule	En {year} un plan es compatible con una HSA si tiene un deducible de al menos {deductible} y un gasto máximo de su bolsillo de como mucho {max}.
+@id	ui.plan.health.wages_hint	El salario, el estado civil para la declaración, el 401(k) y la edad vienen de la pestaña Ingresos.
+@id	ui.plan.health.result	Un año de gastos de salud
+@id	ui.plan.health.typical_month	Reserve esto al mes
+@id	ui.plan.health.premiums_year	Primas al año
+@id	ui.plan.health.expected	Su parte de los gastos esperados
+@id	ui.plan.health.typical_year	Año normal
+@id	ui.plan.health.worst_year	Peor año: primas más el máximo
+@id	ui.plan.health.tax_saved	Impuestos ahorrados con la prima antes de impuestos y la HSA
+@id	ui.plan.health.after_tax	Año normal después del ahorro de impuestos
+@id	ui.plan.health.hsa_total	A la HSA este año, con la empresa
+@id	ui.plan.health.notes	Conviene saber
+@id	ui.plan.health.max_assumed	No se indicó un gasto máximo de su bolsillo. Se usa el límite legal de los planes del Marketplace en {year}: {limit}.
+@id	ui.plan.health.max_above	El máximo indicado supera el límite legal de los planes del Marketplace en {year}: {limit}. Compruebe la cifra en los documentos del plan.
+@id	ui.plan.health.not_eligible	Por su deducible y su máximo, este plan no es compatible con una HSA, así que no se cuenta ninguna aportación. Marque la casilla si los documentos del plan dicen que es compatible con una HSA.
+@id	ui.plan.health.hsa_capped	Su aportación a la HSA supera el límite. Solo se cuentan {amount}.
+@id	ui.plan.health.worst_hint	Mantenga el peor año a su alcance: con ahorros, con la HSA o con ambos. Las primas no cuentan para el gasto máximo de su bolsillo.
+@id	ui.plan.health.budget_hint	La pestaña Ingresos no resta la prima de su salario. Anote el importe mensual de arriba en Necesidades, en su presupuesto.
+@id	ui.plan.health.scope	No se calcula: copagos, atención fuera de la red, créditos fiscales para la prima, Medicare, Medicaid, planes dentales y de la vista, ni las normas estatales.

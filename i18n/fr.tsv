@@ -1003,3 +1003,40 @@
 @id	ui.plan.future.open	Ouvrir UbiCraft sur GitHub
 @id	dialog.palette.nav_planner	Navigation : Planificateur
 @id	dialog.palette.nav_planner_desc	Ouvrir le planificateur de finances personnelles
+@id	ui.plan.tab.health	Santé
+@id	ui.plan.health.plan	Votre assurance santé
+@id	ui.plan.health.coverage	Personnes couvertes
+@id	ui.plan.health.coverage.self	Moi seulement
+@id	ui.plan.health.coverage.family	Famille
+@id	ui.plan.health.premium	Prime par mois (votre part)
+@id	ui.plan.health.premium_pretax	La prime est prélevée sur mon salaire avant impôt
+@id	ui.plan.health.deductible	Franchise par an (deductible)
+@id	ui.plan.health.coinsurance	Coassurance après la franchise
+@id	ui.plan.health.oop_max	Plafond annuel des frais à votre charge (out-of-pocket maximum)
+@id	ui.plan.health.care	Frais médicaux attendus par an
+@id	ui.plan.health.plan_hint	Ces chiffres figurent dans le résumé des garanties du contrat (Summary of Benefits and Coverage). Les tickets modérateurs fixes (copays) et les soins hors réseau ne sont pas calculés.
+@id	ui.plan.health.hsa	Compte d'épargne santé (HSA)
+@id	ui.plan.health.hsa_own	Votre versement HSA par an
+@id	ui.plan.health.hsa_employer	Versement HSA de l'employeur par an
+@id	ui.plan.health.hsa_payroll	Mon versement passe par la paie
+@id	ui.plan.health.hsa_stated	Les documents du contrat indiquent qu'il est compatible HSA
+@id	ui.plan.health.hsa_limit	Plafond HSA {year} pour cette couverture et cet âge : {limit}. La part de l'employeur compte dans ce plafond.
+@id	ui.plan.health.hdhp_rule	En {year}, un contrat est compatible HSA avec une franchise d'au moins {deductible} et un plafond de frais à votre charge d'au plus {max}.
+@id	ui.plan.health.wages_hint	Le salaire, la situation de déclaration, le 401(k) et l'âge viennent de l'onglet Revenus.
+@id	ui.plan.health.result	Une année de frais de santé
+@id	ui.plan.health.typical_month	À prévoir par mois
+@id	ui.plan.health.premiums_year	Primes par an
+@id	ui.plan.health.expected	Votre part des frais attendus
+@id	ui.plan.health.typical_year	Année ordinaire
+@id	ui.plan.health.worst_year	Pire année : primes plus plafond
+@id	ui.plan.health.tax_saved	Impôt économisé grâce à la prime avant impôt et au HSA
+@id	ui.plan.health.after_tax	Année ordinaire après l'économie d'impôt
+@id	ui.plan.health.hsa_total	Versé sur le HSA cette année, employeur compris
+@id	ui.plan.health.notes	Bon à savoir
+@id	ui.plan.health.max_assumed	Aucun plafond de frais saisi. La limite légale des contrats du Marketplace pour {year}, {limit}, est utilisée.
+@id	ui.plan.health.max_above	Le plafond saisi dépasse la limite légale des contrats du Marketplace pour {year}, {limit}. Vérifiez le chiffre dans les documents du contrat.
+@id	ui.plan.health.not_eligible	D'après sa franchise et son plafond, ce contrat n'est pas compatible HSA : aucun versement HSA n'est compté. Cochez la case si les documents du contrat indiquent qu'il est compatible HSA.
+@id	ui.plan.health.hsa_capped	Votre versement HSA dépasse le plafond. Seuls {amount} sont comptés.
+@id	ui.plan.health.worst_hint	Gardez la pire année à votre portée : avec votre épargne, le HSA, ou les deux. Les primes ne comptent pas dans le plafond des frais à votre charge.
+@id	ui.plan.health.budget_hint	L'onglet Revenus ne retire pas la prime de votre salaire. Inscrivez le montant mensuel ci-dessus dans Besoins, dans votre budget.
+@id	ui.plan.health.scope	Non calculé : tickets modérateurs fixes (copays), soins hors réseau, crédits d'impôt sur les primes, Medicare, Medicaid, contrats dentaires et optiques, règles des États.
