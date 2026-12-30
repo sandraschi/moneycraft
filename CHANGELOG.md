@@ -31,6 +31,10 @@ Work of 2026-12-29, in the source but not in a download yet.
   its numbers differ from the worked example, with a button to its tab and a "Hide this guide"
   choice that is saved with the plan. The overview tiles fill the width in even rows, carry a
   colour stripe, and the emergency fund tile shows a progress bar.
+- Planner, 2026-12-30: while the Planner is open the market ribbon, the news wire, the command
+  bar and the index list are hidden, so the plan has the whole window. The language picker
+  sits in the menu bar there, and a plan that cannot be saved is reported at the top of the
+  Planner. The other desks are unchanged. `--screenshot` opens the window maximised.
 - Planner, USA: a Health tab and the topic `health` (`moneycraft-cli plan health --country us`,
   MCP `finance_plan`), added 2026-12-30. From the plan's premium, deductible, coinsurance and
   out-of-pocket maximum it shows a typical year and the worst year, checks whether the plan
