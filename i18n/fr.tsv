@@ -840,7 +840,7 @@
 @id	ui.plan.income.us.k401_counted	Cotisation 401(k) prise en compte
 @id	ui.plan.income.us.marginal	Taux d'impôt sur votre prochain dollar
 @id	ui.plan.income.us.capped	Votre cotisation 401(k) prévue dépasse le plafond légal et a été ramenée à ce plafond.
-@id	ui.plan.income.us.scope	Impôt fédéral avec la seule déduction forfaitaire. Les impôts sur le revenu des États et des collectivités locales, les crédits d'impôt et les primes d'assurance maladie ne sont pas inclus.
+@id	ui.plan.income.us.scope	Impôt fédéral avec la déduction forfaitaire uniquement. Les impôts sur le revenu des États et des communes et les crédits d'impôt ne sont pas inclus. Les factures de médecin et d'hôpital ne sont pas déduites du salaire.
 @id	ui.plan.us.status.single	Célibataire
 @id	ui.plan.us.status.married	Marié, déclaration commune
 @id	ui.plan.us.status.head	Chef de famille
@@ -1019,7 +1019,7 @@
 @id	ui.plan.health.hsa_own	Votre versement HSA par an
 @id	ui.plan.health.hsa_employer	Versement HSA de l'employeur par an
 @id	ui.plan.health.hsa_payroll	Mon versement passe par la paie
-@id	ui.plan.health.hsa_stated	Les documents du contrat indiquent qu'il est compatible HSA
+@id	ui.plan.health.hsa_stated	Les documents du contrat indiquent qu'il est compatible HSA (depuis 2026, cela inclut les contrats bronze et catastrophe du Marketplace)
 @id	ui.plan.health.hsa_limit	Plafond HSA {year} pour cette couverture et cet âge : {limit}. La part de l'employeur compte dans ce plafond.
 @id	ui.plan.health.hdhp_rule	En {year}, un contrat est compatible HSA avec une franchise d'au moins {deductible} et un plafond de frais à votre charge d'au plus {max}.
 @id	ui.plan.health.wages_hint	Le salaire, la situation de déclaration, le 401(k) et l'âge viennent de l'onglet Revenus.
@@ -1038,5 +1038,8 @@
 @id	ui.plan.health.not_eligible	D'après sa franchise et son plafond, ce contrat n'est pas compatible HSA : aucun versement HSA n'est compté. Cochez la case si les documents du contrat indiquent qu'il est compatible HSA.
 @id	ui.plan.health.hsa_capped	Votre versement HSA dépasse le plafond. Seuls {amount} sont comptés.
 @id	ui.plan.health.worst_hint	Gardez la pire année à votre portée : avec votre épargne, le HSA, ou les deux. Les primes ne comptent pas dans le plafond des frais à votre charge.
-@id	ui.plan.health.budget_hint	L'onglet Revenus ne retire pas la prime de votre salaire. Inscrivez le montant mensuel ci-dessus dans Besoins, dans votre budget.
+@id	ui.plan.health.budget_hint	L'onglet Revenus déduit la prime et votre versement HSA de votre salaire, sauf si vous le désactivez là-bas. Prévoyez votre part des factures dans votre budget.
 @id	ui.plan.health.scope	Non calculé : tickets modérateurs fixes (copays), soins hors réseau, crédits d'impôt sur les primes, Medicare, Medicaid, contrats dentaires et optiques, règles des États.
+@id	ui.plan.income.us.health_in_pay	Déduire du salaire la prime d'assurance santé et mon versement HSA de l'onglet Santé
+@id	ui.plan.income.us.health_premium	Prime d'assurance santé
+@id	ui.plan.income.us.hsa	Versement HSA

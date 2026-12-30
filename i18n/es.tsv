@@ -841,7 +841,7 @@
 @id	ui.plan.income.us.k401_counted	Aportación al 401(k) computada
 @id	ui.plan.income.us.marginal	Tipo impositivo sobre su próximo dólar
 @id	ui.plan.income.us.capped	Su aportación prevista al 401(k) supera el límite legal y se ha reducido a ese límite.
-@id	ui.plan.income.us.scope	Solo impuesto federal con la deducción estándar. No se incluyen los impuestos estatales y locales sobre la renta, los créditos fiscales ni las primas de salud.
+@id	ui.plan.income.us.scope	Solo impuesto federal con la deducción estándar. No se incluyen los impuestos estatales y locales sobre la renta ni los créditos fiscales. Las facturas de médicos y hospitales no se descuentan del sueldo.
 @id	ui.plan.us.status.single	Soltero/a
 @id	ui.plan.us.status.married	Casados, declaración conjunta
 @id	ui.plan.us.status.head	Cabeza de familia
@@ -1020,7 +1020,7 @@
 @id	ui.plan.health.hsa_own	Su aportación a la HSA al año
 @id	ui.plan.health.hsa_employer	Aportación de la empresa a la HSA al año
 @id	ui.plan.health.hsa_payroll	Mi aportación se hace por nómina
-@id	ui.plan.health.hsa_stated	Los documentos del plan dicen que es compatible con una HSA
+@id	ui.plan.health.hsa_stated	Los documentos del plan indican que es compatible con una HSA (desde 2026 esto incluye los planes bronce y catastróficos del Marketplace)
 @id	ui.plan.health.hsa_limit	Límite de la HSA en {year} para esta cobertura y edad: {limit}. La parte de la empresa cuenta para el límite.
 @id	ui.plan.health.hdhp_rule	En {year} un plan es compatible con una HSA si tiene un deducible de al menos {deductible} y un gasto máximo de su bolsillo de como mucho {max}.
 @id	ui.plan.health.wages_hint	El salario, el estado civil para la declaración, el 401(k) y la edad vienen de la pestaña Ingresos.
@@ -1039,5 +1039,8 @@
 @id	ui.plan.health.not_eligible	Por su deducible y su máximo, este plan no es compatible con una HSA, así que no se cuenta ninguna aportación. Marque la casilla si los documentos del plan dicen que es compatible con una HSA.
 @id	ui.plan.health.hsa_capped	Su aportación a la HSA supera el límite. Solo se cuentan {amount}.
 @id	ui.plan.health.worst_hint	Mantenga el peor año a su alcance: con ahorros, con la HSA o con ambos. Las primas no cuentan para el gasto máximo de su bolsillo.
-@id	ui.plan.health.budget_hint	La pestaña Ingresos no resta la prima de su salario. Anote el importe mensual de arriba en Necesidades, en su presupuesto.
+@id	ui.plan.health.budget_hint	La pestaña Ingresos descuenta de su sueldo la prima y su aportación a la HSA, salvo que usted lo desactive allí. Prevea en su presupuesto su parte de las facturas.
 @id	ui.plan.health.scope	No se calcula: copagos, atención fuera de la red, créditos fiscales para la prima, Medicare, Medicaid, planes dentales y de la vista, ni las normas estatales.
+@id	ui.plan.income.us.health_in_pay	Descontar del sueldo la prima del seguro médico y mi aportación a la HSA de la pestaña Salud
+@id	ui.plan.income.us.health_premium	Prima del seguro médico
+@id	ui.plan.income.us.hsa	Aportación a la HSA

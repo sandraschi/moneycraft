@@ -840,7 +840,7 @@
 @id	ui.plan.income.us.k401_counted	Berücksichtigter 401(k)-Beitrag
 @id	ui.plan.income.us.marginal	Steuersatz auf den nächsten Dollar
 @id	ui.plan.income.us.capped	Der geplante 401(k)-Beitrag liegt über der gesetzlichen Höchstgrenze und wurde auf diese gekürzt.
-@id	ui.plan.income.us.scope	Nur Bundessteuer mit dem Standardabzug (Standard Deduction). Einkommensteuern der Bundesstaaten und Gemeinden, Steuergutschriften und Krankenversicherungsprämien sind nicht enthalten.
+@id	ui.plan.income.us.scope	Nur Bundessteuer mit dem Standardabzug (Standard Deduction). Einkommensteuern der Bundesstaaten und Gemeinden sowie Steuergutschriften sind nicht enthalten. Arzt- und Krankenhausrechnungen werden nicht vom Gehalt abgezogen.
 @id	ui.plan.us.status.single	Alleinstehend (Single)
 @id	ui.plan.us.status.married	Verheiratet, gemeinsame Veranlagung
 @id	ui.plan.us.status.head	Haushaltsvorstand (Head of Household)
@@ -1019,7 +1019,7 @@
 @id	ui.plan.health.hsa_own	Ihre HSA-Einzahlung pro Jahr
 @id	ui.plan.health.hsa_employer	HSA-Einzahlung des Arbeitgebers pro Jahr
 @id	ui.plan.health.hsa_payroll	Meine Einzahlung läuft über die Gehaltsabrechnung
-@id	ui.plan.health.hsa_stated	Laut Tarifunterlagen ist der Tarif HSA-fähig
+@id	ui.plan.health.hsa_stated	Laut Tarifunterlagen ist der Tarif HSA-fähig (seit 2026 auch Bronze- und Katastrophentarife vom Marketplace)
 @id	ui.plan.health.hsa_limit	HSA-Höchstbetrag {year} für diese Versicherung und dieses Alter: {limit}. Der Anteil des Arbeitgebers zählt mit.
 @id	ui.plan.health.hdhp_rule	{year} gilt ein Tarif als HSA-fähig mit einem Selbstbehalt von mindestens {deductible} und einem Höchstbetrag der Eigenkosten von höchstens {max}.
 @id	ui.plan.health.wages_hint	Gehalt, Veranlagungsstatus, 401(k) und Alter kommen aus dem Tab Einkommen.
@@ -1038,5 +1038,8 @@
 @id	ui.plan.health.not_eligible	Nach Selbstbehalt und Höchstbetrag ist dieser Tarif nicht HSA-fähig, daher wird keine HSA-Einzahlung gezählt. Das Kästchen ankreuzen, wenn die Tarifunterlagen ihn als HSA-fähig ausweisen.
 @id	ui.plan.health.hsa_capped	Ihre HSA-Einzahlung liegt über dem Höchstbetrag. Gezählt werden nur {amount}.
 @id	ui.plan.health.worst_hint	Das schlimmste Jahr sollte bezahlbar bleiben: aus Ersparnissen, aus dem HSA oder aus beidem. Prämien zählen nicht zum Höchstbetrag der Eigenkosten.
-@id	ui.plan.health.budget_hint	Der Tab Einkommen zieht die Prämie nicht vom Gehalt ab. Den Monatsbetrag oben im Budget unter Notwendiges eintragen.
+@id	ui.plan.health.budget_hint	Der Tab Einkommen zieht die Prämie und Ihre HSA-Einzahlung vom Gehalt ab, solange Sie das dort nicht abschalten. Planen Sie Ihren Anteil an den Rechnungen im Budget ein.
 @id	ui.plan.health.scope	Nicht berechnet: feste Zuzahlungen (Copays), Behandlungen außerhalb des Netzwerks, Prämienzuschüsse (Premium Tax Credits), Medicare, Medicaid, Zahn- und Sehtarife sowie Regeln der Bundesstaaten.
+@id	ui.plan.income.us.health_in_pay	Krankenversicherungsprämie und meine HSA-Einzahlung aus dem Tab Gesundheit vom Gehalt abziehen
+@id	ui.plan.income.us.health_premium	Krankenversicherungsprämie
+@id	ui.plan.income.us.hsa	HSA-Einzahlung

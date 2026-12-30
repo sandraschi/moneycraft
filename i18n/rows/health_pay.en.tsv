@@ -1,0 +1,6 @@
+ui.plan.income.us.health_in_pay	Take the health premium and my HSA contribution from the Health tab off the pay
+ui.plan.income.us.health_premium	Health insurance premium
+ui.plan.income.us.hsa	HSA contribution
+ui.plan.income.us.scope	Federal tax with the standard deduction only. State and local income taxes and tax credits are not included. Doctor and hospital bills are not taken off the pay.
+ui.plan.health.hsa_stated	The plan's documents say it is HSA-eligible (since 2026 this includes bronze and catastrophic Marketplace plans)
+ui.plan.health.budget_hint	The Income tab takes the premium and your HSA contribution off your pay, unless you switch that off there. Plan your share of the bills in your budget.

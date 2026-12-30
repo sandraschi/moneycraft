@@ -840,7 +840,7 @@
 @id	ui.plan.income.us.k401_counted	计入的 401(k) 供款
 @id	ui.plan.income.us.marginal	你下一美元收入的税率
 @id	ui.plan.income.us.capped	你计划的 401(k) 供款高于法定上限，已下调到上限。
-@id	ui.plan.income.us.scope	仅计算采用标准扣除额的联邦税。不包括州和地方所得税、税收抵免和医疗保险费。
+@id	ui.plan.income.us.scope	仅按标准扣除额计算联邦税。不含州和地方所得税以及税收抵免。医生和医院的账单不从工资中扣除。
 @id	ui.plan.us.status.single	单身
 @id	ui.plan.us.status.married	已婚合并申报
 @id	ui.plan.us.status.head	户主
@@ -1019,7 +1019,7 @@
 @id	ui.plan.health.hsa_own	你每年的 HSA 供款
 @id	ui.plan.health.hsa_employer	雇主每年的 HSA 供款
 @id	ui.plan.health.hsa_payroll	我的供款通过工资扣缴
-@id	ui.plan.health.hsa_stated	保险文件写明可以搭配 HSA
+@id	ui.plan.health.hsa_stated	计划文件写明可配合 HSA(自 2026 年起包括 Marketplace 的铜级计划和灾难计划)
 @id	ui.plan.health.hsa_limit	{year} 年 HSA 上限（按此承保对象和年龄）：{limit}。雇主的供款也计入上限。
 @id	ui.plan.health.hdhp_rule	{year} 年，免赔额不低于 {deductible} 且自付上限不高于 {max} 的保险可以搭配 HSA。
 @id	ui.plan.health.wages_hint	工资、报税身份、401(k) 和年龄取自“收入”标签页。
@@ -1038,5 +1038,8 @@
 @id	ui.plan.health.not_eligible	按免赔额和自付上限，这份保险不能搭配 HSA，因此没有计入 HSA 供款。如果保险文件写明可以搭配 HSA，请勾选该选项。
 @id	ui.plan.health.hsa_capped	你的 HSA 供款超过上限。只计入 {amount}。
 @id	ui.plan.health.worst_hint	要让最坏年份的开支付得起：用储蓄、HSA，或两者一起。保费不计入自付上限。
-@id	ui.plan.health.budget_hint	“收入”标签页没有从工资中扣除保费。请把上面的每月金额填入预算的“必需”。
+@id	ui.plan.health.budget_hint	“收入”标签页会从工资中扣除保费和您的 HSA 供款,除非您在那里关闭。请在预算中安排您自付的账单部分。
 @id	ui.plan.health.scope	未计算：定额自付（copay）、网络外就医、保费税收抵免、Medicare、Medicaid、牙科和眼科保险，以及各州的规定。
+@id	ui.plan.income.us.health_in_pay	从工资中扣除“医疗”标签页中的保费和我的 HSA 供款
+@id	ui.plan.income.us.health_premium	医疗保险保费
+@id	ui.plan.income.us.hsa	HSA 供款

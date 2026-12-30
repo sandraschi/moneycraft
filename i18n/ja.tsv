@@ -840,7 +840,7 @@
 @id	ui.plan.income.us.k401_counted	計算に入れた 401(k) 拠出額
 @id	ui.plan.income.us.marginal	次の 1 ドルにかかる税率
 @id	ui.plan.income.us.capped	予定している 401(k) 拠出額が法定上限を超えているため、上限額に引き下げました。
-@id	ui.plan.income.us.scope	標準控除のみを適用した連邦税です。州と地方の所得税、税額控除、健康保険料は含まれていません。
+@id	ui.plan.income.us.scope	標準控除のみを使った連邦税です。州税・地方所得税と税額控除は含みません。医師や病院の請求額は手取りから差し引きません。
 @id	ui.plan.us.status.single	独身
 @id	ui.plan.us.status.married	夫婦合算申告
 @id	ui.plan.us.status.head	世帯主
@@ -1019,7 +1019,7 @@
 @id	ui.plan.health.hsa_own	ご自身の HSA 拠出額（年額）
 @id	ui.plan.health.hsa_employer	雇用主の HSA 拠出額（年額）
 @id	ui.plan.health.hsa_payroll	自分の拠出は給与天引きで行う
-@id	ui.plan.health.hsa_stated	保険の書類に HSA 対象と記載されている
+@id	ui.plan.health.hsa_stated	プランの書類にHSA対象と書かれている(2026年からマーケットプレイスのブロンズプランとカタストロフィックプランも対象)
 @id	ui.plan.health.hsa_limit	{year} 年の HSA 上限（この対象と年齢）：{limit}。雇用主の拠出分も上限に含まれます。
 @id	ui.plan.health.hdhp_rule	{year} 年は、免責額が {deductible} 以上、自己負担の上限が {max} 以下の保険が HSA の対象になります。
 @id	ui.plan.health.wages_hint	給与、申告資格、401(k)、年齢は「収入」タブの値を使います。
@@ -1038,5 +1038,8 @@
 @id	ui.plan.health.not_eligible	免責額と上限から見て、この保険は HSA の対象ではないため、HSA 拠出は計算に入れていません。保険の書類に HSA 対象と記載されている場合は、チェックを入れてください。
 @id	ui.plan.health.hsa_capped	HSA 拠出額が上限を超えています。計算に入れるのは {amount} までです。
 @id	ui.plan.health.worst_hint	最悪の年の額を、貯蓄か HSA、またはその両方で払えるようにしておきましょう。保険料は自己負担の上限に含まれません。
-@id	ui.plan.health.budget_hint	「収入」タブでは保険料を給与から差し引いていません。上の月額を予算の「必要な支出」に入れてください。
+@id	ui.plan.health.budget_hint	「収入」タブは、そこでオフにしない限り、保険料とHSA拠出額を手取りから差し引きます。請求額の自己負担分は予算に入れてください。
 @id	ui.plan.health.scope	計算していないもの：定額の窓口負担（コペイ）、ネットワーク外の診療、保険料の税額控除、メディケア、メディケイド、歯科と眼科の保険、州ごとの規則。
+@id	ui.plan.income.us.health_in_pay	「医療」タブの保険料と自分のHSA拠出額を手取りから差し引く
+@id	ui.plan.income.us.health_premium	医療保険料
+@id	ui.plan.income.us.hsa	HSA拠出額
