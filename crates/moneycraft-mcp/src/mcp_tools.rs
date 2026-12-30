@@ -151,12 +151,12 @@ pub(crate) fn tool_definitions() -> Value {
         },
         {
             "name": "finance_plan",
-            "description": "Personal finance planner for Austria and the USA. Topics: budget, emergency (fund), net_worth, goal, debt (payoff), savings (after tax and inflation), salary (gross to net: AT Lohnsteuer and Sozialversicherung with 13th and 14th salary; US federal tax and FICA), retirement (AT Pensionskonto and Abfertigung neu; US 401(k) and Social Security), rules (the tax-year table with sources). Results carrying tax rules are estimates, not tax advice; each names its tax year and sources. A wrong input shape returns an example.",
+            "description": "Personal finance planner for Austria and the USA. Topics: budget, emergency (fund), net_worth, goal, debt (payoff), savings (after tax and inflation), salary (gross to net: AT Lohnsteuer and Sozialversicherung with 13th and 14th salary; US federal tax and FICA), retirement (AT Pensionskonto and Abfertigung neu; US 401(k) and Social Security), health (US only: a year of health insurance costs from premium, deductible, coinsurance and out-of-pocket maximum, with the HSA limit and the tax saved), rules (the tax-year table with sources). Results carrying tax rules are estimates, not tax advice; each names its tax year and sources. A wrong input shape returns an example.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "topic": { "type": "string", "enum": ["budget", "emergency", "net_worth", "goal", "debt", "savings", "salary", "retirement", "rules"] },
-                    "country": { "type": "string", "enum": ["at", "us"], "description": "Needed for salary, retirement and rules" },
+                    "topic": { "type": "string", "enum": ["budget", "emergency", "net_worth", "goal", "debt", "savings", "salary", "retirement", "health", "rules"] },
+                    "country": { "type": "string", "enum": ["at", "us"], "description": "Needed for salary, retirement, health (us only) and rules" },
                     "year": { "type": "integer", "description": "Tax year, 2026 or 2027. Default: newest table. An unknown year is an error, never a fallback." },
                     "input": { "type": "object", "description": "Inputs for the topic, e.g. salary/at: {\"gross_monthly\": 3500, \"vienna\": true}; salary/us: {\"gross_annual\": 85000, \"filing_status\": \"Single\"}" }
                 },

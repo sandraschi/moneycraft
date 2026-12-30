@@ -39,8 +39,14 @@ pub(crate) fn render(ui: &mut Ui, state: &mut PlannerState) {
         .show(ui, |ui| {
             header(ui, state, &pal);
             ui.add_space(6.0);
+            if !state.tab.shown_for(state.country) {
+                state.tab = PlanTab::Overview;
+            }
             ui.horizontal_wrapped(|ui| {
                 for tab in PlanTab::ALL {
+                    if !tab.shown_for(state.country) {
+                        continue;
+                    }
                     if ui
                         .selectable_label(state.tab == tab, tl(tab.label_id()))
                         .clicked()
@@ -56,6 +62,7 @@ pub(crate) fn render(ui: &mut Ui, state: &mut PlannerState) {
                 PlanTab::Income => income(ui, state, &pal),
                 PlanTab::Budget => crate::planner_tabs::budget_tab(ui, state, &pal),
                 PlanTab::Safety => crate::planner_tabs::safety_tab(ui, state, &pal),
+                PlanTab::Health => crate::planner_health::health_tab(ui, state, &pal),
                 PlanTab::NetWorth => crate::planner_tabs::net_worth_tab(ui, state, &pal),
                 PlanTab::Goals => crate::planner_tabs::goals_tab(ui, state, &pal),
                 PlanTab::Savings => crate::planner_tabs::savings_tab(ui, state, &pal),

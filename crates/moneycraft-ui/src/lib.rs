@@ -34,6 +34,7 @@ mod dialogs;
 mod dialogs_tests;
 mod help;
 pub mod i18n;
+mod planner_health;
 pub mod planner_state;
 mod planner_tabs;
 mod planner_ui;

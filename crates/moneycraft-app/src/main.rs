@@ -23,7 +23,7 @@ Usage: moneycraft [options]
                        ledger, help
   --country CODE       start the planner for a country: at, us
   --plan-tab NAME      start on a planner tab: overview, income, budget, safety,
-                       networth, goals, savings, retirement
+                       health (USA), networth, goals, savings, retirement
   --welcome            open the welcome screen, also when it was turned off
   --skin NAME         start with a skin for this run (names as in View > Skin)
   --lang CODE          start in a language for this run (en, de, fr, es, ja, ko, zh)

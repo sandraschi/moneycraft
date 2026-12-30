@@ -5,8 +5,8 @@
 use crate::tl;
 use moneycraft_core::planner::{
     AtRetirementInput, AtSalaryInput, BudgetInput, Country, Debt, DebtInput, EmergencyInput,
-    FilingStatus, GoalInput, Item, NetWorthInput, SavingsInput, Strategy, UsRetirementInput,
-    UsTakeHomeInput, AT_YEARS, US_YEARS,
+    FilingStatus, GoalInput, Item, NetWorthInput, SavingsInput, Strategy, UsHealthInput,
+    UsRetirementInput, UsTakeHomeInput, AT_YEARS, US_YEARS,
 };
 use serde::{Deserialize, Serialize};
 
@@ -17,6 +17,8 @@ pub enum PlanTab {
     Income,
     Budget,
     Safety,
+    /// Health insurance costs. USA only: see [`PlanTab::shown_for`].
+    Health,
     NetWorth,
     Goals,
     Savings,
@@ -24,11 +26,12 @@ pub enum PlanTab {
 }
 
 impl PlanTab {
-    pub const ALL: [Self; 8] = [
+    pub const ALL: [Self; 9] = [
         Self::Overview,
         Self::Income,
         Self::Budget,
         Self::Safety,
+        Self::Health,
         Self::NetWorth,
         Self::Goals,
         Self::Savings,
@@ -36,11 +39,12 @@ impl PlanTab {
     ];
 
     /// Command-line names, in the order of [`PlanTab::ALL`].
-    pub const KEYS: [&'static str; 8] = [
+    pub const KEYS: [&'static str; 9] = [
         "overview",
         "income",
         "budget",
         "safety",
+        "health",
         "networth",
         "goals",
         "savings",
@@ -53,9 +57,16 @@ impl PlanTab {
         Some(Self::ALL[index])
     }
 
+    /// Whether the tab exists for a country. In Austria health insurance is
+    /// part of the social insurance on the Income tab.
+    pub fn shown_for(self, country: Country) -> bool {
+        self != Self::Health || country == Country::Us
+    }
+
     /// Catalog id of the tab's name.
     pub fn label_id(self) -> &'static str {
         match self {
+            Self::Health => "ui.plan.tab.health",
             Self::Overview => "ui.plan.tab.overview",
             Self::Income => "ui.plan.tab.income",
             Self::Budget => "ui.plan.tab.budget",
@@ -167,6 +178,8 @@ pub struct PlannerState {
     pub us_salary: UsTakeHomeInput,
     pub at_retirement: AtRetirementInput,
     pub us_retirement: UsRetirementInput,
+    /// Wages, filing status, 401(k) and age are taken from `us_salary`.
+    pub us_health: UsHealthInput,
 }
 
 impl Default for PlannerState {
@@ -206,6 +219,19 @@ impl Default for PlannerState {
                 annual_return: 0.06,
                 annual_inflation: 0.025,
                 claim_age: 67,
+            },
+            // An employer plan that qualifies for an HSA: example figures.
+            us_health: UsHealthInput {
+                premium_monthly: 150.0,
+                premium_pretax: true,
+                deductible: 2000.0,
+                coinsurance: 0.2,
+                out_of_pocket_max: 6000.0,
+                expected_care: 3000.0,
+                hsa_own: 1500.0,
+                hsa_employer: 500.0,
+                hsa_via_payroll: true,
+                ..Default::default()
             },
         }
     }
