@@ -18,6 +18,8 @@ Source documents (short names used in the tables):
 | N-2027 | IRS Notice 2026-66, 2027 retirement plan amounts | https://www.irs.gov/pub/irs-drop/n-26-66.pdf |
 | HSA-2026 | IRS Rev. Proc. 2025-19, 2026 HSA amounts | https://www.irs.gov/pub/irs-drop/rp-25-19.pdf |
 | HSA-2027 | IRS Rev. Proc. 2026-24, 2027 HSA amounts | https://www.irs.gov/pub/irs-drop/rp-26-24.pdf |
+| CMS-OOP | CMS guidance of January 29, 2026: maximum annual limitation on cost sharing for the 2027 benefit year (names the 2026 values too) | https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf |
+| HC-OOP | HealthCare.gov glossary, out-of-pocket maximum/limit | https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/ |
 | FS-SENIOR | IRS fact sheet FS-2025-03, deductions for working Americans and seniors | https://www.irs.gov/newsroom/working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors |
 | TC559 | IRS Topic no. 559, Net investment income tax | https://www.irs.gov/taxtopics/tc559 |
 | TC560 | IRS Topic no. 560, Additional Medicare tax | https://www.irs.gov/taxtopics/tc560 |
@@ -246,6 +248,43 @@ Bend point derivation printed by SSA (useful as a test vector): "$180 times 72,8
 | HSA catch-up, age 55 or older | stated in the 2025 edition of Pub. 969; see section 9 | n/a | $1,000 | https://www.irs.gov/publications/p969 | "your contribution limit is increased by $1,000" |
 | HDHP minimum deductible (self-only / family) | 2026 | n/a | $1,700 / $3,400 | https://www.irs.gov/pub/irs-drop/rp-25-19.pdf | "not less than $1,700 for self-only coverage or $3,400 for family coverage" |
 | HDHP minimum deductible (self-only / family) | 2027 | n/a | $1,750 / $3,500 | https://www.irs.gov/pub/irs-drop/rp-26-24.pdf | "not less than $1,750 for self-only coverage or $3,500 for family coverage" |
+| HDHP maximum out-of-pocket expenses (self-only / family) | 2026 | n/a | $8,500 / $17,000 | https://www.irs.gov/pub/irs-drop/rp-25-19.pdf | "not premiums) do not exceed $8,500 for self-only coverage or $17,000 for family coverage" |
+| HDHP maximum out-of-pocket expenses (self-only / family) | 2027 | n/a | $8,700 / $17,400 | https://www.irs.gov/pub/irs-drop/rp-26-24.pdf | "but not premiums) do not exceed $8,700 for self-only coverage or $17,400 for family coverage" |
+
+### 7a. Health insurance: the legal out-of-pocket limit and the tax treatment of an HSA
+
+Read on 2026-12-30. The two HSA revenue procedures and the CMS guidance were read as PDF text.
+
+| Item | Tax year | Filing status | Value | Source URL | Quote |
+|---|---|---|---|---|---|
+| ACA maximum annual limitation on cost sharing (self-only / other) | 2026 | n/a | $10,600 / $21,200 | https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf | "the 2026 parameters of $10,600 for self-only coverage and $21,200 for other than self-only coverage" |
+| ACA maximum annual limitation on cost sharing (self-only / other) | 2027 | n/a | $12,000 / $24,000 | https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf | "the 2027 maximum annual limitation on cost sharing is $12,000 for self-only coverage and $24,000 for other than self-only coverage" |
+| The same limits as shown to consumers | 2026, 2027 | n/a | $10,600 / $21,200 and $12,000 / $24,000 | https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/ | "No more than $12,000 for an individual or $24,000 for a family" |
+| Premiums do not count toward the out-of-pocket limit | page read on the read date | n/a | n/a | https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/ | "The out-of-pocket limit doesn't include:" followed by "Your monthly premiums" |
+| HSA contributions through a cafeteria plan are free of income tax | 2025 edition of Pub. 969 | n/a | n/a | https://www.irs.gov/publications/p969 | "(including contributions made through a cafeteria plan) may be excluded from your gross income" |
+| A salary reduction through a cafeteria plan counts as an employer contribution | 2025 edition of Pub. 969 | n/a | n/a | https://www.irs.gov/publications/p969 | "Contributions to an employee's account by an employer using the amount of an employee's salary reduction through a cafeteria plan are treated as employer contributions." |
+| Employer HSA contributions and employment taxes | 2025 edition of Pub. 969 | n/a | n/a | https://www.irs.gov/publications/p969 | "Amounts you contribute to your employees' HSAs aren't generally subject to employment taxes." |
+
+How the calculator uses these (`crates/moneycraft-core/src/planner/health_us.rs`):
+
+- A plan counts for an HSA when its deductible is at least the HDHP minimum and its out-of-pocket
+  maximum is at most the HDHP maximum of the year, or when the user states that the plan's
+  documents say so.
+- When no out-of-pocket maximum is entered, the ACA limit of the year stands in.
+- An HSA contribution lowers taxable income. Paid through payroll it also lowers the wages on
+  which Social Security and Medicare tax are charged; the calculator reads the three Pub. 969
+  quotes above that way.
+
+Not confirmed in this section:
+
+- That a health premium taken from pay before tax is free of income tax and FICA (a cafeteria
+  plan under section 125): NOT READ from an IRS document in this session. The calculator applies
+  it only when the user ticks "The premium is taken from my pay before tax". Tried: Pub. 969,
+  which covers HSAs, not premiums. To confirm: IRS Publication 15-B.
+- Whether bronze and catastrophic Marketplace plans count as HSA-eligible from 2026: NOT FOUND in
+  the text of Pub. 969 (2025 edition) that was read. The calculator does not assume it; the tick
+  box "The plan's documents say it is HSA-eligible" covers such plans.
+- The $1,000 catch-up is still the 2025 figure (see section 9).
 
 ## 8. Required minimum distribution starting age
 

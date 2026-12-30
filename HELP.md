@@ -18,6 +18,7 @@ Since 2026-12-29 MoneyCraft also has a **Planner** for personal finance in Austr
 1. **Open the Planner**: it is the first desk in the DESKS bar, and the "Plan my finances" card on the welcome screen. Choose **Austria (EUR)** or **USA (USD)** and the tax year at the top. Each country keeps its own numbers.
 2. **Income**: enter your gross pay. Austria shows the three kinds of payslip (regular month, 13th and 14th salary); the USA shows federal income tax, Social Security and Medicare. "Use this net income in the budget" carries the result over.
 3. **Budget and Safety**: replace the example numbers with your own. Safety holds the emergency fund and the debt list with two payoff orders.
+   **Health (USA only)**: enter your plan's premium, deductible, coinsurance and out-of-pocket maximum. The tab shows a typical year, the worst year, the HSA limit and the tax a pre-tax premium and an HSA save. In Austria health insurance is part of the social insurance on the Income tab, so the tab is not shown.
 4. **Net worth, Goals, Savings, Retirement**: each tab shows the result after tax and inflation where that applies, and the Retirement tab lists the official sources for the year.
 5. **Overview**: six tiles and a short list of what to do next. The plan is saved in `%LOCALAPPDATA%\moneycraft\planner.json` on this computer only.
 
@@ -72,7 +73,7 @@ The desktop program is `moneycraft` (crate `moneycraft-app`).
 
 The command line program is `moneycraft-cli`.
 ```powershell
-# Planner: topics budget, emergency, net_worth, goal, debt, savings, salary, retirement, rules
+# Planner: topics budget, emergency, net_worth, goal, debt, savings, salary, retirement, health (USA), rules
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- plan rules --country at
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- plan salary --country at --year 2026 --json '{"gross_monthly": 3500}'
 cargo run -p moneycraft-mcp --bin moneycraft-cli -- plan retirement --country us
@@ -128,7 +129,7 @@ Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 
 ## Common Pitfalls & Safety
 
-- **Planner Results Are Estimates, Not Advice**: they follow the published rules for the tax year shown and cover an employee with no special circumstances. Austria: no family bonus, commuter allowance or special expenses. USA: federal tax with the standard deduction only; state and local income taxes, credits and health premiums are not included.
+- **Planner Results Are Estimates, Not Advice**: they follow the published rules for the tax year shown and cover an employee with no special circumstances. Austria: no family bonus, commuter allowance or special expenses. USA: federal tax with the standard deduction only; state and local income taxes, credits and health premiums are not included in the take-home pay. The Health tab works out health costs separately and does not know copays, care outside the network, premium tax credits or Medicare.
 - **The Austrian Pension Is Shown Gross**: health insurance and wage tax still come off it. The net pension is not calculated.
 - **US Social Security Is a Rough Figure**: it assumes 35 working years at today's pay. Your statement at ssa.gov has the figure from your real record.
 - **A Steady Return Is an Assumption**: the Savings and Retirement tabs use one return for every year. Real markets fall in some years, and nobody can promise a return.

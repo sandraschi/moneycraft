@@ -133,11 +133,12 @@ Differences from the CLI worth knowing:
 moneycraft-cli plan <topic> [--country at|us] [--year N] [--json '{...}']
 ```
 
-Nine topics: `budget`, `emergency`, `net_worth`, `goal`, `debt`, `savings`, `salary`,
-`retirement`, `rules`. The first six need no country and no year. `salary`, `retirement` and
-`rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`) and use a tax-year table.
+Ten topics: `budget`, `emergency`, `net_worth`, `goal`, `debt`, `savings`, `salary`,
+`retirement`, `health`, `rules`. The first six need no country and no year. `salary`,
+`retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`) and use a
+tax-year table. `health` is for `--country us` only.
 
-**Estimates, not advice.** Results of `salary`, `retirement` and `rules` are estimates for
+**Estimates, not advice.** Results of `salary`, `retirement`, `health` and `rules` are estimates for
 planning, computed from the published rules of the tax year named in the result (`tax_year`).
 They are not tax advice and not a pension statement. Each such result carries `estimate: true`,
 a `note` saying so, and the list of `sources`. The other six topics are plain arithmetic on your
@@ -150,7 +151,8 @@ place.
 **Out of scope, as the code says:**
 
 - USA: federal only. No state or local tax. Wages only, standard deduction, no credits, no
-  other income.
+  other income. `salary` does not take health premiums or HSA contributions off the pay;
+  `health` reports the tax they save on its own.
 - Austria, salary: an employee with 14 equal salaries, no children, no commuter allowance, no
   benefits in kind. Only the monthly payroll; the yearly tax assessment is not included.
 - Austria, retirement: the pension is shown gross (`gross_pension_monthly`, 14 payments a
@@ -361,6 +363,44 @@ Estimate from the 2027 table. `savings_income_monthly` is 4 percent of the real 
 year, in today's dollars, before tax. Run with no `--json`, the same command succeeds with every
 amount 0 and `claim_age` 62.
 
+### health
+
+USA only (`--country us`). A year of health insurance costs from the plan's own numbers, with the
+legal limits of the tax year. With `--country at` it returns an error whose hint points to
+`salary`, because Austrian health insurance is part of the social insurance taken from pay.
+
+| Field | Meaning | Default |
+|---|---|---|
+| `coverage` | `"SelfOnly"` or `"Family"` | `"SelfOnly"` |
+| `premium_monthly` | Your share of the premium per month | 0 |
+| `premium_pretax` | The premium is taken from pay before tax | false |
+| `deductible` | What you pay in a year before the plan pays | 0 |
+| `coinsurance` | Your share of each bill after the deductible, 0 to 1 | 0 |
+| `out_of_pocket_max` | The most you pay for covered care in a year | 0 (then the legal Marketplace limit of the year is used) |
+| `expected_care` | Covered medical bills expected in a year | 0 |
+| `hsa_eligible_stated` | The plan's documents say it is HSA-eligible; overrides the threshold check | false |
+| `hsa_own` | Your HSA contribution per year; limited to the legal maximum | 0 |
+| `hsa_employer` | Employer HSA contribution per year; counts toward the limit | 0 |
+| `hsa_via_payroll` | Your HSA contribution goes through payroll (also saves FICA) | false |
+| `age` | Age at the end of the year; from 55 the HSA limit is 1,000 higher | 0 |
+| `gross_annual`, `filing_status`, `k401_traditional` | As in `salary`; used for the tax saved | 0, `"Single"`, 0 |
+
+`moneycraft-cli plan health --country us --year 2026 --json '{"premium_monthly": 150, "premium_pretax": true, "deductible": 2000, "coinsurance": 0.2, "out_of_pocket_max": 6000, "expected_care": 3000, "hsa_own": 1500, "hsa_via_payroll": true, "age": 35, "gross_annual": 85000}'`
+
+```json
+{ "tax_year": 2026, "currency": "USD", "estimate": true,
+  "report": { "premium_annual": 1800.0, "expected_out_of_pocket": 2200.0, "typical_year": 4000.0,
+    "worst_year": 7800.0, "typical_monthly": 333.33, "hsa_eligible": true, "hsa_limit": 4400.0,
+    "hsa_counted": 1500.0, "tax_saved": 978.45, "typical_year_after_tax": 3021.55,
+    "legal_out_of_pocket_max": 10600.0, "hdhp_min_deductible": 1700.0,
+    "hdhp_max_out_of_pocket": 8500.0 } }
+```
+
+`worst_year` is the premiums plus the out-of-pocket maximum. A plan counts for an HSA when its
+deductible and maximum pass the two HDHP thresholds of the year, or when `hsa_eligible_stated`
+is true; otherwise no HSA contribution is counted. Not calculated: copays, care outside the
+network, premium tax credits, Medicare, Medicaid, dental and vision plans, state rules.
+
 ### rules
 
 No input. Prints the whole rule table of one country and year, with its sources.
@@ -391,7 +431,8 @@ Example: `moneycraft-cli plan salary --country at --json '{"gross_monthly": "a l
 |---|---|---|
 | No country for salary, retirement, rules | `This topic needs a country.` | `Add country "at" (Austria) or "us" (USA).` |
 | `--year 2020` | `No rule table for tax year 2020.` | `Available years: [2026, 2027]. Leave year out for 2027.` |
-| `plan pension` | `Unknown planner topic 'pension'.` | Lists the nine topics |
+| `plan pension` | `Unknown planner topic 'pension'.` | Lists the ten topics |
+| `plan health --country at` | `The health topic covers the USA only.` | Points to `salary` with country `at` |
 | `--json 'not json'` | `--json is not valid JSON: ...` | An example `--json` value |
 
 ## 5. Safety

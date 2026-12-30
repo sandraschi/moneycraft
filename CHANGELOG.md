@@ -23,6 +23,14 @@ Work of 2026-12-29, in the source but not in a download yet.
   zooms the window.
 - Welcome screen: three starts (planner, portfolio, terminal), three readiness checks, a
   remembered "show on startup" choice. Help > Welcome Screen... opens it again.
+- Planner, USA: a Health tab and the topic `health` (`moneycraft-cli plan health --country us`,
+  MCP `finance_plan`), added 2026-12-30. From the plan's premium, deductible, coinsurance and
+  out-of-pocket maximum it shows a typical year and the worst year, checks whether the plan
+  counts for a health savings account, applies the HSA limit, and shows the federal tax a
+  pre-tax premium and an HSA save. Legal limits for 2026 and 2027 are from IRS Rev. Proc.
+  2025-19 and 2026-24 and the CMS guidance of January 29, 2026 (`docs/TAX_SOURCES_US.md`,
+  sections 7 and 7a). Not calculated: copays, care outside the network, premium tax credits,
+  Medicare, Medicaid. The tab is hidden for Austria.
 - Planner overview: a card that points to UbiCraft, in all seven languages.
 - Command Palette: an entry that opens the Planner.
 - Help: a Money Basics tab with the five steps and a short summary per country.

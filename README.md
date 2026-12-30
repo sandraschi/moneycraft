@@ -75,6 +75,7 @@ Checked against the code on 2026-12-29.
 | Planner: net pay, Austria | Implemented | Employee, no children; tax years 2026, 2027 |
 | Planner: net pay, USA | Implemented | Federal only; standard deduction; no state tax |
 | Planner: budget, emergency fund, debt payoff, net worth, goals, savings | Implemented | Same sums for both countries |
+| Planner: health insurance costs, USA | Partial | Typical and worst year from premium, deductible, coinsurance, out-of-pocket maximum; HSA limit and tax saved. No copays, premium tax credits or Medicare |
 | Planner: retirement, Austria | Partial | Pension shown gross; severance fund net of 6 % tax |
 | Planner: retirement, USA | Partial | Assumes 35 working years at today's pay; before tax |
 | Planner from the CLI and MCP (`plan`, `finance_plan`) | Implemented | [docs/TOOLS.md](docs/TOOLS.md) |

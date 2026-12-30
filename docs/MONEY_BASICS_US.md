@@ -21,10 +21,11 @@ statuses: Single, Married filing jointly, Head of household. Not covered:
 
 - State and local income taxes. The planner is federal only.
 - Tax credits of any kind, itemized deductions, and income other than wages.
-- Health insurance premiums and other payroll deductions besides a traditional 401(k).
-- Health insurance costs in general: deductibles, the out-of-pocket maximum, marketplace plans
-  and Medicare. You can enter a premium as an expense in the Budget tab; nothing else is
-  calculated.
+- Health insurance premiums and other payroll deductions besides a traditional 401(k) in the
+  take-home sum of the Income tab. The Health tab works out a year of health costs on its own
+  (section 2, Health insurance costs).
+- In health insurance: copays, care outside the network, premium tax credits for Marketplace
+  plans, Medicare, Medicaid, dental and vision plans, and state rules.
 - Student loan rules. A student loan can be entered as a debt in the Safety tab; repayment
   plans and forgiveness are not calculated.
 - The cost of care in old age (help at home, assisted living, nursing homes).
@@ -124,6 +125,61 @@ take-home 68,908.00. Your real paycheck will be lower if your state or city taxe
 health premiums come out of your pay.
 
 In MoneyCraft: the Income tab turns your gross pay into taxable income, the three taxes and take-home pay.
+
+### Health insurance costs
+
+Health insurance costs you money in two ways: the premium you pay every month whether you are
+ill or not, and your share of the bills when you use care. Four numbers from your plan's Summary
+of Benefits and Coverage describe that share:
+
+- Deductible: what you pay in a year before the plan starts to pay.
+- Coinsurance: your percentage of each bill after the deductible, for example 20 %.
+- Out-of-pocket maximum: the most you pay for covered care in a year. After that the plan pays
+  100 %. Premiums do not count toward it.
+- Premium: your monthly share. With an employer plan the employer usually pays the larger part.
+
+Plan for two years, not one. A typical year is the premiums plus your share of the bills you
+expect. The worst year is the premiums plus the out-of-pocket maximum; that is the number your
+emergency fund has to be able to carry.
+
+The law caps the out-of-pocket maximum of Marketplace plans, and it sets what counts as a high
+deductible health plan (HDHP), the only kind of plan that allows a health savings account
+([section 7 and 7a](TAX_SOURCES_US.md#7-hsa-contribution-limits)):
+
+| Figure (self-only / family) | 2026 | 2027 |
+| --- | --- | --- |
+| Highest out-of-pocket maximum a Marketplace plan may have | 10,600 / 21,200 | 12,000 / 24,000 |
+| HDHP: deductible of at least | 1,700 / 3,400 | 1,750 / 3,500 |
+| HDHP: out-of-pocket maximum of at most | 8,500 / 17,000 | 8,700 / 17,400 |
+| HSA contribution limit, you and your employer together | 4,400 / 8,750 | 4,500 / 9,000 |
+
+From age 55 the HSA limit is 1,000 higher (the figure of the 2025 IRS publication; see the
+source file). Money paid into an HSA is not taxed as income, and paid through payroll it also
+escapes Social Security and Medicare tax. It stays yours when you change jobs or plans, and it
+can pay the deductible and coinsurance.
+
+Worked example, tax year 2026 (estimate): Single, wages 85,000, a self-only employer plan with a
+premium of 150 a month taken before tax, deductible 2,000, coinsurance 20 %, out-of-pocket
+maximum 6,000, expected bills of 3,000, and 1,500 a year into an HSA through payroll.
+
+```powershell
+cargo run -q -p moneycraft-mcp --bin moneycraft-cli -- plan health --country us --year 2026 --json '{"premium_monthly": 150, "premium_pretax": true, "deductible": 2000, "coinsurance": 0.2, "out_of_pocket_max": 6000, "expected_care": 3000, "hsa_own": 1500, "hsa_via_payroll": true, "age": 35, "gross_annual": 85000}'
+```
+
+| Result | Amount |
+| --- | --- |
+| Premiums per year | 1,800.00 |
+| Your share of the expected bills (2,000 plus 20 % of 1,000) | 2,200.00 |
+| Typical year | 4,000.00 |
+| Worst year (premiums plus the maximum) | 7,800.00 |
+| Tax saved by the pre-tax premium and the HSA | 978.45 |
+| The plan counts for an HSA; limit for the year | 4,400.00 |
+
+The tax saved is 22 % income tax and 7.65 % Social Security and Medicare tax on 3,300 of pay.
+The calculator does not know copays, care outside the network or premium tax credits, so read
+your plan documents for those.
+
+In MoneyCraft: the Health tab (USA only) shows the typical year, the worst year, the HSA limit and the tax saved.
 
 ## 3. A budget that works
 
