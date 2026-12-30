@@ -129,7 +129,7 @@ Line-delimited JSON-RPC over `stdio` (diagnostics on `stderr` only):
 
 ## Common Pitfalls & Safety
 
-- **Planner Results Are Estimates, Not Advice**: they follow the published rules for the tax year shown and cover an employee with no special circumstances. Austria: no family bonus, commuter allowance or special expenses. USA: federal tax with the standard deduction only; state and local income taxes, credits and health premiums are not included in the take-home pay. The Health tab works out health costs separately and does not know copays, care outside the network, premium tax credits or Medicare.
+- **Planner Results Are Estimates, Not Advice**: they follow the published rules for the tax year shown and cover an employee with no special circumstances. Austria: no family bonus, commuter allowance or special expenses. USA: federal tax with the standard deduction only; state and local income taxes and credits are not included in the take-home pay. The Income tab takes the health premium and your own HSA contribution from the Health tab off the pay (a tick box switches that off); your share of doctor and hospital bills is not taken off. The Health tab does not know copays, care outside the network, premium tax credits or Medicare.
 - **The Austrian Pension Is Shown Gross**: health insurance and wage tax still come off it. The net pension is not calculated.
 - **US Social Security Is a Rough Figure**: it assumes 35 working years at today's pay. Your statement at ssa.gov has the figure from your real record.
 - **A Steady Return Is an Assumption**: the Savings and Retirement tabs use one return for every year. Real markets fall in some years, and nobody can promise a return.

@@ -20,6 +20,8 @@ Source documents (short names used in the tables):
 | HSA-2027 | IRS Rev. Proc. 2026-24, 2027 HSA amounts | https://www.irs.gov/pub/irs-drop/rp-26-24.pdf |
 | CMS-OOP | CMS guidance of January 29, 2026: maximum annual limitation on cost sharing for the 2027 benefit year (names the 2026 values too) | https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf |
 | HC-OOP | HealthCare.gov glossary, out-of-pocket maximum/limit | https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/ |
+| P15B | IRS Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits | https://www.irs.gov/publications/p15b |
+| N-HSA | IRS Notice 2026-5, Expanded Availability of Health Savings Accounts under the One, Big, Beautiful Bill Act | https://www.irs.gov/pub/irs-drop/n-26-05.pdf |
 | FS-SENIOR | IRS fact sheet FS-2025-03, deductions for working Americans and seniors | https://www.irs.gov/newsroom/working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors |
 | TC559 | IRS Topic no. 559, Net investment income tax | https://www.irs.gov/taxtopics/tc559 |
 | TC560 | IRS Topic no. 560, Additional Medicare tax | https://www.irs.gov/taxtopics/tc560 |
@@ -275,16 +277,54 @@ How the calculator uses these (`crates/moneycraft-core/src/planner/health_us.rs`
   which Social Security and Medicare tax are charged; the calculator reads the three Pub. 969
   quotes above that way.
 
-Not confirmed in this section:
+Added on 2026-12-30, second reading. Notice 2026-5 was read as PDF text. Publication 15-B (2026)
+was read through a fetch agent that reported the quotes below as verbatim page text; the page was
+not read a second time.
+
+| Item | Tax year | Filing status | Value | Source URL | Quote |
+|---|---|---|---|---|---|
+| A cafeteria plan gives benefits before tax | 2026 | n/a | n/a | https://www.irs.gov/publications/p15b | "A cafeteria plan, including an FSA, provides participants an opportunity to receive qualified benefits on a pre-tax basis." |
+| Accident and health benefits: income tax withholding | 2026 | n/a | Exempt | https://www.irs.gov/publications/p15b | Table 2-1: "Exempt (except 2% shareholder-employees of S corporations)." |
+| Accident and health benefits: Social Security and Medicare | 2026 | n/a | Exempt | https://www.irs.gov/publications/p15b | Table 2-1: "Exempt" |
+| Excluded benefits carry no withholding and no FICA | 2026 | n/a | n/a | https://www.irs.gov/publications/p15b | "the excluded benefits aren't subject to federal income tax withholding, social security tax, Medicare tax" |
+| HSA limits named again | 2026 | n/a | $4,400 / $8,750 | https://www.irs.gov/publications/p15b | "For 2026, you can contribute up to $4,400 for self-only coverage under an HDHP or $8,750 for family coverage under an HDHP." |
+| HSA catch-up, age 55 or older, in a 2026 document | 2026 | n/a | $1,000 | https://www.irs.gov/publications/p15b | "are increased by $1,000 for a qualified individual who is age 55 or older" |
+| HSA through a cafeteria plan | 2026 | n/a | n/a | https://www.irs.gov/publications/p15b | "You may contribute to an employee's HSA using a cafeteria plan." |
+| Bronze and catastrophic plans count as HDHPs | months after December 31, 2025 | n/a | n/a | https://www.irs.gov/pub/irs-drop/n-26-05.pdf | "a bronze or catastrophic plan will be treated as an HDHP if the plan is available as individual coverage through an Exchange" |
+| The same plan bought off the Exchange | months after December 31, 2025 | n/a | n/a | https://www.irs.gov/pub/irs-drop/n-26-05.pdf | "will be treated as an HDHP if the same plan is available as individual coverage through an Exchange" |
+| Bronze plans from a small employer (SHOP) | months after December 31, 2025 | n/a | Generally not | https://www.irs.gov/pub/irs-drop/n-26-05.pdf | "SHOP coverage that may be offered by a small employer is not individual coverage" |
+
+How the take-home pay uses these (`us_take_home` in `crates/moneycraft-core/src/planner/tax_us.rs`):
+
+- A premium marked as taken from pay before tax lowers taxable income and the wages for Social
+  Security and Medicare tax, and comes off the pay. A premium paid after tax only comes off the
+  pay.
+- The worker's own HSA contribution lowers taxable income and comes off the pay; through payroll
+  it also lowers the wages for Social Security and Medicare tax. The employer's share is not
+  taken from pay.
+- The calculator does not know the kind of plan (bronze, catastrophic, employer). A bronze or
+  catastrophic Marketplace plan above the HDHP limits needs the tick box "The plan's documents
+  say it is HSA-eligible".
+
+Earlier entries of this list, now settled:
 
 - That a health premium taken from pay before tax is free of income tax and FICA (a cafeteria
-  plan under section 125): NOT READ from an IRS document in this session. The calculator applies
-  it only when the user ticks "The premium is taken from my pay before tax". Tried: Pub. 969,
-  which covers HSAs, not premiums. To confirm: IRS Publication 15-B.
-- Whether bronze and catastrophic Marketplace plans count as HSA-eligible from 2026: NOT FOUND in
-  the text of Pub. 969 (2025 edition) that was read. The calculator does not assume it; the tick
-  box "The plan's documents say it is HSA-eligible" covers such plans.
-- The $1,000 catch-up is still the 2025 figure (see section 9).
+  plan under section 125): was NOT READ from an IRS document in the first reading. Settled by
+  the Publication 15-B rows above. The calculator applies it only when the user ticks "The
+  premium is taken from my pay before tax".
+- Whether bronze and catastrophic Marketplace plans count as HSA-eligible from 2026: was NOT
+  FOUND in Pub. 969 (2025 edition). Settled by the Notice 2026-5 rows above.
+- The $1,000 catch-up was only in the 2025 edition of Pub. 969. Publication 15-B (2026) names it
+  for 2026 (row above). For 2027 it is still not in a 2027 document (see section 9).
+
+Not confirmed in this section:
+
+- Publication 15-B is written for employers. Its HSA paragraph states the exemption for the
+  employer's "cash contributions"; that a worker's salary reduction counts as such a contribution
+  rests on the Pub. 969 quote above, not on Publication 15-B.
+- Exceptions the calculator does not apply: 2% shareholders of an S corporation, long-term care
+  insurance paid through a flexible spending arrangement, and state taxes on HSA contributions.
+- The HSA catch-up for 2027: NOT FOUND in a 2027 document. The calculator uses $1,000.
 
 ## 8. Required minimum distribution starting age
 
@@ -302,7 +342,8 @@ Gaps
   Publication 969 for 2025. Rev. Proc. 2025-19 and Rev. Proc. 2026-24 do not mention the catch-up at
   all. The publication does not say whether the amount is indexed. Tried: both HSA revenue
   procedures and Pub. 969. Treat $1,000 as unconfirmed for 2026 and 2027 until the law text
-  (section 223(b)(3)) or a later Pub. 969 is read.
+  (section 223(b)(3)) or a later Pub. 969 is read. Update 2026-12-30: Publication 15-B (2026)
+  names the $1,000 for 2026 (section 7a); 2027 is still not found in a 2027 document.
 - RMD age: the IRS FAQ page states age 73 and was last marked "updated Dec. 10, 2024". Whether the
   law raises the age for later birth years was NOT checked against law text (congress.gov or
   govinfo.gov were not fetched). Tried: the IRS FAQ page only.

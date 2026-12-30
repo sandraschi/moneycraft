@@ -299,6 +299,16 @@ USA (`--country us`):
 | `filing_status` | `"Single"`, `"MarriedJoint"` or `"HeadOfHousehold"` (spelled exactly so) | `"Single"` |
 | `k401_traditional` | Planned yearly pre-tax 401(k) contribution | 0 |
 | `age` | Age at the end of the year, for the 401(k) catch-up | 0 |
+| `health_premium` | Yearly health insurance premium the worker pays; comes off the pay | 0 |
+| `health_premium_pretax` | The premium is taken from pay before tax: free of income tax, Social Security and Medicare tax | false |
+| `hsa_contribution` | The worker's own yearly HSA contribution, within the legal limit (`plan health` reports it as `hsa_counted`); free of income tax, comes off the pay | 0 |
+| `hsa_via_payroll` | The HSA contribution goes through payroll: also free of Social Security and Medicare tax | false |
+
+With `{"gross_annual": 85000, "k401_traditional": 6000, "health_premium": 1800, "health_premium_pretax": true, "hsa_contribution": 1500, "hsa_via_payroll": true}`
+the report gives `"taxable_income": 59600.0`, `"federal_income_tax": 7824.0`, `"social_security": 5065.4`,
+`"medicare": 1184.65`, `"health_premium": 1800.0`, `"hsa_contribution": 1500.0` and `"net_annual": 61625.95`.
+Without the four health fields the same wages give `"net_annual": 63947.5`: the pay falls by
+3,300.00 of costs less 978.45 of tax saved.
 
 `moneycraft-cli plan salary --country us --year 2026 --json '{"gross_annual": 85000}'`
 

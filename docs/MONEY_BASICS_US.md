@@ -21,9 +21,10 @@ statuses: Single, Married filing jointly, Head of household. Not covered:
 
 - State and local income taxes. The planner is federal only.
 - Tax credits of any kind, itemized deductions, and income other than wages.
-- Health insurance premiums and other payroll deductions besides a traditional 401(k) in the
-  take-home sum of the Income tab. The Health tab works out a year of health costs on its own
-  (section 2, Health insurance costs).
+- Payroll deductions other than a traditional 401(k), the health insurance premium and your own
+  HSA contribution. The Income tab takes the premium and the HSA contribution from the Health
+  tab off the take-home pay (you can switch that off on the Income tab); your share of doctor
+  and hospital bills is not taken off the pay and belongs in the budget.
 - In health insurance: copays, care outside the network, premium tax credits for Marketplace
   plans, Medicare, Medicaid, dental and vision plans, and state rules.
 - Student loan rules. A student loan can be entered as a debt in the Safety tab; repayment
@@ -31,7 +32,7 @@ statuses: Single, Married filing jointly, Head of household. Not covered:
 - The cost of care in old age (help at home, assisted living, nursing homes).
 - The extra deductions for people aged 65 or older. The source file lists them; the calculator
   does not apply them.
-- Roth, IRA and HSA contributions in the take-home sum. Only a traditional 401(k) is calculated.
+- Roth and IRA contributions in the take-home sum. A traditional 401(k) and an HSA are calculated.
 - Married filing separately, self-employment, estates and trusts.
 
 In MoneyCraft: the Overview tab shows your results side by side and what to do next.

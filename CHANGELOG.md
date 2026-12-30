@@ -31,6 +31,13 @@ Work of 2026-12-29, in the source but not in a download yet.
   2025-19 and 2026-24 and the CMS guidance of January 29, 2026 (`docs/TAX_SOURCES_US.md`,
   sections 7 and 7a). Not calculated: copays, care outside the network, premium tax credits,
   Medicare, Medicaid. The tab is hidden for Austria.
+- Planner, USA, 2026-12-30: the Income tab and `plan salary` take the health insurance premium
+  and the worker's own HSA contribution off the take-home pay, with the tax they save. New
+  input fields `health_premium`, `health_premium_pretax`, `hsa_contribution` and
+  `hsa_via_payroll`; the report shows both amounts. A tick box on the Income tab switches it
+  off. The pre-tax treatment of the premium is now sourced from IRS Publication 15-B (2026),
+  and IRS Notice 2026-5 is cited for bronze and catastrophic Marketplace plans counting for an
+  HSA from 2026 (`docs/TAX_SOURCES_US.md`, section 7a).
 - Planner overview: a card that points to UbiCraft, in all seven languages.
 - Command Palette: an entry that opens the Planner.
 - Help: a Money Basics tab with the five steps and a short summary per country.
