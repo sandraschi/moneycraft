@@ -4,6 +4,8 @@ A personal finance planner for Austria and the USA, a local ledger of what you o
 markets terminal with delayed quotes, in one desktop app that keeps your numbers on your own
 computer.
 
+> **User Guide:** Start with the task-oriented [**MoneyCraft User Guide**](docs/guide/index.md) (offline PDF/EPUB manual in `docs/booklet/`).
+
 ## Status
 
 Version 0.7.0 (pre-release). State of the source on 2026-12-29; the planner, the skins, the
