@@ -190,6 +190,8 @@ pub struct PlannerState {
     pub us_health_in_pay: bool,
     /// Income and filing status are taken from the Income tab.
     pub us_loan: UsStudentLoanInput,
+    /// The first-run guide on the Overview was hidden by the user.
+    pub guide_hidden: bool,
 }
 
 impl Default for PlannerState {
@@ -245,6 +247,7 @@ impl Default for PlannerState {
                 ..Default::default()
             },
             us_health_in_pay: true,
+            guide_hidden: false,
             us_loan: UsStudentLoanInput {
                 balance: 30_000.0,
                 rate: 0.0652,

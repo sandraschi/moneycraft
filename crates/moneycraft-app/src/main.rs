@@ -17,7 +17,7 @@ MoneyCraft
 Usage: moneycraft [options]
 
   --smoke              check the commands without a window, exit 0 when all pass
-  --screenshot PATH    draw the window, save one PNG to PATH, exit
+  --screenshot PATH    draw the window maximised, save one PNG to PATH, exit
   --workspace NAME     start on a workspace: planner, terminal, sources, wealth,
                        compare, derivatives, paper, ai, auditor, backtest,
                        ledger, help
@@ -145,6 +145,8 @@ fn main() -> Result<(), eframe::Error> {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1400.0, 880.0])
             .with_min_inner_size([960.0, 600.0])
+            // A screenshot shows the whole screen's worth of the app.
+            .with_maximized(args.screenshot.is_some())
             .with_title("MoneyCraft"),
         ..Default::default()
     };

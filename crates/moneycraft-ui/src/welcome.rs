@@ -6,6 +6,7 @@
 
 use crate::planner_state::{self, PlannerState};
 use crate::skin::{self, Palette};
+use crate::welcome_art::{icon, main_button, Icon};
 use crate::{tl, tlf, ActiveDialog, ActiveWorkspace, HelpTab, MoneyCraftGui};
 use egui::{pos2, vec2, Align2, Color32, RichText, Stroke};
 use moneycraft_core::planner::Country;
@@ -13,7 +14,8 @@ use moneycraft_core::planner::Country;
 /// What was picked on the welcome screen.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum WelcomeAction {
-    Plan,
+    /// Open the planner for a country.
+    Plan(Country),
     Track,
     Markets,
     Help,
@@ -146,7 +148,11 @@ impl MoneyCraftGui {
                 self.help_tab = HelpTab::GettingStarted;
                 self.active_dialog = Some(ActiveDialog::ProjectDocs);
             }
-            WelcomeAction::Plan => self.active_workspace = ActiveWorkspace::Planner,
+            WelcomeAction::Plan(country) => {
+                self.planner.country = country;
+                self.planner.tab = crate::planner_state::PlanTab::Overview;
+                self.active_workspace = ActiveWorkspace::Planner;
+            }
             WelcomeAction::Track => {
                 self.active_workspace = ActiveWorkspace::PortfolioLedger;
                 self.fetch_portfolio();
@@ -180,7 +186,7 @@ fn draw(
             ui.painter()
                 .rect_filled(rect, 0.0, Color32::from_black_alpha(dim));
         });
-    let width = (screen.width() - 96.0).clamp(420.0, 860.0);
+    let width = (screen.width() - 96.0).clamp(420.0, 940.0);
     egui::Window::new("welcome")
         .id(egui::Id::unique("welcome_window"))
         .title_bar(false)
@@ -199,141 +205,207 @@ fn draw(
         )
         .show(ctx, |ui| {
             ui.set_width(width - 48.0);
-            egui::ScrollArea::vertical().show(ui, |ui| {
-                identity(ui, pal);
-                ui.add_space(12.0);
-                ui.separator();
-                ui.add_space(10.0);
-                let cards = [
-                    (
-                        tl!("ui.welcome.plan.title"),
-                        tl!("ui.welcome.plan.text"),
-                        tl!("ui.welcome.plan.button"),
-                        pal.accent,
-                        WelcomeAction::Plan,
-                    ),
-                    (
-                        tl!("ui.welcome.track.title"),
-                        tl!("ui.welcome.track.text"),
-                        tl!("ui.welcome.track.button"),
-                        pal.good,
-                        WelcomeAction::Track,
-                    ),
-                    (
-                        tl!("ui.welcome.markets.title"),
-                        tl!("ui.welcome.markets.text"),
-                        tl!("ui.welcome.markets.button"),
-                        pal.info,
-                        WelcomeAction::Markets,
-                    ),
-                ];
-                // Side by side when there is room, stacked on a narrow window.
-                if ui.available_width() >= 600.0 {
-                    ui.columns(3, |cols| {
-                        for (col, (title, text, button, mark, pick)) in cols.iter_mut().zip(cards) {
-                            if starter_card(col, pal, title, text, button, mark) {
+            // The cards scroll on a small window; the pills and the buttons
+            // below them stay in view.
+            egui::ScrollArea::vertical()
+                .max_height((screen.height() - 290.0).max(150.0))
+                .show(ui, |ui| {
+                    identity(ui, pal);
+                    ui.add_space(14.0);
+                    // The plan card asks the one thing the planner needs first:
+                    // the country. Each of its buttons is still one click.
+                    let plan_buttons = [
+                        (tl!("ui.plan.country.at"), WelcomeAction::Plan(Country::At)),
+                        (tl!("ui.plan.country.us"), WelcomeAction::Plan(Country::Us)),
+                    ];
+                    let track_buttons = [(tl!("ui.welcome.track.button"), WelcomeAction::Track)];
+                    let market_buttons =
+                        [(tl!("ui.welcome.markets.button"), WelcomeAction::Markets)];
+                    let cards = [
+                        Starter {
+                            icon: Icon::Plan,
+                            title: tl!("ui.welcome.plan.title"),
+                            text: tl!("ui.welcome.plan.text"),
+                            prompt: Some(tl!("ui.welcome.plan.pick")),
+                            buttons: &plan_buttons,
+                            mark: pal.accent,
+                        },
+                        Starter {
+                            icon: Icon::Holdings,
+                            title: tl!("ui.welcome.track.title"),
+                            text: tl!("ui.welcome.track.text"),
+                            prompt: None,
+                            buttons: &track_buttons,
+                            mark: pal.good,
+                        },
+                        Starter {
+                            icon: Icon::Markets,
+                            title: tl!("ui.welcome.markets.title"),
+                            text: tl!("ui.welcome.markets.text"),
+                            prompt: None,
+                            buttons: &market_buttons,
+                            mark: pal.info,
+                        },
+                    ];
+                    // Side by side when there is room, stacked on a narrow window.
+                    if ui.available_width() >= 600.0 {
+                        ui.columns(3, |cols| {
+                            for (col, card) in cols.iter_mut().zip(&cards) {
+                                if let Some(pick) = starter_card(col, pal, card) {
+                                    action = Some(pick);
+                                }
+                            }
+                        });
+                    } else {
+                        for card in &cards {
+                            if let Some(pick) = starter_card(ui, pal, card) {
                                 action = Some(pick);
                             }
+                            ui.add_space(8.0);
                         }
-                    });
-                } else {
-                    for (title, text, button, mark, pick) in cards {
-                        if starter_card(ui, pal, title, text, button, mark) {
-                            action = Some(pick);
-                        }
-                        ui.add_space(8.0);
-                    }
-                }
-                ui.add_space(12.0);
-                ui.horizontal_wrapped(|ui| {
-                    for (ok, text) in ready {
-                        pill(ui, pal, *ok, text);
                     }
                 });
-                ui.add_space(10.0);
-                ui.separator();
-                ui.add_space(8.0);
-                ui.horizontal_wrapped(|ui| {
-                    ui.checkbox(
-                        show_on_startup,
-                        RichText::new(tl!("ui.welcome.show_on_startup")).color(pal.text),
-                    );
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let enter = RichText::new(tl!("ui.welcome.enter"))
-                            .size(14.5)
-                            .strong()
-                            .color(pal.text);
-                        if ui.button(enter).clicked() {
-                            action = Some(WelcomeAction::Enter);
-                        }
-                        if ui.button(tl!("ui.welcome.help")).clicked() {
-                            action = Some(WelcomeAction::Help);
-                        }
-                    });
+            ui.add_space(12.0);
+            ui.horizontal_wrapped(|ui| {
+                for (ok, text) in ready {
+                    pill(ui, pal, *ok, text);
+                }
+            });
+            ui.add_space(10.0);
+            ui.separator();
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                // Tall enough for the filled button, so nothing is cut.
+                ui.set_min_height(34.0);
+                ui.checkbox(
+                    show_on_startup,
+                    RichText::new(tl!("ui.welcome.show_on_startup")).color(pal.text),
+                );
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if main_button(ui, tl!("ui.welcome.enter"), pal.accent).clicked() {
+                        action = Some(WelcomeAction::Enter);
+                    }
+                    if ui
+                        .add(egui::Button::new(tl!("ui.welcome.help")).min_size(vec2(0.0, 30.0)))
+                        .clicked()
+                    {
+                        action = Some(WelcomeAction::Help);
+                    }
                 });
             });
+            ui.add_space(2.0);
         });
     action
 }
 
+/// The header: emblem, name, version and the one line that says what the
+/// app is, on a tinted band with a faint rising chart behind the text.
 fn identity(ui: &mut egui::Ui, pal: &Palette) {
-    ui.horizontal(|ui| {
-        emblem(ui, pal);
-        ui.add_space(12.0);
-        ui.vertical(|ui| {
+    // Reserved first, filled once the band's size is known, so the chart
+    // lies under the text.
+    let chart = ui.painter().add(egui::Shape::Noop);
+    let band = egui::Frame::new()
+        .fill(skin::alpha(pal.accent, if pal.is_light { 16 } else { 26 }))
+        .corner_radius(8)
+        .inner_margin(egui::Margin::same(16))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
             ui.horizontal(|ui| {
-                ui.label(
-                    RichText::new(tl!("product.name"))
-                        .size(24.0)
-                        .strong()
-                        .color(pal.text),
-                );
-                ui.label(
-                    RichText::new(tlf!(
-                        "ui.welcome.version",
-                        version = env!("CARGO_PKG_VERSION")
-                    ))
-                    .color(pal.text_dim),
-                );
+                emblem(ui, pal);
+                ui.add_space(12.0);
+                ui.vertical(|ui| {
+                    ui.horizontal(|ui| {
+                        ui.label(
+                            RichText::new(tl!("product.name"))
+                                .size(28.0)
+                                .strong()
+                                .color(pal.text),
+                        );
+                        ui.label(
+                            RichText::new(tlf!(
+                                "ui.welcome.version",
+                                version = env!("CARGO_PKG_VERSION")
+                            ))
+                            .color(pal.text_dim),
+                        );
+                    });
+                    ui.label(
+                        RichText::new(tl!("ui.welcome.identity"))
+                            .size(15.0)
+                            .color(pal.text),
+                    );
+                });
             });
-            ui.label(
-                RichText::new(tl!("ui.welcome.identity"))
-                    .size(14.5)
-                    .color(pal.text),
-            );
         });
-    });
+    let rect = band.response.rect;
+    ui.painter().set(
+        chart,
+        egui::Shape::Vec(vec![crate::welcome_art::rising_chart(
+            rect.shrink(1.0),
+            pal,
+        )]),
+    );
 }
 
-/// One starter card; true when its button was clicked.
-fn starter_card(
-    ui: &mut egui::Ui,
-    pal: &Palette,
-    title: &str,
-    text: &str,
-    button: &str,
+/// What one starter card shows.
+struct Starter<'a> {
+    icon: Icon,
+    title: &'a str,
+    text: &'a str,
+    /// A line above the buttons, when the card asks for a choice.
+    prompt: Option<&'a str>,
+    buttons: &'a [(&'a str, WelcomeAction)],
     mark: Color32,
-) -> bool {
-    egui::Frame::new()
+}
+
+/// One starter card; the action of the button that was clicked, if any.
+fn starter_card(ui: &mut egui::Ui, pal: &Palette, card: &Starter) -> Option<WelcomeAction> {
+    let mut picked = None;
+    let frame = egui::Frame::new()
         .fill(pal.card)
         .stroke(Stroke::new(1.0, pal.border))
-        .corner_radius(8)
-        .inner_margin(egui::Margin::same(14))
+        .corner_radius(10)
+        .inner_margin(egui::Margin::same(16))
         .show(ui, |ui| {
             ui.with_layout(egui::Layout::top_down(egui::Align::LEFT), |ui| {
-                ui.set_min_size(vec2(ui.available_width(), 150.0));
+                ui.set_min_size(vec2(ui.available_width(), 168.0));
                 // The colour marks the card; the text keeps the readable colour.
-                let (bar, _) = ui.allocate_exact_size(vec2(34.0, 4.0), egui::Sense::hover());
-                ui.painter().rect_filled(bar, 2.0, mark);
-                ui.label(RichText::new(title).size(15.5).strong().color(pal.text));
-                ui.add_space(4.0);
-                ui.label(RichText::new(text).size(13.0).color(pal.text));
-                ui.add_space(8.0);
-                ui.button(button).clicked()
-            })
-            .inner
-        })
-        .inner
+                ui.horizontal(|ui| {
+                    icon(ui, card.icon, card.mark);
+                    ui.add_space(4.0);
+                    ui.label(
+                        RichText::new(card.title)
+                            .size(17.0)
+                            .strong()
+                            .color(pal.text),
+                    );
+                });
+                ui.add_space(6.0);
+                ui.label(RichText::new(card.text).size(13.0).color(pal.text));
+                ui.add_space(10.0);
+                if let Some(prompt) = card.prompt {
+                    ui.label(RichText::new(prompt).size(12.5).color(pal.text_dim));
+                }
+                ui.horizontal_wrapped(|ui| {
+                    for (label, action) in card.buttons {
+                        if main_button(ui, label, card.mark).clicked() {
+                            picked = Some(*action);
+                        }
+                    }
+                });
+            });
+        });
+    // The card under the pointer gets a rim in its own colour.
+    let rect = frame.response.rect;
+    if ui.rect_contains_pointer(rect) {
+        ui.painter().rect_stroke(
+            rect,
+            10.0,
+            Stroke::new(1.8, card.mark),
+            egui::StrokeKind::Inside,
+        );
+    }
+    picked
 }
 
 /// A readiness pill: rim and dot in the good colour when the thing is there,

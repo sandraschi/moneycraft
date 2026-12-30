@@ -125,26 +125,54 @@ pub(crate) fn net_pay_monthly(state: &PlannerState) -> Option<f64> {
 }
 
 /// Summary tiles, as many per row as fit.
-fn tiles(ui: &mut Ui, pal: &Palette, items: &[(&str, String, egui::Color32)]) {
-    const WIDTH: f32 = 214.0;
+/// Each tile: label, value, the value's role colour, and a share between 0
+/// and 1 to draw as a bar, where the value is progress toward something.
+/// Rows are even (six tiles give three and three, not five and one) and
+/// fill the width.
+fn tiles(ui: &mut Ui, pal: &Palette, items: &[(&str, String, egui::Color32, Option<f64>)]) {
+    const MIN_WIDTH: f32 = 214.0;
     const GAP: f32 = 10.0;
-    let per_row = (((ui.available_width() + GAP) / (WIDTH + GAP)).floor() as usize).max(1);
+    const MARGIN: f32 = 14.0;
+    let available = ui.available_width();
+    let fit = (((available + GAP) / (MIN_WIDTH + GAP)).floor() as usize).max(1);
+    let row_count = items.len().div_ceil(fit).max(1);
+    let per_row = items.len().div_ceil(row_count).max(1);
+    // Four points stay free on the right for the scroll bar.
+    let width = ((available - 4.0 - GAP * (per_row as f32 - 1.0)) / per_row as f32).floor();
     for row in items.chunks(per_row) {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = GAP;
-            for (label, value, color) in row {
-                egui::Frame::new()
+            for (label, value, color, share) in row {
+                let frame = egui::Frame::new()
                     .fill(pal.card)
                     .stroke(egui::Stroke::new(1.0, pal.border))
                     .corner_radius(8)
-                    .inner_margin(12)
+                    .inner_margin(MARGIN)
                     .show(ui, |ui| {
-                        ui.set_width(WIDTH - 26.0);
+                        // Frame margin and stroke on both sides.
+                        ui.set_width(width - 2.0 * MARGIN - 2.0);
+                        ui.set_min_height(68.0);
                         ui.vertical(|ui| {
                             ui.label(RichText::new(*label).weak());
-                            ui.label(RichText::new(value).color(*color).strong().size(22.0));
+                            ui.label(RichText::new(value).color(*color).strong().size(24.0));
+                            if let Some(share) = share {
+                                crate::planner_ui::bar(ui, *share, *color);
+                            }
                         });
                     });
+                // A stripe in the value's colour down the left edge.
+                let rect = frame.response.rect;
+                let stripe = egui::Rect::from_min_max(
+                    rect.left_top() + egui::vec2(1.0, 8.0),
+                    rect.left_bottom() + egui::vec2(4.0, -8.0),
+                );
+                // Plain figures get the skin colour; black would be heavy.
+                let tint = if *color == pal.text {
+                    pal.accent
+                } else {
+                    *color
+                };
+                ui.painter().rect_filled(stripe, 2.0, tint);
             }
         });
         ui.add_space(GAP);
@@ -155,6 +183,7 @@ fn tiles(ui: &mut Ui, pal: &Palette, items: &[(&str, String, egui::Color32)]) {
 const UBICRAFT_URL: &str = "https://github.com/sandraschi/ubicraft";
 
 fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
+    crate::planner_guide::guide(ui, state, pal);
     let sym = symbol(state);
     let country = state.country;
     let net_pay = net_pay_monthly(state);
@@ -172,14 +201,20 @@ fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     let n = net_worth(&plan.net_worth);
     let d = debt_payoff(&plan.debt);
 
-    let mut items: Vec<(&str, String, egui::Color32)> = Vec::new();
+    let mut items: Vec<(&str, String, egui::Color32, Option<f64>)> = Vec::new();
     if let Some(net) = net_pay {
-        items.push((tl!("ui.plan.tile.net_pay"), money(net, sym, 0), pal.text));
+        items.push((
+            tl!("ui.plan.tile.net_pay"),
+            money(net, sym, 0),
+            pal.text,
+            None,
+        ));
     }
     items.push((
         tl!("ui.plan.tile.leftover"),
         money(b.leftover, sym, 0),
         if b.overspent { pal.bad } else { pal.good },
+        None,
     ));
     items.push((
         tl!("ui.plan.tile.emergency"),
@@ -193,11 +228,17 @@ fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
         } else {
             pal.warn
         },
+        Some(if plan.emergency.months_wanted > 0.0 {
+            e.months_covered / plan.emergency.months_wanted
+        } else {
+            1.0
+        }),
     ));
     items.push((
         tl!("ui.plan.tile.net_worth"),
         money(n.total, sym, 0),
         if n.total >= 0.0 { pal.text } else { pal.bad },
+        None,
     ));
     let debt_text = match (plan.debt.debts.is_empty(), d.months) {
         (true, _) => tl!("ui.plan.tile.no_debt").to_string(),
@@ -212,13 +253,14 @@ fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
         } else {
             pal.bad
         },
+        None,
     ));
     if let Some(income) = retirement_income {
         let label = match country {
             Country::At => tl!("ui.plan.tile.pension_at"),
             Country::Us => tl!("ui.plan.tile.pension_us"),
         };
-        items.push((label, money(income, sym, 0), pal.info));
+        items.push((label, money(income, sym, 0), pal.info, None));
     }
     tiles(ui, pal, &items);
 
@@ -272,7 +314,10 @@ fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
         ui.label(tl!("ui.plan.future.text"));
         ui.hyperlink_to(tl!("ui.plan.future.open"), UBICRAFT_URL);
     });
-    ui.label(RichText::new(tl!("ui.plan.example_note")).weak());
+    // The guide at the top says the same while it is shown.
+    if state.guide_hidden {
+        ui.label(RichText::new(tl!("ui.plan.example_note")).weak());
+    }
 }
 
 fn income(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
