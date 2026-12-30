@@ -1081,3 +1081,17 @@
 @id	ui.plan.loan.ibr_hint	IBR lässt {protected} Ihres Einkommens bei der Rate außer Acht: 150 % der Armutsrichtlinie für einen Haushalt mit {size} Personen.
 @id	ui.plan.loan.forgiven_hint	Ein erlassener Restbetrag kann nach den derzeitigen Regeln der Steuerbehörde IRS als steuerpflichtiges Einkommen zählen. Diese Steuer wird hier nicht berechnet.
 @id	ui.plan.loan.scope	Nur staatliche Direct Loans. Nicht berechnet: Eltern-PLUS-Kredite und Konsolidierungskredite, die Pläne PAYE und ICR (beide enden bis 1. Juli 2028), die Pläne Graduated und Extended, der Schuldenerlass für den öffentlichen Dienst (PSLF), Zahlungspausen und private Kredite.
+@id	ui.welcome.plan.pick	Wo leben Sie und zahlen Steuern?
+@id	ui.plan.guide.title	Machen Sie diesen Plan zu Ihrem eigenen
+@id	ui.plan.guide.progress	{done} von {total} erledigt
+@id	ui.plan.guide.intro	Die Zahlen unten sind ein Rechenbeispiel. Ersetzen Sie sie in drei Schritten durch Ihre eigenen; jedes Ergebnis ändert sich beim Tippen mit.
+@id	ui.plan.guide.finished	Alle drei Schritte sind erledigt: Der Überblick zeigt jetzt Ihre eigenen Zahlen. Gesundheit, Ziele, Sparen und Ruhestand haben eigene Tabs.
+@id	ui.plan.guide.pay.title	Ihr Gehalt
+@id	ui.plan.guide.pay.text	Geben Sie Ihr Bruttogehalt ein und sehen Sie, was nach Steuern und Sozialversicherung ankommt.
+@id	ui.plan.guide.budget.title	Ihr Monat
+@id	ui.plan.guide.budget.text	Geben Sie ein, was Sie für Notwendiges und für Wünsche ausgeben und was Sie zurücklegen.
+@id	ui.plan.guide.safety.title	Ihr Polster und Ihre Schulden
+@id	ui.plan.guide.safety.text	Geben Sie Ihre Bargeldreserve und Ihre Schulden ein und sehen Sie, wie lange beides dauert.
+@id	ui.plan.guide.open	{tab} öffnen
+@id	ui.plan.guide.hide	Diese Anleitung ausblenden
+@id	ui.plan.guide.private	Ihre Zahlen werden nur auf diesem Computer gespeichert.

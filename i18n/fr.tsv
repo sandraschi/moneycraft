@@ -1081,3 +1081,17 @@
 @id	ui.plan.loan.ibr_hint	L'IBR laisse {protected} de votre revenu hors du calcul : 150 % du seuil de pauvreté pour un foyer de {size} personnes.
 @id	ui.plan.loan.forgiven_hint	Un solde effacé peut compter comme revenu imposable selon les règles actuelles de l'IRS. Cet impôt n'est pas calculé ici.
 @id	ui.plan.loan.scope	Prêts fédéraux Direct Loans uniquement. Non calculés : les prêts PLUS des parents et les prêts de consolidation, les plans PAYE et ICR (tous deux prennent fin au plus tard le 1er juillet 2028), les plans Graduated et Extended, l'effacement pour le service public (PSLF), les pauses de remboursement et les prêts privés.
+@id	ui.welcome.plan.pick	Où vivez-vous et payez-vous vos impôts ?
+@id	ui.plan.guide.title	Faites de ce plan le vôtre
+@id	ui.plan.guide.progress	{done} sur {total} terminées
+@id	ui.plan.guide.intro	Les chiffres ci-dessous sont un exemple. Remplacez-les par les vôtres en trois étapes ; chaque résultat se met à jour pendant la saisie.
+@id	ui.plan.guide.finished	Les trois étapes sont terminées : la vue d'ensemble montre maintenant vos propres chiffres. Santé, objectifs, épargne et retraite ont leurs propres onglets.
+@id	ui.plan.guide.pay.title	Votre salaire
+@id	ui.plan.guide.pay.text	Saisissez votre salaire brut et voyez ce qui arrive après impôts et cotisations sociales.
+@id	ui.plan.guide.budget.title	Votre mois
+@id	ui.plan.guide.budget.text	Saisissez ce que vous dépensez pour le nécessaire et pour vos envies, et ce que vous mettez de côté.
+@id	ui.plan.guide.safety.title	Votre réserve et vos dettes
+@id	ui.plan.guide.safety.text	Saisissez votre réserve d'argent et ce que vous devez, et voyez combien de temps chacune prendra.
+@id	ui.plan.guide.open	Ouvrir {tab}
+@id	ui.plan.guide.hide	Masquer ce guide
+@id	ui.plan.guide.private	Vos chiffres sont enregistrés sur cet ordinateur uniquement.

@@ -1081,3 +1081,17 @@
 @id	ui.plan.loan.ibr_hint	IBR 在计算月供时不计入您收入中的 {protected}:{size} 口之家贫困线的 150 %。
 @id	ui.plan.loan.forgiven_hint	按现行 IRS 规定,被免除的余额可能算作应税收入。此处不计算这笔税。
 @id	ui.plan.loan.scope	仅限联邦 Direct Loan。未计算:家长 PLUS 贷款和合并贷款、PAYE 和 ICR 计划(两者最迟于 2028 年 7 月 1 日结束)、Graduated 和 Extended 计划、公共服务贷款免除(PSLF)、暂停还款以及私人贷款。
+@id	ui.welcome.plan.pick	您在哪里生活和纳税?
+@id	ui.plan.guide.title	把这份计划变成您自己的
+@id	ui.plan.guide.progress	已完成 {done}/{total}
+@id	ui.plan.guide.intro	下面的数字是一个示例。分三步换成您自己的数字;每项结果都会随输入更新。
+@id	ui.plan.guide.finished	三步都已完成:概览现在显示的是您自己的数字。医疗、目标、储蓄和退休各有自己的标签页。
+@id	ui.plan.guide.pay.title	您的工资
+@id	ui.plan.guide.pay.text	输入税前工资,查看扣除税款和社会保险后的到手金额。
+@id	ui.plan.guide.budget.title	您的每月收支
+@id	ui.plan.guide.budget.text	输入必需开支、想要的开支,以及存下的金额。
+@id	ui.plan.guide.safety.title	您的应急金和债务
+@id	ui.plan.guide.safety.text	输入现金储备和欠款,查看各自需要多长时间。
+@id	ui.plan.guide.open	打开{tab}
+@id	ui.plan.guide.hide	隐藏此指引
+@id	ui.plan.guide.private	您的数字只保存在这台电脑上。

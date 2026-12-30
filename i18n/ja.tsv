@@ -1081,3 +1081,17 @@
 @id	ui.plan.loan.ibr_hint	IBRは収入のうち {protected} を月額の計算から除きます({size}人世帯の貧困ガイドラインの150 %)。
 @id	ui.plan.loan.forgiven_hint	免除された残高は、現在のIRSの規則では課税所得になることがあります。その税はここでは計算しません。
 @id	ui.plan.loan.scope	連邦Direct Loanのみ。計算しないもの: 親向けPLUSローンと統合ローン、PAYEとICR(どちらも2028年7月1日までに終了)、GraduatedとExtendedの各プラン、公務員向け免除(PSLF)、返済の一時停止、民間ローン。
+@id	ui.welcome.plan.pick	お住まいと納税先はどちらですか?
+@id	ui.plan.guide.title	このプランをご自分のものに
+@id	ui.plan.guide.progress	{total} 件中 {done} 件完了
+@id	ui.plan.guide.intro	下の数字は計算例です。3つのステップでご自分の数字に置き換えてください。入力するたびに結果が更新されます。
+@id	ui.plan.guide.finished	3つのステップがすべて完了しました。概要にはご自分の数字が表示されています。医療、目標、貯蓄、退職にはそれぞれのタブがあります。
+@id	ui.plan.guide.pay.title	給与
+@id	ui.plan.guide.pay.text	額面給与を入力すると、税金と社会保険料を引いた手取りがわかります。
+@id	ui.plan.guide.budget.title	毎月の収支
+@id	ui.plan.guide.budget.text	必要な支出、楽しみの支出、貯蓄に回す額を入力してください。
+@id	ui.plan.guide.safety.title	備えと借入
+@id	ui.plan.guide.safety.text	手元の現金と借入額を入力すると、それぞれにかかる期間がわかります。
+@id	ui.plan.guide.open	{tab}を開く
+@id	ui.plan.guide.hide	このガイドを隠す
+@id	ui.plan.guide.private	数字はこのコンピューターにのみ保存されます。

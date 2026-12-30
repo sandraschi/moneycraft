@@ -1,0 +1,14 @@
+ui.welcome.plan.pick	Where do you live and pay tax?
+ui.plan.guide.title	Make this plan yours
+ui.plan.guide.progress	{done} of {total} done
+ui.plan.guide.intro	The numbers below are a worked example. Replace them with your own in three steps; every result updates as you type.
+ui.plan.guide.finished	All three steps are done: the overview now shows your own numbers. Health, goals, savings and retirement have their own tabs.
+ui.plan.guide.pay.title	Your pay
+ui.plan.guide.pay.text	Enter your gross pay and see what arrives after tax and social insurance.
+ui.plan.guide.budget.title	Your month
+ui.plan.guide.budget.text	Enter what you spend on needs and wants, and what you put aside.
+ui.plan.guide.safety.title	Your cushion and debts
+ui.plan.guide.safety.text	Enter your cash reserve and what you owe, and see how long each will take.
+ui.plan.guide.open	Open {tab}
+ui.plan.guide.hide	Hide this guide
+ui.plan.guide.private	Your numbers are saved on this computer only.

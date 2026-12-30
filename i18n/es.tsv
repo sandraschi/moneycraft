@@ -1082,3 +1082,17 @@
 @id	ui.plan.loan.ibr_hint	El IBR deja {protected} de sus ingresos fuera de la cuota: el 150 % del umbral de pobreza para un hogar de {size} personas.
 @id	ui.plan.loan.forgiven_hint	Un saldo condonado puede contar como ingreso gravable según las normas actuales del IRS. Ese impuesto no se calcula aquí.
 @id	ui.plan.loan.scope	Solo préstamos federales Direct Loans. No se calculan: los préstamos PLUS para padres y los de consolidación, los planes PAYE e ICR (ambos terminan a más tardar el 1 de julio de 2028), los planes Graduated y Extended, la condonación por servicio público (PSLF), las pausas en los pagos y los préstamos privados.
+@id	ui.welcome.plan.pick	¿Dónde vive y paga impuestos?
+@id	ui.plan.guide.title	Haga suyo este plan
+@id	ui.plan.guide.progress	{done} de {total} hechos
+@id	ui.plan.guide.intro	Las cifras de abajo son un ejemplo. Sustitúyalas por las suyas en tres pasos; cada resultado se actualiza mientras escribe.
+@id	ui.plan.guide.finished	Los tres pasos están hechos: el resumen muestra ahora sus propias cifras. Salud, metas, ahorro y jubilación tienen sus propias pestañas.
+@id	ui.plan.guide.pay.title	Su sueldo
+@id	ui.plan.guide.pay.text	Indique su sueldo bruto y vea lo que llega después de impuestos y seguridad social.
+@id	ui.plan.guide.budget.title	Su mes
+@id	ui.plan.guide.budget.text	Indique lo que gasta en necesidades y en deseos, y lo que aparta.
+@id	ui.plan.guide.safety.title	Su colchón y sus deudas
+@id	ui.plan.guide.safety.text	Indique su reserva de efectivo y lo que debe, y vea cuánto tardará cada cosa.
+@id	ui.plan.guide.open	Abrir {tab}
+@id	ui.plan.guide.hide	Ocultar esta guía
+@id	ui.plan.guide.private	Sus cifras se guardan solo en este ordenador.

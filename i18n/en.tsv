@@ -1083,3 +1083,17 @@
 @id	ui.plan.loan.ibr_hint	IBR leaves {protected} of your income out of the payment: 150 % of the poverty guideline for a household of {size}.
 @id	ui.plan.loan.forgiven_hint	A forgiven balance may count as taxable income under current IRS rules. That tax is not calculated here.
 @id	ui.plan.loan.scope	Federal Direct Loans only. Not calculated: parent PLUS and consolidation loans, the PAYE and ICR plans (both end by July 1, 2028), Graduated and Extended plans, Public Service Loan Forgiveness, pauses in repayment, and private loans.
+@id	ui.welcome.plan.pick	Where do you live and pay tax?
+@id	ui.plan.guide.title	Make this plan yours
+@id	ui.plan.guide.progress	{done} of {total} done
+@id	ui.plan.guide.intro	The numbers below are a worked example. Replace them with your own in three steps; every result updates as you type.
+@id	ui.plan.guide.finished	All three steps are done: the overview now shows your own numbers. Health, goals, savings and retirement have their own tabs.
+@id	ui.plan.guide.pay.title	Your pay
+@id	ui.plan.guide.pay.text	Enter your gross pay and see what arrives after tax and social insurance.
+@id	ui.plan.guide.budget.title	Your month
+@id	ui.plan.guide.budget.text	Enter what you spend on needs and wants, and what you put aside.
+@id	ui.plan.guide.safety.title	Your cushion and debts
+@id	ui.plan.guide.safety.text	Enter your cash reserve and what you owe, and see how long each will take.
+@id	ui.plan.guide.open	Open {tab}
+@id	ui.plan.guide.hide	Hide this guide
+@id	ui.plan.guide.private	Your numbers are saved on this computer only.

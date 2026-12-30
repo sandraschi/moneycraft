@@ -1082,3 +1082,17 @@
 @id	ui.plan.loan.ibr_hint	IBR은 소득 중 {protected}을(를) 납입액 계산에서 뺍니다({size}인 가구 빈곤 기준의 150 %).
 @id	ui.plan.loan.forgiven_hint	탕감된 잔액은 현행 IRS 규정상 과세 소득이 될 수 있습니다. 그 세금은 여기에서 계산하지 않습니다.
 @id	ui.plan.loan.scope	연방 Direct Loan만 다룹니다. 계산하지 않는 것: 부모 PLUS 대출과 통합 대출, PAYE와 ICR 플랜(둘 다 2028년 7월 1일까지 종료), Graduated와 Extended 플랜, 공공 서비스 대출 탕감(PSLF), 상환 유예, 민간 대출.
+@id	ui.welcome.plan.pick	어디에 살고 세금을 내십니까?
+@id	ui.plan.guide.title	이 계획을 내 것으로 만들기
+@id	ui.plan.guide.progress	{total}개 중 {done}개 완료
+@id	ui.plan.guide.intro	아래 숫자는 계산 예시입니다. 세 단계로 본인의 숫자로 바꾸십시오. 입력하는 대로 모든 결과가 바뀝니다.
+@id	ui.plan.guide.finished	세 단계가 모두 끝났습니다. 개요에 이제 본인의 숫자가 표시됩니다. 건강, 목표, 저축, 은퇴는 각각의 탭이 있습니다.
+@id	ui.plan.guide.pay.title	급여
+@id	ui.plan.guide.pay.text	세전 급여를 입력하면 세금과 사회보험료를 뺀 실수령액을 볼 수 있습니다.
+@id	ui.plan.guide.budget.title	한 달 살림
+@id	ui.plan.guide.budget.text	필수 지출과 선택 지출, 그리고 따로 모으는 금액을 입력하십시오.
+@id	ui.plan.guide.safety.title	비상금과 빚
+@id	ui.plan.guide.safety.text	현금 비상금과 빚을 입력하면 각각 얼마나 걸리는지 볼 수 있습니다.
+@id	ui.plan.guide.open	{tab} 열기
+@id	ui.plan.guide.hide	이 안내 숨기기
+@id	ui.plan.guide.private	숫자는 이 컴퓨터에만 저장됩니다.
