@@ -180,6 +180,9 @@ pub struct PlannerState {
     pub us_retirement: UsRetirementInput,
     /// Wages, filing status, 401(k) and age are taken from `us_salary`.
     pub us_health: UsHealthInput,
+    /// The Income tab takes the health premium and the HSA contribution
+    /// from the Health tab off the take-home pay.
+    pub us_health_in_pay: bool,
 }
 
 impl Default for PlannerState {
@@ -198,6 +201,7 @@ impl Default for PlannerState {
                 filing_status: FilingStatus::Single,
                 k401_traditional: 6000.0,
                 age: 35,
+                ..Default::default()
             },
             at_retirement: AtRetirementInput {
                 age: 35,
@@ -233,6 +237,7 @@ impl Default for PlannerState {
                 hsa_via_payroll: true,
                 ..Default::default()
             },
+            us_health_in_pay: true,
         }
     }
 }

@@ -12,7 +12,9 @@ use crate::skin::Palette;
 use crate::ws_planner::{symbol, two};
 use crate::{tl, tlf};
 use egui::Ui;
-use moneycraft_core::planner::{us_health, us_rules, Coverage, UsHealthInput, UsHealthReport};
+use moneycraft_core::planner::{
+    us_health, us_rules, Coverage, UsHealthInput, UsHealthReport, UsRules, UsTakeHomeInput,
+};
 
 /// Catalog id of a coverage name.
 fn coverage_id(coverage: Coverage) -> &'static str {
@@ -22,6 +24,33 @@ fn coverage_id(coverage: Coverage) -> &'static str {
     }
 }
 
+/// The health plan with wages, filing status, 401(k) and age from the Income
+/// tab, where they are entered once.
+fn filled_input(state: &PlannerState) -> UsHealthInput {
+    UsHealthInput {
+        gross_annual: state.us_salary.gross_annual,
+        filing_status: state.us_salary.filing_status,
+        k401_traditional: state.us_salary.k401_traditional,
+        age: state.us_salary.age,
+        ..state.us_health.clone()
+    }
+}
+
+/// The input for the take-home pay: the Income tab's numbers, plus the
+/// premium and the worker's own HSA contribution from the Health tab when
+/// the user wants them taken off the pay.
+pub(crate) fn us_pay_input(state: &PlannerState, rules: &UsRules) -> UsTakeHomeInput {
+    let mut input = state.us_salary.clone();
+    if state.us_health_in_pay {
+        let report = us_health(&filled_input(state), rules);
+        input.health_premium = report.premium_annual;
+        input.health_premium_pretax = state.us_health.premium_pretax;
+        input.hsa_contribution = report.hsa_counted;
+        input.hsa_via_payroll = state.us_health.hsa_via_payroll;
+    }
+    input
+}
+
 pub(crate) fn health_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     let year = state.us.year;
     let Some(rules) = us_rules(year) else {
@@ -29,15 +58,7 @@ pub(crate) fn health_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
         return;
     };
     let sym = symbol(state);
-    // Wages, filing status, 401(k) and age are entered once, on the Income tab.
-    let filled = UsHealthInput {
-        gross_annual: state.us_salary.gross_annual,
-        filing_status: state.us_salary.filing_status,
-        k401_traditional: state.us_salary.k401_traditional,
-        age: state.us_salary.age,
-        ..state.us_health.clone()
-    };
-    let report = us_health(&filled, rules);
+    let report = us_health(&filled_input(state), rules);
     let input = &mut state.us_health;
     two(
         ui,

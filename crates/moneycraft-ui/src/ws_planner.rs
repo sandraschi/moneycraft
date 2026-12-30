@@ -117,9 +117,9 @@ pub(crate) fn net_pay_monthly(state: &PlannerState) -> Option<f64> {
     match state.country {
         Country::At => at_rules(state.at.year)
             .map(|rules| at_net_salary(&state.at_salary, rules).net_monthly_average),
-        Country::Us => {
-            us_rules(state.us.year).map(|rules| us_take_home(&state.us_salary, rules).net_monthly)
-        }
+        Country::Us => us_rules(state.us.year).map(|rules| {
+            us_take_home(&crate::planner_health::us_pay_input(state, rules), rules).net_monthly
+        }),
     }
 }
 
@@ -412,7 +412,8 @@ fn income_us(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
         return;
     };
     let sym = symbol(state);
-    let report = us_take_home(&state.us_salary, rules);
+    let report = us_take_home(&crate::planner_health::us_pay_input(state, rules), rules);
+    let health_in_pay = state.us_health_in_pay;
     let mut use_in_budget = false;
     two(
         ui,
@@ -452,6 +453,10 @@ fn income_us(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                         "ui.plan.income.us.k401_limit",
                         limit = money(rules.k401_limit_at_age(state.us_salary.age), sym, 0)
                     ),
+                );
+                ui.checkbox(
+                    &mut state.us_health_in_pay,
+                    tl!("ui.plan.income.us.health_in_pay"),
                 );
             });
         },
@@ -497,6 +502,18 @@ fn income_us(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                         tl!("ui.plan.income.us.k401_counted"),
                         money(report.k401_counted, sym, 2),
                     );
+                    if health_in_pay {
+                        line(
+                            ui,
+                            tl!("ui.plan.income.us.health_premium"),
+                            money(report.health_premium, sym, 2),
+                        );
+                        line(
+                            ui,
+                            tl!("ui.plan.income.us.hsa"),
+                            money(report.hsa_contribution, sym, 2),
+                        );
+                    }
                     line(
                         ui,
                         tl!("ui.plan.income.effective"),
