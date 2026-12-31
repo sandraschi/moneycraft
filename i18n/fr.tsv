@@ -1527,3 +1527,64 @@
 @id	ui.sick.note_at	Une estimation. Le Krankengeld est pris à 60 % de votre salaire mensuel jusqu'au plafond de cotisation, majoré d'un sixième dès que les paiements spéciaux cessent, après impôt sur les salaires. L'ÖGK se fonde sur sa propre base de calcul. Le Rehabilitationsgeld et la pension dépendent de votre dossier d'assurance et d'un constat médical, donc aucun montant n'est affiché.
 @id	ui.sick.note_uk	Les montants après le Statutory Sick Pay sont le plus élevé entre la New Style ESA et l'Universal Credit, parce que l'une est déduite de l'autre. L'Universal Credit est affiché sans aide au loyer. La dernière ligne suppose un Work Capability Assessment qui vous reconnaît inapte au travail. Un contrat avec une meilleure indemnité de maladie n'est pas pris en compte.
 @id	ui.sick.note_us	Aucun montant n'est affiché pour un plan de l'employeur, un programme de l'État ou la Social Security Disability Insurance : ils dépendent de votre plan et de votre relevé de gains. Le Supplemental Security Income n'est affiché que si vos liquidités sont dans la limite de ressources. Les mois que durent vos liquidités comptent ces lignes comme un revenu nul.
+@id	ui.pext.at_ausgleichszulage.name	Ausgleichszulage (complément d'une pension basse)
+@id	ui.pext.at_ausgleichszulage.text	Si la pension brute plus les autres revenus nets reste sous le taux de référence (Richtsatz), la différence est versée en plus, 14 fois par an. La vérification n'est automatique qu'au moment où la pension est accordée pour la première fois. Si votre revenu baisse plus tard, faites la demande dans un délai d'un mois. L'épargne et les biens ne sont pas comptés, le revenu net d'un partenaire l'est. L'onglet Aides montre ce qu'elle ouvre d'autre.
+@id	ui.pext.at_schwerarbeit.name	Schwerarbeitspension (pension pour travaux pénibles, dès 60 ans)
+@id	ui.pext.at_schwerarbeit.text	Dès 60 ans avec 45 années d'assurance, dont 10 de travaux pénibles dans les 20 dernières années. La pension est réduite de 1,8 % pour chaque année avant l'âge normal de la pension, contre 5,1 % pour la Korridorpension. Depuis le 1er janvier 2026, le travail infirmier et de soins compte, vérifié mois par mois. À partir de 10 ans avant la retraite, vous pouvez demander à la PV d'établir vos mois de travaux pénibles.
+@id	ui.pext.at_langzeit.name	Langzeitversichertenpension (longue durée d'assurance, dès 62 ans)
+@id	ui.pext.at_langzeit.text	Dès 62 ans avec 45 années de cotisation issues du travail. Jusqu'à 60 mois d'éducation des enfants et de service militaire ou civil comptent, le chômage non. La pension est réduite de 4,2 % pour chaque année avant l'âge normal de la pension. Pour les femmes, elle s'applique à partir de l'année de naissance 1966.
+@id	ui.pext.at_fruehstarter.name	Frühstarterbonus (travail avant 20 ans)
+@id	ui.pext.at_fruehstarter.text	Avec 25 années de cotisation issues du travail, dont au moins 12 mois avant vos 20 ans, chacun de ces mois ajoute un montant fixe à la pension mensuelle, pour 60 mois au maximum. Il est ajouté automatiquement avec la demande de pension.
+@id	ui.pext.at_kindererziehung.name	Kindererziehungszeiten (mois d'éducation des enfants)
+@id	ui.pext.at_kindererziehung.text	Les 48 premiers mois après une naissance sont crédités au parent qui a principalement élevé l'enfant, sur une base fixe qui s'ajoute au salaire du travail. Si l'enfant suivant naît pendant ces 48 mois, la première période s'arrête là, donc le montant affiché est le maximum. Le crédit commence à titre provisoire avec l'acte de naissance. Demandez à la PV la constatation définitive. Le chiffre utilise la valeur de 2026.
+@id	ui.pext.at_splitting.name	Pensionssplitting (partage du crédit de pension entre parents)
+@id	ui.pext.at_splitting.text	Le parent qui travaille peut céder jusqu'à 50 % du crédit de pension annuel au parent qui a principalement élevé l'enfant, pour les 7 premières années à partir de l'année de naissance. C'est un accord libre. Faites la demande par écrit avant les 10 ans de l'enfant.
+@id	ui.pext.at_teilpension.name	Teilpension (pension partielle avec temps de travail réduit)
+@id	ui.pext.at_teilpension.text	Depuis le 1er janvier 2026 : dès que vous pourriez toucher une pension, vous pouvez réduire votre temps de travail de 25 à 75 % en accord avec votre employeur et toucher 25, 50 ou 75 % de votre compte de pension. Le reste continue de croître. Elle exclut une pension ultérieure pour longue durée d'assurance, pour travaux pénibles ou d'invalidité, et ne donne pas droit à l'Ausgleichszulage avant le début de la pension complète, qui exige une nouvelle demande.
+@id	ui.pext.uk_pension_credit.name	Pension Credit (complément d'un revenu bas)
+@id	ui.pext.uk_pension_credit.text	À partir de l'âge de la State Pension, le Guarantee Credit complète votre revenu hebdomadaire jusqu'à 238, ou 363,25 pour un couple dont les deux membres ont atteint cet âge. Les 10 000 premiers d'épargne sont ignorés. Chaque tranche de 500 au-dessus compte comme 1 de revenu par semaine. Il doit être demandé, et il ouvre la porte à l'aide pour la Council Tax, les frais du NHS, le chauffage et, à partir de 75 ans, une TV licence (redevance télé) gratuite : l'onglet Aides les présente.
+@id	ui.pext.uk_voluntary.name	Combler les trous avec des cotisations volontaires
+@id	ui.pext.uk_voluntary.text	Chaque année validée (qualifying year) manquante en dessous de 35 coûte environ 6,89 de State Pension par semaine. Vous pouvez payer des cotisations Class 3 de 18,40 par semaine pour les trous des 6 dernières années, au plus tard le 5 avril de chaque année. Les chiffres comptent les années manquantes, 6 au maximum. Payer n'augmente pas toujours la pension, par exemple après un contracting out : vérifiez d'abord votre prévision (forecast) et votre droit à des crédits.
+@id	ui.pext.uk_credits.name	National Insurance credits (crédits)
+@id	ui.pext.uk_credits.text	Une année peut être comblée sans payer : les crédits viennent automatiquement avec le Child Benefit pour un enfant de moins de 12 ans, l'Universal Credit, la Jobseeker's Allowance, l'Employment and Support Allowance et la Carer's Allowance. S'occuper d'un proche 20 heures par semaine ou plus, ou garder un petit-enfant de moins de 12 ans, exige une demande.
+@id	ui.pext.uk_defer.name	Reporter la State Pension
+@id	ui.pext.uk_defer.text	La State Pension n'est versée que lorsque vous la demandez. Chaque période de 9 semaines d'attente ajoute 1 % à vie, un peu moins de 5,8 % pour une année complète. Le coût est la pension que vous ne touchez pas pendant ce temps. Rien ne s'accumule tant que vous recevez le Pension Credit ou certaines autres prestations.
+@id	ui.work.step.at_wbz_what	La Weiterbildungszeit a remplacé la Bildungskarenz le 1er janvier 2026 : un congé de 2 mois à 1 an convenu avec votre employeur, sans salaire, pendant lequel l'AMS verse la Weiterbildungsbeihilfe. Le temps partiel (Weiterbildungsteilzeit) réduit le temps de travail de 25 à 50 % pendant 2 ans au maximum.
+@id	ui.work.step.at_wbz_who	Il vous faut au moins 12 mois sans interruption chez votre employeur actuel, et après un master ou un diplôme, 4 ans de travail assuré. La formation doit durer au moins 20 heures par semaine (10 à temps partiel), être utile sur le marché du travail au-delà de votre employeur, et ne pas avoir lieu à l'étranger. Pas de Kinderbetreuungsgeld ni de Wochengeld dans les 26 semaines précédentes.
+@id	ui.work.step.at_wbz_amount	Le montant suit votre revenu par paliers, avec un minimum de 42,90 par jour en 2027. Avec un salaire inférieur à 3 705,00 par mois, il vous faut d'abord un entretien de conseil en formation (Bildungsberatung) dans un BerufsInfoZentrum de l'AMS. Au-dessus, l'employeur paie 15 % du montant. Un emploi marginal chez un autre employeur est autorisé.
+@id	ui.work.step.at_wbz_apply	Faites la demande à l'agence de l'AMS ou par MeinAMS. L'accord avec l'employeur doit figurer sur le formulaire de l'AMS. Justifiez de vos progrès après chaque module ou au moins tous les 6 mois, ou d'une présence de 75 %.
+@id	ui.work.step.training_links	Les aides publiques à la reconversion dans ce pays figurent ci-dessous sous forme de liens. Aucun montant n'a été repris dans les calculs. Saisissez vous-même l'aide que vous attendez.
+@id	ui.pext.title	Autres règles de pension
+@id	ui.pext.intro	Ce qui peut augmenter votre pension d'État, la faire commencer plus tôt ou compléter une pension basse. L'âge et la pension attendue viennent de l'estimation ci-dessus.
+@id	ui.pext.other_income	Autres revenus nets par mois à la retraite
+@id	ui.pext.heavy	Années de travaux pénibles dans les 20 dernières années
+@id	ui.pext.before_20	Mois travaillés avant vos 20 ans
+@id	ui.pext.children	Enfants que vous avez principalement élevés
+@id	ui.pext.defer	Années dont vous reporteriez la State Pension
+@id	ui.pext.couple	Je vis avec un conjoint ou un partenaire enregistré
+@id	ui.pext.fit.no	Pas d'après vos réponses
+@id	ui.pext.adds	ajoute environ {amount} par mois
+@id	ui.pext.costs	coûte {amount}
+@id	ui.pext.payback	remboursé après {years} ans
+@id	ui.pext.note	Une estimation d'après les règles publiées. L'organisme de pension décide d'après votre dossier d'assurance. Les montants sont avant impôt.
+@id	ui.work.title	Le travail en mutation
+@id	ui.work.pay_drop	Le salaire baisse de
+@id	ui.work.basic_income	Un revenu de base par mois, s'il en était versé un
+@id	ui.work.income_after	Revenu par mois après la baisse
+@id	ui.work.shortfall	Manque par mois
+@id	ui.work.no_gap	Pas de manque : le revenu couvre les dépenses
+@id	ui.work.cut_without_gap	Baisse de salaire que votre plan supporte sans manque
+@id	ui.work.training	Reconversion
+@id	ui.work.course_cost	Coût total de la formation
+@id	ui.work.months	Mois de formation sans salaire
+@id	ui.work.support	Aide par mois que vous attendez
+@id	ui.work.support_used	Aide par mois prise en compte
+@id	ui.work.support_minimum	Aide par mois prise en compte (minimum publié)
+@id	ui.work.cash_needed	Liquidités nécessaires à la formation
+@id	ui.work.cash_left	Liquidités restantes ensuite
+@id	ui.work.note	Vos propres chiffres, pas de prévision. L'application ne juge pas la sécurité d'un emploi : les liens à droite mènent aux perspectives publiées.
+@id	ui.work.read_on	Aides et perspectives
+@id	ui.work.training_links	Aides publiques à la reconversion
+@id	ui.work.outlook	Perspectives publiées par métier
+@id	ui.work.outlook_note	Liens uniquement. Chaque page est le travail de son éditeur, avec la date qui y figure.
+@id	ui.work.ubicraft	Pour modéliser un revenu de base pour tout un pays, utilisez

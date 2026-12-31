@@ -1527,3 +1527,64 @@
 @id	ui.sick.note_at	見積もりです。Krankengeldは、保険料の上限額までの月給の60%とし、特別手当がなくなった時点で6分の1を上乗せし、賃金税を引いた額としています。OeGKは独自の算定基礎をもとに計算します。Rehabilitationsgeldと年金は保険の記録と医師の所見によって決まるため、金額は表示しません。
 @id	ui.sick.note_uk	Statutory Sick Payのあとの金額は、New Style ESAとUniversal Creditのうち高いほうです。一方が他方から差し引かれるためです。Universal Creditは家賃の支援を含まない額です。最後の行には、働けないと認定するWork Capability Assessmentが必要です。病気のときの賃金がより手厚い雇用契約は算入していません。
 @id	ui.sick.note_us	雇用主のプラン、州のプログラム、Social Security Disability Insuranceについては金額を表示しません。これらはあなたのプランと収入記録によって決まります。Supplemental Security Incomeは、手持ちの現金が資産の上限内にある場合にのみ表示されます。手持ちの現金がもつ月数では、これらの行を収入なしとして数えます。
+@id	ui.pext.at_ausgleichszulage.name	Ausgleichszulage(低い年金への上乗せ)
+@id	ui.pext.at_ausgleichszulage.text	税引き前の年金とその他の手取り収入の合計が基準額を下回る場合、その差額が年14回、上乗せして支給されます。自動的に審査されるのは、年金が最初に認められるときだけです。あとで収入が下がった場合は、1か月以内に申請してください。貯蓄と財産は算入されませんが、パートナーの手取り収入は算入されます。これによってほかに何が受けられるようになるかは、「支援制度」タブに表示されます。
+@id	ui.pext.at_schwerarbeit.name	Schwerarbeitspension(重労働年金、60歳から)
+@id	ui.pext.at_schwerarbeit.text	保険加入年数が45年あり、そのうち10年が直近20年以内の重労働であれば、60歳から受けられます。年金は、通常の年金受給開始年齢より前の1年ごとに1.8%減額されます。Korridorpensionでは5.1%です。2026年1月1日から、看護と介護の仕事も算入され、月ごとに審査されます。退職の10年前から、重労働の月数を確定するようPVに求めることができます。
+@id	ui.pext.at_langzeit.name	Langzeitversichertenpension(長期被保険者年金、62歳から)
+@id	ui.pext.at_langzeit.text	就労による保険料納付年数が45年あれば、62歳から受けられます。子育て期間と兵役または民間役務は最大60か月まで算入されますが、失業期間は算入されません。年金は、通常の年金受給開始年齢より前の1年ごとに4.2%減額されます。女性には1966年生まれから適用されます。
+@id	ui.pext.at_fruehstarter.name	Fruehstarterbonus(20歳になる前の就労)
+@id	ui.pext.at_fruehstarter.text	就労による保険料納付年数が25年あり、そのうち少なくとも12か月が20歳の誕生日より前であれば、そうした月1か月ごとに一定額が月々の年金に加算されます。最大60か月分です。年金の申請とともに自動的に加算されます。
+@id	ui.pext.at_kindererziehung.name	Kindererziehungszeiten(子育て期間の月数)
+@id	ui.pext.at_kindererziehung.text	出生後の最初の48か月は、主に子どもを育てた親に、定額の算定基礎で加算されます。これは就労による賃金に上乗せされます。次の子どもがその48か月以内に生まれた場合、最初の期間はそこで終わるため、表示される金額は上限です。加算は出生証明書をもとに暫定的に始まります。最終的な認定はPVに求めてください。金額には2026年の値を使っています。
+@id	ui.pext.at_splitting.name	Pensionssplitting(両親の間で年金の加算額を分け合う)
+@id	ui.pext.at_splitting.text	働いている親は、出生年から最初の7年間について、年間の年金加算額の最大50%を、主に子どもを育てた親に移すことができます。任意の取り決めです。子どもの10歳の誕生日より前に書面で申請してください。
+@id	ui.pext.at_teilpension.name	Teilpension(労働時間を減らして受ける部分年金)
+@id	ui.pext.at_teilpension.text	2026年1月1日から:年金を受け取れるようになった時点で、雇用主と合意のうえ労働時間を25%から75%減らし、年金口座の25、50または75%を受け取ることができます。残りは増え続けます。これを選ぶと、あとで長期被保険者年金、重労働年金、障害年金を受けることはできなくなり、全額の年金が始まるまでAusgleichszulageもありません。全額の年金にはあらためて申請が必要です。
+@id	ui.pext.uk_pension_credit.name	Pension Credit(低い収入への上乗せ)
+@id	ui.pext.uk_pension_credit.text	State Pensionの受給開始年齢から、Guarantee Creditは週の収入を238まで、2人ともその年齢に達しているカップルでは363.25まで引き上げます。貯蓄のうち最初の10,000は算入されず、それを超える500ごとに週1の収入として数えられます。請求しなければ受けられません。また、Council Tax、NHSの費用、暖房費の支援と、75歳からは無料のテレビ受信許可(TV licence)への道が開けます。「支援制度」タブに一覧があります。
+@id	ui.pext.uk_voluntary.name	任意の保険料納付で空白を埋める
+@id	ui.pext.uk_voluntary.text	35年に足りない資格年数1年ごとに、State Pensionが週あたり約6.89少なくなります。過去6年の空白については、毎年4月5日までに、週18.40のClass 3保険料を納めることができます。金額は、不足している年数を最大6年まで数えたものです。納めても年金が増えるとは限りません。たとえばcontracting out(適用除外)のあとです。まず年金の見込み額(forecast)と、creditsを受ける権利を確認してください。
+@id	ui.pext.uk_credits.name	National Insurance credits(納めたものとみなされる記録)
+@id	ui.pext.uk_credits.text	保険料を納めなくても1年分を埋めることができます。12歳未満の子どものChild Benefit、Universal Credit、Jobseeker's Allowance、Employment and Support Allowance、Carer's Allowanceを受けていると、creditsは自動的に付きます。週20時間以上の介護、または12歳未満の孫の世話の場合は、申請が必要です。
+@id	ui.pext.uk_defer.name	State Pensionの受け取りを遅らせる
+@id	ui.pext.uk_defer.text	State Pensionは、請求するまで支払われません。9週間待つごとに生涯にわたって1%が加算され、丸1年では5.8%弱です。その代償は、その間に受け取らない年金です。Pension Creditまたは特定のほかの給付を受けている間は、何も積み上がりません。
+@id	ui.work.step.at_wbz_what	Weiterbildungszeitは、2026年1月1日にBildungskarenzに代わりました。雇用主と合意して取る2か月から1年の無給の休業で、その間はAMSがWeiterbildungsbeihilfeを支給します。パートタイムの形(Weiterbildungsteilzeit)では、最長2年間、労働時間を25%から50%減らします。
+@id	ui.work.step.at_wbz_who	現在の雇用主のもとで、少なくとも12か月間、途切れなく働いている必要があります。修士またはディプロームの学位を取得したあとは、保険に加入して働いた期間が4年必要です。訓練は週20時間以上(パートタイムの場合は10時間)で、現在の雇用主のもとだけでなく労働市場で役立つものであり、国外で行われるものであってはなりません。その前の26週間にKinderbetreuungsgeldまたはWochengeldを受けていないことが必要です。
+@id	ui.work.step.at_wbz_amount	金額は収入に応じて段階的に決まり、2027年の最低額は1日42.90です。月の賃金が3,705.00未満の場合は、まずAMSのBerufsInfoZentrumで教育相談を受ける必要があります。それを超える場合は、雇用主が金額の15%を負担します。別の雇用主のもとでの少額就労は認められます。
+@id	ui.work.step.at_wbz_apply	AMSの事務所またはMeinAMSから申請してください。雇用主との合意はAMSの用紙で行う必要があります。モジュールが終わるごと、または少なくとも6か月ごとに進み具合を示すか、75%の出席を示してください。
+@id	ui.work.step.training_links	この国の再訓練への公的支援は、下にリンクとして一覧になっています。金額は計算に入れていません。見込んでいる支援額はご自身で入力してください。
+@id	ui.pext.title	そのほかの年金のルール
+@id	ui.pext.intro	公的年金を増やす、早く始める、または低い年金に上乗せする方法です。年齢と見込みの年金額は、上の見積もりから取得します。
+@id	ui.pext.other_income	退職後の1か月あたりのその他の手取り収入
+@id	ui.pext.heavy	直近20年間の重労働の年数
+@id	ui.pext.before_20	20歳の誕生日より前に働いた月数
+@id	ui.pext.children	主に育てた子どもの数
+@id	ui.pext.defer	State Pensionの受け取りを遅らせる年数
+@id	ui.pext.couple	配偶者または登録パートナーと暮らしています
+@id	ui.pext.fit.no	回答によると該当しません
+@id	ui.pext.adds	1か月あたり約{amount}の加算
+@id	ui.pext.costs	費用は{amount}
+@id	ui.pext.payback	{years}年で元が取れます
+@id	ui.pext.note	公表されている規則にもとづく見積もりです。年金機関があなたの保険記録をもとに決定します。金額は税引き前です。
+@id	ui.work.title	仕事の変化
+@id	ui.work.pay_drop	賃金の減少幅
+@id	ui.work.basic_income	ベーシックインカムが支給されるとした場合の1か月あたりの額
+@id	ui.work.income_after	減額後の1か月あたりの収入
+@id	ui.work.shortfall	1か月あたりの不足額
+@id	ui.work.no_gap	不足なし:収入で費用をまかなえます
+@id	ui.work.cut_without_gap	不足を出さずにあなたの計画が耐えられる賃金の減少
+@id	ui.work.training	再訓練
+@id	ui.work.course_cost	講座の費用の合計
+@id	ui.work.months	無給で訓練を受ける月数
+@id	ui.work.support	見込んでいる1か月あたりの支援額
+@id	ui.work.support_used	算入した1か月あたりの支援額
+@id	ui.work.support_minimum	算入した1か月あたりの支援額(公表されている最低額)
+@id	ui.work.cash_needed	訓練に必要な現金
+@id	ui.work.cash_left	そのあとに残る現金
+@id	ui.work.note	あなた自身の数字であり、予測ではありません。このアプリは仕事がどれだけ安全かを判断しません。右のリンクから、公表されている見通しを見ることができます。
+@id	ui.work.read_on	支援と見通し
+@id	ui.work.training_links	再訓練への公的支援
+@id	ui.work.outlook	公表されている職業別の見通し
+@id	ui.work.outlook_note	リンクのみです。各ページはその発行元が作成したもので、日付はページに記載されています。
+@id	ui.work.ubicraft	国全体のベーシックインカムをモデル化するには、次をお使いください:

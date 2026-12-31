@@ -1528,3 +1528,64 @@
 @id	ui.sick.note_at	추정치입니다. Krankengeld는 보험료 상한액까지의 월 급여의 60%로 하고, 특별 지급금이 끊기면 6분의 1을 올린 뒤 임금세를 뺀 금액으로 계산합니다. OeGK는 자체 산정 기준액을 바탕으로 계산합니다. Rehabilitationsgeld와 연금은 보험 기록과 의학적 소견에 따라 달라지므로 금액을 표시하지 않습니다.
 @id	ui.sick.note_uk	Statutory Sick Pay 이후의 금액은 New Style ESA와 Universal Credit 중 높은 쪽입니다. 한쪽이 다른 쪽에서 차감되기 때문입니다. Universal Credit은 임차료 지원을 뺀 금액으로 표시됩니다. 마지막 줄에는 일할 수 없다고 판정하는 Work Capability Assessment가 필요합니다. 병가 급여가 더 좋은 근로 계약은 계산에 넣지 않습니다.
 @id	ui.sick.note_us	고용주 플랜, 주 프로그램, Social Security Disability Insurance에는 금액을 표시하지 않습니다. 이들은 귀하의 플랜과 소득 기록에 따라 달라집니다. Supplemental Security Income은 보유 현금이 자산 한도 안에 있을 때만 표시됩니다. 보유 현금으로 버티는 개월 수는 이 줄들을 소득 없음으로 계산합니다.
+@id	ui.pext.at_ausgleichszulage.name	Ausgleichszulage(낮은 연금에 대한 보충)
+@id	ui.pext.at_ausgleichszulage.text	세전 연금과 그 밖의 순소득을 합한 금액이 기준액에 못 미치면 그 차액이 연 14회 추가로 지급됩니다. 자동으로 심사되는 것은 연금이 처음 인정될 때뿐입니다. 나중에 소득이 줄면 1개월 안에 신청하세요. 저축과 재산은 계산에 넣지 않지만, 배우자의 순소득은 넣습니다. 이로써 그 밖에 무엇을 받을 수 있게 되는지는 지원 제도 탭에 나와 있습니다.
+@id	ui.pext.at_schwerarbeit.name	Schwerarbeitspension(중노동 연금, 60세부터)
+@id	ui.pext.at_schwerarbeit.text	보험 가입 연수가 45년이고 그중 10년이 최근 20년 안의 중노동이면 60세부터 받을 수 있습니다. 연금은 정규 연금 수급 연령보다 앞선 1년마다 1.8% 줄어듭니다. Korridorpension에서는 5.1%입니다. 2026년 1월 1일부터 간호와 돌봄 일도 인정되며, 월별로 심사됩니다. 은퇴 10년 전부터 PV에 중노동 개월 수를 확정해 달라고 요청할 수 있습니다.
+@id	ui.pext.at_langzeit.name	Langzeitversichertenpension(장기 가입자 연금, 62세부터)
+@id	ui.pext.at_langzeit.text	근로에 따른 보험료 납부 연수가 45년이면 62세부터 받을 수 있습니다. 자녀 양육 기간과 군 복무 또는 민간 복무는 최대 60개월까지 인정되지만, 실업 기간은 인정되지 않습니다. 연금은 정규 연금 수급 연령보다 앞선 1년마다 4.2% 줄어듭니다. 여성에게는 1966년생부터 적용됩니다.
+@id	ui.pext.at_fruehstarter.name	Fruehstarterbonus(20세 이전의 근로)
+@id	ui.pext.at_fruehstarter.text	근로에 따른 보험료 납부 연수가 25년이고 그중 12개월 이상이 20번째 생일 이전이면, 그런 달마다 정해진 금액이 월 연금에 더해지며, 최대 60개월까지입니다. 연금을 신청하면 자동으로 더해집니다.
+@id	ui.pext.at_kindererziehung.name	Kindererziehungszeiten(자녀 양육 개월 수)
+@id	ui.pext.at_kindererziehung.text	출생 후 첫 48개월은 자녀를 주로 양육한 부모에게 정해진 기준액으로 인정되며, 이는 근로 임금에 더해집니다. 다음 자녀가 그 48개월 안에 태어나면 첫 기간은 거기서 끝나므로, 표시된 금액은 최대치입니다. 인정은 출생 증명서로 잠정적으로 시작됩니다. 최종 확인은 PV에 요청하세요. 수치는 2026년 값을 사용합니다.
+@id	ui.pext.at_splitting.name	Pensionssplitting(부모 사이의 연금 적립분 나누기)
+@id	ui.pext.at_splitting.text	일하는 부모는 출생 연도부터 첫 7년 동안, 연간 연금 적립분의 최대 50%를 자녀를 주로 양육한 부모에게 넘길 수 있습니다. 자율적인 합의입니다. 자녀의 10번째 생일 전에 서면으로 신청하세요.
+@id	ui.pext.at_teilpension.name	Teilpension(근로 시간을 줄이고 받는 부분 연금)
+@id	ui.pext.at_teilpension.text	2026년 1월 1일부터: 연금을 받을 수 있게 되면 고용주와 합의하여 근로 시간을 25%에서 75% 줄이고 연금 계좌의 25, 50 또는 75%를 받을 수 있습니다. 나머지는 계속 늘어납니다. 이를 선택하면 나중에 장기 가입자 연금, 중노동 연금, 장애 연금을 받을 수 없고, 전액 연금이 시작될 때까지 Ausgleichszulage도 없습니다. 전액 연금에는 새로 신청해야 합니다.
+@id	ui.pext.uk_pension_credit.name	Pension Credit(낮은 소득에 대한 보충)
+@id	ui.pext.uk_pension_credit.text	State Pension 수급 연령부터 Guarantee Credit이 주간 소득을 238까지, 두 사람 모두 그 연령에 이른 커플은 363.25까지 채워 줍니다. 저축 중 처음 10,000은 계산에 넣지 않으며, 그 위의 500마다 주 1의 소득으로 계산됩니다. 청구해야 받을 수 있으며, Council Tax, NHS 비용, 난방비 지원과 75세부터의 무료 TV 수신 허가(TV licence)로 이어집니다. 지원 제도 탭에 목록이 있습니다.
+@id	ui.pext.uk_voluntary.name	임의 납부로 공백 메우기
+@id	ui.pext.uk_voluntary.text	35년에 모자라는 자격 연도 1년마다 State Pension이 주당 약 6.89 줄어듭니다. 지난 6년의 공백에 대해서는 매년 4월 5일까지 주 18.40의 Class 3 보험료를 낼 수 있습니다. 수치는 모자라는 연수를 최대 6년까지 계산한 것입니다. 납부한다고 연금이 항상 오르는 것은 아닙니다. 예를 들어 contracting out(적용 제외) 뒤가 그렇습니다. 먼저 연금 예상액(forecast)과 credits를 받을 권리를 확인하세요.
+@id	ui.pext.uk_credits.name	National Insurance credits(납부한 것으로 인정되는 기록)
+@id	ui.pext.uk_credits.text	보험료를 내지 않고도 한 해를 채울 수 있습니다. 12세 미만 자녀에 대한 Child Benefit, Universal Credit, Jobseeker's Allowance, Employment and Support Allowance, Carer's Allowance를 받으면 credits가 자동으로 붙습니다. 주 20시간 이상 돌보는 경우나 12세 미만 손주를 돌보는 경우에는 신청이 필요합니다.
+@id	ui.pext.uk_defer.name	State Pension 수급 미루기
+@id	ui.pext.uk_defer.text	State Pension은 청구할 때까지 지급되지 않습니다. 9주를 기다릴 때마다 평생 1%가 더해지며, 꼬박 1년이면 5.8%에 조금 못 미칩니다. 그 대가는 그 기간에 받지 않는 연금입니다. Pension Credit이나 일부 다른 급여를 받는 동안에는 아무것도 쌓이지 않습니다.
+@id	ui.work.step.at_wbz_what	Weiterbildungszeit는 2026년 1월 1일에 Bildungskarenz를 대체했습니다. 고용주와 합의한 2개월에서 1년의 무급 휴직이며, 그동안 AMS가 Weiterbildungsbeihilfe를 지급합니다. 시간제(Weiterbildungsteilzeit)는 최대 2년 동안 근로 시간을 25%에서 50% 줄입니다.
+@id	ui.work.step.at_wbz_who	현재 고용주 밑에서 중단 없이 12개월 이상 일했어야 합니다. 석사 또는 디플롬 학위를 받은 뒤라면 보험에 가입해 일한 4년이 필요합니다. 교육은 주 20시간 이상(시간제는 10시간)이어야 하고, 현재 고용주를 넘어 노동 시장에서 쓸모가 있어야 하며, 해외에서 받는 것이어서는 안 됩니다. 그 전 26주 동안 Kinderbetreuungsgeld나 Wochengeld를 받지 않았어야 합니다.
+@id	ui.work.step.at_wbz_amount	금액은 소득에 따라 단계별로 정해지며, 2027년의 최저액은 하루 42.90입니다. 월 임금이 3,705.00 미만이면 먼저 AMS BerufsInfoZentrum에서 교육 상담을 받아야 합니다. 그 위라면 고용주가 금액의 15%를 부담합니다. 다른 고용주 밑에서의 소액 근로는 허용됩니다.
+@id	ui.work.step.at_wbz_apply	AMS 사무소 또는 MeinAMS를 통해 신청하세요. 고용주와의 합의는 AMS 서식으로 해야 합니다. 모듈이 끝날 때마다 또는 적어도 6개월마다 진척을 증명하거나, 75% 출석을 증명하세요.
+@id	ui.work.step.training_links	이 나라의 재교육에 대한 공적 지원은 아래에 링크로 나와 있습니다. 금액은 계산에 넣지 않았습니다. 예상하는 지원액은 직접 입력하세요.
+@id	ui.pext.title	그 밖의 연금 규칙
+@id	ui.pext.intro	공적 연금을 늘리거나, 더 일찍 시작하거나, 낮은 연금을 보충할 수 있는 방법입니다. 나이와 예상 연금은 위의 추정치에서 가져옵니다.
+@id	ui.pext.other_income	은퇴 후 그 밖의 월 순소득
+@id	ui.pext.heavy	최근 20년 중 중노동을 한 햇수
+@id	ui.pext.before_20	20번째 생일 전에 일한 개월 수
+@id	ui.pext.children	주로 양육한 자녀 수
+@id	ui.pext.defer	State Pension 수급을 미룰 햇수
+@id	ui.pext.couple	배우자 또는 등록 파트너와 함께 삽니다
+@id	ui.pext.fit.no	답변에 따르면 해당 없음
+@id	ui.pext.adds	월 약 {amount} 추가
+@id	ui.pext.costs	비용 {amount}
+@id	ui.pext.payback	{years}년 뒤 회수
+@id	ui.pext.note	공표된 규칙에 따른 추정치입니다. 연금 기관이 귀하의 보험 기록을 바탕으로 결정합니다. 금액은 세전입니다.
+@id	ui.work.title	일의 변화
+@id	ui.work.pay_drop	임금 감소 폭
+@id	ui.work.basic_income	기본소득이 지급된다고 할 때의 월 금액
+@id	ui.work.income_after	감소 후 월 소득
+@id	ui.work.shortfall	월 부족액
+@id	ui.work.no_gap	부족 없음: 소득으로 비용이 충당됩니다
+@id	ui.work.cut_without_gap	부족 없이 귀하의 계획이 감당할 수 있는 임금 감소
+@id	ui.work.training	재교육
+@id	ui.work.course_cost	과정의 총 비용
+@id	ui.work.months	무급으로 교육받는 개월 수
+@id	ui.work.support	예상하는 월 지원액
+@id	ui.work.support_used	계산에 넣은 월 지원액
+@id	ui.work.support_minimum	계산에 넣은 월 지원액(공표된 최저액)
+@id	ui.work.cash_needed	교육에 필요한 현금
+@id	ui.work.cash_left	그 뒤에 남는 현금
+@id	ui.work.note	귀하의 수치이며 예측이 아닙니다. 이 앱은 일자리가 얼마나 안전한지 판단하지 않습니다. 오른쪽 링크는 공표된 전망으로 연결됩니다.
+@id	ui.work.read_on	지원과 전망
+@id	ui.work.training_links	재교육에 대한 공적 지원
+@id	ui.work.outlook	공표된 직업 전망
+@id	ui.work.outlook_note	링크만 제공합니다. 각 페이지는 해당 발행처가 만든 것이며, 날짜는 페이지에 적혀 있습니다.
+@id	ui.work.ubicraft	나라 전체의 기본소득을 모델링하려면 다음을 사용하세요:

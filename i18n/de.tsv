@@ -1527,3 +1527,64 @@
 @id	ui.sick.note_at	Eine Schätzung. Das Krankengeld wird mit 60 % Ihres Monatslohns bis zur Höchstbeitragsgrundlage angesetzt, um ein Sechstel erhöht, sobald die Sonderzahlungen wegfallen, nach Lohnsteuer. Die ÖGK rechnet mit ihrer eigenen Bemessungsgrundlage. Rehabilitationsgeld und Pension hängen von Ihrem Versicherungsverlauf und einem ärztlichen Befund ab, daher wird kein Betrag angezeigt.
 @id	ui.sick.note_uk	Die Beträge nach Statutory Sick Pay sind der höhere Betrag aus New Style ESA und Universal Credit, weil das eine vom anderen abgezogen wird. Universal Credit wird ohne Hilfe zur Miete angezeigt. Die letzte Zeile setzt ein Work Capability Assessment voraus, das Sie als arbeitsunfähig einstuft. Ein Vertrag mit besserer Bezahlung im Krankenstand ist nicht berücksichtigt.
 @id	ui.sick.note_us	Für einen Plan des Arbeitgebers, ein Programm des Bundesstaats oder Social Security Disability Insurance wird kein Betrag angezeigt: Sie hängen von Ihrem Plan und Ihrem Verdienstverlauf ab. Supplemental Security Income wird nur angezeigt, wenn Ihr verfügbares Geld innerhalb der Vermögensgrenze liegt. Die Monate, die Ihr verfügbares Geld reicht, rechnen diese Zeilen als kein Einkommen.
+@id	ui.pext.at_ausgleichszulage.name	Ausgleichszulage (Aufstockung einer niedrigen Pension)
+@id	ui.pext.at_ausgleichszulage.text	Bleibt die Bruttopension samt sonstigem Nettoeinkommen unter dem Richtsatz, wird die Differenz dazugezahlt, 14-mal im Jahr. Automatisch geprüft wird nur, wenn die Pension erstmals zuerkannt wird. Sinkt Ihr Einkommen später, stellen Sie den Antrag binnen eines Monats. Ersparnisse und Vermögen werden nicht angerechnet, das Nettoeinkommen eines Partners oder einer Partnerin schon. Der Tab Unterstützung zeigt, was sie sonst noch eröffnet.
+@id	ui.pext.at_schwerarbeit.name	Schwerarbeitspension (ab 60)
+@id	ui.pext.at_schwerarbeit.text	Ab 60 Jahren mit 45 Versicherungsjahren, davon 10 Jahre Schwerarbeit in den letzten 20 Jahren. Die Pension wird für jedes Jahr vor dem Regelpensionsalter um 1,8 % gekürzt, gegenüber 5,1 % bei der Korridorpension. Seit 1. Jänner 2026 zählt Arbeit in Pflege und Betreuung dazu, geprüft Monat für Monat. Ab 10 Jahren vor dem Pensionsantritt können Sie bei der PV die Feststellung Ihrer Schwerarbeitsmonate beantragen.
+@id	ui.pext.at_langzeit.name	Langzeitversichertenpension (ab 62)
+@id	ui.pext.at_langzeit.text	Ab 62 Jahren mit 45 Beitragsjahren aus Erwerbstätigkeit. Bis zu 60 Monate Kindererziehung und Präsenz- oder Zivildienst zählen mit, Arbeitslosigkeit nicht. Die Pension wird für jedes Jahr vor dem Regelpensionsalter um 4,2 % gekürzt. Für Frauen gilt sie ab dem Geburtsjahrgang 1966.
+@id	ui.pext.at_fruehstarter.name	Frühstarterbonus (Arbeit vor dem 20. Geburtstag)
+@id	ui.pext.at_fruehstarter.text	Mit 25 Beitragsjahren aus Erwerbstätigkeit, davon mindestens 12 Monate vor Ihrem 20. Geburtstag, erhöht jeder solche Monat die monatliche Pension um einen festen Betrag, für höchstens 60 Monate. Er wird mit dem Pensionsantrag automatisch dazugerechnet.
+@id	ui.pext.at_kindererziehung.name	Kindererziehungszeiten
+@id	ui.pext.at_kindererziehung.text	Die ersten 48 Monate nach einer Geburt werden dem Elternteil gutgeschrieben, der das Kind überwiegend erzogen hat, auf einer festen Beitragsgrundlage, die zum Erwerbseinkommen dazukommt. Wird das nächste Kind innerhalb dieser 48 Monate geboren, endet der erste Zeitraum dort, der angezeigte Betrag ist also der Höchstwert. Die Gutschrift beginnt vorläufig mit der Geburtsurkunde. Verlangen Sie bei der PV die endgültige Feststellung. Die Zahl verwendet den Wert von 2026.
+@id	ui.pext.at_splitting.name	Pensionssplitting (Übertragung von Teilgutschriften zwischen Eltern)
+@id	ui.pext.at_splitting.text	Der erwerbstätige Elternteil kann bis zu 50 % der Teilgutschrift eines Jahres auf den Elternteil übertragen, der das Kind überwiegend erzogen hat, für die ersten 7 Jahre ab dem Geburtsjahr. Es ist eine freiwillige Vereinbarung. Stellen Sie den Antrag schriftlich vor dem 10. Geburtstag des Kindes.
+@id	ui.pext.at_teilpension.name	Teilpension (bei reduzierter Arbeitszeit)
+@id	ui.pext.at_teilpension.text	Seit 1. Jänner 2026: Sobald Sie eine Pension beziehen könnten, können Sie im Einvernehmen mit Ihrem Arbeitgeber die Arbeitszeit um 25 bis 75 % reduzieren und 25, 50 oder 75 % Ihres Pensionskontos beziehen. Der Rest wächst weiter. Sie schließt eine spätere Langzeitversichertenpension, Schwerarbeitspension oder Invaliditätspension aus und bringt keine Ausgleichszulage, bis die volle Pension beginnt, wofür ein neuer Antrag nötig ist.
+@id	ui.pext.uk_pension_credit.name	Pension Credit (Aufstockung eines niedrigen Einkommens)
+@id	ui.pext.uk_pension_credit.text	Ab dem State Pension age (Pensionsalter) stockt Guarantee Credit Ihr wöchentliches Einkommen auf 238 auf, oder auf 363,25 für ein Paar, bei dem beide dieses Alter erreicht haben. Die ersten 10.000 an Ersparnissen bleiben außer Betracht. Je 500 darüber zählen als 1 Einkommen pro Woche. Er muss beantragt werden und öffnet die Tür zu Hilfe bei Council Tax, NHS-Kosten, Heizung und, ab 75, einer kostenlosen TV licence (Fernsehlizenz): Der Tab Unterstützung führt sie an.
+@id	ui.pext.uk_voluntary.name	Lücken mit freiwilligen Beiträgen schließen
+@id	ui.pext.uk_voluntary.text	Jedes fehlende anrechenbare Jahr (qualifying year) unter 35 kostet etwa 6,89 State Pension pro Woche. Für Lücken der letzten 6 Jahre können Sie Beiträge der Class 3 von 18,40 pro Woche zahlen, jeweils bis 5. April des Jahres. Die Zahlen rechnen mit den fehlenden Jahren, höchstens 6. Die Zahlung erhöht die Pension nicht immer, zum Beispiel nach contracting out: Prüfen Sie zuerst Ihre Prognose (forecast) und Ihren Anspruch auf Gutschriften (credits).
+@id	ui.pext.uk_credits.name	National Insurance credits (Gutschriften)
+@id	ui.pext.uk_credits.text	Ein Jahr kann ohne Zahlung gefüllt werden: Gutschriften kommen automatisch mit Child Benefit für ein Kind unter 12, Universal Credit, Jobseeker's Allowance, Employment and Support Allowance und Carer's Allowance. Wer 20 Stunden pro Woche oder mehr pflegt oder ein Enkelkind unter 12 betreut, braucht einen Antrag.
+@id	ui.pext.uk_defer.name	Die State Pension aufschieben
+@id	ui.pext.uk_defer.text	Die State Pension wird erst gezahlt, wenn Sie sie beantragen. Je 9 Wochen, die Sie warten, kommt 1 % auf Lebenszeit dazu, knapp 5,8 % für ein volles Jahr. Der Preis ist die Pension, die Sie in dieser Zeit nicht beziehen. Nichts wächst an, solange Sie Pension Credit oder bestimmte andere Leistungen bekommen.
+@id	ui.work.step.at_wbz_what	Die Weiterbildungszeit hat am 1. Jänner 2026 die Bildungskarenz ersetzt: eine mit Ihrem Arbeitgeber vereinbarte Freistellung von 2 Monaten bis 1 Jahr, ohne Entgelt, in der das AMS die Weiterbildungsbeihilfe zahlt. Die Weiterbildungsteilzeit reduziert die Arbeitszeit um 25 bis 50 % für bis zu 2 Jahre.
+@id	ui.work.step.at_wbz_who	Sie brauchen mindestens 12 Monate ohne Unterbrechung bei Ihrem jetzigen Arbeitgeber, nach einem Master- oder Diplomabschluss 4 Jahre versicherter Arbeit. Die Weiterbildung muss mindestens 20 Stunden pro Woche umfassen (10 in der Weiterbildungsteilzeit), auf dem Arbeitsmarkt über Ihren Arbeitgeber hinaus verwertbar sein und darf nicht im Ausland stattfinden. Kein Kinderbetreuungsgeld oder Wochengeld in den 26 Wochen davor.
+@id	ui.work.step.at_wbz_amount	Die Höhe richtet sich in Stufen nach Ihrem Einkommen, mit einem Mindestbetrag von 42,90 pro Tag im Jahr 2027. Bei einem Entgelt unter 3.705,00 pro Monat brauchen Sie zuerst eine Bildungsberatung in einem BerufsInfoZentrum des AMS. Darüber zahlt der Arbeitgeber 15 % des Betrags. Eine geringfügige Beschäftigung bei einem anderen Arbeitgeber ist erlaubt.
+@id	ui.work.step.at_wbz_apply	Stellen Sie den Antrag bei der Geschäftsstelle des AMS oder über MeinAMS. Die Vereinbarung mit dem Arbeitgeber muss auf dem Formular des AMS stehen. Weisen Sie den Fortschritt nach jedem Modul oder mindestens alle 6 Monate nach, oder 75 % Anwesenheit.
+@id	ui.work.step.training_links	Öffentliche Förderungen für Umschulung in diesem Land sind unten als Links angeführt. In die Summen wurden keine Beträge übernommen. Tragen Sie die Förderung, die Sie erwarten, selbst ein.
+@id	ui.pext.title	Weitere Pensionsregeln
+@id	ui.pext.intro	Was Ihre staatliche Pension erhöhen, früher beginnen lassen oder eine niedrige aufstocken kann. Alter und erwartete Pension kommen aus der Schätzung oben.
+@id	ui.pext.other_income	Sonstiges Nettoeinkommen pro Monat in der Pension
+@id	ui.pext.heavy	Jahre Schwerarbeit in den letzten 20 Jahren
+@id	ui.pext.before_20	Gearbeitete Monate vor Ihrem 20. Geburtstag
+@id	ui.pext.children	Kinder, die Sie überwiegend erzogen haben
+@id	ui.pext.defer	Jahre, um die Sie die State Pension aufschieben würden
+@id	ui.pext.couple	Ich lebe in Ehe oder eingetragener Partnerschaft zusammen
+@id	ui.pext.fit.no	Nach Ihren Angaben nicht
+@id	ui.pext.adds	bringt etwa {amount} mehr pro Monat
+@id	ui.pext.costs	kostet {amount}
+@id	ui.pext.payback	nach {years} Jahren ausgeglichen
+@id	ui.pext.note	Eine Schätzung nach den veröffentlichten Regeln. Die Pensionsstelle entscheidet anhand Ihres Versicherungsverlaufs. Die Beträge sind vor Steuern.
+@id	ui.work.title	Arbeit im Wandel
+@id	ui.work.pay_drop	Gehalt sinkt um
+@id	ui.work.basic_income	Ein Grundeinkommen pro Monat, falls eines gezahlt würde
+@id	ui.work.income_after	Einkommen pro Monat nach der Kürzung
+@id	ui.work.shortfall	Fehlbetrag pro Monat
+@id	ui.work.no_gap	Keine Lücke: Das Einkommen deckt die Kosten
+@id	ui.work.cut_without_gap	Gehaltskürzung, die Ihr Plan ohne Lücke verkraftet
+@id	ui.work.training	Umschulung
+@id	ui.work.course_cost	Kosten des Kurses insgesamt
+@id	ui.work.months	Monate der Ausbildung ohne Gehalt
+@id	ui.work.support	Förderung pro Monat, die Sie erwarten
+@id	ui.work.support_used	Berücksichtigte Förderung pro Monat
+@id	ui.work.support_minimum	Berücksichtigte Förderung pro Monat (veröffentlichter Mindestbetrag)
+@id	ui.work.cash_needed	Verfügbares Geld, das die Ausbildung braucht
+@id	ui.work.cash_left	Verfügbares Geld danach
+@id	ui.work.note	Ihre eigenen Zahlen, keine Prognose. Die App beurteilt nicht, wie sicher ein Arbeitsplatz ist: Die Links rechts führen zu den veröffentlichten Ausblicken.
+@id	ui.work.read_on	Förderung und Ausblick
+@id	ui.work.training_links	Öffentliche Förderungen für Umschulung
+@id	ui.work.outlook	Veröffentlichte Berufsausblicke
+@id	ui.work.outlook_note	Nur Links. Jede Seite ist das Werk ihres Herausgebers, mit dem dort angegebenen Datum.
+@id	ui.work.ubicraft	Um ein Grundeinkommen für ein ganzes Land zu modellieren, verwenden Sie

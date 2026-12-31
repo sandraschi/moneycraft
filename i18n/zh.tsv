@@ -1527,3 +1527,64 @@
 @id	ui.sick.note_at	这是估算。Krankengeld 按您月工资的 60 % 计算,以缴费上限为限,特别款项停发后提高六分之一,并扣除工资税。OeGK 以它自己的计算基数为依据。Rehabilitationsgeld 和养老金取决于您的保险记录和医学检查结果,因此不显示金额。
 @id	ui.sick.note_uk	Statutory Sick Pay 之后的金额是 New Style ESA 和 Universal Credit 中较高的一项,因为其中一项会从另一项中扣除。显示的 Universal Credit 不含房租帮助。最后一行需要 Work Capability Assessment 认定您无法工作;病假工资更高的合同没有计入。
 @id	ui.sick.note_us	雇主计划、州的项目和 Social Security Disability Insurance 不显示金额:它们取决于您的计划和您的收入记录。只有当您的现金在资产限额之内时,才显示 Supplemental Security Income。计算您的现金可以维持的月数时,这些行按没有收入计。
+@id	ui.pext.at_ausgleichszulage.name	Ausgleichszulage(低额养老金的补足)
+@id	ui.pext.at_ausgleichszulage.text	如果养老金毛额加上其他净收入低于标准额,差额会另行补发,每年 14 次。只有在首次核定养老金时才会自动审核;如果您的收入后来下降,请在一个月内申请。存款和财产不计入;伴侣的净收入计入。「补助」选项卡显示它还能带来哪些其他待遇。
+@id	ui.pext.at_schwerarbeit.name	Schwerarbeitspension(重体力劳动养老金,60 岁起)
+@id	ui.pext.at_schwerarbeit.text	60 岁起,须有 45 个保险年,其中 10 年是最近 20 年内的重体力劳动。早于正常退休年龄的每一年,养老金扣减 1.8 %,而 Korridorpension 为 5.1 %。自 2026 年 1 月 1 日起,护理和照护工作也计入,按月审核。您可以从退休前 10 年起请 PV 认定您的重体力劳动月数。
+@id	ui.pext.at_langzeit.name	Langzeitversichertenpension(长期参保,62 岁起)
+@id	ui.pext.at_langzeit.text	62 岁起,须有 45 个因工作缴费的年度;育儿以及服兵役或民役的时间最多计入 60 个月,失业时间不计入。早于正常退休年龄的每一年,养老金扣减 4.2 %。对女性而言,从 1966 年出生的人起适用。
+@id	ui.pext.at_fruehstarter.name	Fruehstarterbonus(20 岁之前工作)
+@id	ui.pext.at_fruehstarter.text	有 25 个因工作缴费的年度,其中至少 12 个月在您 20 岁生日之前的,每个这样的月份为每月养老金增加一笔固定金额,最多计 60 个月。它会随养老金申请自动加上。
+@id	ui.pext.at_kindererziehung.name	Kindererziehungszeiten(育儿月份)
+@id	ui.pext.at_kindererziehung.text	出生后的头 48 个月记入主要抚养孩子的父母一方,按固定基数计算,并加在工作收入之上。如果下一个孩子在这 48 个月内出生,第一段期间到那时结束,因此显示的金额是最高值。凭出生证明先暂时记入;请向 PV 要求作出最终认定。该数字采用 2026 年的数值。
+@id	ui.pext.at_splitting.name	Pensionssplitting(父母之间分享养老金记入额)
+@id	ui.pext.at_splitting.text	工作的一方父母可以把每年养老金记入额的最多 50 % 转给主要抚养孩子的一方,适用于从出生年份起的头 7 年。这是自愿协议;请在孩子 10 岁生日之前书面申请。
+@id	ui.pext.at_teilpension.name	Teilpension(减少工时的部分养老金)
+@id	ui.pext.at_teilpension.text	自 2026 年 1 月 1 日起:一旦您可以领取养老金,就可以经雇主同意把工作时间减少 25 至 75 %,并领取养老金账户的 25、50 或 75 %;其余部分继续增长。这样就不能再领取以后的长期参保养老金、重体力劳动养老金或伤残养老金,并且在全额养老金开始之前没有 Ausgleichszulage;全额养老金需要重新申请。
+@id	ui.pext.uk_pension_credit.name	Pension Credit(低收入的补足)
+@id	ui.pext.uk_pension_credit.text	从 State Pension 年龄起,Guarantee Credit 把您的每周收入补足到 238;伴侣双方都已达到该年龄的,为 363.25。存款的头 10,000 不计;超出部分每 500 按每周 1 的收入计算。它必须申请,并且能让您获得 Council Tax、NHS 费用、取暖方面的帮助,以及 75 岁起的免费电视执照:「补助」选项卡列出了这些项目。
+@id	ui.pext.uk_voluntary.name	用自愿缴费填补空缺
+@id	ui.pext.uk_voluntary.text	低于 35 年的每一个缺少的合格年度,会使 State Pension 每周减少约 6.89。您可以为过去 6 年的空缺缴纳每周 18.40 的 Class 3 缴费,每年须在 4 月 5 日前缴纳。这些数字按缺少的年数计算,最多 6 年。缴费不一定会提高养老金,例如曾经 contracting out(退出附加养老金)的情况:请先查看您的养老金预测和您获得记入(credits)的权利。
+@id	ui.pext.uk_credits.name	National Insurance 记入(credits)
+@id	ui.pext.uk_credits.text	不缴费也可以补上一年:领取 12 岁以下子女的 Child Benefit、Universal Credit、Jobseeker's Allowance、Employment and Support Allowance 和 Carer's Allowance 时,会自动获得记入。每周照护他人 20 小时或以上,或者照看 12 岁以下的孙辈,则需要申请。
+@id	ui.pext.uk_defer.name	推迟领取 State Pension
+@id	ui.pext.uk_defer.text	State Pension 在您申领之前不会发放。每等 9 周,终身增加 1 %,满一年略低于 5.8 %。代价是这段时间内您没有领取的养老金。在您领取 Pension Credit 或某些其他津贴期间,不会有任何累积。
+@id	ui.work.step.at_wbz_what	Weiterbildungszeit 已于 2026 年 1 月 1 日取代 Bildungskarenz:与雇主商定的 2 个月至 1 年的无薪假期,期间由 AMS 发放 Weiterbildungsbeihilfe。非全时形式(Weiterbildungsteilzeit)把工作时间减少 25 至 50 %,最长 2 年。
+@id	ui.work.step.at_wbz_who	您需要在现雇主处不间断地工作至少 12 个月;取得硕士学位或文凭学位之后的,需要 4 年参保工作。培训每周至少 20 小时(非全时形式为 10 小时),在您的雇主之外的劳动力市场上也有用,并且不在国外进行。此前 26 周内没有 Kinderbetreuungsgeld 或 Wochengeld。
+@id	ui.work.step.at_wbz_amount	金额按您的收入分档确定,2027 年最低为每天 42.90。月工资低于 3,705.00 的,您需要先在 AMS 的 BerufsInfoZentrum 参加一次教育咨询;高于这个数的,由雇主支付金额的 15 %。允许在另一雇主处做小额工作。
+@id	ui.work.step.at_wbz_apply	请在 AMS 办事处或通过 MeinAMS 申请;与雇主的协议必须使用 AMS 的表格。每个模块结束后或至少每 6 个月证明学习进展,或者证明 75 % 的出勤率。
+@id	ui.work.step.training_links	本国对转岗培训的公共资助以链接形式列在下方;计算中没有计入任何金额。请自行输入您预期得到的资助。
+@id	ui.pext.title	更多养老金规则
+@id	ui.pext.intro	哪些规则可以提高您的国家养老金、让它提前开始或补足低额养老金。年龄和预期养老金取自上方的估算。
+@id	ui.pext.other_income	退休后每月的其他净收入
+@id	ui.pext.heavy	最近 20 年内重体力劳动的年数
+@id	ui.pext.before_20	20 岁生日之前工作的月数
+@id	ui.pext.children	主要由您抚养的子女
+@id	ui.pext.defer	您打算推迟领取 State Pension 的年数
+@id	ui.pext.couple	我与配偶或登记伴侣共同生活
+@id	ui.pext.fit.no	按您的回答不符合
+@id	ui.pext.adds	每月增加约 {amount}
+@id	ui.pext.costs	费用为 {amount}
+@id	ui.pext.payback	{years} 年后回本
+@id	ui.pext.note	这是依据已公布规则作出的估算。养老金机构根据您的保险记录作出决定;金额为税前。
+@id	ui.work.title	变化中的工作
+@id	ui.work.pay_drop	工资下降
+@id	ui.work.basic_income	假如发放基本收入,每月金额
+@id	ui.work.income_after	降薪后的每月收入
+@id	ui.work.shortfall	每月缺少
+@id	ui.work.no_gap	没有缺口:收入可以覆盖支出
+@id	ui.work.cut_without_gap	您的计划在没有缺口的情况下能承受的降薪幅度
+@id	ui.work.training	转岗培训
+@id	ui.work.course_cost	课程总费用
+@id	ui.work.months	无薪培训的月数
+@id	ui.work.support	您预期的每月资助
+@id	ui.work.support_used	计入的每月资助
+@id	ui.work.support_minimum	计入的每月资助(公布的最低额)
+@id	ui.work.cash_needed	培训需要的现金
+@id	ui.work.cash_left	培训之后剩余的现金
+@id	ui.work.note	这是您自己的数字,不是预测。本应用不判断一份工作有多稳定:右侧的链接通向已公布的前景资料。
+@id	ui.work.read_on	资助与前景
+@id	ui.work.training_links	转岗培训的公共资助
+@id	ui.work.outlook	已公布的职业前景
+@id	ui.work.outlook_note	仅提供链接。每个页面都是其发布者的作品,日期印在页面上。
+@id	ui.work.ubicraft	要为整个国家模拟基本收入,请使用

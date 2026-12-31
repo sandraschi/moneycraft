@@ -1528,3 +1528,64 @@
 @id	ui.sick.note_at	Una estimación. El Krankengeld se toma como el 60 % de su salario mensual hasta el tope de cotización, aumentado en una sexta parte cuando cesan los pagos especiales, después del impuesto sobre el salario. La OeGK parte de su propia base de cálculo. El Rehabilitationsgeld y la pensión dependen de su historial de seguro y de un dictamen médico, por lo que no se indica ningún importe.
 @id	ui.sick.note_uk	Los importes posteriores a la Statutory Sick Pay son el más alto entre la New Style ESA y el Universal Credit, porque la una se descuenta del otro. El Universal Credit se indica sin ayuda para el alquiler. La última línea requiere una Work Capability Assessment que le declare incapaz de trabajar; un contrato con mejor paga por enfermedad no se tiene en cuenta.
 @id	ui.sick.note_us	No se indica ningún importe para un plan del empleador, un programa estatal o el Social Security Disability Insurance: dependen de su plan y de su historial de ingresos. El Supplemental Security Income se indica solo cuando su efectivo está dentro del límite de recursos. Los meses para los que alcanza su efectivo cuentan esas líneas como sin ingresos.
+@id	ui.pext.at_ausgleichszulage.name	Ausgleichszulage (complemento de una pensión baja)
+@id	ui.pext.at_ausgleichszulage.text	Si la pensión bruta más los demás ingresos netos queda por debajo del importe de referencia, la diferencia se paga como complemento, 14 veces al año. La comprobación es automática solo cuando se concede la pensión por primera vez; si sus ingresos bajan más adelante, solicítela en el plazo de un mes. Los ahorros y los bienes no se cuentan; los ingresos netos de la pareja sí. La pestaña Ayudas muestra a qué más da acceso.
+@id	ui.pext.at_schwerarbeit.name	Schwerarbeitspension (pensión por trabajo penoso desde los 60)
+@id	ui.pext.at_schwerarbeit.text	Desde los 60 años con 45 años de seguro, 10 de ellos de trabajo penoso dentro de los últimos 20 años. La pensión se reduce un 1.8 % por cada año anterior a la edad ordinaria de jubilación, frente al 5.1 % en la Korridorpension. Desde el 1 de enero de 2026 cuenta el trabajo de enfermería y de cuidados, comprobado mes a mes. Puede pedir a la PV que determine sus meses de trabajo penoso a partir de 10 años antes de la jubilación.
+@id	ui.pext.at_langzeit.name	Langzeitversichertenpension (seguro prolongado, desde los 62)
+@id	ui.pext.at_langzeit.text	Desde los 62 años con 45 años de cotización por trabajo; cuentan hasta 60 meses de crianza de hijos y de servicio militar o civil, el desempleo no. La pensión se reduce un 4.2 % por cada año anterior a la edad ordinaria de jubilación. Para las mujeres se aplica a partir del año de nacimiento 1966.
+@id	ui.pext.at_fruehstarter.name	Fruehstarterbonus (trabajo antes de los 20 años)
+@id	ui.pext.at_fruehstarter.text	Con 25 años de cotización por trabajo, de ellos al menos 12 meses antes de cumplir los 20 años, cada uno de esos meses añade un importe fijo a la pensión mensual, hasta un máximo de 60 meses. Se añade automáticamente con la solicitud de pensión.
+@id	ui.pext.at_kindererziehung.name	Kindererziehungszeiten (meses de crianza de hijos)
+@id	ui.pext.at_kindererziehung.text	Los primeros 48 meses tras un nacimiento se acreditan al progenitor que crió principalmente al hijo, sobre una base fija que se suma al salario del trabajo. Si el siguiente hijo nace dentro de esos 48 meses, el primer periodo termina ahí, de modo que el importe indicado es el máximo. La acreditación empieza de forma provisional con el certificado de nacimiento; pida a la PV la determinación definitiva. La cifra usa el valor de 2026.
+@id	ui.pext.at_splitting.name	Pensionssplitting (reparto del crédito de pensión entre los progenitores)
+@id	ui.pext.at_splitting.text	El progenitor que trabaja puede ceder hasta el 50 % del crédito de pensión anual al progenitor que crió principalmente al hijo, durante los primeros 7 años desde el año de nacimiento. Es un acuerdo voluntario; solicítelo por escrito antes de que el hijo cumpla 10 años.
+@id	ui.pext.at_teilpension.name	Teilpension (pensión parcial con jornada reducida)
+@id	ui.pext.at_teilpension.text	Desde el 1 de enero de 2026: en cuanto pueda cobrar una pensión, puede reducir la jornada entre un 25 y un 75 % de acuerdo con su empleador y cobrar el 25, el 50 o el 75 % de su cuenta de pensiones; el resto sigue creciendo. Excluye una posterior pensión por seguro prolongado, por trabajo penoso o de invalidez, y no da derecho a la Ausgleichszulage hasta que empiece la pensión completa, que requiere una nueva solicitud.
+@id	ui.pext.uk_pension_credit.name	Pension Credit (complemento de unos ingresos bajos)
+@id	ui.pext.uk_pension_credit.text	Desde la edad de la State Pension, el Guarantee Credit completa sus ingresos semanales hasta 238, o 363.25 para una pareja en la que ambos han alcanzado esa edad. Los primeros 10,000 de ahorros no se tienen en cuenta; cada 500 por encima cuentan como 1 a la semana de ingresos. Hay que solicitarlo, y abre la puerta a ayudas con el Council Tax, los gastos del NHS, la calefacción y, desde los 75 años, una licencia de televisión gratuita: la pestaña Ayudas las enumera.
+@id	ui.pext.uk_voluntary.name	Cubrir lagunas con cotizaciones voluntarias
+@id	ui.pext.uk_voluntary.text	Cada año computable que falte por debajo de 35 cuesta unos 6.89 a la semana de State Pension. Puede pagar cotizaciones Class 3 de 18.40 a la semana por las lagunas de los últimos 6 años, hasta el 5 de abril de cada año. Las cifras cuentan los años que faltan, 6 como máximo. Pagar no siempre aumenta la pensión, por ejemplo tras un contracting out (exclusión del régimen complementario): compruebe primero su previsión de pensión y su derecho a créditos.
+@id	ui.pext.uk_credits.name	Créditos de National Insurance
+@id	ui.pext.uk_credits.text	Un año puede cubrirse sin pagar: los créditos llegan automáticamente con el Child Benefit por un hijo menor de 12 años, el Universal Credit, la Jobseeker's Allowance, la Employment and Support Allowance y la Carer's Allowance. Cuidar de alguien 20 horas a la semana o más, o cuidar de un nieto menor de 12 años, requiere una solicitud.
+@id	ui.pext.uk_defer.name	Aplazar la State Pension
+@id	ui.pext.uk_defer.text	La State Pension no se paga hasta que usted la solicita. Cada 9 semanas de espera añaden un 1 % de por vida, algo menos del 5.8 % por un año completo. El coste es la pensión que no cobra en ese tiempo. No se acumula nada mientras reciba Pension Credit o algunas otras prestaciones.
+@id	ui.work.step.at_wbz_what	La Weiterbildungszeit sustituyó a la Bildungskarenz el 1 de enero de 2026: un permiso de 2 meses a 1 año acordado con su empleador, sin salario, durante el cual el AMS paga la Weiterbildungsbeihilfe. La modalidad a tiempo parcial (Weiterbildungsteilzeit) reduce la jornada entre un 25 y un 50 % durante un máximo de 2 años.
+@id	ui.work.step.at_wbz_who	Necesita al menos 12 meses ininterrumpidos con su empleador actual; tras un título de máster o de diploma, 4 años de trabajo asegurado. La formación debe ocupar al menos 20 horas a la semana (10 a tiempo parcial), ser útil en el mercado laboral más allá de su empleador y no realizarse en el extranjero. Sin Kinderbetreuungsgeld ni Wochengeld en las 26 semanas anteriores.
+@id	ui.work.step.at_wbz_amount	El importe sigue sus ingresos por tramos, con un mínimo de 42.90 al día en 2027. Con un salario inferior a 3,705.00 al mes necesita primero una sesión de orientación formativa en un BerufsInfoZentrum del AMS; por encima, el empleador paga el 15 % del importe. Se permite un empleo menor con otro empleador.
+@id	ui.work.step.at_wbz_apply	Solicítela en la oficina del AMS o a través de MeinAMS; el acuerdo con el empleador debe constar en el formulario del AMS. Acredite sus avances después de cada módulo o al menos cada 6 meses, o una asistencia del 75 %.
+@id	ui.work.step.training_links	Las ayudas públicas para la reconversión profesional en este país figuran abajo como enlaces; no se ha incluido ningún importe en los cálculos. Introduzca usted mismo la ayuda que espera.
+@id	ui.pext.title	Más normas sobre pensiones
+@id	ui.pext.intro	Lo que puede aumentar su pensión pública, adelantar su inicio o complementar una pensión baja. La edad y la pensión prevista proceden de la estimación de arriba.
+@id	ui.pext.other_income	Otros ingresos netos al mes durante la jubilación
+@id	ui.pext.heavy	Años de trabajo penoso en los últimos 20 años
+@id	ui.pext.before_20	Meses trabajados antes de cumplir los 20 años
+@id	ui.pext.children	Hijos que usted crió principalmente
+@id	ui.pext.defer	Años que aplazaría la State Pension
+@id	ui.pext.couple	Vivo con mi cónyuge o pareja registrada
+@id	ui.pext.fit.no	No, según sus respuestas
+@id	ui.pext.adds	añade unos {amount} al mes
+@id	ui.pext.costs	cuesta {amount}
+@id	ui.pext.payback	se recupera al cabo de {years} años
+@id	ui.pext.note	Una estimación a partir de las normas publicadas. La oficina de pensiones decide según su historial de seguro; los importes son antes de impuestos.
+@id	ui.work.title	Trabajo en transformación
+@id	ui.work.pay_drop	El salario baja un
+@id	ui.work.basic_income	Una renta básica al mes, si se pagara
+@id	ui.work.income_after	Ingresos al mes tras el recorte
+@id	ui.work.shortfall	Falta al mes
+@id	ui.work.no_gap	Sin déficit: los ingresos cubren los gastos
+@id	ui.work.cut_without_gap	Recorte salarial que su plan soporta sin déficit
+@id	ui.work.training	Reconversión profesional
+@id	ui.work.course_cost	Coste total del curso
+@id	ui.work.months	Meses de formación sin salario
+@id	ui.work.support	Ayuda al mes que usted espera
+@id	ui.work.support_used	Ayuda al mes computada
+@id	ui.work.support_minimum	Ayuda al mes computada (mínimo publicado)
+@id	ui.work.cash_needed	Efectivo que requiere la formación
+@id	ui.work.cash_left	Efectivo que queda después
+@id	ui.work.note	Sus propias cifras, sin previsión. La aplicación no valora lo seguro que es un empleo: los enlaces de la derecha llevan a las perspectivas publicadas.
+@id	ui.work.read_on	Ayudas y perspectivas
+@id	ui.work.training_links	Ayudas públicas para la reconversión profesional
+@id	ui.work.outlook	Perspectivas profesionales publicadas
+@id	ui.work.outlook_note	Solo enlaces. Cada página es obra de quien la publica, con la fecha que figura en ella.
+@id	ui.work.ubicraft	Para modelar una renta básica para todo un país, use

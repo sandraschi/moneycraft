@@ -1,0 +1,61 @@
+ui.pext.at_ausgleichszulage.name	Ausgleichszulage (top-up of a low pension)
+ui.pext.at_ausgleichszulage.text	If the gross pension plus other net income stays below the standard rate, the difference is paid on top, 14 times a year. The check is automatic only when the pension is first granted; if your income falls later, apply within one month. Savings and other assets are not counted; a partner's net income is. The Support tab shows what else it unlocks.
+ui.pext.at_schwerarbeit.name	Schwerarbeitspension (heavy-work pension from 60)
+ui.pext.at_schwerarbeit.text	From age 60 with 45 insurance years, 10 of them heavy work within the last 20 years. The pension is cut by 1.8 % for each year before the regular age, against 5.1 % in the Korridorpension. Since 1 January 2026 nursing and care work counts, checked month by month. You can ask the PV to establish your heavy-work months from 10 years before retirement.
+ui.pext.at_langzeit.name	Langzeitversichertenpension (long insurance, from 62)
+ui.pext.at_langzeit.text	From age 62 with 45 contribution years from work; up to 60 months of child-raising and army or civilian service count, unemployment does not. The pension is cut by 4.2 % for each year before the regular age. For women it applies from the birth year 1966.
+ui.pext.at_fruehstarter.name	Fruehstarterbonus (work before age 20)
+ui.pext.at_fruehstarter.text	With 25 contribution years from work, at least 12 months of them before your 20th birthday, each such month adds a fixed amount to the monthly pension, for at most 60 months. It is added automatically with the pension application.
+ui.pext.at_kindererziehung.name	Kindererziehungszeiten (child-raising months)
+ui.pext.at_kindererziehung.text	The first 48 months after a birth are credited to the parent who mainly raised the child, on a fixed basis that comes on top of pay from work. If the next child is born within those 48 months, the first period ends there, so the amount shown is the most. The credit starts provisionally with the birth certificate; ask the PV for the final finding. The figure uses the value of 2026.
+ui.pext.at_splitting.name	Pensionssplitting (sharing pension credit between parents)
+ui.pext.at_splitting.text	The working parent can hand up to 50 % of the yearly pension credit to the parent who mainly raised the child, for the first 7 years from the year of birth. It is a voluntary agreement; apply in writing before the child's 10th birthday.
+ui.pext.at_teilpension.name	Teilpension (part pension with reduced hours)
+ui.pext.at_teilpension.text	Since 1 January 2026: once you could draw a pension, you can cut working time by 25 to 75 % in agreement with your employer and draw 25, 50 or 75 % of your pension account; the rest keeps growing. It rules out a later long-insurance, heavy-work or invalidity pension, and brings no Ausgleichszulage until the full pension starts, which needs a new application.
+ui.pext.uk_pension_credit.name	Pension Credit (top-up of a low income)
+ui.pext.uk_pension_credit.text	From State Pension age, Guarantee Credit tops your weekly income up to 238, or 363.25 for a couple where both have reached that age. The first 10,000 of savings is ignored; each 500 above counts as 1 a week of income. It has to be claimed, and it opens the door to help with Council Tax, NHS costs, heating and, from 75, a free TV licence: the Support tab lists them.
+ui.pext.uk_voluntary.name	Filling gaps with voluntary contributions
+ui.pext.uk_voluntary.text	Each missing qualifying year below 35 costs about 6.89 a week of State Pension. You can pay Class 3 contributions of 18.40 a week for gaps in the past 6 years, by 5 April each year. The figures count the missing years, at most 6. Paying does not always raise the pension, for example after contracting out: check your forecast and your right to credits first.
+ui.pext.uk_credits.name	National Insurance credits
+ui.pext.uk_credits.text	A year can be filled without paying: credits come automatically with Child Benefit for a child under 12, Universal Credit, Jobseeker's Allowance, Employment and Support Allowance and Carer's Allowance. Caring for 20 hours a week or more, or looking after a grandchild under 12, needs an application.
+ui.pext.uk_defer.name	Putting the State Pension off
+ui.pext.uk_defer.text	The State Pension is not paid until you claim it. Every 9 weeks you wait adds 1 % for life, just under 5.8 % for a full year. The cost is the pension you do not draw in that time. Nothing builds up while you get Pension Credit or certain other benefits.
+ui.work.step.at_wbz_what	Weiterbildungszeit replaced the Bildungskarenz on 1 January 2026: a leave of 2 months to 1 year agreed with your employer, without pay, during which the AMS pays the Weiterbildungsbeihilfe. Part-time (Weiterbildungsteilzeit) cuts working time by 25 to 50 % for up to 2 years.
+ui.work.step.at_wbz_who	You need at least 12 months without a break with your present employer; after a master or diploma degree, 4 years of insured work. The training must take at least 20 hours a week (10 in part-time), be useful on the labour market beyond your employer, and not be abroad. No Kinderbetreuungsgeld or Wochengeld in the 26 weeks before.
+ui.work.step.at_wbz_amount	The amount follows your income in steps, with a minimum of 42.90 a day in 2027. With pay below 3,705.00 a month you first need an education advice session at an AMS BerufsInfoZentrum; above it the employer pays 15 % of the amount. A minor job with another employer is allowed.
+ui.work.step.at_wbz_apply	Apply at the AMS office or through MeinAMS; the agreement with the employer must be on the AMS form. Show progress after each module or at least every 6 months, or 75 % attendance.
+ui.work.step.training_links	Public support for retraining in this country is listed as links below; no amounts were taken into the sums. Enter the support you expect yourself.
+ui.pext.title	More pension rules
+ui.pext.intro	What can raise your state pension, start it earlier or top up a low one. Age and the expected pension come from the estimate above.
+ui.pext.other_income	Other net income per month in retirement
+ui.pext.heavy	Years of heavy work in the last 20 years
+ui.pext.before_20	Months worked before your 20th birthday
+ui.pext.children	Children you mainly raised
+ui.pext.defer	Years you would put the State Pension off
+ui.pext.couple	I live with a spouse or registered partner
+ui.pext.fit.no	Not by your answers
+ui.pext.adds	adds about {amount} a month
+ui.pext.costs	costs {amount}
+ui.pext.payback	paid back after {years} years
+ui.pext.note	An estimate from the published rules. The pension office decides from your insurance record; amounts are before tax.
+ui.work.title	Work in change
+ui.work.pay_drop	Pay falls by
+ui.work.basic_income	A basic income per month, if one were paid
+ui.work.income_after	Income per month after the cut
+ui.work.shortfall	Missing per month
+ui.work.no_gap	No gap: the income covers the costs
+ui.work.cut_without_gap	Pay cut your plan can take without a gap
+ui.work.training	Retraining
+ui.work.course_cost	Cost of the course in all
+ui.work.months	Months of training without pay
+ui.work.support	Support per month you expect
+ui.work.support_used	Support per month counted
+ui.work.support_minimum	Support per month counted (published minimum)
+ui.work.cash_needed	Cash the training needs
+ui.work.cash_left	Cash left after it
+ui.work.note	Your own figures, no forecast. The app does not judge how safe a job is: the links on the right lead to the published outlooks.
+ui.work.read_on	Support and outlook
+ui.work.training_links	Public support for retraining
+ui.work.outlook	Published occupation outlooks
+ui.work.outlook_note	Links only. Each page is the work of its publisher, with the date printed on it.
+ui.work.ubicraft	To model a basic income for a whole country, use
