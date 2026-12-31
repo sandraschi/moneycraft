@@ -1232,3 +1232,79 @@
 @id	ui.plan.uk.retire.pot_real	그 나이의 연금 적립금(현재 구매력 기준)
 @id	ui.plan.uk.retire.lump_sum	그중 비과세 일시금
 @id	ui.plan.uk.retire.scope	국가연금은 과세 대상 소득입니다. 1977년 4월 이후 출생자의 수령 나이는 현행법 기준이며 재검토 중입니다. 4 % 인출은 경험칙이며 보장이 아닙니다.
+@id	ui.plan.tab.support	지원 제도
+@id	ui.support.inputs	가구 정보
+@id	ui.support.income	가구 월 순소득
+@id	ui.support.adults	가구 내 성인 수
+@id	ui.support.children	14세 미만 자녀 수
+@id	ui.support.years	근로로 보험료를 납부한 연수
+@id	ui.support.vienna	빈에 거주합니다
+@id	ui.support.pensioner	연금을 받고 있습니다
+@id	ui.support.jobless	실업급여 또는 Notstandshilfe를 받고 있습니다
+@id	ui.support.care	가구에 간병이 필요한 사람이 있습니다(월 65시간 초과)
+@id	ui.support.disability	장애 정도 50% 이상
+@id	ui.support.use_budget	예산 탭의 순소득 사용({amount})
+@id	ui.support.income_hint	세금을 뺀 뒤 가구가 매월 받는 모든 금액을 합산하세요. 연금은 세전 월 연금액으로 계산하세요. 간병 수당과 가족 수당은 포함하지 않습니다.
+@id	ui.support.result	신청할 수 있는 지원
+@id	ui.support.likely	해당 가능성이 높음
+@id	ui.support.check	확인해 볼 만함
+@id	ui.support.none	이 답변으로는 해당 없음
+@id	ui.support.little_known	잘 알려지지 않음
+@id	ui.support.vienna_only	빈
+@id	ui.support.amount	귀하의 경우: {amount}
+@id	ui.support.limit	귀하 가구의 소득 한도: 월 {amount}
+@id	ui.support.figures	{year}년 기준 금액
+@id	ui.support.disclaimer	이 목록은 입력하신 답변에 비추어 공표된 조건이 충족되는 것으로 보이는 지원을 보여 줍니다. 이 목록은 아무것도 결정하지 않습니다. 결정은 각 항목에 적힌 기관이 합니다. 입력하신 답변은 이 컴퓨터에만 남습니다.
+@id	ui.support.fit.likely	가능성 높음
+@id	ui.support.fit.check	확인 필요
+@id	ui.support.group.income	소득
+@id	ui.support.group.health	건강
+@id	ui.support.group.energy	에너지와 전화
+@id	ui.support.group.transport	교통
+@id	ui.support.group.culture	문화
+@id	ui.support.group.care	간병
+@id	ui.support.ausgleichszulage.name	Ausgleichszulage(저액 연금 보충 수당)
+@id	ui.support.ausgleichszulage.gives	연금을 법정 최저액까지 보충하며, 연 14회 지급됩니다. 표시된 금액은 월 보충액입니다.
+@id	ui.support.ausgleichszulage.how	연금을 받고 있으며 총소득이 기준액보다 낮은 분이 대상입니다. 연금이 시작될 때 자동으로 심사됩니다. 이후 소득이 줄어들면 한 달 안에 연금을 지급하는 기관에 신청하세요.
+@id	ui.support.pension_bonus.name	장기 근로자 연금 보너스(Ausgleichszulagenbonus, Pensionsbonus)
+@id	ui.support.pension_bonus.gives	보험료 납부 기간이 30년 또는 40년 이상이면 저액 연금에 더해지는 보너스입니다. 표시된 금액은 월 보너스의 최대액입니다.
+@id	ui.support.pension_bonus.how	근로로 보험료를 납부한 기간이 30년 이상이고 총소득이 한도보다 낮은 연금 수급자가 대상입니다. 자녀 양육 기간 최대 5년과 군 복무 또는 대체 복무 1년이 산입됩니다. 연금을 지급하는 기관에 문의하세요.
+@id	ui.support.vienna_minimum.name	Wiener Mindestsicherung(사회 부조)
+@id	ui.support.vienna_minimum.gives	가구 소득을 최저 기준액까지 보충하며, 연 12회 지급됩니다. 표시된 금액은 월 부족액입니다.
+@id	ui.support.vienna_minimum.how	생활의 중심이 빈에 있고 소득이 기준액보다 낮은 분이 대상입니다. 공제액을 넘는 저축은 산입되며, 근로 능력이 있는 분은 AMS에 등록되어 있어야 합니다. 온라인으로 또는 MA 40의 Sozialzentrum에서 신청하세요. 수급권은 신청한 날부터 시작됩니다.
+@id	ui.support.prescription_exempt.name	처방전 수수료 면제(Rezeptgebührenbefreiung)
+@id	ui.support.prescription_exempt.gives	본인과 함께 보험에 가입된 가족 모두 처방전 수수료와 연간 e-card 수수료를 내지 않습니다.
+@id	ui.support.prescription_exempt.how	Ausgleichszulage를 받으면 자동으로 적용됩니다. 그 밖의 경우에는 가구 순소득이 한도 이하일 때 건강보험 기관에 신청하세요. 의약품이 많이 필요한 경우에는 한도가 더 높습니다.
+@id	ui.support.prescription_cap.name	처방전 수수료 연간 상한
+@id	ui.support.prescription_cap.gives	그해에 낸 처방전 수수료가 연간 순소득의 2%에 이르면 그해 남은 기간에는 수수료를 내지 않습니다. 표시된 금액은 귀하의 연간 상한액입니다.
+@id	ui.support.prescription_cap.how	건강보험 가입자 모두에게 자동으로 적용됩니다. 약국에서 e-card를 읽으면 확인됩니다. 소득이 줄었다면 건강보험 기관에 연간 순소득을 다시 산정해 달라고 요청하세요.
+@id	ui.support.orf_exempt.name	ORF 수신료 면제 및 전기 사회 요금제
+@id	ui.support.orf_exempt.gives	ORF 수신료 면제, 전기 사회 요금제, 전화 요금 월 약 10유로 할인, 재생에너지 부담금 면제가 적용됩니다. 한 번의 신청으로 네 가지를 모두 심사합니다.
+@id	ui.support.orf_exempt.how	소득이 한도 이하이고 가구원 중 연금, 간병 수당, 실업급여, Mindestsicherung, 학업 보조금 또는 견습생 급여를 받는 사람이 있는 가구가 대상입니다. 임차료는 소득에서 공제할 수 있습니다. OBS(orf.beitrag.at)에 신청하세요. 최대 5년간 유효합니다.
+@id	ui.support.kulturpass.name	Kulturpass(Hunger auf Kunst und Kultur)
+@id	ui.support.kulturpass.gives	제휴 박물관에 무료로 입장할 수 있고, 제휴 극장, 영화관, 공연장의 무료 입장권을 정해진 수량만큼 받을 수 있습니다. 패스 자체는 무료입니다.
+@id	ui.support.kulturpass.how	빈에 거주하며 가구 소득이 한도보다 낮은 분, 그리고 Mindestsicherung 또는 Ausgleichszulage를 받는 모든 분이 대상입니다. Wiener Hilfswerk의 Nachbarschaftszentren(전화 예약), MA 40의 Sozialzentren, AMS에서 발급합니다. 유효 기간은 1년이며 연금 수급자는 2년입니다.
+@id	ui.support.mobilpass.name	빈 시 Mobilpass
+@id	ui.support.mobilpass.gives	Wiener Linien의 할인 월 정기권과 반값 1회권, 시립 도서관, 수영장, 시민 대학의 할인 요금, 반려견세 절반 감면이 제공됩니다.
+@id	ui.support.mobilpass.how	Mindestsicherung을 받으면 자동으로 발송됩니다. Ausgleichszulage를 받거나 소득이 그 기준액 이하인 연금 수급자는 온라인으로 또는 MA 40의 Sozialzentrum에서 신청하세요. 무료이며 최대 5년간 유효합니다.
+@id	ui.support.care_allowance.name	Pflegegeld(간병 수당)
+@id	ui.support.care_allowance.gives	필요한 간병 시간에 따라 7개 등급으로 나뉘는 월 지급액입니다. 세금이 공제되지 않으며 소득과 관계없이 지급됩니다. 표시된 금액은 1등급의 월 금액입니다.
+@id	ui.support.care_allowance.how	월 65시간을 넘는 간병이 6개월 이상 필요할 것으로 예상되는 경우에 해당하며, 나이 제한은 없습니다. 연금 수급자는 연금을 지급하는 기관에, 그 밖의 분은 Pensionsversicherung에 신청하세요. 의사 또는 간호사가 가정을 방문하여 필요한 시간을 평가합니다.
+@id	ui.support.disability_pass.name	Behindertenpass(장애인 증명서) 및 주차 허가증
+@id	ui.support.disability_pass.gives	세금 공제와 할인을 받을 때 쓰는 장애 증명이며, 해당 기재 사항이 있으면 주차 허가증도 받을 수 있습니다. 빈에서는 Mindestsicherung에 가산금이 추가됩니다.
+@id	ui.support.disability_pass.how	장애 정도가 50% 이상인 분이 대상입니다. Sozialministeriumservice에 신청하세요. 온라인 신청도 가능합니다. 신청과 발급은 무료입니다.
+@id	ui.support.tax_refund.name	사회보험료 환급(Negativsteuer)
+@id	ui.support.tax_refund.gives	소득이 적어 소득세를 내지 않는 분은 사회보험료의 일부를 돌려받습니다. 표시된 금액은 연간 최대액입니다.
+@id	ui.support.tax_refund.how	연금 수급자는 신청 없이 받습니다. 근로자는 FinanzOnline에서 Arbeitnehmerveranlagung을 제출하거나, 다음 해 하반기의 자동 정산을 기다리세요. 5년 전까지 소급하여 청구할 수 있습니다.
+@id	ui.support.vienna_senior_ticket.name	Wiener Linien 시니어 연간 정기권
+@id	ui.support.vienna_senior_ticket.gives	시니어 요금의 연간 정기권입니다. 표시된 금액은 정상 요금과 비교한 연간 절약액입니다.
+@id	ui.support.vienna_senior_ticket.how	만 65세부터 이용할 수 있습니다. Wiener Linien의 온라인 숍 또는 매표소에서 구입하세요.
+@id	ui.support.rail_senior.name	ÖBB Vorteilscard Senior
+@id	ui.support.rail_senior.gives	ÖBB의 모든 일반 1회권이 반값입니다. 카드 요금은 연 31.90유로이며 Ausgleichszulage를 받으면 무료입니다.
+@id	ui.support.rail_senior.how	만 65세부터 이용할 수 있습니다. ÖBB에서 구입하세요. 무료 카드를 받으려면 ÖBB 매표 창구에서 Ausgleichszulage 수급 증명을 제시하세요.
+@id	ui.support.klimaticket_senior.name	KlimaTicket Ö Senior
+@id	ui.support.klimaticket_senior.gives	오스트리아의 모든 대중교통을 1년간 시니어 요금으로 이용합니다. 표시된 금액은 Classic 티켓과 비교한 연간 절약액입니다.
+@id	ui.support.klimaticket_senior.how	만 65세 생일 당일 또는 그 이후에 시작되는 티켓에 적용됩니다. klimaticket.at 또는 매표 창구에서 구입하세요.
+@id	ui.support.museums_young.name	연방 박물관: 만 19세 생일 전까지 무료
+@id	ui.support.museums_young.gives	어린이와 청소년은 연방 박물관과 오스트리아 국립도서관의 박물관 전시실에 무료로 입장합니다.
+@id	ui.support.museums_young.how	신청이 필요 없습니다. 청소년은 매표 창구에서 사진이 있는 신분증을 제시하세요.

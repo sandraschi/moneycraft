@@ -1231,3 +1231,79 @@
 @id	ui.plan.uk.retire.pot_real	その年齢での年金資産(現在の購買力)
 @id	ui.plan.uk.retire.lump_sum	うち非課税で受け取れる一時金
 @id	ui.plan.uk.retire.scope	国家年金は課税対象の所得です。1977年4月以降生まれの受給開始年齢は現行法によるもので、見直しが進められています。4%の取り崩しは目安であり、保証ではありません。
+@id	ui.plan.tab.support	支援制度
+@id	ui.support.inputs	ご世帯について
+@id	ui.support.income	世帯の手取り月収
+@id	ui.support.adults	世帯の大人の人数
+@id	ui.support.children	14歳未満の子ども
+@id	ui.support.years	就労による保険料納付年数
+@id	ui.support.vienna	ウィーンに住んでいます
+@id	ui.support.pensioner	年金を受け取っています
+@id	ui.support.jobless	失業給付またはNotstandshilfeを受け取っています
+@id	ui.support.care	世帯に介護が必要な人がいます(月65時間を超える)
+@id	ui.support.disability	障害の程度が50%以上
+@id	ui.support.use_budget	「家計」タブの手取り収入を使う({amount})
+@id	ui.support.income_hint	世帯が1か月に受け取る税引き後の金額をすべて数えてください。年金の場合は、税引き前の月額を数えてください。介護手当と家族手当は数えません。
+@id	ui.support.result	申請できる可能性のあるもの
+@id	ui.support.likely	該当する可能性が高いもの
+@id	ui.support.check	確認する価値があるもの
+@id	ui.support.none	この回答では該当しないもの
+@id	ui.support.little_known	あまり知られていません
+@id	ui.support.vienna_only	ウィーン
+@id	ui.support.amount	あなたの場合:{amount}
+@id	ui.support.limit	ご世帯の収入上限:月{amount}
+@id	ui.support.figures	{year}年の数値
+@id	ui.support.disclaimer	この一覧は、ご回答から見て公表されている条件を満たしていそうな制度を示します。この一覧は何も決定しません。決定するのは各項目に記載の窓口です。ご回答はこのコンピューターの中だけに保存されます。
+@id	ui.support.fit.likely	可能性が高い
+@id	ui.support.fit.check	要確認
+@id	ui.support.group.income	収入
+@id	ui.support.group.health	健康
+@id	ui.support.group.energy	エネルギーと電話
+@id	ui.support.group.transport	交通
+@id	ui.support.group.culture	文化
+@id	ui.support.group.care	介護
+@id	ui.support.ausgleichszulage.name	Ausgleichszulage(低額年金への上乗せ)
+@id	ui.support.ausgleichszulage.gives	年金を法定の最低額まで補います。年14回支給されます。表示の金額は1か月あたりの上乗せ額です。
+@id	ui.support.ausgleichszulage.how	年金を受け取っていて、総収入が基準額を下回る方が対象です。年金の開始時に自動的に審査されます。その後に収入が減った場合は、1か月以内に年金を支払っている機関に申請してください。
+@id	ui.support.pension_bonus.name	長く働いた方への年金加算(Ausgleichszulagenbonus、Pensionsbonus)
+@id	ui.support.pension_bonus.gives	保険料を30年または40年納めた方の低額年金への加算です。表示の金額は1か月あたりの加算の上限額です。
+@id	ui.support.pension_bonus.how	就労による保険料納付が30年以上あり、総収入が上限を下回る年金受給者が対象です。子育て期間は5年まで、兵役または代替役務は1年まで算入されます。年金を支払っている機関にお問い合わせください。
+@id	ui.support.vienna_minimum.name	Wiener Mindestsicherung(社会扶助)
+@id	ui.support.vienna_minimum.gives	世帯の収入を最低基準額まで補います。年12回支給されます。表示の金額は1か月あたりの不足額です。
+@id	ui.support.vienna_minimum.how	生活の中心がウィーンにあり、収入が基準額を下回る方が対象です。控除額を超える貯蓄は算入されます。働くことができる方はAMSに登録している必要があります。オンラインまたはMA 40のSozialzentrumで申請してください。受給権は申請した日から始まります。
+@id	ui.support.prescription_exempt.name	処方箋料の免除(Rezeptgebührenbefreiung)
+@id	ui.support.prescription_exempt.gives	処方箋料とe-cardの年間手数料がかかりません。ご本人と、一緒に保険に入っているご家族が対象です。
+@id	ui.support.prescription_exempt.how	Ausgleichszulageを受けている方は自動的に免除されます。それ以外の方は、世帯の手取り収入が上限以下であれば、加入している健康保険に申請してください。薬が多く必要な方は上限が高くなります。
+@id	ui.support.prescription_cap.name	処方箋料の年間上限
+@id	ui.support.prescription_cap.gives	その年の処方箋料が年間手取り収入の2%に達すると、その年の残りは無料になります。表示の金額は1年あたりの上限額です。
+@id	ui.support.prescription_cap.how	健康保険に加入しているすべての方に自動的に適用されます。薬局でe-cardを読み取ると分かります。収入が減った場合は、健康保険に年間手取り収入の再設定を依頼してください。
+@id	ui.support.orf_exempt.name	ORF負担金の免除と電気の社会料金
+@id	ui.support.orf_exempt.gives	ORF負担金が免除され、電気の社会料金が適用され、電話料金が月に約10ユーロ安くなり、再生可能エネルギーの賦課金もかかりません。1回の申請で4つすべてが審査されます。
+@id	ui.support.orf_exempt.how	収入が上限以下で、年金、介護手当、失業給付、Mindestsicherung、奨学金、見習い賃金のいずれかを受け取っている人がいる世帯が対象です。家賃は収入から差し引くことができます。OBS(orf.beitrag.at)に申請してください。有効期間は最長5年です。
+@id	ui.support.kulturpass.name	Kulturpass(Hunger auf Kunst und Kultur)
+@id	ui.support.kulturpass.gives	提携美術館や博物館に無料で入場できます。提携する劇場、映画館、コンサートホールでは一定数の無料チケットがあります。パス自体も無料です。
+@id	ui.support.kulturpass.how	ウィーンに住み、世帯収入が上限を下回る方、およびMindestsicherungまたはAusgleichszulageを受けているすべての方が対象です。Wiener HilfswerkのNachbarschaftszentren(電話で予約)、MA 40のSozialzentren、AMSで発行されます。有効期間は1年、年金受給者は2年です。
+@id	ui.support.mobilpass.name	ウィーン市のMobilpass
+@id	ui.support.mobilpass.gives	Wiener Linienの割引月間乗車券と半額の1回乗車券が利用できます。市立図書館、プール、成人教育センターの料金が割引になり、犬税は半額になります。
+@id	ui.support.mobilpass.how	Mindestsicherungを受けている方には自動的に送付されます。Ausgleichszulageを受けている年金受給者、または収入がその基準額以下の年金受給者は、オンラインまたはMA 40のSozialzentrumで申請してください。無料で、有効期間は最長5年です。
+@id	ui.support.care_allowance.name	Pflegegeld(介護手当)
+@id	ui.support.care_allowance.gives	必要な介護時間に応じた7段階の月額です。税金は引かれず、収入に関係なく支給されます。表示の金額は第1段階の月額です。
+@id	ui.support.care_allowance.how	月65時間を超える介護が必要で、その状態が6か月以上続く見込みの方が対象です。年齢は問いません。年金受給者は年金を支払っている機関に、それ以外の方はPensionsversicherungに申請してください。医師または看護師が自宅で必要な時間を判定します。
+@id	ui.support.disability_pass.name	Behindertenpass(障害者手帳)と駐車許可証
+@id	ui.support.disability_pass.gives	税の控除や各種割引のための障害の証明になります。所定の記載があれば駐車許可証も受けられます。ウィーンではMindestsicherungに加算がつきます。
+@id	ui.support.disability_pass.how	障害の程度が50%以上の方が対象です。Sozialministeriumserviceに申請してください。オンラインでも申請できます。申請と手帳は無料です。
+@id	ui.support.tax_refund.name	社会保険料の還付(Negativsteuer)
+@id	ui.support.tax_refund.gives	収入が少なく所得税がかからない方には、社会保険料の一部が戻ります。表示の金額は1年あたりの上限額です。
+@id	ui.support.tax_refund.how	年金受給者は申請なしで受け取れます。被用者はFinanzOnlineでArbeitnehmerveranlagungを提出するか、翌年後半の自動査定を待ってください。5年前までさかのぼって請求できます。
+@id	ui.support.vienna_senior_ticket.name	Wiener Linienのシニア向け年間乗車券
+@id	ui.support.vienna_senior_ticket.gives	年間乗車券をシニア料金で購入できます。表示の金額は通常料金と比べた1年あたりの節約額です。
+@id	ui.support.vienna_senior_ticket.how	65歳から利用できます。Wiener Linienのオンラインショップまたは窓口で購入してください。
+@id	ui.support.rail_senior.name	ÖBB Vorteilscard Senior
+@id	ui.support.rail_senior.gives	ÖBBの通常の片道乗車券がすべて半額になります。カードは年31.90ユーロで、Ausgleichszulageを受けている方は無料です。
+@id	ui.support.rail_senior.how	65歳から利用できます。ÖBBで購入してください。無料のカードを受け取るには、ÖBBの窓口でAusgleichszulageの証明を提示してください。
+@id	ui.support.klimaticket_senior.name	KlimaTicket Ö Senior
+@id	ui.support.klimaticket_senior.gives	オーストリア国内のすべての公共交通機関を1年間、シニア料金で利用できます。表示の金額はClassicの乗車券と比べた1年あたりの節約額です。
+@id	ui.support.klimaticket_senior.how	利用開始日が65歳の誕生日以降の乗車券が対象です。klimaticket.atまたは窓口で購入してください。
+@id	ui.support.museums_young.name	連邦博物館:19歳の誕生日まで無料
+@id	ui.support.museums_young.gives	子どもと若者は、連邦博物館とオーストリア国立図書館の展示室に無料で入場できます。
+@id	ui.support.museums_young.how	申請は不要です。若者は窓口で写真付きの身分証明書を提示してください。

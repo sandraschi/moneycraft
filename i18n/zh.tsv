@@ -1231,3 +1231,79 @@
 @id	ui.plan.uk.retire.pot_real	该年龄时的养老金积累(按今天的购买力)
 @id	ui.plan.uk.retire.lump_sum	其中可免税一次性领取
 @id	ui.plan.uk.retire.scope	国家养老金属于应税收入。1977 年 4 月及以后出生者的领取年龄为现行法律规定,正在复审中。4 % 提取是经验法则,不是保证。
+@id	ui.plan.tab.support	补助
+@id	ui.support.inputs	您的家庭情况
+@id	ui.support.income	家庭每月净收入
+@id	ui.support.adults	家庭中的成年人数
+@id	ui.support.children	14 岁以下的子女人数
+@id	ui.support.years	因工作缴纳保险费的年数
+@id	ui.support.vienna	我住在维也纳
+@id	ui.support.pensioner	我领取养老金
+@id	ui.support.jobless	我领取失业金或 Notstandshilfe
+@id	ui.support.care	家中有人需要护理(每月超过 65 小时)
+@id	ui.support.disability	残疾程度至少 50 %
+@id	ui.support.use_budget	使用预算页的净收入({amount})
+@id	ui.support.income_hint	请计入家庭每月税后得到的全部收入。养老金请按税前的每月金额计算。护理津贴和家庭津贴不计入。
+@id	ui.support.result	您可以申请的补助
+@id	ui.support.likely	您很可能符合
+@id	ui.support.check	值得核实
+@id	ui.support.none	按这些回答不符合
+@id	ui.support.little_known	鲜为人知
+@id	ui.support.vienna_only	维也纳
+@id	ui.support.amount	您的情况:{amount}
+@id	ui.support.limit	您家庭的收入上限:每月 {amount}
+@id	ui.support.figures	{year} 年的数额
+@id	ui.support.disclaimer	本列表显示按您的回答看来符合已公布条件的补助。它不作任何决定,决定由各条目中所列的机构作出。您的回答只保存在这台电脑上。
+@id	ui.support.fit.likely	很可能
+@id	ui.support.fit.check	待核实
+@id	ui.support.group.income	收入
+@id	ui.support.group.health	健康
+@id	ui.support.group.energy	能源和电话
+@id	ui.support.group.transport	出行
+@id	ui.support.group.culture	文化
+@id	ui.support.group.care	护理
+@id	ui.support.ausgleichszulage.name	Ausgleichszulage(低额养老金补足金)
+@id	ui.support.ausgleichszulage.gives	把养老金补足到法定最低标准,每年发放 14 次。显示的金额是每月的补足额。
+@id	ui.support.ausgleichszulage.how	适用于领取养老金且总收入低于标准的人。养老金开始发放时会自动审核。如果您的收入以后减少,请在一个月内向发放您养老金的机构申请。
+@id	ui.support.pension_bonus.name	长期工作者的养老金奖金(Ausgleichszulagenbonus、Pensionsbonus)
+@id	ui.support.pension_bonus.gives	缴费满 30 年或 40 年后,对低额养老金发放的奖金。显示的金额是每月奖金的最高额。
+@id	ui.support.pension_bonus.how	适用于因工作缴费至少 30 年且总收入低于上限的养老金领取者。最多 5 年的子女抚养期和 1 年的兵役或民役可以计入。请向发放您养老金的机构咨询。
+@id	ui.support.vienna_minimum.name	Wiener Mindestsicherung(社会救助)
+@id	ui.support.vienna_minimum.gives	把家庭收入补足到最低标准,每年发放 12 次。显示的金额是每月的差额。
+@id	ui.support.vienna_minimum.how	适用于生活中心在维也纳且收入低于标准的人。超过免计额度的存款要计入,有劳动能力的人必须在 AMS 登记。请在网上或到 MA 40 的 Sozialzentrum 申请;权利自申请之日起算。
+@id	ui.support.prescription_exempt.name	免交处方费(Rezeptgebührenbefreiung)
+@id	ui.support.prescription_exempt.gives	您和随您参保的家属都不用交处方费,也不用交 e-card 年费。
+@id	ui.support.prescription_exempt.how	领取 Ausgleichszulage 的人自动享受。其他情况下,家庭净收入不超过上限时,请向您的医疗保险机构申请。药品需求量大的,上限更高。
+@id	ui.support.prescription_cap.name	处方费年度上限
+@id	ui.support.prescription_cap.gives	当年的处方费达到您年净收入的 2 % 后,当年余下的时间不再收费。显示的金额是您每年的上限。
+@id	ui.support.prescription_cap.how	所有参加医疗保险的人自动享受:药店读取您的 e-card 时即可看到。如果您的收入减少了,请要求医疗保险机构重新确定年净收入。
+@id	ui.support.orf_exempt.name	免交 ORF 费用,并享受电力社会电价
+@id	ui.support.orf_exempt.gives	免交 ORF 费用,享受电力社会电价,电话费每月减免约 10 欧元,并免交可再生能源附加费。一次申请同时审核这四项。
+@id	ui.support.orf_exempt.how	适用于收入不超过上限、且家中有人领取养老金、护理津贴、失业金、Mindestsicherung、助学金或学徒工资的家庭。房租可以从收入中扣除。请向 OBS(orf.beitrag.at)申请;有效期最长五年。
+@id	ui.support.kulturpass.name	Kulturpass(Hunger auf Kunst und Kultur)
+@id	ui.support.kulturpass.gives	合作博物馆免费入场,合作剧院、电影院和音乐厅提供一定数量的免费票。此证本身免费。
+@id	ui.support.kulturpass.how	适用于住在维也纳且家庭收入低于上限的人,以及所有领取 Mindestsicherung 或 Ausgleichszulage 的人。由 Wiener Hilfswerk 的 Nachbarschaftszentren(请电话预约)、MA 40 的 Sozialzentren 和 AMS 发放。有效期一年,养老金领取者为两年。
+@id	ui.support.mobilpass.name	维也纳市 Mobilpass
+@id	ui.support.mobilpass.gives	Wiener Linien 的优惠月票和半价单程票,市立图书馆、游泳馆和成人教育中心的优惠价格,以及养犬税减半。
+@id	ui.support.mobilpass.how	领取 Mindestsicherung 的人会自动收到。领取 Ausgleichszulage 或收入不超过该标准的养老金领取者,请在网上或到 MA 40 的 Sozialzentrum 申请。免费;有效期最长五年。
+@id	ui.support.care_allowance.name	Pflegegeld(护理津贴)
+@id	ui.support.care_allowance.gives	按所需护理时数分为七个等级的每月津贴,不扣税,也不看您的收入。显示的金额是第 1 级的每月金额。
+@id	ui.support.care_allowance.how	适用于每月护理需求超过 65 小时且预计至少持续六个月的情况,不限年龄。养老金领取者向发放养老金的机构申请,其他人向 Pensionsversicherung 申请。医生或护士会上门评估所需时数。
+@id	ui.support.disability_pass.name	Behindertenpass(残疾人证)和停车许可
+@id	ui.support.disability_pass.gives	用于税收减免和各种优惠的残疾证明;证上有相应记载的,还可以取得停车许可。在维也纳,Mindestsicherung 会因此增加一笔附加金。
+@id	ui.support.disability_pass.how	适用于残疾程度至少 50 % 的人。请向 Sozialministeriumservice 申请,也可以在网上申请。申请和证件都免费。
+@id	ui.support.tax_refund.name	退还社会保险费(Negativsteuer)
+@id	ui.support.tax_refund.gives	收入太低而不用缴所得税的人,可以拿回一部分社会保险费。显示的金额是每年的最高额。
+@id	ui.support.tax_refund.how	养老金领取者无需申请即可得到。雇员请在 FinanzOnline 提交 Arbeitnehmerveranlagung,或者等待次年下半年的自动核定。您可以追溯申请五年。
+@id	ui.support.vienna_senior_ticket.name	Wiener Linien 老年人年票
+@id	ui.support.vienna_senior_ticket.gives	按老年人价格购买的年票。显示的金额是与全价相比每年节省的金额。
+@id	ui.support.vienna_senior_ticket.how	年满 65 岁起。请向 Wiener Linien 购买,可在网上商店或售票处办理。
+@id	ui.support.rail_senior.name	ÖBB Vorteilscard Senior
+@id	ui.support.rail_senior.gives	ÖBB 的所有标准单程票半价。此卡每年 31.90 欧元,领取 Ausgleichszulage 的人免费。
+@id	ui.support.rail_senior.how	年满 65 岁起。请向 ÖBB 购买。要领取免费卡,请在 ÖBB 售票窗口出示您的 Ausgleichszulage 证明。
+@id	ui.support.klimaticket_senior.name	KlimaTicket Ö Senior
+@id	ui.support.klimaticket_senior.gives	以老年人价格在一年内乘坐奥地利所有公共交通。显示的金额是与 Classic 票相比每年节省的金额。
+@id	ui.support.klimaticket_senior.how	适用于在您 65 岁生日当天或之后生效的票。请在 klimaticket.at 或售票窗口购买。
+@id	ui.support.museums_young.name	联邦博物馆:19 岁生日前免费
+@id	ui.support.museums_young.gives	儿童和青少年可免费参观联邦博物馆和奥地利国家图书馆的博物馆展厅。
+@id	ui.support.museums_young.how	无需申请。青少年在售票窗口出示带照片的证件即可。

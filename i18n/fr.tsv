@@ -1231,3 +1231,79 @@
 @id	ui.plan.uk.retire.pot_real	Épargne retraite à cet âge, en pouvoir d'achat d'aujourd'hui
 @id	ui.plan.uk.retire.lump_sum	Dont en capital non imposé
 @id	ui.plan.uk.retire.scope	La State Pension est un revenu imposable. L'âge de la retraite pour les personnes nées à partir d'avril 1977 est le droit en vigueur et fait l'objet d'un réexamen. Le retrait de 4 % est une règle empirique, pas une garantie.
+@id	ui.plan.tab.support	Aides
+@id	ui.support.inputs	À propos de votre ménage
+@id	ui.support.income	Revenu net du ménage par mois
+@id	ui.support.adults	Adultes dans le ménage
+@id	ui.support.children	Enfants de moins de 14 ans
+@id	ui.support.years	Années de cotisation au titre du travail
+@id	ui.support.vienna	J'habite à Vienne
+@id	ui.support.pensioner	Je touche une pension
+@id	ui.support.jobless	Je touche une allocation de chômage ou la Notstandshilfe
+@id	ui.support.care	Une personne du ménage a besoin de soins (plus de 65 heures par mois)
+@id	ui.support.disability	Taux de handicap d'au moins 50 %
+@id	ui.support.use_budget	Reprendre le revenu net de l'onglet Budget ({amount})
+@id	ui.support.income_hint	Comptez tout ce que le ménage reçoit par mois après impôt. Pour une pension, comptez la pension mensuelle avant impôt. L'allocation de soins et les allocations familiales ne comptent pas.
+@id	ui.support.result	Ce que vous pourriez demander
+@id	ui.support.likely	Probable pour vous
+@id	ui.support.check	À vérifier
+@id	ui.support.none	Pas d'après ces réponses
+@id	ui.support.little_known	Peu connu
+@id	ui.support.vienna_only	Vienne
+@id	ui.support.amount	Dans votre cas : {amount}
+@id	ui.support.limit	Plafond de revenu pour votre ménage : {amount} par mois
+@id	ui.support.figures	Chiffres de {year}
+@id	ui.support.disclaimer	Cette liste montre où les conditions publiées semblent remplies d'après vos réponses. Elle ne décide rien : c'est le service indiqué dans chaque entrée qui décide. Vos réponses restent sur cet ordinateur.
+@id	ui.support.fit.likely	Probable
+@id	ui.support.fit.check	À vérifier
+@id	ui.support.group.income	Revenu
+@id	ui.support.group.health	Santé
+@id	ui.support.group.energy	Énergie et téléphone
+@id	ui.support.group.transport	Déplacements
+@id	ui.support.group.culture	Culture
+@id	ui.support.group.care	Soins
+@id	ui.support.ausgleichszulage.name	Ausgleichszulage (complément à une petite pension)
+@id	ui.support.ausgleichszulage.gives	Complète la pension jusqu'au minimum légal, 14 fois par an. Le montant affiché est le complément par mois.
+@id	ui.support.ausgleichszulage.how	Pour les personnes qui touchent une pension et dont le revenu total est inférieur au montant de référence. Vérifié automatiquement au début de la pension. Si votre revenu baisse plus tard, faites la demande dans un délai d'un mois auprès de l'organisme qui verse votre pension.
+@id	ui.support.pension_bonus.name	Prime de pension pour les longues carrières (Ausgleichszulagenbonus, Pensionsbonus)
+@id	ui.support.pension_bonus.gives	Une prime sur une petite pension après 30 ou 40 années de cotisation. Le montant affiché est la prime par mois, au maximum.
+@id	ui.support.pension_bonus.how	Pour les personnes pensionnées qui ont au moins 30 années de cotisation au titre du travail et dont le revenu total est inférieur au plafond. Jusqu'à 5 années d'éducation des enfants et 1 année de service militaire ou civil comptent. Renseignez-vous auprès de l'organisme qui verse votre pension.
+@id	ui.support.vienna_minimum.name	Wiener Mindestsicherung (aide sociale)
+@id	ui.support.vienna_minimum.gives	Complète le revenu du ménage jusqu'au minimum de référence, 12 fois par an. Le montant affiché est l'écart par mois.
+@id	ui.support.vienna_minimum.how	Pour les personnes dont le centre de vie est à Vienne et dont le revenu est inférieur au minimum de référence. L'épargne qui dépasse un montant exonéré est prise en compte, et les personnes aptes au travail doivent être inscrites à l'AMS. Faites la demande en ligne ou au Sozialzentrum de la MA 40. Le droit commence le jour de la demande.
+@id	ui.support.prescription_exempt.name	Exonération de la taxe d'ordonnance (Rezeptgebührenbefreiung)
+@id	ui.support.prescription_exempt.gives	Pas de taxe d'ordonnance et pas de frais annuels pour l'e-card, pour vous et pour les proches assurés avec vous.
+@id	ui.support.prescription_exempt.how	Automatique avec une Ausgleichszulage. Sinon, faites la demande auprès de votre assurance maladie si le revenu net du ménage ne dépasse pas le plafond. Si vous avez besoin de beaucoup de médicaments, le plafond est plus élevé.
+@id	ui.support.prescription_cap.name	Plafond annuel des taxes d'ordonnance
+@id	ui.support.prescription_cap.gives	Dès que vos taxes d'ordonnance de l'année atteignent 2 % de votre revenu net annuel, le reste de l'année est gratuit. Le montant affiché est votre plafond par an.
+@id	ui.support.prescription_cap.how	Automatique, pour toutes les personnes qui ont une assurance maladie : la pharmacie le voit à la lecture de votre e-card. Si votre revenu a baissé, demandez à votre assurance maladie de fixer à nouveau le revenu net annuel.
+@id	ui.support.orf_exempt.name	Exonération de la redevance ORF, avec le tarif social de l'électricité
+@id	ui.support.orf_exempt.gives	Pas de redevance ORF, le tarif social de l'électricité, environ 10 euros de moins par mois sur la facture de téléphone et pas de contributions pour les énergies renouvelables. Une seule demande vérifie les quatre.
+@id	ui.support.orf_exempt.how	Pour les ménages dont le revenu ne dépasse pas le plafond et où une personne touche une pension, une allocation de soins, une allocation de chômage, la Mindestsicherung, une bourse d'études ou un salaire d'apprenti. Le loyer peut être déduit du revenu. Faites la demande auprès de l'OBS (orf.beitrag.at). Valable jusqu'à cinq ans.
+@id	ui.support.kulturpass.name	Kulturpass (Hunger auf Kunst und Kultur)
+@id	ui.support.kulturpass.gives	Entrée gratuite dans les musées partenaires et un contingent de billets gratuits dans les théâtres, cinémas et salles de concert partenaires. Le Kulturpass lui-même est gratuit.
+@id	ui.support.kulturpass.how	Pour les personnes qui habitent à Vienne et dont le revenu du ménage est inférieur au plafond, et pour toutes les personnes qui touchent la Mindestsicherung ou une Ausgleichszulage. Délivré par les Nachbarschaftszentren du Wiener Hilfswerk (rendez-vous par téléphone), les Sozialzentren de la MA 40 et l'AMS. Valable un an, deux ans pour les personnes pensionnées.
+@id	ui.support.mobilpass.name	Mobilpass de la Ville de Vienne
+@id	ui.support.mobilpass.gives	Un abonnement mensuel à prix réduit et des billets à l'unité à moitié prix sur le réseau des Wiener Linien, des prix réduits dans les bibliothèques municipales, les piscines et les universités populaires, et la moitié de la taxe sur les chiens.
+@id	ui.support.mobilpass.how	Envoyé automatiquement avec la Mindestsicherung. Les personnes pensionnées qui touchent une Ausgleichszulage, ou dont le revenu ne dépasse pas ce montant de référence, font la demande en ligne ou dans un Sozialzentrum de la MA 40. Gratuit. Valable jusqu'à cinq ans.
+@id	ui.support.care_allowance.name	Pflegegeld (allocation de soins)
+@id	ui.support.care_allowance.gives	Un montant mensuel en sept niveaux selon les heures de soins nécessaires, sans impôt et quel que soit votre revenu. Le montant affiché est le niveau 1 par mois.
+@id	ui.support.care_allowance.how	Pour un besoin de soins de plus de 65 heures par mois qui devrait durer au moins six mois, à tout âge. Les personnes pensionnées font la demande auprès de l'organisme qui verse la pension, toutes les autres auprès de la Pensionsversicherung. Un médecin ou une infirmière évalue les heures à votre domicile.
+@id	ui.support.disability_pass.name	Behindertenpass (carte de handicap) et carte de stationnement
+@id	ui.support.disability_pass.gives	Preuve du handicap pour des abattements fiscaux, des réductions et, avec la mention adéquate, la carte de stationnement. À Vienne, il donne droit à un supplément à la Mindestsicherung.
+@id	ui.support.disability_pass.how	Pour un taux de handicap d'au moins 50 %. Faites la demande auprès du Sozialministeriumservice, aussi en ligne. La demande et la carte sont gratuites.
+@id	ui.support.tax_refund.name	Remboursement de cotisations sociales (Negativsteuer)
+@id	ui.support.tax_refund.gives	Les personnes qui gagnent trop peu pour payer l'impôt sur le revenu récupèrent une partie de leurs cotisations sociales. Le montant affiché est le maximum par an.
+@id	ui.support.tax_refund.how	Les personnes pensionnées le reçoivent sans demande. Les salariés déposent l'Arbeitnehmerveranlagung sur FinanzOnline, ou attendent le calcul automatique au second semestre de l'année suivante. Vous pouvez demander le remboursement pour les cinq dernières années.
+@id	ui.support.vienna_senior_ticket.name	Abonnement annuel des Wiener Linien pour les seniors
+@id	ui.support.vienna_senior_ticket.gives	L'abonnement annuel au prix senior. Le montant affiché est l'économie par an par rapport au plein tarif.
+@id	ui.support.vienna_senior_ticket.how	À partir de 65 ans. En vente auprès des Wiener Linien, dans la boutique en ligne ou à un guichet.
+@id	ui.support.rail_senior.name	ÖBB Vorteilscard Senior
+@id	ui.support.rail_senior.gives	Moitié prix sur chaque billet simple standard des ÖBB. La carte coûte 31,90 euros par an et elle est gratuite avec une Ausgleichszulage.
+@id	ui.support.rail_senior.how	À partir de 65 ans. En vente auprès des ÖBB. Pour la carte gratuite, présentez le justificatif de votre Ausgleichszulage à un guichet des ÖBB.
+@id	ui.support.klimaticket_senior.name	KlimaTicket Ö Senior
+@id	ui.support.klimaticket_senior.gives	Tous les transports publics en Autriche pendant un an au prix senior. Le montant affiché est l'économie par an par rapport au billet Classic.
+@id	ui.support.klimaticket_senior.how	Pour un billet qui commence le jour de vos 65 ans ou après. En vente sur klimaticket.at ou à un guichet.
+@id	ui.support.museums_young.name	Musées fédéraux : gratuits jusqu'au 19e anniversaire
+@id	ui.support.museums_young.gives	Entrée gratuite dans les musées fédéraux et dans les salles de musée de la Bibliothèque nationale d'Autriche pour les enfants et les jeunes.
+@id	ui.support.museums_young.how	Pas de demande à faire. Les jeunes présentent une pièce d'identité avec photo à la caisse.

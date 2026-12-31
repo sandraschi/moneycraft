@@ -1231,3 +1231,79 @@
 @id	ui.plan.uk.retire.pot_real	Pensionsguthaben in diesem Alter, in heutiger Kaufkraft
 @id	ui.plan.uk.retire.lump_sum	Davon steuerfrei als Einmalbetrag
 @id	ui.plan.uk.retire.scope	Die State Pension ist steuerpflichtiges Einkommen. Das Pensionsalter für ab April 1977 Geborene ist geltendes Recht und wird überprüft. Die Entnahme von 4 % ist eine Faustregel, keine Garantie.
+@id	ui.plan.tab.support	Unterstützung
+@id	ui.support.inputs	Über Ihren Haushalt
+@id	ui.support.income	Nettoeinkommen des Haushalts pro Monat
+@id	ui.support.adults	Erwachsene im Haushalt
+@id	ui.support.children	Kinder unter 14
+@id	ui.support.years	Beitragsjahre aus Erwerbstätigkeit
+@id	ui.support.vienna	Ich wohne in Wien
+@id	ui.support.pensioner	Ich beziehe eine Pension
+@id	ui.support.jobless	Ich beziehe Arbeitslosengeld oder Notstandshilfe
+@id	ui.support.care	Jemand im Haushalt braucht Pflege (mehr als 65 Stunden im Monat)
+@id	ui.support.disability	Grad der Behinderung von mindestens 50 %
+@id	ui.support.use_budget	Nettoeinkommen aus dem Reiter Budget übernehmen ({amount})
+@id	ui.support.income_hint	Zählen Sie alles, was der Haushalt pro Monat nach Steuern bekommt. Bei einer Pension zählen Sie die monatliche Pension vor Steuern. Pflegegeld und Familienbeihilfe zählen nicht.
+@id	ui.support.result	Was Ihnen zustehen könnte
+@id	ui.support.likely	Wahrscheinlich für Sie
+@id	ui.support.check	Prüfen lohnt sich
+@id	ui.support.none	Nach diesen Angaben nicht
+@id	ui.support.little_known	Wenig bekannt
+@id	ui.support.vienna_only	Wien
+@id	ui.support.amount	In Ihrem Fall: {amount}
+@id	ui.support.limit	Einkommensgrenze für Ihren Haushalt: {amount} pro Monat
+@id	ui.support.figures	Werte von {year}
+@id	ui.support.disclaimer	Diese Liste zeigt, wo die veröffentlichten Voraussetzungen nach Ihren Angaben erfüllt scheinen. Sie entscheidet nichts: Das tut die Stelle, die im jeweiligen Eintrag genannt ist. Ihre Angaben bleiben auf diesem Computer.
+@id	ui.support.fit.likely	Wahrscheinlich
+@id	ui.support.fit.check	Zu prüfen
+@id	ui.support.group.income	Einkommen
+@id	ui.support.group.health	Gesundheit
+@id	ui.support.group.energy	Energie und Telefon
+@id	ui.support.group.transport	Mobilität
+@id	ui.support.group.culture	Kultur
+@id	ui.support.group.care	Pflege
+@id	ui.support.ausgleichszulage.name	Ausgleichszulage (Aufstockung einer niedrigen Pension)
+@id	ui.support.ausgleichszulage.gives	Stockt die Pension auf den gesetzlichen Mindestbetrag auf, 14-mal im Jahr. Der angezeigte Betrag ist die Aufstockung pro Monat.
+@id	ui.support.ausgleichszulage.how	Für Personen, die eine Pension beziehen und deren Gesamteinkommen unter dem Richtsatz liegt. Wird beim Pensionsantritt automatisch geprüft. Sinkt Ihr Einkommen später, stellen Sie binnen eines Monats einen Antrag bei der Stelle, die Ihre Pension auszahlt.
+@id	ui.support.pension_bonus.name	Bonus für lange Erwerbsleben (Ausgleichszulagenbonus, Pensionsbonus)
+@id	ui.support.pension_bonus.gives	Ein Bonus zu einer niedrigen Pension nach 30 oder 40 Beitragsjahren. Der angezeigte Betrag ist der Bonus pro Monat, höchstens.
+@id	ui.support.pension_bonus.how	Für Pensionistinnen und Pensionisten mit mindestens 30 Beitragsjahren aus Erwerbstätigkeit, deren Gesamteinkommen unter der Grenze liegt. Bis zu 5 Jahre Kindererziehung und 1 Jahr Präsenz- oder Zivildienst zählen mit. Fragen Sie bei der Stelle, die Ihre Pension auszahlt.
+@id	ui.support.vienna_minimum.name	Wiener Mindestsicherung
+@id	ui.support.vienna_minimum.gives	Stockt das Einkommen des Haushalts auf den Mindeststandard auf, 12-mal im Jahr. Der angezeigte Betrag ist die Lücke pro Monat.
+@id	ui.support.vienna_minimum.how	Für Personen, deren Lebensmittelpunkt in Wien liegt und deren Einkommen unter dem Mindeststandard liegt. Ersparnisse über einem Freibetrag werden angerechnet, und arbeitsfähige Personen müssen beim AMS gemeldet sein. Antrag online oder im Sozialzentrum der MA 40. Der Anspruch beginnt mit dem Tag des Antrags.
+@id	ui.support.prescription_exempt.name	Rezeptgebührenbefreiung
+@id	ui.support.prescription_exempt.gives	Keine Rezeptgebühr und kein jährliches Service-Entgelt für die e-card, für Sie und Ihre mitversicherten Angehörigen.
+@id	ui.support.prescription_exempt.how	Automatisch mit einer Ausgleichszulage. Sonst stellen Sie einen Antrag bei Ihrer Krankenversicherung, wenn das Nettoeinkommen des Haushalts die Grenze nicht übersteigt. Bei hohem Bedarf an Medikamenten ist die Grenze höher.
+@id	ui.support.prescription_cap.name	Jahresobergrenze für Rezeptgebühren
+@id	ui.support.prescription_cap.gives	Sobald Ihre Rezeptgebühren des Jahres 2 % Ihres Jahresnettoeinkommens erreichen, ist der Rest des Jahres gebührenfrei. Der angezeigte Betrag ist Ihre Obergrenze pro Jahr.
+@id	ui.support.prescription_cap.how	Automatisch, für alle Krankenversicherten: Die Apotheke sieht es, wenn Ihre e-card gelesen wird. Ist Ihr Einkommen gesunken, bitten Sie Ihre Krankenversicherung, das Jahresnettoeinkommen neu festzusetzen.
+@id	ui.support.orf_exempt.name	Befreiung vom ORF-Beitrag, mit Sozialtarif für Strom
+@id	ui.support.orf_exempt.gives	Kein ORF-Beitrag, der Sozialtarif für Strom, etwa 10 Euro im Monat weniger auf der Telefonrechnung und keine Abgaben für erneuerbare Energie. Ein Antrag prüft alle vier.
+@id	ui.support.orf_exempt.how	Für Haushalte bis zur Einkommensgrenze, in denen jemand eine Pension, Pflegegeld, Arbeitslosengeld, Mindestsicherung, Studienbeihilfe oder ein Lehrlingseinkommen bezieht. Die Miete kann vom Einkommen abgezogen werden. Antrag bei der OBS (orf.beitrag.at). Gültig bis zu fünf Jahre.
+@id	ui.support.kulturpass.name	Kulturpass (Hunger auf Kunst und Kultur)
+@id	ui.support.kulturpass.gives	Freier Eintritt in die Partnermuseen und ein Kontingent an Freikarten in Partnertheatern, Kinos und Konzerthäusern. Der Pass selbst ist kostenlos.
+@id	ui.support.kulturpass.how	Für Personen, die in Wien wohnen und deren Haushaltseinkommen unter der Grenze liegt, und für alle mit Mindestsicherung oder Ausgleichszulage. Ausgestellt von den Nachbarschaftszentren des Wiener Hilfswerks (Termin telefonisch), den Sozialzentren der MA 40 und dem AMS. Gültig ein Jahr, bei Pension zwei Jahre.
+@id	ui.support.mobilpass.name	Mobilpass der Stadt Wien
+@id	ui.support.mobilpass.gives	Eine ermäßigte Monatskarte und Einzelfahrscheine zum halben Preis bei den Wiener Linien, ermäßigte Preise in den städtischen Büchereien, Bädern und Volkshochschulen und die halbe Hundeabgabe.
+@id	ui.support.mobilpass.how	Wird mit der Mindestsicherung automatisch zugeschickt. Pensionistinnen und Pensionisten mit Ausgleichszulage oder mit einem Einkommen bis zu diesem Richtsatz stellen den Antrag online oder in einem Sozialzentrum der MA 40. Kostenlos. Gültig bis zu fünf Jahre.
+@id	ui.support.care_allowance.name	Pflegegeld
+@id	ui.support.care_allowance.gives	Ein monatlicher Betrag in sieben Stufen nach den nötigen Pflegestunden, steuerfrei und unabhängig von Ihrem Einkommen. Der angezeigte Betrag ist Stufe 1 pro Monat.
+@id	ui.support.care_allowance.how	Bei einem Pflegebedarf von mehr als 65 Stunden im Monat, der voraussichtlich mindestens sechs Monate dauert, in jedem Alter. Wer eine Pension bezieht, stellt den Antrag bei der Stelle, die die Pension auszahlt, alle anderen bei der Pensionsversicherung. Eine Ärztin, ein Arzt oder eine Pflegefachkraft stellt die Stunden bei Ihnen zu Hause fest.
+@id	ui.support.disability_pass.name	Behindertenpass und Parkausweis
+@id	ui.support.disability_pass.gives	Nachweis der Behinderung für Steuerfreibeträge, Ermäßigungen und, mit der passenden Zusatzeintragung, den Parkausweis. In Wien gibt es damit einen Zuschlag zur Mindestsicherung.
+@id	ui.support.disability_pass.how	Bei einem Grad der Behinderung von mindestens 50 %. Antrag beim Sozialministeriumservice, auch online. Antrag und Pass sind kostenlos.
+@id	ui.support.tax_refund.name	Rückerstattung von Sozialversicherungsbeiträgen (Negativsteuer)
+@id	ui.support.tax_refund.gives	Wer zu wenig verdient, um Einkommensteuer zu zahlen, bekommt einen Teil der Sozialversicherungsbeiträge zurück. Der angezeigte Betrag ist der Höchstbetrag pro Jahr.
+@id	ui.support.tax_refund.how	Pensionistinnen und Pensionisten bekommen sie ohne Antrag. Beschäftigte reichen die Arbeitnehmerveranlagung über FinanzOnline ein oder warten auf die automatische Veranlagung in der zweiten Hälfte des Folgejahres. Sie können fünf Jahre rückwirkend beantragen.
+@id	ui.support.vienna_senior_ticket.name	Jahreskarte der Wiener Linien für Seniorinnen und Senioren
+@id	ui.support.vienna_senior_ticket.gives	Die Jahreskarte zum Seniorenpreis. Der angezeigte Betrag ist die Ersparnis pro Jahr gegenüber dem vollen Preis.
+@id	ui.support.vienna_senior_ticket.how	Ab 65 Jahren. Erhältlich bei den Wiener Linien, im Onlineshop oder an einer Verkaufsstelle.
+@id	ui.support.rail_senior.name	ÖBB Vorteilscard Senior
+@id	ui.support.rail_senior.gives	Halber Preis auf jedes Standard-Einzelticket der ÖBB. Die Karte kostet 31,90 Euro im Jahr und ist mit einer Ausgleichszulage kostenlos.
+@id	ui.support.rail_senior.how	Ab 65 Jahren. Erhältlich bei den ÖBB. Für die kostenlose Karte zeigen Sie den Nachweis Ihrer Ausgleichszulage an einem ÖBB-Ticketschalter vor.
+@id	ui.support.klimaticket_senior.name	KlimaTicket Ö Senior
+@id	ui.support.klimaticket_senior.gives	Alle öffentlichen Verkehrsmittel in Österreich ein Jahr lang zum Seniorenpreis. Der angezeigte Betrag ist die Ersparnis pro Jahr gegenüber dem Classic-Ticket.
+@id	ui.support.klimaticket_senior.how	Für ein Ticket, das an oder nach Ihrem 65. Geburtstag beginnt. Erhältlich auf klimaticket.at oder an einem Ticketschalter.
+@id	ui.support.museums_young.name	Bundesmuseen: frei bis zum 19. Geburtstag
+@id	ui.support.museums_young.gives	Freier Eintritt in die Bundesmuseen und die musealen Räume der Österreichischen Nationalbibliothek für Kinder und Jugendliche.
+@id	ui.support.museums_young.how	Kein Antrag nötig. Jugendliche zeigen an der Kassa einen Lichtbildausweis vor.

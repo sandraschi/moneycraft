@@ -1232,3 +1232,79 @@
 @id	ui.plan.uk.retire.pot_real	Ahorro para la pensión a esa edad, en dinero de hoy
 @id	ui.plan.uk.retire.lump_sum	De ello, libre de impuestos como pago único
 @id	ui.plan.uk.retire.scope	La State Pension es renta sujeta a impuestos. La edad de pensión para los nacidos desde abril de 1977 es la ley vigente y está en revisión. La retirada del 4 % es una regla práctica, no una garantía.
+@id	ui.plan.tab.support	Ayudas
+@id	ui.support.inputs	Sobre su hogar
+@id	ui.support.income	Ingresos netos del hogar al mes
+@id	ui.support.adults	Adultos en el hogar
+@id	ui.support.children	Niños menores de 14 años
+@id	ui.support.years	Años con cotizaciones por trabajo
+@id	ui.support.vienna	Vivo en Viena
+@id	ui.support.pensioner	Cobro una pensión
+@id	ui.support.jobless	Cobro la prestación por desempleo o la Notstandshilfe
+@id	ui.support.care	Alguien del hogar necesita cuidados (más de 65 horas al mes)
+@id	ui.support.disability	Grado de discapacidad de al menos el 50 %
+@id	ui.support.use_budget	Usar los ingresos netos de la pestaña Presupuesto ({amount})
+@id	ui.support.income_hint	Cuente todo lo que el hogar recibe al mes después de impuestos. Si cobra una pensión, cuente la pensión mensual antes de impuestos. La prestación por cuidados y la prestación familiar no cuentan.
+@id	ui.support.result	Lo que usted podría solicitar
+@id	ui.support.likely	Probable en su caso
+@id	ui.support.check	Conviene comprobarlo
+@id	ui.support.none	No según estas respuestas
+@id	ui.support.little_known	Poco conocido
+@id	ui.support.vienna_only	Viena
+@id	ui.support.amount	En su caso: {amount}
+@id	ui.support.limit	Límite de ingresos para su hogar: {amount} al mes
+@id	ui.support.figures	Cifras de {year}
+@id	ui.support.disclaimer	Esta lista muestra dónde sus respuestas parecen cumplir las condiciones publicadas. No decide nada: decide la oficina indicada en cada entrada. Sus respuestas se quedan en este ordenador.
+@id	ui.support.fit.likely	Probable
+@id	ui.support.fit.check	Por comprobar
+@id	ui.support.group.income	Ingresos
+@id	ui.support.group.health	Salud
+@id	ui.support.group.energy	Energía y teléfono
+@id	ui.support.group.transport	Transporte
+@id	ui.support.group.culture	Cultura
+@id	ui.support.group.care	Cuidados
+@id	ui.support.ausgleichszulage.name	Ausgleichszulage (complemento para pensiones bajas)
+@id	ui.support.ausgleichszulage.gives	Completa la pensión hasta el mínimo legal, 14 veces al año. El importe indicado es el complemento al mes.
+@id	ui.support.ausgleichszulage.how	Para personas que cobran una pensión y cuyos ingresos totales están por debajo del importe de referencia. Se comprueba de forma automática cuando empieza la pensión. Si sus ingresos bajan más adelante, solicítela en el plazo de un mes en la entidad que le paga la pensión.
+@id	ui.support.pension_bonus.name	Bonificación de pensión por una larga vida laboral (Ausgleichszulagenbonus, Pensionsbonus)
+@id	ui.support.pension_bonus.gives	Una bonificación para pensiones bajas tras 30 o 40 años de cotizaciones. El importe indicado es la bonificación al mes, como máximo.
+@id	ui.support.pension_bonus.how	Para pensionistas con al menos 30 años de cotizaciones por trabajo y con ingresos totales por debajo del límite. Cuentan hasta 5 años de crianza de hijos y 1 año de servicio militar o civil. Pregunte en la entidad que le paga la pensión.
+@id	ui.support.vienna_minimum.name	Wiener Mindestsicherung (asistencia social)
+@id	ui.support.vienna_minimum.gives	Completa los ingresos del hogar hasta el importe mínimo de referencia, 12 veces al año. El importe indicado es la diferencia al mes.
+@id	ui.support.vienna_minimum.how	Para personas cuyo centro de vida está en Viena y cuyos ingresos están por debajo del importe de referencia. Los ahorros por encima de un importe exento cuentan, y las personas que pueden trabajar deben estar inscritas en el AMS. Solicítela en línea o en el Sozialzentrum de la MA 40. El derecho empieza el día de la solicitud.
+@id	ui.support.prescription_exempt.name	Exención de la tasa de receta (Rezeptgebührenbefreiung)
+@id	ui.support.prescription_exempt.gives	Sin tasa de receta y sin la tasa anual de la e-card, para usted y para los familiares asegurados con usted.
+@id	ui.support.prescription_exempt.how	Automática si cobra una Ausgleichszulage. En otro caso, solicítela en su seguro de salud si los ingresos netos del hogar no superan el límite. Si necesita muchos medicamentos, el límite es más alto.
+@id	ui.support.prescription_cap.name	Tope anual de las tasas de receta
+@id	ui.support.prescription_cap.gives	Cuando sus tasas de receta del año llegan al 2 % de sus ingresos netos anuales, el resto del año es gratuito. El importe indicado es su tope al año.
+@id	ui.support.prescription_cap.how	Automático, para todas las personas con seguro de salud: la farmacia lo ve al leer su e-card. Si sus ingresos han bajado, pida a su seguro de salud que fije de nuevo los ingresos netos anuales.
+@id	ui.support.orf_exempt.name	Exención de la cuota del ORF, con la tarifa social de electricidad
+@id	ui.support.orf_exempt.gives	Sin cuota del ORF, la tarifa social de electricidad, unos 10 euros menos al mes en la factura del teléfono y sin recargos por energías renovables. Una sola solicitud comprueba las cuatro cosas.
+@id	ui.support.orf_exempt.how	Para hogares que no superan el límite y en los que alguien cobra una pensión, la prestación por cuidados, la prestación por desempleo, la Mindestsicherung, una beca de estudios o un salario de aprendiz. El alquiler se puede restar de los ingresos. Solicítela en la OBS (orf.beitrag.at). Es válida hasta cinco años.
+@id	ui.support.kulturpass.name	Kulturpass (Hunger auf Kunst und Kultur)
+@id	ui.support.kulturpass.gives	Entrada gratuita a los museos asociados y un cupo de entradas gratuitas en teatros, cines y salas de conciertos asociados. El pase es gratuito.
+@id	ui.support.kulturpass.how	Para personas que viven en Viena con ingresos del hogar por debajo del límite, y para todas las que cobran la Mindestsicherung o una Ausgleichszulage. Lo expiden los Nachbarschaftszentren del Wiener Hilfswerk (pida cita por teléfono), los Sozialzentren de la MA 40 y el AMS. Válido un año, dos años para pensionistas.
+@id	ui.support.mobilpass.name	Mobilpass de la ciudad de Viena
+@id	ui.support.mobilpass.gives	Un abono mensual reducido y billetes sencillos a mitad de precio de los Wiener Linien, precios reducidos en las bibliotecas municipales, las piscinas y los centros de educación de adultos, y la mitad del impuesto sobre perros.
+@id	ui.support.mobilpass.how	Se envía de forma automática con la Mindestsicherung. Los pensionistas con una Ausgleichszulage, o con ingresos de hasta ese importe de referencia, lo solicitan en línea o en un Sozialzentrum de la MA 40. Gratuito, válido hasta cinco años.
+@id	ui.support.care_allowance.name	Pflegegeld (prestación por cuidados)
+@id	ui.support.care_allowance.gives	Un importe mensual en siete niveles según las horas de cuidados necesarias, sin descuento de impuestos y sean cuales sean sus ingresos. El importe indicado es el nivel 1 al mes.
+@id	ui.support.care_allowance.how	Para una necesidad de cuidados de más de 65 horas al mes que se prevé que dure al menos seis meses, a cualquier edad. Los pensionistas la solicitan en la entidad que paga la pensión, todas las demás personas en la Pensionsversicherung. Un médico o un enfermero valora las horas en el domicilio.
+@id	ui.support.disability_pass.name	Behindertenpass (pase de discapacidad) y tarjeta de estacionamiento
+@id	ui.support.disability_pass.gives	Acredita la discapacidad para deducciones fiscales, descuentos y, con la anotación correspondiente, la tarjeta de estacionamiento. En Viena añade un suplemento a la Mindestsicherung.
+@id	ui.support.disability_pass.how	Para un grado de discapacidad de al menos el 50 %. Solicítelo en el Sozialministeriumservice, también en línea. La solicitud y el pase son gratuitos.
+@id	ui.support.tax_refund.name	Devolución de cotizaciones a la seguridad social (Negativsteuer)
+@id	ui.support.tax_refund.gives	Las personas que ganan demasiado poco para pagar impuesto sobre la renta recuperan una parte de sus cotizaciones a la seguridad social. El importe indicado es el máximo al año.
+@id	ui.support.tax_refund.how	Los pensionistas la reciben sin solicitud. Los trabajadores por cuenta ajena presentan la Arbeitnehmerveranlagung en FinanzOnline, o esperan la liquidación automática en la segunda mitad del año siguiente. Puede reclamar los cinco años anteriores.
+@id	ui.support.vienna_senior_ticket.name	Abono anual de los Wiener Linien para mayores
+@id	ui.support.vienna_senior_ticket.gives	El abono anual al precio para mayores. El importe indicado es el ahorro al año frente al precio completo.
+@id	ui.support.vienna_senior_ticket.how	A partir de los 65 años. Cómprelo en los Wiener Linien, en la tienda en línea o en una taquilla.
+@id	ui.support.rail_senior.name	ÖBB Vorteilscard Senior
+@id	ui.support.rail_senior.gives	Mitad de precio en todos los billetes sencillos estándar de los ÖBB. La tarjeta cuesta 31,90 euros al año y es gratuita con una Ausgleichszulage.
+@id	ui.support.rail_senior.how	A partir de los 65 años. Cómprela en los ÖBB. Para la tarjeta gratuita, presente el justificante de su Ausgleichszulage en una taquilla de los ÖBB.
+@id	ui.support.klimaticket_senior.name	KlimaTicket Ö Senior
+@id	ui.support.klimaticket_senior.gives	Todo el transporte público de Austria durante un año al precio para mayores. El importe indicado es el ahorro al año frente al billete Classic.
+@id	ui.support.klimaticket_senior.how	Para un billete que empieza el día en que usted cumple 65 años o después. Cómprelo en klimaticket.at o en una taquilla.
+@id	ui.support.museums_young.name	Museos federales: gratis hasta cumplir 19 años
+@id	ui.support.museums_young.gives	Entrada gratuita a los museos federales y a las salas de museo de la Biblioteca Nacional de Austria para niños y jóvenes.
+@id	ui.support.museums_young.how	Sin solicitud. Los jóvenes muestran un documento de identidad con foto en la taquilla.

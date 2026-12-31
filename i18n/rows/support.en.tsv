@@ -1,0 +1,76 @@
+ui.plan.tab.support	Support
+ui.support.inputs	About your household
+ui.support.income	Household net income per month
+ui.support.adults	Adults in the household
+ui.support.children	Children under 14
+ui.support.years	Years with contributions from work
+ui.support.vienna	I live in Vienna
+ui.support.pensioner	I draw a pension
+ui.support.jobless	I draw unemployment benefit or Notstandshilfe
+ui.support.care	Someone in the household needs care (more than 65 hours a month)
+ui.support.disability	Degree of disability of at least 50 %
+ui.support.use_budget	Use the net income of the Budget tab ({amount})
+ui.support.income_hint	Count everything the household gets per month after tax. For a pension, count the monthly pension before tax. Care allowance and family allowance do not count.
+ui.support.result	What you could claim
+ui.support.likely	Likely for you
+ui.support.check	Worth checking
+ui.support.none	Not by these answers
+ui.support.little_known	Little known
+ui.support.vienna_only	Vienna
+ui.support.amount	In your case: {amount}
+ui.support.limit	Income limit for your household: {amount} per month
+ui.support.figures	Figures of {year}
+ui.support.disclaimer	This list shows where the published conditions look met by your answers. It decides nothing: the office named in each entry does. Your answers stay on this computer.
+ui.support.fit.likely	Likely
+ui.support.fit.check	To check
+ui.support.group.income	Income
+ui.support.group.health	Health
+ui.support.group.energy	Energy and phone
+ui.support.group.transport	Getting around
+ui.support.group.culture	Culture
+ui.support.group.care	Care
+ui.support.ausgleichszulage.name	Ausgleichszulage (top-up to a low pension)
+ui.support.ausgleichszulage.gives	Tops the pension up to the legal minimum, 14 times a year. The amount shown is the top-up per month.
+ui.support.ausgleichszulage.how	For people who draw a pension and whose total income is below the standard. Checked automatically when the pension starts. If your income falls later, apply within one month at the institution that pays your pension.
+ui.support.pension_bonus.name	Pension bonus for long working lives (Ausgleichszulagenbonus, Pensionsbonus)
+ui.support.pension_bonus.gives	A bonus on a low pension after 30 or 40 years of contributions. The amount shown is the bonus per month, at most.
+ui.support.pension_bonus.how	For pensioners with at least 30 years of contributions from work whose total income is below the limit. Up to 5 years of raising children and 1 year of military or civilian service count. Ask the institution that pays your pension.
+ui.support.vienna_minimum.name	Wiener Mindestsicherung (social assistance)
+ui.support.vienna_minimum.gives	Tops the household's income up to the minimum standard, 12 times a year. The amount shown is the gap per month.
+ui.support.vienna_minimum.how	For people whose centre of life is Vienna and whose income is below the standard. Savings above an allowance count, and people able to work must be registered with the AMS. Apply online or at the Sozialzentrum of the MA 40; the claim starts on the day you apply.
+ui.support.prescription_exempt.name	No prescription fee (Rezeptgebührenbefreiung)
+ui.support.prescription_exempt.gives	No prescription fee and no yearly e-card fee, for you and the relatives insured with you.
+ui.support.prescription_exempt.how	Automatic with an Ausgleichszulage. Otherwise apply at your health insurance when the household's net income is at or below the limit. With a high need for medicines the limit is higher.
+ui.support.prescription_cap.name	Yearly cap on prescription fees
+ui.support.prescription_cap.gives	Once your prescription fees of the year reach 2 % of your yearly net income, the rest of the year is free. The amount shown is your cap per year.
+ui.support.prescription_cap.how	Automatic, for everyone with health insurance: the pharmacy sees it when your e-card is read. If your income fell, ask your health insurance to set the yearly net income again.
+ui.support.orf_exempt.name	Exemption from the ORF fee, with the social tariff for electricity
+ui.support.orf_exempt.gives	No ORF fee, the social tariff for electricity, about 10 euros a month off the phone bill and no renewable energy levies. One application checks all four.
+ui.support.orf_exempt.how	For households at or below the limit where someone draws a pension, care allowance, unemployment benefit, Mindestsicherung, a study grant or apprentice pay. Rent can be deducted from the income. Apply at the OBS (orf.beitrag.at); valid up to five years.
+ui.support.kulturpass.name	Kulturpass (Hunger auf Kunst und Kultur)
+ui.support.kulturpass.gives	Free entry to the partner museums and a quota of free tickets at partner theatres, cinemas and concert halls. The pass itself is free.
+ui.support.kulturpass.how	For people living in Vienna with a household income below the limit, and for everyone on Mindestsicherung or an Ausgleichszulage. Issued by the Nachbarschaftszentren of the Wiener Hilfswerk (book by phone), the Sozialzentren of the MA 40 and the AMS. Valid one year, two years for pensioners.
+ui.support.mobilpass.name	Mobilpass of the City of Vienna
+ui.support.mobilpass.gives	A reduced monthly ticket and half-price single tickets of the Wiener Linien, reduced prices at the city libraries, baths and adult education centres, and half the dog tax.
+ui.support.mobilpass.how	Sent automatically with the Mindestsicherung. Pensioners with an Ausgleichszulage, or with an income up to that standard, apply online or at a Sozialzentrum of the MA 40. Free; valid up to five years.
+ui.support.care_allowance.name	Pflegegeld (care allowance)
+ui.support.care_allowance.gives	A monthly amount in seven levels by hours of care needed, with no tax taken off and whatever your income. The amount shown is level 1 per month.
+ui.support.care_allowance.how	For a need for care of more than 65 hours a month that is expected to last at least six months, at any age. Pensioners apply at the institution that pays the pension, everyone else at the Pensionsversicherung. A doctor or nurse assesses the hours at home.
+ui.support.disability_pass.name	Behindertenpass (disability pass) and parking permit
+ui.support.disability_pass.gives	Proof of disability for tax allowances, discounts and, with the right entry, the parking permit. In Vienna it adds a supplement to the Mindestsicherung.
+ui.support.disability_pass.how	For a degree of disability of at least 50 %. Apply at the Sozialministeriumservice, also online. The application and the pass are free.
+ui.support.tax_refund.name	Refund of social insurance contributions (Negativsteuer)
+ui.support.tax_refund.gives	People who earn too little to pay income tax get part of their social insurance contributions back. The amount shown is the most per year.
+ui.support.tax_refund.how	Pensioners get it without an application. Employees file the Arbeitnehmerveranlagung at FinanzOnline, or wait for the automatic assessment in the second half of the following year. You can claim five years back.
+ui.support.vienna_senior_ticket.name	Yearly ticket of the Wiener Linien for seniors
+ui.support.vienna_senior_ticket.gives	The yearly ticket at the senior price. The amount shown is the saving per year against the full price.
+ui.support.vienna_senior_ticket.how	From the age of 65. Buy it from the Wiener Linien, in the online shop or at a ticket office.
+ui.support.rail_senior.name	ÖBB Vorteilscard Senior
+ui.support.rail_senior.gives	Half price on every standard single ticket of the ÖBB. The card costs 31.90 euros a year and is free with an Ausgleichszulage.
+ui.support.rail_senior.how	From the age of 65. Buy it from the ÖBB. For the free card show the proof of your Ausgleichszulage at an ÖBB ticket desk.
+ui.support.klimaticket_senior.name	KlimaTicket Ö Senior
+ui.support.klimaticket_senior.gives	All public transport in Austria for a year at the senior price. The amount shown is the saving per year against the Classic ticket.
+ui.support.klimaticket_senior.how	For a ticket that starts on or after your 65th birthday. Buy it at klimaticket.at or at a ticket desk.
+ui.support.museums_young.name	Federal museums: free up to the 19th birthday
+ui.support.museums_young.gives	Free entry to the federal museums and the museum rooms of the Austrian National Library for children and young people.
+ui.support.museums_young.how	No application. Young people show a photo ID at the ticket desk.
