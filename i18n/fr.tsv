@@ -1084,8 +1084,8 @@
 @id	ui.welcome.plan.pick	Où vivez-vous et payez-vous vos impôts ?
 @id	ui.plan.guide.title	Faites de ce plan le vôtre
 @id	ui.plan.guide.progress	{done} sur {total} terminées
-@id	ui.plan.guide.intro	Les chiffres ci-dessous sont un exemple. Remplacez-les par les vôtres en trois étapes ; chaque résultat se met à jour pendant la saisie.
-@id	ui.plan.guide.finished	Les trois étapes sont terminées : la vue d'ensemble montre maintenant vos propres chiffres. Santé, objectifs, épargne et retraite ont leurs propres onglets.
+@id	ui.plan.guide.intro	Les chiffres ci-dessous sont un exemple. Remplacez-les par les vôtres étape par étape ; chaque résultat se met à jour pendant la saisie.
+@id	ui.plan.guide.finished	Toutes les étapes sont terminées : la vue d'ensemble montre maintenant vos propres chiffres. Santé, objectifs, épargne et retraite ont leurs propres onglets.
 @id	ui.plan.guide.pay.title	Votre salaire
 @id	ui.plan.guide.pay.text	Saisissez votre salaire brut et voyez ce qui arrive après impôts et cotisations sociales.
 @id	ui.plan.guide.budget.title	Votre mois
@@ -1114,3 +1114,78 @@
 @id	ui.plan.export.open	Ouvrir
 @id	ui.plan.export.folder	Afficher dans le dossier
 @id	ui.plan.export.failed	Le rapport n'a pas pu être écrit : {error}
+@id	ui.plan.tab.housing	Logement
+@id	ui.plan.tile.housing	Logement par mois
+@id	ui.plan.budget.housing	Dont logement, d'après l'onglet Logement : {amount}. Les besoins ne sont pas modifiés.
+@id	ui.plan.guide.home.title	Votre logement
+@id	ui.plan.guide.home.text	Indiquez comment vous êtes logé et ce que votre logement coûte chaque mois.
+@id	ui.plan.house.situation.title	Votre logement
+@id	ui.plan.house.q1	Où vivez-vous actuellement ?
+@id	ui.plan.house.q2	À quoi réfléchissez-vous ?
+@id	ui.plan.house.sit.not_set	Non indiqué
+@id	ui.plan.house.sit.shared_flat	Colocation
+@id	ui.plan.house.sit.with_parents	Chez mes parents
+@id	ui.plan.house.sit.private_rental	Location privée
+@id	ui.plan.house.sit.public_housing	Logement social
+@id	ui.plan.house.sit.coop_flat	Logement coopératif
+@id	ui.plan.house.sit.owner_with_loan	Propriétaire, prêt en cours
+@id	ui.plan.house.sit.owner_no_loan	Propriétaire, sans prêt
+@id	ui.plan.house.plan.stay	Rester comme je suis
+@id	ui.plan.house.plan.move_out	Partir, premier logement à moi
+@id	ui.plan.house.plan.apply_public	Demander un logement social
+@id	ui.plan.house.plan.coop	Prendre un logement coopératif
+@id	ui.plan.house.plan.rent	Louer dans le privé
+@id	ui.plan.house.plan.buy_flat	Acheter un appartement
+@id	ui.plan.house.plan.house	Construire ou acheter une maison
+@id	ui.plan.house.plan.inherited	Décider pour un logement hérité
+@id	ui.plan.house.topics.title	Ce qui compte pour vous
+@id	ui.plan.house.topics.hint	Les parties marquées « prévu » ne sont pas encore construites. Vos réponses sont conservées pour elles.
+@id	ui.plan.house.topic.ready	dans cet onglet
+@id	ui.plan.house.topic.planned	prévu
+@id	ui.plan.house.topic.monthly_cost	Coût mensuel
+@id	ui.plan.house.topic.moving_out	Déménager
+@id	ui.plan.house.topic.sharing	Partager un logement
+@id	ui.plan.house.topic.energy	Charges et énergie
+@id	ui.plan.house.topic.mortgage	Prêt immobilier
+@id	ui.plan.house.topic.purchase_costs	Frais d'achat
+@id	ui.plan.house.topic.rent_or_buy	Louer ou acheter
+@id	ui.plan.house.topic.public_housing	Logement social
+@id	ui.plan.house.topic.coop_flat	Logement coopératif
+@id	ui.plan.house.topic.house_project	Projet de maison
+@id	ui.plan.house.topic.inherited_home	Logement hérité
+@id	ui.plan.house.inputs	Coûts mensuels du logement
+@id	ui.plan.house.rent	Loyer, redevance ou mensualité du prêt
+@id	ui.plan.house.running	Charges de l'immeuble
+@id	ui.plan.house.heating	Chauffage
+@id	ui.plan.house.electricity	Électricité
+@id	ui.plan.house.internet	Internet et téléphone
+@id	ui.plan.house.insurance	Assurance habitation
+@id	ui.plan.house.reserve	Réserve pour réparations
+@id	ui.plan.house.other	Autres
+@id	ui.plan.house.level	Avertir au-dessus de cette part du revenu
+@id	ui.plan.house.income_line	Revenu net (de l'onglet Budget)
+@id	ui.plan.house.inputs_hint	Saisissez des montants mensuels ; divisez une facture annuelle par douze. Laissez les charges à zéro si votre loyer les comprend déjà.
+@id	ui.plan.house.running_hint_at	En Autriche, les charges de l'immeuble sont les Betriebskosten : eau, déchets, ramonage, assurance de l'immeuble, gardiennage et autres. Le chauffage et l'électricité ont ici leurs propres lignes.
+@id	ui.plan.house.running_hint_us	Propriétaires : mettez la taxe foncière, l'assurance habitation et les frais de copropriété (HOA) dans les charges s'ils ne font pas partie de la mensualité.
+@id	ui.plan.house.result	Ce que coûte votre logement
+@id	ui.plan.house.monthly	Par mois
+@id	ui.plan.house.yearly	Par an
+@id	ui.plan.house.share	Part du revenu net
+@id	ui.plan.house.fixed	Identique chaque mois
+@id	ui.plan.house.by_use	Selon la consommation (chauffage, électricité)
+@id	ui.plan.house.left	Reste après le logement
+@id	ui.plan.house.above	Le logement prend {share} de votre revenu net. C'est au-dessus des {level} que vous avez fixés.
+@id	ui.plan.house.no_income	Saisissez votre revenu net dans l'onglet Budget pour voir la part.
+@id	ui.plan.house.no_rule	Aucune loi ne fixe de limite pour un ménage. Le seuil d'avertissement est à votre choix.
+@id	ui.plan.house.scope	Des sommes seulement. Cet onglet n'applique encore aucune règle fiscale ou de logement.
+@id	ui.plan.book.summary	Synthèse
+@id	ui.plan.book.key_figures	Chiffres clés
+@id	ui.plan.book.contents	Feuilles de ce classeur
+@id	ui.plan.book.outgoings	Où part le mois
+@id	ui.plan.book.cash_flow	Flux d'argent
+@id	ui.plan.book.by_group	Par groupe
+@id	ui.plan.book.group	Groupe
+@id	ui.plan.book.total	Total
+@id	ui.plan.book.other_needs	Besoins hors logement
+@id	ui.plan.book.flow_note	Les revenus sont positifs, les dépenses négatives. Le logement est retiré des besoins. Le total est ce que le budget n'a pas encore attribué.
+@id	ui.menu.user_guide	Guide d'utilisation...

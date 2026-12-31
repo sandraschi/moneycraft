@@ -1085,8 +1085,8 @@
 @id	ui.welcome.plan.pick	어디에 살고 세금을 내십니까?
 @id	ui.plan.guide.title	이 계획을 내 것으로 만들기
 @id	ui.plan.guide.progress	{total}개 중 {done}개 완료
-@id	ui.plan.guide.intro	아래 숫자는 계산 예시입니다. 세 단계로 본인의 숫자로 바꾸십시오. 입력하는 대로 모든 결과가 바뀝니다.
-@id	ui.plan.guide.finished	세 단계가 모두 끝났습니다. 개요에 이제 본인의 숫자가 표시됩니다. 건강, 목표, 저축, 은퇴는 각각의 탭이 있습니다.
+@id	ui.plan.guide.intro	아래 숫자는 계산 예시입니다. 단계별로 본인의 숫자로 바꾸십시오. 입력하는 대로 모든 결과가 바뀝니다.
+@id	ui.plan.guide.finished	모든 단계가 끝났습니다. 개요에 이제 본인의 숫자가 표시됩니다. 건강, 목표, 저축, 은퇴는 각각의 탭이 있습니다.
 @id	ui.plan.guide.pay.title	급여
 @id	ui.plan.guide.pay.text	세전 급여를 입력하면 세금과 사회보험료를 뺀 실수령액을 볼 수 있습니다.
 @id	ui.plan.guide.budget.title	한 달 살림
@@ -1115,3 +1115,78 @@
 @id	ui.plan.export.open	열기
 @id	ui.plan.export.folder	폴더에서 보기
 @id	ui.plan.export.failed	보고서를 쓸 수 없습니다: {error}
+@id	ui.plan.tab.housing	주거
+@id	ui.plan.tile.housing	월 주거비
+@id	ui.plan.budget.housing	그중 주거비(주거 탭 기준): {amount}. 필수 지출 금액은 바뀌지 않습니다.
+@id	ui.plan.guide.home.title	나의 집
+@id	ui.plan.guide.home.text	어떻게 살고 있는지, 집에 매달 얼마가 드는지 입력하십시오.
+@id	ui.plan.house.situation.title	나의 집
+@id	ui.plan.house.q1	지금 어디에 살고 계십니까?
+@id	ui.plan.house.q2	무엇을 생각하고 계십니까?
+@id	ui.plan.house.sit.not_set	응답 없음
+@id	ui.plan.house.sit.shared_flat	셰어하우스
+@id	ui.plan.house.sit.with_parents	부모님 집
+@id	ui.plan.house.sit.private_rental	민간 임대
+@id	ui.plan.house.sit.public_housing	공공 임대주택
+@id	ui.plan.house.sit.coop_flat	협동조합 주택
+@id	ui.plan.house.sit.owner_with_loan	자가, 대출 상환 중
+@id	ui.plan.house.sit.owner_no_loan	자가, 대출 없음
+@id	ui.plan.house.plan.stay	지금처럼 지내기
+@id	ui.plan.house.plan.move_out	독립, 첫 내 집 구하기
+@id	ui.plan.house.plan.apply_public	공공 임대주택 신청
+@id	ui.plan.house.plan.coop	협동조합 주택 입주
+@id	ui.plan.house.plan.rent	민간 임대로 구하기
+@id	ui.plan.house.plan.buy_flat	아파트 구입
+@id	ui.plan.house.plan.house	주택 신축 또는 구입
+@id	ui.plan.house.plan.inherited	상속받은 집 결정하기
+@id	ui.plan.house.topics.title	나에게 중요한 항목
+@id	ui.plan.house.topics.hint	"예정"으로 표시된 항목은 아직 만들어지지 않았습니다. 응답은 그때를 위해 저장됩니다.
+@id	ui.plan.house.topic.ready	이 탭
+@id	ui.plan.house.topic.planned	예정
+@id	ui.plan.house.topic.monthly_cost	월 비용
+@id	ui.plan.house.topic.moving_out	이사
+@id	ui.plan.house.topic.sharing	집 함께 쓰기
+@id	ui.plan.house.topic.energy	관리비와 에너지
+@id	ui.plan.house.topic.mortgage	주택담보대출
+@id	ui.plan.house.topic.purchase_costs	구입 부대비용
+@id	ui.plan.house.topic.rent_or_buy	임대 또는 구입
+@id	ui.plan.house.topic.public_housing	공공 임대주택
+@id	ui.plan.house.topic.coop_flat	협동조합 주택
+@id	ui.plan.house.topic.house_project	주택 프로젝트
+@id	ui.plan.house.topic.inherited_home	상속받은 집
+@id	ui.plan.house.inputs	월 주거비
+@id	ui.plan.house.rent	집세, 사용료 또는 대출 상환액
+@id	ui.plan.house.running	건물 관리비
+@id	ui.plan.house.heating	난방
+@id	ui.plan.house.electricity	전기
+@id	ui.plan.house.internet	인터넷과 전화
+@id	ui.plan.house.insurance	가재 보험
+@id	ui.plan.house.reserve	수리 적립금
+@id	ui.plan.house.other	기타
+@id	ui.plan.house.level	소득 대비 이 비율을 넘으면 경고
+@id	ui.plan.house.income_line	순소득(예산 탭 기준)
+@id	ui.plan.house.inputs_hint	월 금액을 입력하십시오. 연간 청구서는 12로 나누십시오. 집세에 관리비가 포함되어 있으면 관리비는 0으로 두십시오.
+@id	ui.plan.house.running_hint_at	오스트리아에서는 건물 관리비를 Betriebskosten이라고 합니다. 수도, 쓰레기, 굴뚝 청소, 건물 보험, 건물 관리 등입니다. 난방과 전기는 여기서 별도 줄입니다.
+@id	ui.plan.house.running_hint_us	자가 소유자: 재산세, 주택 보험, HOA 회비가 대출 상환액에 포함되지 않으면 관리비에 넣으십시오.
+@id	ui.plan.house.result	집에 드는 비용
+@id	ui.plan.house.monthly	월
+@id	ui.plan.house.yearly	연
+@id	ui.plan.house.share	순소득 대비 비율
+@id	ui.plan.house.fixed	매달 같은 금액
+@id	ui.plan.house.by_use	사용량에 따라 변하는 금액(난방, 전기)
+@id	ui.plan.house.left	주거비를 뺀 나머지
+@id	ui.plan.house.above	주거비가 순소득의 {share}입니다. 설정하신 {level}보다 높습니다.
+@id	ui.plan.house.no_income	비율을 보려면 예산 탭에 순소득을 입력하십시오.
+@id	ui.plan.house.no_rule	가구에 대한 한도를 정한 법은 없습니다. 경고 기준은 직접 정하십시오.
+@id	ui.plan.house.scope	합계만 계산합니다. 이 탭은 아직 세금이나 주택 규칙을 적용하지 않습니다.
+@id	ui.plan.book.summary	요약
+@id	ui.plan.book.key_figures	주요 수치
+@id	ui.plan.book.contents	이 통합 문서의 시트
+@id	ui.plan.book.outgoings	한 달 돈의 쓰임
+@id	ui.plan.book.cash_flow	현금 흐름
+@id	ui.plan.book.by_group	그룹별
+@id	ui.plan.book.group	그룹
+@id	ui.plan.book.total	합계
+@id	ui.plan.book.other_needs	주거비 외 필수 지출
+@id	ui.plan.book.flow_note	소득은 양수, 지출은 음수입니다. 주거비는 필수 지출에서 뺐습니다. 합계는 예산에서 아직 배정하지 않은 금액입니다.
+@id	ui.menu.user_guide	사용자 가이드...
