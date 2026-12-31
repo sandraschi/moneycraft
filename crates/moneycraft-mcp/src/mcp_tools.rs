@@ -151,11 +151,11 @@ pub(crate) fn tool_definitions() -> Value {
         },
         {
             "name": "finance_plan",
-            "description": "Personal finance planner for Austria and the USA. Topics: budget, emergency (fund), net_worth, goal, debt (payoff), savings (after tax and inflation), salary (gross to net: AT Lohnsteuer and Sozialversicherung with 13th and 14th salary; US federal tax and FICA), retirement (AT Pensionskonto and Abfertigung neu; US 401(k) and Social Security), health (US only: a year of health insurance costs from premium, deductible, coinsurance and out-of-pocket maximum, with the HSA limit and the tax saved), student_loan (US only: what the federal repayment plans cost - Standard, Tiered Standard, Repayment Assistance Plan, Income-Based Repayment - and the student loan interest deduction), rules (the tax-year table with sources). Results carrying tax rules are estimates, not tax advice; each names its tax year and sources. A wrong input shape returns an example.",
+            "description": "Personal finance planner for Austria and the USA. Topics: budget, housing_cost (what the home costs per month and year and its share of net income; the warning level is set by the caller, no built-in rule), emergency (fund), net_worth, goal, debt (payoff), savings (after tax and inflation), salary (gross to net: AT Lohnsteuer and Sozialversicherung with 13th and 14th salary; US federal tax and FICA), retirement (AT Pensionskonto and Abfertigung neu; US 401(k) and Social Security), health (US only: a year of health insurance costs from premium, deductible, coinsurance and out-of-pocket maximum, with the HSA limit and the tax saved), student_loan (US only: what the federal repayment plans cost - Standard, Tiered Standard, Repayment Assistance Plan, Income-Based Repayment - and the student loan interest deduction), rules (the tax-year table with sources). Results carrying tax rules are estimates, not tax advice; each names its tax year and sources. A wrong input shape returns an example.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "topic": { "type": "string", "enum": ["budget", "emergency", "net_worth", "goal", "debt", "savings", "salary", "retirement", "health", "student_loan", "rules"] },
+                    "topic": { "type": "string", "enum": ["budget", "housing_cost", "emergency", "net_worth", "goal", "debt", "savings", "salary", "retirement", "health", "student_loan", "rules"] },
                     "country": { "type": "string", "enum": ["at", "us"], "description": "Needed for salary, retirement, health (us only), student_loan (us only) and rules" },
                     "year": { "type": "integer", "description": "Tax year, 2026 or 2027. Default: newest table. An unknown year is an error, never a fallback." },
                     "input": { "type": "object", "description": "Inputs for the topic, e.g. salary/at: {\"gross_monthly\": 3500, \"vienna\": true}; salary/us: {\"gross_annual\": 85000, \"filing_status\": \"Single\"}" }
@@ -340,4 +340,22 @@ pub(crate) fn tool_definitions() -> Value {
             }
         }
     ])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_plan_tool_lists_every_planner_topic() {
+        let tools = tool_definitions();
+        let plan = tools
+            .as_array()
+            .and_then(|all| all.iter().find(|tool| tool["name"] == "finance_plan"));
+        let listed: Vec<&str> = plan
+            .and_then(|tool| tool["inputSchema"]["properties"]["topic"]["enum"].as_array())
+            .map(|names| names.iter().filter_map(Value::as_str).collect())
+            .unwrap_or_default();
+        assert_eq!(listed, moneycraft_core::planner::api::TOPICS);
+    }
 }

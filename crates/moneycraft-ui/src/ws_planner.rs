@@ -64,6 +64,7 @@ pub(crate) fn render(ui: &mut Ui, state: &mut PlannerState) {
                 PlanTab::Income => income(ui, state, &pal),
                 PlanTab::Budget => crate::planner_tabs::budget_tab(ui, state, &pal),
                 PlanTab::Safety => crate::planner_tabs::safety_tab(ui, state, &pal),
+                PlanTab::Housing => crate::planner_housing::housing_tab(ui, state, &pal),
                 PlanTab::Health => crate::planner_health::health_tab(ui, state, &pal),
                 PlanTab::Loans => crate::planner_loans::loans_tab(ui, state, &pal),
                 PlanTab::NetWorth => crate::planner_tabs::net_worth_tab(ui, state, &pal),
@@ -241,6 +242,13 @@ fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
             1.0
         }),
     ));
+    let h = crate::planner_housing::cost_report(state);
+    items.push((
+        tl!("ui.plan.tile.housing"),
+        money(h.monthly, sym, 0),
+        if h.above_level { pal.warn } else { pal.accent },
+        h.share_of_income,
+    ));
     items.push((
         tl!("ui.plan.tile.net_worth"),
         money(n.total, sym, 0),
@@ -292,6 +300,13 @@ fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
             .any(|debt| debt.apr >= 0.08 && debt.balance > 0.0)
         {
             steps.push((tl!("ui.plan.next.debt").to_string(), PlanTab::Safety));
+        }
+        if let (true, Some(share)) = (h.above_level, h.share_of_income) {
+            let level = crate::housing_state::cost_input(state).warn_share;
+            steps.push((
+                crate::planner_housing::above_text(share, level),
+                PlanTab::Housing,
+            ));
         }
         if !b.overspent && b.savings_rate < 0.10 {
             steps.push((

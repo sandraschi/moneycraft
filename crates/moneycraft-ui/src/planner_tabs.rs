@@ -31,6 +31,7 @@ pub(crate) fn duration(months: u32) -> String {
 pub(crate) fn budget_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     let sym = symbol(state);
     let net_pay = net_pay_monthly(state);
+    let housing = crate::planner_housing::cost_report(state).monthly;
     let plan = state.plan();
     let report = budget(&plan.budget);
     let shown = plan.budget.clone();
@@ -55,6 +56,11 @@ pub(crate) fn budget_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                     );
                 });
                 hint(ui, tl!("ui.plan.budget.needs_hint"));
+                // Needs is not overwritten: the Housing tab only reports in.
+                hint(
+                    ui,
+                    tlf!("ui.plan.budget.housing", amount = money(housing, sym, 0)),
+                );
                 if let Some(net) = net_pay {
                     if ui
                         .small_button(tlf!(
