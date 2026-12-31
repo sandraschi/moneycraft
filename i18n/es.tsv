@@ -1208,7 +1208,7 @@
 @id	ui.plan.uk.income.pension_employer	Aportación de la empresa a la pensión al año
 @id	ui.plan.uk.income.marginal	Impuesto y National Insurance sobre su próxima libra
 @id	ui.plan.uk.income.employer_cost	Lo que su puesto cuesta a la empresa al año
-@id	ui.plan.uk.income.scope	Impuesto sobre la renta de Inglaterra, Gales e Irlanda del Norte. Escocia tiene sus propios tipos, que no están incluidos. Un solo empleo, año fiscal del 6 de abril de 2026 al 5 de abril de 2027. La aportación a la pensión se descuenta antes del impuesto sobre la renta; otros planes dan la ventaja fiscal de otra forma. La National Insurance se calcula sobre el año. No se incluyen las devoluciones de préstamos de estudios.
+@id	ui.plan.uk.income.scope	Un solo empleo, año fiscal del 6 de abril de 2026 al 5 de abril de 2027. Impuesto sobre la renta de Inglaterra, Gales e Irlanda del Norte, salvo que esté marcada Escocia. La aportación a la pensión se descuenta antes del impuesto sobre la renta; otros planes dan la ventaja fiscal de otra forma. La National Insurance se calcula sobre el año. No se incluyen las devoluciones de préstamos de estudios.
 @id	ui.plan.uk.retire.birth_day	Día de nacimiento
 @id	ui.plan.uk.retire.years_now	Años computables hasta hoy
 @id	ui.plan.uk.retire.defer_weeks	Semanas que aplaza la State Pension
@@ -1308,3 +1308,6 @@
 @id	ui.support.museums_young.name	Museos federales: gratis hasta cumplir 19 años
 @id	ui.support.museums_young.gives	Entrada gratuita a los museos federales y a las salas de museo de la Biblioteca Nacional de Austria para niños y jóvenes.
 @id	ui.support.museums_young.how	Sin solicitud. Los jóvenes muestran un documento de identidad con foto en la taquilla.
+@id	ui.plan.uk.income.scotland	Vivo en Escocia
+@id	ui.plan.uk.income.scotland_note	Impuesto escocés sobre la renta: seis tipos del 19 % al 48 %. El mínimo exento y la National Insurance son los mismos que en el resto del Reino Unido. La página del Gobierno escocés aún presenta estos tramos como propuestos; GOV.UK los muestra como tipos vigentes.
+@id	ui.support.scope	Las entradas de ciudad son solo para Viena. Otras ciudades y los demás Länder tienen ayudas propias, que aún no están en la lista.

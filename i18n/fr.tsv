@@ -1207,7 +1207,7 @@
 @id	ui.plan.uk.income.pension_employer	Cotisation de retraite de l'employeur par an
 @id	ui.plan.uk.income.marginal	Impôt et National Insurance sur votre prochaine livre
 @id	ui.plan.uk.income.employer_cost	Ce que votre poste coûte à l'employeur par an
-@id	ui.plan.uk.income.scope	Impôt sur le revenu pour l'Angleterre, le pays de Galles et l'Irlande du Nord. L'Écosse a ses propres taux, qui ne sont pas inclus. Un seul emploi, année fiscale du 6 avril 2026 au 5 avril 2027. La cotisation de retraite est prélevée avant l'impôt sur le revenu ; d'autres régimes accordent l'avantage fiscal autrement. La National Insurance est calculée sur l'année. Les remboursements de prêts étudiants ne sont pas inclus.
+@id	ui.plan.uk.income.scope	Un seul emploi, année fiscale du 6 avril 2026 au 5 avril 2027. Impôt sur le revenu de l'Angleterre, du pays de Galles et de l'Irlande du Nord, sauf si l'Écosse est cochée. La cotisation de retraite est prélevée avant l'impôt sur le revenu ; d'autres régimes accordent l'avantage fiscal autrement. La National Insurance est calculée sur l'année. Les remboursements de prêts étudiants ne sont pas inclus.
 @id	ui.plan.uk.retire.birth_day	Jour de naissance
 @id	ui.plan.uk.retire.years_now	Années validées à ce jour
 @id	ui.plan.uk.retire.defer_weeks	Semaines de report de la State Pension
@@ -1307,3 +1307,6 @@
 @id	ui.support.museums_young.name	Musées fédéraux : gratuits jusqu'au 19e anniversaire
 @id	ui.support.museums_young.gives	Entrée gratuite dans les musées fédéraux et dans les salles de musée de la Bibliothèque nationale d'Autriche pour les enfants et les jeunes.
 @id	ui.support.museums_young.how	Pas de demande à faire. Les jeunes présentent une pièce d'identité avec photo à la caisse.
+@id	ui.plan.uk.income.scotland	J'habite en Écosse
+@id	ui.plan.uk.income.scotland_note	Impôt écossais sur le revenu : six taux de 19 % à 48 %. L'abattement personnel et la National Insurance sont les mêmes que dans le reste du Royaume-Uni. La page du gouvernement écossais présente encore ces tranches comme proposées ; GOV.UK les donne comme taux en vigueur.
+@id	ui.support.scope	Les entrées de ville ne concernent que Vienne. Les autres villes et les autres Länder ont leurs propres aides, qui ne sont pas encore répertoriées.

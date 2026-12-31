@@ -1207,7 +1207,7 @@
 @id	ui.plan.uk.income.pension_employer	雇主每年的养老金缴费
 @id	ui.plan.uk.income.marginal	下一英镑要缴的税和国民保险
 @id	ui.plan.uk.income.employer_cost	您的岗位每年给雇主带来的成本
-@id	ui.plan.uk.income.scope	适用于英格兰、威尔士和北爱尔兰的所得税。苏格兰有自己的税率,未包含在内。一份工作,纳税年度为 2026 年 4 月 6 日至 2027 年 4 月 5 日。养老金缴费按在所得税前扣除计算;其他方案以别的方式给予税收优惠。国民保险按全年计算。不含学生贷款还款。
+@id	ui.plan.uk.income.scope	一份工作,纳税年度为 2026 年 4 月 6 日至 2027 年 4 月 5 日。未勾选苏格兰时,按英格兰、威尔士和北爱尔兰的所得税计算。养老金缴费按在所得税前扣除计算;其他方案以别的方式给予税收优惠。国民保险按全年计算。不含学生贷款还款。
 @id	ui.plan.uk.retire.birth_day	出生日
 @id	ui.plan.uk.retire.years_now	目前的合格年数
 @id	ui.plan.uk.retire.defer_weeks	推迟领取国家养老金的周数
@@ -1307,3 +1307,6 @@
 @id	ui.support.museums_young.name	联邦博物馆:19 岁生日前免费
 @id	ui.support.museums_young.gives	儿童和青少年可免费参观联邦博物馆和奥地利国家图书馆的博物馆展厅。
 @id	ui.support.museums_young.how	无需申请。青少年在售票窗口出示带照片的证件即可。
+@id	ui.plan.uk.income.scotland	我住在苏格兰
+@id	ui.plan.uk.income.scotland_note	苏格兰所得税:从 19 % 到 48 % 共六档税率。个人免税额和国民保险与英国其他地区相同。苏格兰政府的页面仍称这些档次为拟议方案;GOV.UK 将其列为现行税率。
+@id	ui.support.scope	城市类条目仅适用于维也纳。其他城市和其他联邦州有各自的补助,尚未列入。

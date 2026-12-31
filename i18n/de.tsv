@@ -1207,7 +1207,7 @@
 @id	ui.plan.uk.income.pension_employer	Pensionsbeitrag des Arbeitgebers pro Jahr
 @id	ui.plan.uk.income.marginal	Steuer und National Insurance auf Ihr nächstes Pfund
 @id	ui.plan.uk.income.employer_cost	Was Ihre Stelle den Arbeitgeber pro Jahr kostet
-@id	ui.plan.uk.income.scope	Einkommensteuer für England, Wales und Nordirland. Schottland hat eigene Sätze; sie sind nicht enthalten. Eine Stelle, Steuerjahr 6. April 2026 bis 5. April 2027. Der Pensionsbeitrag wird vor der Einkommensteuer abgezogen; andere Modelle geben die Steuerbegünstigung auf anderem Weg. National Insurance ist aufs Jahr gerechnet. Rückzahlungen von Studienkrediten sind nicht enthalten.
+@id	ui.plan.uk.income.scope	Eine Stelle, Steuerjahr 6. April 2026 bis 5. April 2027. Einkommensteuer von England, Wales und Nordirland, außer Schottland ist angekreuzt. Der Pensionsbeitrag wird vor der Einkommensteuer abgezogen; andere Modelle geben die Steuerbegünstigung auf anderem Weg. National Insurance ist aufs Jahr gerechnet. Rückzahlungen von Studienkrediten sind nicht enthalten.
 @id	ui.plan.uk.retire.birth_day	Geburtstag (Tag)
 @id	ui.plan.uk.retire.years_now	Anrechenbare Jahre bisher
 @id	ui.plan.uk.retire.defer_weeks	Wochen, um die Sie die State Pension aufschieben
@@ -1307,3 +1307,6 @@
 @id	ui.support.museums_young.name	Bundesmuseen: frei bis zum 19. Geburtstag
 @id	ui.support.museums_young.gives	Freier Eintritt in die Bundesmuseen und die musealen Räume der Österreichischen Nationalbibliothek für Kinder und Jugendliche.
 @id	ui.support.museums_young.how	Kein Antrag nötig. Jugendliche zeigen an der Kassa einen Lichtbildausweis vor.
+@id	ui.plan.uk.income.scotland	Ich wohne in Schottland
+@id	ui.plan.uk.income.scotland_note	Schottische Einkommensteuer: sechs Sätze von 19 % bis 48 %. Steuerfreibetrag und National Insurance sind gleich wie im übrigen Vereinigten Königreich. Die Seite der schottischen Regierung nennt diese Stufen noch vorgeschlagen; GOV.UK zeigt sie als geltende Sätze.
+@id	ui.support.scope	Einträge für Städte gelten nur für Wien. Andere Städte und die anderen Bundesländer haben eigene Unterstützungen, die noch nicht aufgelistet sind.

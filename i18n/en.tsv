@@ -1209,7 +1209,7 @@
 @id	ui.plan.uk.income.pension_employer	Employer's pension contribution per year
 @id	ui.plan.uk.income.marginal	Tax and National Insurance on your next pound
 @id	ui.plan.uk.income.employer_cost	What your job costs your employer per year
-@id	ui.plan.uk.income.scope	Income tax for England, Wales and Northern Ireland. Scotland has its own rates, which are not included. One job, tax year 6 April 2026 to 5 April 2027. The pension contribution is taken before income tax; other schemes give the tax relief in another way. National Insurance is worked out on the year. Student loan repayments are not included.
+@id	ui.plan.uk.income.scope	One job, tax year 6 April 2026 to 5 April 2027. Income tax of England, Wales and Northern Ireland unless Scotland is ticked. The pension contribution is taken before income tax; other schemes give the tax relief in another way. National Insurance is worked out on the year. Student loan repayments are not included.
 @id	ui.plan.uk.retire.birth_day	Day of birth
 @id	ui.plan.uk.retire.years_now	Qualifying years so far
 @id	ui.plan.uk.retire.defer_weeks	Weeks you put the State Pension off
@@ -1309,3 +1309,6 @@
 @id	ui.support.museums_young.name	Federal museums: free up to the 19th birthday
 @id	ui.support.museums_young.gives	Free entry to the federal museums and the museum rooms of the Austrian National Library for children and young people.
 @id	ui.support.museums_young.how	No application. Young people show a photo ID at the ticket desk.
+@id	ui.plan.uk.income.scotland	I live in Scotland
+@id	ui.plan.uk.income.scotland_note	Scottish income tax: six rates from 19 % to 48 %. The Personal Allowance and National Insurance are the same as in the rest of the UK. The Scottish Government page still calls these bands proposed; GOV.UK shows them as the current rates.
+@id	ui.support.scope	City entries are for Vienna only. Other cities and the other Länder have support of their own, which is not listed yet.

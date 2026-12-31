@@ -1207,7 +1207,7 @@
 @id	ui.plan.uk.income.pension_employer	雇用主の年金拠出(年額)
 @id	ui.plan.uk.income.marginal	次の1ポンドにかかる税と国民保険料
 @id	ui.plan.uk.income.employer_cost	雇用主にとっての年間コスト
-@id	ui.plan.uk.income.scope	イングランド、ウェールズ、北アイルランドの所得税です。スコットランドは独自の税率で、含まれていません。勤務先は1つ、課税年度は2026年4月6日から2027年4月5日。年金拠出は所得税の前に差し引く方式で計算しています。別の方式では税の軽減方法が異なります。国民保険料は年単位で計算しています。学生ローンの返済は含みません。
+@id	ui.plan.uk.income.scope	勤務先は1つ、課税年度は2026年4月6日から2027年4月5日。スコットランドにチェックがない場合は、イングランド、ウェールズ、北アイルランドの所得税です。年金拠出は所得税の前に差し引く方式で計算しています。別の方式では税の軽減方法が異なります。国民保険料は年単位で計算しています。学生ローンの返済は含みません。
 @id	ui.plan.uk.retire.birth_day	生まれた日
 @id	ui.plan.uk.retire.years_now	これまでの加入年数
 @id	ui.plan.uk.retire.defer_weeks	国家年金の受給を遅らせる週数
@@ -1307,3 +1307,6 @@
 @id	ui.support.museums_young.name	連邦博物館:19歳の誕生日まで無料
 @id	ui.support.museums_young.gives	子どもと若者は、連邦博物館とオーストリア国立図書館の展示室に無料で入場できます。
 @id	ui.support.museums_young.how	申請は不要です。若者は窓口で写真付きの身分証明書を提示してください。
+@id	ui.plan.uk.income.scotland	スコットランドに住んでいます
+@id	ui.plan.uk.income.scotland_note	スコットランドの所得税: 19%から48%までの6段階です。基礎控除と国民保険料は英国の他の地域と同じです。スコットランド政府のページではこの税率区分はまだ「案」とされていますが、GOV.UKは現行の税率として掲載しています。
+@id	ui.support.scope	都市ごとの項目はウィーンのみです。他の都市や他の州にも独自の支援がありますが、まだ掲載していません。

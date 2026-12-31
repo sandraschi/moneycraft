@@ -1208,7 +1208,7 @@
 @id	ui.plan.uk.income.pension_employer	고용주 연금 납입(연간)
 @id	ui.plan.uk.income.marginal	다음 1파운드에 붙는 세금과 국민보험료
 @id	ui.plan.uk.income.employer_cost	고용주가 부담하는 연간 비용
-@id	ui.plan.uk.income.scope	잉글랜드, 웨일스, 북아일랜드의 소득세입니다. 스코틀랜드는 세율이 따로 있으며 포함되지 않았습니다. 직장 한 곳, 과세 연도는 2026년 4월 6일부터 2027년 4월 5일까지입니다. 연금 납입은 소득세 전에 떼는 방식으로 계산했습니다. 다른 방식에서는 세금 혜택을 받는 방법이 다릅니다. 국민보험료는 연 단위로 계산했습니다. 학자금 대출 상환은 포함되지 않습니다.
+@id	ui.plan.uk.income.scope	직장 한 곳, 과세 연도는 2026년 4월 6일부터 2027년 4월 5일까지입니다. 스코틀랜드를 선택하지 않으면 잉글랜드, 웨일스, 북아일랜드의 소득세입니다. 연금 납입은 소득세 전에 떼는 방식으로 계산했습니다. 다른 방식에서는 세금 혜택을 받는 방법이 다릅니다. 국민보험료는 연 단위로 계산했습니다. 학자금 대출 상환은 포함되지 않습니다.
 @id	ui.plan.uk.retire.birth_day	태어난 날
 @id	ui.plan.uk.retire.years_now	지금까지의 가입 연수
 @id	ui.plan.uk.retire.defer_weeks	국가연금 수령을 미루는 주 수
@@ -1308,3 +1308,6 @@
 @id	ui.support.museums_young.name	연방 박물관: 만 19세 생일 전까지 무료
 @id	ui.support.museums_young.gives	어린이와 청소년은 연방 박물관과 오스트리아 국립도서관의 박물관 전시실에 무료로 입장합니다.
 @id	ui.support.museums_young.how	신청이 필요 없습니다. 청소년은 매표 창구에서 사진이 있는 신분증을 제시하세요.
+@id	ui.plan.uk.income.scotland	스코틀랜드에 거주합니다
+@id	ui.plan.uk.income.scotland_note	스코틀랜드 소득세: 19%에서 48%까지 6단계입니다. 기본 공제와 국민보험료는 영국의 다른 지역과 같습니다. 스코틀랜드 정부 페이지는 이 구간을 아직 제안으로 표시하고, GOV.UK는 현행 세율로 안내합니다.
+@id	ui.support.scope	도시별 항목은 빈만 해당합니다. 다른 도시와 다른 주에도 자체 지원이 있지만 아직 목록에 없습니다.
