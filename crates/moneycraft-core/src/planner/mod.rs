@@ -20,19 +20,27 @@ pub mod housing;
 pub mod networth;
 pub mod report;
 pub mod retirement;
+pub mod retirement_uk;
 pub mod rules;
 pub mod rules_at;
+pub mod rules_uk;
 pub mod rules_us;
 pub mod salary_at;
+pub mod salary_uk;
 pub mod savings;
 pub mod student_loan_us;
 pub mod tax_us;
 pub mod workbook;
 
+pub use retirement_uk::{
+    uk_defer_factor, uk_retirement, uk_state_pension_weekly, UkRetirementInput, UkRetirementReport,
+};
 pub use rules::{bracket_tax, marginal_rate, Bracket, Source};
 pub use rules_at::{at_rules, AtRules, AT_YEARS};
+pub use rules_uk::{uk_rules, uk_state_pension_age, UkPensionAge, UkRules, UK_YEARS};
 pub use rules_us::{us_rules, FilingStatus, UsRules, US_YEARS};
 pub use salary_at::{at_net_salary, AtSalaryInput, AtSalaryReport, Payslip};
+pub use salary_uk::{uk_net_salary, UkSalaryInput, UkSalaryReport};
 pub use tax_us::{us_long_term_gain_tax, us_take_home, UsTakeHomeInput, UsTakeHomeReport};
 
 pub use retirement::{
@@ -56,18 +64,20 @@ pub use student_loan_us::{
 
 use serde::{Deserialize, Serialize};
 
-/// The country whose currency, products and tax rules a plan uses. The two
+/// The country whose currency, products and tax rules a plan uses. They
 /// are separate modes; a plan never mixes them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Country {
     At,
     Us,
+    Uk,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Currency {
     Eur,
     Usd,
+    Gbp,
 }
 
 impl Country {
@@ -75,6 +85,7 @@ impl Country {
         match self {
             Country::At => Currency::Eur,
             Country::Us => Currency::Usd,
+            Country::Uk => Currency::Gbp,
         }
     }
 
@@ -82,6 +93,7 @@ impl Country {
         match self {
             Country::At => "AT",
             Country::Us => "US",
+            Country::Uk => "UK",
         }
     }
 }
@@ -91,6 +103,7 @@ impl Currency {
         match self {
             Currency::Eur => "\u{20ac}",
             Currency::Usd => "$",
+            Currency::Gbp => "\u{a3}",
         }
     }
 
@@ -98,6 +111,7 @@ impl Currency {
         match self {
             Currency::Eur => "EUR",
             Currency::Usd => "USD",
+            Currency::Gbp => "GBP",
         }
     }
 }

@@ -7,8 +7,8 @@ use serde_json::{json, Value};
 
 use super::{
     at_net_salary, at_retirement, at_rules, budget, debt_payoff, emergency_fund, goal, net_worth,
-    savings, us_health, us_retirement, us_rules, us_student_loan, us_take_home, Country, AT_YEARS,
-    US_YEARS,
+    savings, uk_net_salary, uk_retirement, uk_rules, us_health, us_retirement, us_rules,
+    us_student_loan, us_take_home, Country, AT_YEARS, UK_YEARS, US_YEARS,
 };
 
 /// Every topic [`run`] accepts. `health` and `student_loan` are for the USA only.
@@ -39,13 +39,14 @@ fn parse_country(text: Option<&str>) -> Result<Country, Value> {
     match text.map(|t| t.trim().to_ascii_lowercase()).as_deref() {
         Some("at" | "austria" | "aut") => Ok(Country::At),
         Some("us" | "usa" | "united states") => Ok(Country::Us),
+        Some("uk" | "gb" | "gbr" | "united kingdom" | "britain") => Ok(Country::Uk),
         Some(other) => Err(fail(
             format!("Unknown country '{other}'."),
-            "Use country \"at\" (Austria) or \"us\" (USA).",
+            "Use country \"at\" (Austria), \"us\" (USA) or \"uk\" (United Kingdom).",
         )),
         None => Err(fail(
             "This topic needs a country.".to_string(),
-            "Add country \"at\" (Austria) or \"us\" (USA).",
+            "Add country \"at\" (Austria), \"us\" (USA) or \"uk\" (United Kingdom).",
         )),
     }
 }
@@ -175,6 +176,12 @@ fn run_inner(
                 let report = us_take_home(&read(input, r#"{"gross_annual": 85000}"#)?, rules);
                 with_rules(topic, Country::Us, year, report, rules.sources)
             }
+            Country::Uk => {
+                let year = pick_year(year, &UK_YEARS)?;
+                let rules = uk_rules(year).ok_or_else(|| missing(year))?;
+                let report = uk_net_salary(&read(input, r#"{"gross_annual": 38000}"#)?, rules);
+                with_rules(topic, Country::Uk, year, report, rules.sources)
+            }
         },
         "retirement" => match parse_country(country)? {
             Country::At => {
@@ -201,6 +208,18 @@ fn run_inner(
                 );
                 with_rules(topic, Country::Us, year, report, rules.sources)
             }
+            Country::Uk => {
+                let year = pick_year(year, &UK_YEARS)?;
+                let rules = uk_rules(year).ok_or_else(|| missing(year))?;
+                let report = uk_retirement(
+                    &read(
+                        input,
+                        r#"{"birth_year": 1986, "birth_month": 6, "birth_day": 15, "age": 40, "qualifying_years": 15, "gross_annual": 38000, "pot_now": 30000, "retire_age": 67}"#,
+                    )?,
+                    rules,
+                );
+                with_rules(topic, Country::Uk, year, report, rules.sources)
+            }
         },
         "health" => match parse_country(country)? {
             Country::At => {
@@ -220,6 +239,12 @@ fn run_inner(
                     rules,
                 );
                 with_rules(topic, Country::Us, year, report, rules.sources)
+            }
+            Country::Uk => {
+                return Err(fail(
+                    "The health topic covers the USA only.".to_string(),
+                    "In the United Kingdom the National Health Service is paid from taxes: see topic \"salary\" with country \"uk\".",
+                ))
             }
         },
         "student_loan" => match parse_country(country)? {
@@ -241,6 +266,12 @@ fn run_inner(
                 );
                 with_rules(topic, Country::Us, year, report, rules.sources)
             }
+            Country::Uk => {
+                return Err(fail(
+                    "The student_loan topic covers US federal student loans only.".to_string(),
+                    "UK student loan repayment plans are not built. For any loan use topic \"debt\".",
+                ))
+            }
         },
         "rules" => match parse_country(country)? {
             Country::At => {
@@ -252,6 +283,11 @@ fn run_inner(
                 let year = pick_year(year, &US_YEARS)?;
                 let rules = us_rules(year).ok_or_else(|| missing(year))?;
                 with_rules(topic, Country::Us, year, rules, rules.sources)
+            }
+            Country::Uk => {
+                let year = pick_year(year, &UK_YEARS)?;
+                let rules = uk_rules(year).ok_or_else(|| missing(year))?;
+                with_rules(topic, Country::Uk, year, rules, rules.sources)
             }
         },
         other => {

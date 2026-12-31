@@ -21,7 +21,7 @@ Usage: moneycraft [options]
   --workspace NAME     start on a workspace: planner, terminal, sources, wealth,
                        compare, derivatives, paper, ai, auditor, backtest,
                        ledger, help
-  --country CODE       start the planner for a country: at, us
+  --country CODE       start the planner for a country: at, us, uk
   --plan-tab NAME      start on a planner tab: overview, income, budget, safety,
                        health (USA), loans (USA), networth, goals, savings,
                        retirement

@@ -24,6 +24,46 @@ fn every_topic_answers_with_empty_input() {
 }
 
 #[test]
+fn the_united_kingdom_answers_salary_retirement_and_rules() {
+    let out = run(
+        "salary",
+        Some("uk"),
+        None,
+        json!({ "gross_annual": 42000.0 }),
+    );
+    assert_eq!(out["success"], true, "{out}");
+    assert_eq!(out["currency"], "GBP");
+    assert_eq!(out["tax_year"], 2026);
+    assert_eq!(out["report"]["income_tax"], 5528.4);
+    assert_eq!(out["report"]["national_insurance"], 2354.4);
+    assert_eq!(out["report"]["net_monthly"], 2694.1);
+
+    let out = run(
+        "retirement",
+        Some("GB"),
+        Some(2026),
+        json!({ "birth_year": 1991, "age": 35, "qualifying_years": 12, "retire_age": 68 }),
+    );
+    assert_eq!(out["success"], true, "{out}");
+    assert_eq!(out["report"]["pension_age_months"], 816);
+    assert_eq!(out["report"]["state_pension_weekly"], 241.3);
+
+    let out = run("rules", Some("uk"), None, Value::Null);
+    assert_eq!(out["success"], true, "{out}");
+
+    // One table only: another year is refused with the years there are.
+    let out = run("salary", Some("uk"), Some(2027), json!({}));
+    assert_eq!(out["success"], false, "{out}");
+    assert!(out["hint"].as_str().is_some_and(|h| h.contains("2026")));
+
+    // The National Health Service and student finance are not built.
+    for topic in ["health", "student_loan"] {
+        let out = run(topic, Some("uk"), None, json!({}));
+        assert_eq!(out["success"], false, "{topic}: {out}");
+    }
+}
+
+#[test]
 fn austrian_salary_names_its_year_and_sources() {
     let out = run(
         "salary",
