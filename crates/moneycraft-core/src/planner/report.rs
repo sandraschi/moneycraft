@@ -75,6 +75,66 @@ pub struct PlanReport {
     pub line_heads: (String, String),
     pub sections: Vec<ReportSection>,
     pub footer: Vec<String>,
+    /// Money in and out per month, for the workbook's cash flow sheet, its
+    /// PivotTable and the chart on the summary sheet. May be empty.
+    pub flows: Vec<Flow>,
+    /// The texts of the workbook's own sheets.
+    pub book: BookLabels,
+}
+
+/// One amount per month: income is positive, spending is negative.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct Flow {
+    pub group: String,
+    pub item: String,
+    pub monthly: f64,
+}
+
+impl Flow {
+    pub fn new(group: impl Into<String>, item: impl Into<String>, monthly: f64) -> Self {
+        Self {
+            group: group.into(),
+            item: item.into(),
+            monthly: if monthly.is_finite() { monthly } else { 0.0 },
+        }
+    }
+}
+
+/// Names and heads of the sheets the workbook adds around the sections.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct BookLabels {
+    pub summary: String,
+    pub key_figures: String,
+    pub contents: String,
+    /// Head of the summary's table and chart of spending per group.
+    pub outgoings: String,
+    pub cash_flow: String,
+    pub by_group: String,
+    pub group: String,
+    pub per_month: String,
+    pub per_year: String,
+    pub total: String,
+    /// One sentence under the cash flow table on how to read it.
+    pub flow_note: String,
+}
+
+impl Default for BookLabels {
+    fn default() -> Self {
+        Self {
+            summary: "Summary".into(),
+            key_figures: "Key figures".into(),
+            contents: "Contents".into(),
+            outgoings: "Where the month goes".into(),
+            cash_flow: "Cash flow".into(),
+            by_group: "By group".into(),
+            group: "Group".into(),
+            per_month: "Per month".into(),
+            per_year: "Per year".into(),
+            total: "Total".into(),
+            flow_note: "Income is positive, spending is negative.".into(),
+        }
+    }
 }
 
 /// Text made safe inside HTML.
@@ -104,7 +164,7 @@ fn safe_accent(accent: &str) -> &str {
 }
 
 /// Sheet names: at most 31 characters and none of `[]:*?/\`.
-fn sheet_name(title: &str, taken: &[String]) -> String {
+pub(crate) fn sheet_name(title: &str, taken: &[String]) -> String {
     let clean: String = title
         .chars()
         .map(|c| if "[]:*?/\\".contains(c) { ' ' } else { c })

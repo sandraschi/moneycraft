@@ -4,7 +4,8 @@
 //! WordCraft (`wordcraft-cli convert`), GridCraft (`gridcraft-cli run`)
 //! and DesignCraft (`designcraft-cli run`).
 
-use super::report::{Cell, PlanReport};
+use super::report::PlanReport;
+pub use super::workbook::workbook_script;
 use serde_json::json;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -276,74 +277,6 @@ fn through_wordcraft(report: &PlanReport, with_title: bool, out: &Path) -> Resul
         },
     );
     run(Helper::WordCraft, command, out)
-}
-
-/// The GridCraft script: one sheet per section, bold heads, fitted columns.
-pub fn workbook_script(report: &PlanReport) -> String {
-    let mut lines: Vec<String> = Vec::new();
-    let mut push = |id: &str, params: serde_json::Value| lines.push(format!("{id}={params}"));
-    let sheets = report.sheets();
-    for (index, (name, rows)) in sheets.iter().enumerate() {
-        if index == 0 {
-            push("sheet.rename", json!({ "name": name }));
-        } else {
-            push("home.insertSheet", json!({ "name": name, "before": index }));
-            push("sheet.activate", json!({ "sheet": name }));
-        }
-        let width = rows.iter().map(Vec::len).max().unwrap_or(1).max(1);
-        let values: Vec<Vec<serde_json::Value>> = rows
-            .iter()
-            .map(|row| {
-                (0..width)
-                    .map(|col| match row.get(col) {
-                        Some(Cell {
-                            value: Some(number),
-                            ..
-                        }) => json!(number),
-                        Some(cell) => json!(cell.text),
-                        None => serde_json::Value::Null,
-                    })
-                    .collect()
-            })
-            .collect();
-        push(
-            "range.setValues",
-            json!({ "range": "A1", "values": values, "parse": false }),
-        );
-        let last = column_letter(width - 1);
-        // Head rows: the first row, and the row after each empty one.
-        let mut head = true;
-        for (number, row) in rows.iter().enumerate() {
-            if head && !row.is_empty() {
-                let at = number + 1;
-                push(
-                    "home.bold",
-                    json!({ "range": format!("A{at}:{last}{at}"), "on": true }),
-                );
-            }
-            head = row.is_empty();
-        }
-        push(
-            "home.autofitColumnWidth",
-            json!({ "cols": format!("A:{last}") }),
-        );
-    }
-    if sheets.len() > 1 {
-        push("sheet.activate", json!({ "sheet": sheets[0].0 }));
-    }
-    lines.join("\n") + "\n"
-}
-
-/// Column letters: 0 is A, 25 is Z, 26 is AA.
-fn column_letter(mut index: usize) -> String {
-    let mut name = String::new();
-    loop {
-        name.insert(0, (b'A' + (index % 26) as u8) as char);
-        if index < 26 {
-            return name;
-        }
-        index = index / 26 - 1;
-    }
 }
 
 fn through_gridcraft(report: &PlanReport, out: &Path) -> Result<(), ExportError> {

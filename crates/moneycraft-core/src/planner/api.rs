@@ -12,8 +12,9 @@ use super::{
 };
 
 /// Every topic [`run`] accepts. `health` and `student_loan` are for the USA only.
-pub const TOPICS: [&str; 11] = [
+pub const TOPICS: [&str; 12] = [
     "budget",
+    "housing_cost",
     "emergency",
     "net_worth",
     "goal",
@@ -117,6 +118,13 @@ fn run_inner(
             budget(&read(
                 input,
                 r#"{"net_income": 3000, "needs": 1500, "wants": 600, "saving": 400}"#,
+            )?),
+        ),
+        "housing_cost" => plain(
+            topic,
+            super::housing::housing_cost(&read(
+                input,
+                r#"{"net_income": 2600, "rent_or_loan": 620, "running_costs": 180, "heating": 70, "electricity": 55, "internet_phone": 45, "insurance": 15, "warn_share": 0.35}"#,
             )?),
         ),
         "emergency" => plain(

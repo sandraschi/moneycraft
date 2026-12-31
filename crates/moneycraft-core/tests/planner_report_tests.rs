@@ -4,7 +4,7 @@
 use moneycraft_core::planner::export::{
     design_commands, export, workbook_script, ExportError, ExportKind, Helper,
 };
-use moneycraft_core::planner::{Cell, PlanReport, ReportSection, ReportTable};
+use moneycraft_core::planner::{BookLabels, Cell, Flow, PlanReport, ReportSection, ReportTable};
 use std::path::Path;
 
 fn sample() -> PlanReport {
@@ -29,6 +29,13 @@ fn sample() -> PlanReport {
         line_heads: ("Item".into(), "Value".into()),
         sections: vec![overview, loans, ReportSection::new("Empty")],
         footer: vec!["Not tax advice.".into()],
+        flows: vec![
+            Flow::new("Income", "Net income", 5200.0),
+            Flow::new("Housing", "Rent", -1500.0),
+            Flow::new("Housing", "Heating", -90.0),
+            Flow::new("Wants", "Wants", -1100.0),
+        ],
+        book: BookLabels::default(),
     }
 }
 
@@ -98,20 +105,93 @@ fn a_long_title_is_cut_to_a_sheet_name_excel_accepts() {
 fn the_workbook_script_writes_numbers_as_numbers() {
     let script = workbook_script(&sample());
     let lines: Vec<&str> = script.lines().collect();
-    assert_eq!(lines[0], r#"sheet.rename={"name":"Overview"}"#);
-    assert!(lines[1].starts_with("range.setValues="));
-    assert!(lines[1].contains(r#"["Net pay per month",5135.0]"#));
-    assert!(lines[1].contains(r#"["Emergency fund","2.1 of 6 months"]"#));
-    assert!(lines[1].contains(r#""parse":false"#));
-    assert!(script.contains(r#"home.bold={"on":true,"range":"A1:B1"}"#));
-    assert!(script.contains(r#"home.insertSheet={"before":1,"name":"Loans  A B  test"}"#));
+    assert_eq!(lines[0], r#"sheet.rename={"name":"Summary"}"#);
+    assert!(script.contains(r#"["Net pay per month",5135.0]"#));
+    assert!(script.contains(r#"["Emergency fund","2.1 of 6 months"]"#));
+    assert!(script.contains(r#""parse":false"#));
+    assert!(script.contains(r#"home.insertSheet={"before":1,"name":"Overview"}"#));
+    assert!(script.contains(r#"home.insertSheet={"before":2,"name":"Loans  A B  test"}"#));
     assert!(script.contains(r#"["Standard",340.95]"#));
+    // Dollars keep their sign in the number format, cents where written.
+    assert!(script.contains(r##""code":"\"$\"#,##0;[Red]-\"$\"#,##0""##));
+    assert!(script.contains(r##"\"$\"#,##0.00"##));
+    // The note of a section is on its sheet.
+    assert!(script.contains(r#"["Federal loans only."]"#));
+    // The last step shows the summary again.
+    assert_eq!(lines.last(), Some(&r#"sheet.activate={"sheet":"Summary"}"#));
     // Every line is `id={json}` with JSON that parses.
     for line in lines {
         let (id, params) = line.split_once('=').expect("id={json}");
         assert!(!id.is_empty());
         serde_json::from_str::<serde_json::Value>(params).expect("valid JSON");
     }
+}
+
+#[test]
+fn the_workbook_has_a_summary_a_cash_flow_sheet_and_a_pivot() {
+    let script = workbook_script(&sample());
+    // The summary links to every other sheet and charts the spending.
+    for sheet in ["Overview", "Loans  A B  test", "Cash flow", "By group"] {
+        assert!(
+            script.contains(&format!(r##"=HYPERLINK(\"#'{sheet}'!A1\""##)),
+            "{sheet}"
+        );
+    }
+    assert!(script.contains(r#"["Housing",1590.0]"#));
+    assert!(script.contains(r#"["Wants",1100.0]"#));
+    assert!(script.contains(r#""type":"bar""#));
+    // One row per amount, a year column and a total that is a formula.
+    assert!(script.contains(r#"["Housing","Rent",-1500.0,-18000.0]"#));
+    assert!(script.contains(r#"["Total",null,"=SUM(C4:C7)","=SUM(D4:D7)"]"#));
+    // The PivotTable reads exactly the head and the four rows.
+    assert!(script.contains("insert.pivotTable="));
+    assert!(script.contains(r#""source":"'Cash flow'!$A$3:$D$7""#));
+    assert!(script.contains(r#""destination":"'By group'!A3""#));
+}
+
+#[test]
+fn a_report_without_flows_gets_no_cash_flow_sheet_or_pivot() {
+    let mut report = sample();
+    report.flows.clear();
+    let script = workbook_script(&report);
+    assert!(!script.contains("insert.pivotTable"));
+    assert!(!script.contains("Cash flow"));
+    assert!(!script.contains("insert.chart"));
+    assert!(script.contains(r#"sheet.rename={"name":"Summary"}"#));
+}
+
+#[test]
+fn a_section_named_like_a_fixed_sheet_gets_its_own_name() {
+    let mut report = sample();
+    report.sections[0].title = "Summary".into();
+    let script = workbook_script(&report);
+    assert!(script.contains(r#"home.insertSheet={"before":1,"name":"Summary 2"}"#));
+}
+
+#[test]
+fn a_table_over_years_gets_a_line_chart_and_one_format_per_column() {
+    let mut report = sample();
+    let mut savings = ReportSection::new("Savings");
+    savings.table = Some(ReportTable {
+        headers: vec!["Year".into(), "Balance".into()],
+        rows: (1..=4)
+            .map(|year| {
+                vec![
+                    Cell::number(year.to_string(), f64::from(year)),
+                    Cell::number("$1,000", 1000.0 * f64::from(year)),
+                ]
+            })
+            .collect(),
+    });
+    report.sections.push(savings);
+    let script = workbook_script(&report);
+    assert!(script.contains(r#""type":"line""#));
+    assert!(script.contains(r#""range":"B3:B7""#));
+    // Once on its own sheet and once moved to the summary; the loans
+    // table starts with text, so it gets no chart.
+    assert_eq!(script.matches(r#""type":"line""#).count(), 2);
+    assert!(script.contains(r#"chart.move={"at":"D21","sheet":"Summary"}"#));
+    assert!(script.contains(r#""categories":"'Savings'!A4:A7""#));
 }
 
 #[test]
