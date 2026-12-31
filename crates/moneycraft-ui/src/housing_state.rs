@@ -19,6 +19,8 @@ pub struct HousingInputs {
     pub moving: moneycraft_core::planner::housing::MovingInput,
     /// Answers of "Energy offers".
     pub energy: moneycraft_core::planner::housing::EnergyInput,
+    /// Answers of "Buying a home".
+    pub buy: crate::planner_housing_buy::BuyAnswers,
 }
 
 impl HousingInputs {
@@ -42,6 +44,7 @@ impl HousingInputs {
                 },
                 moving: Default::default(),
                 energy: Default::default(),
+                buy: Default::default(),
             };
         }
         let us = country == Country::Us;
@@ -64,6 +67,7 @@ impl HousingInputs {
             },
             moving: Default::default(),
             energy: Default::default(),
+            buy: Default::default(),
         }
     }
 }
