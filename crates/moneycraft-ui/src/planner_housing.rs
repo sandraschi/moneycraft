@@ -78,6 +78,7 @@ pub(crate) fn housing_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) 
                     match country {
                         Country::At => tl!("ui.plan.house.running_hint_at"),
                         Country::Us => tl!("ui.plan.house.running_hint_us"),
+                        Country::Uk => tl!("ui.plan.house.running_hint_uk"),
                     },
                 );
             });

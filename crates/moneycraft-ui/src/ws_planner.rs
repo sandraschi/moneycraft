@@ -89,6 +89,7 @@ fn header(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
         for (country, id) in [
             (Country::At, "ui.plan.country.at"),
             (Country::Us, "ui.plan.country.us"),
+            (Country::Uk, "ui.plan.country.uk"),
         ] {
             if ui
                 .selectable_label(state.country == country, tl(id))
@@ -129,6 +130,8 @@ pub(crate) fn net_pay_monthly(state: &PlannerState) -> Option<f64> {
         Country::Us => us_rules(state.us.year).map(|rules| {
             us_take_home(&crate::planner_health::us_pay_input(state, rules), rules).net_monthly
         }),
+        Country::Uk => moneycraft_core::planner::uk_rules(state.uk.year)
+            .map(|rules| crate::planner_uk::pay(state, rules).net_monthly),
     }
 }
 
@@ -202,6 +205,10 @@ fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
             let r = us_retirement(&state.us_retirement, rules);
             r.social_security_monthly + r.savings_income_monthly
         }),
+        Country::Uk => moneycraft_core::planner::uk_rules(state.uk.year).map(|rules| {
+            let r = crate::planner_uk::retirement(state, rules);
+            r.state_pension_monthly + r.pot_income_monthly
+        }),
     };
     let plan = state.plan().clone();
     let b = budget(&plan.budget);
@@ -273,7 +280,7 @@ fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     if let Some(income) = retirement_income {
         let label = match country {
             Country::At => tl!("ui.plan.tile.pension_at"),
-            Country::Us => tl!("ui.plan.tile.pension_us"),
+            Country::Us | Country::Uk => tl!("ui.plan.tile.pension_us"),
         };
         items.push((label, money(income, sym, 0), pal.info, None));
     }
@@ -346,6 +353,7 @@ fn income(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     match state.country {
         Country::At => income_at(ui, state, pal),
         Country::Us => income_us(ui, state, pal),
+        Country::Uk => crate::planner_uk::income_tab(ui, state, pal),
     }
 }
 

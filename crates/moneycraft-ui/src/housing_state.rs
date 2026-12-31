@@ -21,6 +21,23 @@ impl HousingInputs {
     /// A worked example to start from: typical figures, not advice. The two
     /// questions start unanswered.
     pub fn example(country: Country) -> Self {
+        if country == Country::Uk {
+            // Rent, council tax and water as running costs, gas, electricity.
+            return Self {
+                situation: LivingSituation::NotSet,
+                plans: Vec::new(),
+                cost: HousingCostInput {
+                    rent_or_loan: 750.0,
+                    running_costs: 150.0,
+                    heating: 60.0,
+                    electricity: 55.0,
+                    internet_phone: 35.0,
+                    insurance: 10.0,
+                    warn_share: 0.40,
+                    ..Default::default()
+                },
+            };
+        }
         let us = country == Country::Us;
         let pick = |at: f64, usd: f64| if us { usd } else { at };
         Self {
@@ -54,6 +71,7 @@ impl Default for HousingInputs {
 pub struct HousingState {
     pub at: HousingInputs,
     pub us: HousingInputs,
+    pub uk: HousingInputs,
 }
 
 impl Default for HousingState {
@@ -61,6 +79,7 @@ impl Default for HousingState {
         Self {
             at: HousingInputs::example(Country::At),
             us: HousingInputs::example(Country::Us),
+            uk: HousingInputs::example(Country::Uk),
         }
     }
 }
@@ -70,6 +89,7 @@ impl HousingState {
         match country {
             Country::At => &self.at,
             Country::Us => &self.us,
+            Country::Uk => &self.uk,
         }
     }
 
@@ -77,6 +97,7 @@ impl HousingState {
         match country {
             Country::At => &mut self.at,
             Country::Us => &mut self.us,
+            Country::Uk => &mut self.uk,
         }
     }
 }
@@ -84,10 +105,7 @@ impl HousingState {
 /// The cost input of the selected country with the net income of the
 /// Budget tab, so the income is typed once.
 pub(crate) fn cost_input(state: &PlannerState) -> HousingCostInput {
-    let net_income = match state.country {
-        Country::At => state.at.budget.net_income,
-        Country::Us => state.us.budget.net_income,
-    };
+    let net_income = state.plan_ref().budget.net_income;
     HousingCostInput {
         net_income,
         ..state.housing.of(state.country).cost.clone()

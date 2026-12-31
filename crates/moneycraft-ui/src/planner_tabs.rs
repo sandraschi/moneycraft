@@ -241,6 +241,7 @@ pub(crate) fn safety_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                     match country {
                         Country::At => tl!("ui.plan.emergency.hint_at"),
                         Country::Us => tl!("ui.plan.emergency.hint_us"),
+                        Country::Uk => tl!("ui.plan.emergency.hint_uk"),
                     },
                 );
             });
@@ -571,6 +572,7 @@ pub(crate) fn savings_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) 
                     match country {
                         Country::At => tl!("ui.plan.savings.hint_at"),
                         Country::Us => tl!("ui.plan.savings.hint_us"),
+                        Country::Uk => tl!("ui.plan.savings.hint_uk"),
                     },
                 );
             });
@@ -618,6 +620,7 @@ pub(crate) fn retirement_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palett
     match state.country {
         Country::At => retirement_at(ui, state, pal),
         Country::Us => retirement_us(ui, state, pal),
+        Country::Uk => crate::planner_uk::retirement_tab(ui, state, pal),
     }
 }
 

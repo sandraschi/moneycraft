@@ -4,17 +4,14 @@
 use crate::housing_state::cost_input;
 use crate::planner_state::PlannerState;
 use crate::tl;
-use moneycraft_core::planner::{BookLabels, Country, Flow};
+use moneycraft_core::planner::{BookLabels, Flow};
 
 /// Income first, then spending as negative amounts: every housing cost on
 /// its own row, the rest of the needs, wants and saving. Housing is taken
 /// out of the needs, so the rows add up to the budget's "not yet assigned"
 /// as long as housing is not larger than the needs.
 pub(crate) fn flows(state: &PlannerState) -> Vec<Flow> {
-    let budget = match state.country {
-        Country::At => &state.at.budget,
-        Country::Us => &state.us.budget,
-    };
+    let budget = &state.plan_ref().budget;
     let cost = cost_input(state);
     let housing = tl!("ui.plan.tab.housing");
     let mut out = vec![Flow::new(
@@ -78,20 +75,16 @@ pub(crate) fn book_labels() -> BookLabels {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use moneycraft_core::planner::budget;
+    use moneycraft_core::planner::{budget, Country};
 
     #[test]
     fn the_rows_add_up_to_what_the_budget_has_not_assigned() {
-        for country in [Country::At, Country::Us] {
+        for country in [Country::At, Country::Us, Country::Uk] {
             let state = PlannerState {
                 country,
                 ..Default::default()
             };
-            let plan = if country == Country::Us {
-                &state.us
-            } else {
-                &state.at
-            };
+            let plan = state.plan_ref();
             let total: f64 = flows(&state).iter().map(|flow| flow.monthly).sum();
             assert!((total - budget(&plan.budget).leftover).abs() < 1e-9);
         }

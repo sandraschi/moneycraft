@@ -37,19 +37,19 @@ fn date_of_day(days: u64) -> String {
     format!("{year:04}-{month:02}-{day:02}")
 }
 
-fn amount(value: f64, sym: &str) -> Cell {
+pub(crate) fn amount(value: f64, sym: &str) -> Cell {
     Cell::number(money(value, sym, 0), value.round())
 }
 
-fn exact(value: f64, sym: &str) -> Cell {
+pub(crate) fn exact(value: f64, sym: &str) -> Cell {
     Cell::number(money(value, sym, 2), (value * 100.0).round() / 100.0)
 }
 
-fn share(ratio: f64) -> Cell {
+pub(crate) fn share(ratio: f64) -> Cell {
     Cell::number(percent(ratio, 1), ratio)
 }
 
-fn count(value: f64, decimals: usize) -> Cell {
+pub(crate) fn count(value: f64, decimals: usize) -> Cell {
     let scale = 10f64.powi(decimals as i32);
     Cell::number(number(value, decimals), (value * scale).round() / scale)
 }
@@ -58,10 +58,12 @@ fn count(value: f64, decimals: usize) -> Cell {
 pub fn build(state: &PlannerState) -> PlanReport {
     let country = state.country;
     let us = country == Country::Us;
-    let plan = if us { &state.us } else { &state.at };
+    let plan = state.plan_ref();
     let sym = country.currency().symbol();
     let country_name = if us {
         tl!("ui.plan.country.us")
+    } else if country == Country::Uk {
+        tl!("ui.plan.country.uk")
     } else {
         tl!("ui.plan.country.at")
     };
@@ -149,6 +151,8 @@ pub fn build(state: &PlannerState) -> PlanReport {
             s.line(tl!("ui.plan.income.us.marginal"), share(r.marginal_rate));
             s.note(tl!("ui.plan.income.us.scope"));
         }
+    } else if country == Country::Uk {
+        crate::planner_uk::income_lines(state, &mut s, sym);
     } else if let Some(rules) = at_rules(plan.year) {
         let r = at_net_salary(&state.at_salary, rules);
         s.line(
@@ -490,6 +494,8 @@ pub fn build(state: &PlannerState) -> PlanReport {
             );
             s.note(tl!("ui.plan.retire.us.assumptions"));
         }
+    } else if country == Country::Uk {
+        crate::planner_uk::retirement_lines(state, &mut s, sym);
     } else if let Some(rules) = at_rules(plan.year) {
         let r = at_retirement(&state.at_retirement, rules);
         s.line(

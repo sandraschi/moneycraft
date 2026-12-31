@@ -18,6 +18,7 @@ pub(crate) fn steps_done(state: &PlannerState) -> [bool; 4] {
     let (plan, pay_changed) = match state.country {
         Country::At => (&state.at, state.at_salary != start.at_salary),
         Country::Us => (&state.us, state.us_salary != start.us_salary),
+        Country::Uk => (&state.uk, state.uk_salary != start.uk_salary),
     };
     // Names in the example are translated, so only the numbers are compared.
     let balances =

@@ -5,8 +5,9 @@
 use crate::tl;
 use moneycraft_core::planner::{
     AtRetirementInput, AtSalaryInput, BudgetInput, Country, Debt, DebtInput, EmergencyInput,
-    FilingStatus, GoalInput, Item, NetWorthInput, SavingsInput, Strategy, UsHealthInput,
-    UsRetirementInput, UsStudentLoanInput, UsTakeHomeInput, AT_YEARS, US_YEARS,
+    FilingStatus, GoalInput, Item, NetWorthInput, SavingsInput, Strategy, UkRetirementInput,
+    UkSalaryInput, UsHealthInput, UsRetirementInput, UsStudentLoanInput, UsTakeHomeInput, AT_YEARS,
+    UK_YEARS, US_YEARS,
 };
 use serde::{Deserialize, Serialize};
 
@@ -106,6 +107,9 @@ pub struct CountryPlan {
 impl CountryPlan {
     /// A worked example to start from: typical figures, not advice.
     pub fn example(country: Country) -> Self {
+        if country == Country::Uk {
+            return Self::uk_example();
+        }
         let us = country == Country::Us;
         let pick = |at: f64, usd: f64| if us { usd } else { at };
         let loan = tl!("ui.plan.seed.car_loan").to_string();
@@ -171,6 +175,83 @@ impl CountryPlan {
     }
 }
 
+impl CountryPlan {
+    /// The worked example in pounds: pay of 42,000 a year.
+    fn uk_example() -> Self {
+        let loan = tl!("ui.plan.seed.car_loan").to_string();
+        Self {
+            year: default_year(Country::Uk),
+            budget: BudgetInput {
+                net_income: 2700.0,
+                needs: 1500.0,
+                wants: 500.0,
+                saving: 400.0,
+            },
+            emergency: EmergencyInput {
+                monthly_costs: 1500.0,
+                months_wanted: 6.0,
+                cash_now: 3000.0,
+                monthly_saving: 200.0,
+            },
+            net_worth: NetWorthInput {
+                assets: vec![
+                    Item {
+                        kind: tl!("ui.plan.seed.cash").to_string(),
+                        amount: 3000.0,
+                    },
+                    Item {
+                        kind: tl!("ui.plan.seed.investments").to_string(),
+                        amount: 10_000.0,
+                    },
+                ],
+                debts: vec![Item {
+                    kind: loan.clone(),
+                    amount: 5000.0,
+                }],
+                previous_total: None,
+            },
+            goal: GoalInput {
+                target_today: 12_000.0,
+                months: 48,
+                start_amount: 2000.0,
+                annual_return: 0.03,
+                annual_inflation: 0.025,
+            },
+            debt: DebtInput {
+                debts: vec![Debt {
+                    name: loan,
+                    balance: 5000.0,
+                    apr: 0.069,
+                    minimum: 160.0,
+                }],
+                extra_monthly: 100.0,
+                strategy: Strategy::Avalanche,
+            },
+            savings: SavingsInput {
+                start_amount: 10_000.0,
+                monthly: 300.0,
+                years: 20,
+                annual_return: 0.05,
+                annual_inflation: 0.025,
+                // No UK rate on investment gains was read from an official
+                // page; the person enters their own.
+                tax_on_gains: 0.0,
+            },
+        }
+    }
+}
+
+impl PlannerState {
+    /// The plan of the selected country, for reading.
+    pub fn plan_ref(&self) -> &CountryPlan {
+        match self.country {
+            Country::At => &self.at,
+            Country::Us => &self.us,
+            Country::Uk => &self.uk,
+        }
+    }
+}
+
 impl Default for CountryPlan {
     fn default() -> Self {
         Self::example(Country::At)
@@ -184,10 +265,14 @@ pub struct PlannerState {
     pub tab: PlanTab,
     pub at: CountryPlan,
     pub us: CountryPlan,
+    pub uk: CountryPlan,
     pub at_salary: AtSalaryInput,
     pub us_salary: UsTakeHomeInput,
     pub at_retirement: AtRetirementInput,
     pub us_retirement: UsRetirementInput,
+    pub uk_salary: UkSalaryInput,
+    /// Yearly pay and the contribution rates are taken from `uk_salary`.
+    pub uk_retirement: UkRetirementInput,
     /// Wages, filing status, 401(k) and age are taken from `us_salary`.
     pub us_health: UsHealthInput,
     /// The Income tab takes the health premium and the HSA contribution
@@ -208,6 +293,21 @@ impl Default for PlannerState {
             tab: PlanTab::Overview,
             at: CountryPlan::example(Country::At),
             us: CountryPlan::example(Country::Us),
+            uk: CountryPlan::example(Country::Uk),
+            uk_salary: UkSalaryInput {
+                gross_annual: 42_000.0,
+                ..Default::default()
+            },
+            uk_retirement: UkRetirementInput {
+                birth_year: 1991,
+                birth_month: 6,
+                birth_day: 15,
+                age: 35,
+                qualifying_years: 12,
+                pot_now: 25_000.0,
+                retire_age: 68,
+                ..Default::default()
+            },
             at_salary: AtSalaryInput {
                 gross_monthly: 3500.0,
                 ..Default::default()
@@ -315,6 +415,7 @@ pub fn years(country: Country) -> &'static [u16] {
     match country {
         Country::At => &AT_YEARS,
         Country::Us => &US_YEARS,
+        Country::Uk => &UK_YEARS,
     }
 }
 
@@ -324,13 +425,18 @@ impl PlannerState {
         match self.country {
             Country::At => &mut self.at,
             Country::Us => &mut self.us,
+            Country::Uk => &mut self.uk,
         }
     }
 
     /// A saved year without a rule table is replaced by the newest one, so a
     /// calculation never runs on figures of a year that is not there.
     pub fn repair(&mut self) {
-        for (country, plan) in [(Country::At, &mut self.at), (Country::Us, &mut self.us)] {
+        for (country, plan) in [
+            (Country::At, &mut self.at),
+            (Country::Us, &mut self.us),
+            (Country::Uk, &mut self.uk),
+        ] {
             if !years(country).contains(&plan.year) {
                 plan.year = newest_year(country);
             }
