@@ -133,10 +133,10 @@ Differences from the CLI worth knowing:
 moneycraft-cli plan <topic> [--country at|us|uk] [--year N] [--json '{...}']
 ```
 
-Fourteen topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
-`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `rules`. The first seven need no country and no year. `salary`,
+Fifteen topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
+`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `sickness`, `rules`. The first seven need no country and no year. `salary`,
 `retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`, `uk`, `gb`) and use a
-tax-year table. `health` and `student_loan` are for `--country us` only, `support` and `job_loss` answer for all three countries. The United Kingdom has
+tax-year table. `health` and `student_loan` are for `--country us` only, `support`, `job_loss` and `sickness` answer for all three countries. The United Kingdom has
 one table: 2026, which is the tax year 6 April 2026 to 5 April 2027.
 
 **Estimates, not advice.** Results of `salary`, `retirement`, `health`, `student_loan` and `rules` are estimates for
@@ -658,6 +658,56 @@ have; the Austrian highest assessment basis of 2026 is used for 2027 too; UK red
 takes the years as full years up to today; other US states and benefit extensions are not
 worked out. Sources: `docs/SOCIAL_SOURCES_AT_WORK.md`, `docs/SOCIAL_SOURCES_UK.md` sections
 1 to 3, `docs/SOCIAL_SOURCES_US.md` sections 1 to 5; not checked by a second reader.
+
+### sickness
+
+A long illness: who pays in which order, for how long and about how much, what follows, and
+the steps to take. `--country at` (2026, 2027), `uk` (2026) and `us` (2026, 2027).
+
+| Field | Type | Meaning |
+|---|---|---|
+| `gross_monthly` | number | Pay before tax per month; Austria: the salary paid 14 times a year |
+| `net_monthly` | number | Take-home pay per month, for the comparison; Austria works it out itself |
+| `age` | integer | Age (default 40) |
+| `years_with_employer` | number | Austria: sets the weeks of full pay (default 5) |
+| `years_insured` | number | Years of insured work in all (default 15) |
+| `adults` | integer | Household; a couple has other Universal Credit and SSI amounts |
+| `monthly_costs`, `cash` | number | What the household spends per month, and the cash that can be used |
+
+`moneycraft-cli plan sickness --country at --year 2026 --json '{"gross_monthly": 3500, "age": 45, "years_with_employer": 6, "years_insured": 20, "monthly_costs": 2400, "cash": 6000}'`
+
+```json
+{ "tax_year": 2026, "currency": "EUR", "estimate": true,
+  "report": { "net_before_monthly": 2918.66,
+    "stages": [
+      { "key": "at_full_pay", "label": "Full pay from the employer", "weeks": 8.0, "monthly": 2918.66 },
+      { "key": "at_half_pay", "label": "Half pay from the employer plus half Krankengeld", "weeks": 4.0, "monthly": 2730.22 },
+      { "key": "at_krankengeld", "label": "Krankengeld from the health insurance", "weeks": 52.0, "monthly": 2169.72 },
+      { "key": "at_after", "label": "Rehabilitationsgeld, Umschulungsgeld or invalidity pension", "weeks": null, "monthly": null } ],
+    "waiting_months_needed": 60, "waiting_met": true, "months_covered": 16.1,
+    "steps": [ { "key": "at_sick_note", "text": "Tell your employer at once and see a doctor; ..." } ] } }
+```
+
+- Austria: full pay for 6, 8, 10 or 12 weeks by years of service, 4 weeks of half pay with
+  half Krankengeld, then Krankengeld for 26 weeks (52 with half a year of insurance). What
+  follows has no amount. `waiting_months_needed` is the waiting period for the invalidity
+  pension at this age.
+- United Kingdom: Statutory Sick Pay for 28 weeks (123.25 a week or 80 % of pay), 13 weeks of
+  assessment, then the higher of New Style ESA in the support group and Universal Credit
+  with the health element of 217.26. With 3,000 a month: 534.08, 424.90, 642.16 a month.
+- USA: three lines. The employer's plan or a state program and Social Security Disability
+  Insurance have no amount; Supplemental Security Income (994 in 2026, 1,029 in 2027, a
+  couple 1,491 and 1,544) is shown when `cash` is within 2,000 (3,000 for a couple).
+
+A stage with `"weeks": null` has no fixed end; `"monthly": null` means the amount depends on
+the person's record. `months_covered` counts such a stage as no income. Limits: Austrian
+Krankengeld is taken as 60 % of the monthly pay up to the contribution ceiling, raised by a
+sixth, after wage tax; the page read does not name a ceiling, the general one of the year is
+used; the days at 50 % are not modelled. The 52 weeks are counted from the end of the half
+pay. UK contracts with better sick pay, the ESA work-related activity group (365 days) and
+the higher health element of 429.80 are in the steps, not in the amounts. Sources:
+`docs/SOCIAL_SOURCES_AT_WORK.md` sections 5 and 6, `docs/SOCIAL_SOURCES_UK.md` sections 4, 5
+and 7, `docs/SOCIAL_SOURCES_US.md` sections 6 to 8; not checked by a second reader.
 
 ### rules
 

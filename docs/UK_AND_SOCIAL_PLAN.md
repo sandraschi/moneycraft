@@ -201,4 +201,16 @@ Hiring and career paths as advice are not planned: there is no official source f
     for California the lower end (one twenty-sixth) is used. Massachusetts is taken as half
     the weekly wage of the high quarter. Other states need the person's own figure.
   - The result does not change the emergency fund card; it reads its costs and cash.
-- Not built yet: S3 to S5, W1.
+- S3 is built (2026-12-31): `planner/sickness.rs`, topic `sickness`, Planner > Safety >
+  "If you fall ill for a long time", report section. Found while building:
+  - Austria: the Krankengeld page gives shares of an assessment basis but no ceiling and no
+    worked example. The estimate takes the monthly pay up to the general contribution
+    ceiling, reads the supplement for special payments as a basis raised by one sixth, and
+    applies the wage tax rule of the page (30 a day free, 20 % above). Rehabilitationsgeld
+    and the pension have no published formula that works without the insurance record.
+  - United Kingdom: ESA is taken off Universal Credit, so the higher is shown, as for job
+    loss. The assessment outcome cannot be predicted; the last line is the favourable case
+    and says so.
+  - USA: the sources name no federal sick pay and only California's state program; SSDI has
+    no formula in the sources. Three lines, one amount (SSI).
+- Not built yet: S4, S5, W1.

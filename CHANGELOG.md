@@ -51,6 +51,11 @@ Work of 2026-12-29, in the source but not in a download yet.
   `housing_cost` (`moneycraft-cli plan housing_cost`, `finance_plan`), as a tile on the
   Overview, a fourth step in the first-run guide and a section in the report. The other
   slices of `docs/HOUSING_PLAN.md` are not built.
+- Long illness, 2026-12-31: Planner > Safety has a card "If you fall ill for a long time" for
+  all three countries: who pays in which order, for how many weeks, about how much per month,
+  the waiting period for the Austrian invalidity pension, how long the cash lasts, and the
+  steps with deadlines. Also as the topic `sickness` and as a report section once the answers
+  are changed. Pensions and US disability insurance are named without an amount.
 - Losing a job, 2026-12-31: Planner > Safety has a card "If you lose your job" for all three
   countries: the benefit per month, for how many weeks, the wait at the start, what follows
   (Notstandshilfe, Universal Credit), statutory redundancy pay in the United Kingdom, the
