@@ -12,13 +12,19 @@ use super::{
 };
 
 /// Every topic [`run`] accepts. `health` and `student_loan` are for the USA only.
-pub const TOPICS: [&str; 21] = [
+pub const TOPICS: [&str; 27] = [
     "budget",
     "housing_cost",
     "moving",
     "energy",
     "purchase",
     "mortgage",
+    "rent_or_buy",
+    "wohn_ticket",
+    "coop_flat",
+    "new_build",
+    "inherited_home",
+    "uk_home",
     "emergency",
     "net_worth",
     "goal",
@@ -175,6 +181,77 @@ fn run_inner(
                 .ok_or_else(|| missing(year))?;
             let sources = report.sources.clone();
             with_rules(topic, country, year, report, sources)
+        }
+        "rent_or_buy" => plain(
+            topic,
+            super::housing::rent_or_buy(
+                &read(
+                    input,
+                    r#"{"rent_monthly": 1200, "rent_rise": 0.03, "price": 350000, "own_funds": 90000, "side_costs": 30000, "rate": 0.035, "loan_years": 25, "owner_costs_monthly": 350, "value_growth": 0.02, "return_rate": 0.04, "tax_on_gains": 0.275, "inflation": 0.025, "years": 20, "selling_cost_share": 0.03}"#,
+                )?,
+                parse_country(country)?,
+            ),
+        ),
+        "wohn_ticket" => {
+            use super::housing::vienna::{wohn_ticket, WOHN_TICKET_YEARS};
+            if parse_country(country)? != Country::At {
+                return Err(fail(
+                    "The Wiener Wohn-Ticket is a topic for Austria, city of Vienna.".to_string(),
+                    "Use country \"at\". For the United Kingdom see topic \"uk_home\".",
+                ));
+            }
+            let year = pick_year(year, &WOHN_TICKET_YEARS)?;
+            let input = read(
+                input,
+                r#"{"age": 27, "years_in_vienna": 6, "status_ok": true, "household": 2, "net_income_year": 52000, "tenancy_trouble": false}"#,
+            )?;
+            let report = wohn_ticket(&input, year).ok_or_else(|| missing(year))?;
+            let sources = report.sources.clone();
+            with_rules(topic, Country::At, year, report, sources)
+        }
+        "coop_flat" => plain(
+            topic,
+            super::housing::coop_flat(&read(
+                input,
+                r#"{"contribution": 20000, "charge_monthly": 750, "charge_rise": 0.025, "years": 10, "building_age": 0, "city_loan": 10000, "city_loan_years": 15, "private_rent_monthly": 1100, "private_rent_rise": 0.03}"#,
+            )?),
+        ),
+        "new_build" => plain(
+            topic,
+            super::housing::project(
+                &read(
+                    input,
+                    r#"{"flat_price": 320000, "payment_plan": "b", "side_costs": 30000, "own_funds": 90000, "months_until_move_in": 18, "rent_monthly": 950, "rate": 0.035, "loan_years": 25, "running_costs_monthly": 300, "commute_monthly": 0}"#,
+                )?,
+                parse_country(country)?,
+            ),
+        ),
+        "inherited_home" => plain(
+            topic,
+            super::housing::inherited(
+                &read(
+                    input,
+                    r#"{"value": 400000, "tax_value": 300000, "share": 1.0, "family": true, "loan_left": 0, "keeping_costs_monthly": 300, "renovation": 20000, "rent_monthly": 1100, "current_housing_monthly": 900, "years": 10, "value_growth": 0.02, "selling_cost_share": 0.03}"#,
+                )?,
+                parse_country(country)?,
+            ),
+        ),
+        "uk_home" => {
+            use super::housing::uk_home::{uk_home, UK_HOME_YEARS};
+            if parse_country(country)? != Country::Uk {
+                return Err(fail(
+                    "uk_home is a topic for the United Kingdom.".to_string(),
+                    "Use country \"uk\". Other countries: topics \"housing_cost\" and \"energy\".",
+                ));
+            }
+            let year = pick_year(year, &UK_HOME_YEARS)?;
+            let input = read(
+                input,
+                r#"{"band": "D", "single_adult": false, "service_charge_year": 1800, "ground_rent_year": 250, "electricity_kwh": 2500, "gas_kwh": 9500, "lisa_saving_year": 4000, "shared_full_price": 400000, "shared_share": 0.4, "shared_deposit_share": 0.1, "shared_rent_monthly": 550, "rate": 0.045, "loan_years": 25}"#,
+            )?;
+            let report = uk_home(&input, year).ok_or_else(|| missing(year))?;
+            let sources = report.sources.clone();
+            with_rules(topic, Country::Uk, year, report, sources)
         }
         "emergency" => plain(
             topic,

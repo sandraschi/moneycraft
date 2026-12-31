@@ -4,21 +4,33 @@
 //! `docs/HOUSING_PLAN.md`). Like the rest of the planner these are pure
 //! functions over plain inputs. Housing code uses no ledger, feed or broker.
 //!
-//! Not calculated here yet: rent or buy,
-//! public and cooperative housing. They are later
-//! slices of the plan.
+//! Every part of the plan has a module here. Public housing is a checklist
+//! for the city of Vienna only; see each module for what it
+//! leaves out.
 
 pub mod cost;
 pub mod energy;
+pub mod inherited;
 pub mod mortgage;
 pub mod moving;
+pub mod project;
 pub mod purchase;
+pub mod rent_buy;
+pub mod uk_home;
+pub mod vienna;
 
 pub use cost::{housing_cost, HousingCostInput, HousingCostReport};
 pub use energy::{energy, energy_link, EnergyInput, EnergyOffer, EnergyReport, OfferCost};
+pub use inherited::{inherited, InheritedInput, InheritedReport};
 pub use mortgage::{mortgage, Check, MortgageInput, MortgageReport};
 pub use moving::{moving, DepositBasis, MovingInput, MovingReport, Share};
+pub use project::{project, ProjectInput, ProjectReport};
 pub use purchase::{purchase, CostLine, PurchaseInput, PurchaseReport};
+pub use rent_buy::{rent_or_buy, RentBuyInput, RentBuyReport};
+pub use uk_home::{uk_home, UkHomeInput, UkHomeReport};
+pub use vienna::{
+    coop_flat, wohn_ticket, CoopInput, CoopReport, WohnTicketInput, WohnTicketReport,
+};
 
 use serde::{Deserialize, Serialize};
 
@@ -148,17 +160,22 @@ impl HousingTopic {
         }
     }
 
-    /// Whether the app can calculate this part today.
+    /// Whether the app can calculate this part today. Since slices H6 to
+    /// H10 every part is; public housing is a checklist for Vienna only.
     pub fn built(self) -> bool {
-        matches!(
-            self,
+        match self {
             Self::MonthlyCost
-                | Self::MovingOut
-                | Self::Sharing
-                | Self::Energy
-                | Self::Mortgage
-                | Self::PurchaseCosts
-        )
+            | Self::MovingOut
+            | Self::Sharing
+            | Self::Energy
+            | Self::Mortgage
+            | Self::PurchaseCosts
+            | Self::RentOrBuy
+            | Self::PublicHousing
+            | Self::CoopFlat
+            | Self::HouseProject
+            | Self::InheritedHome => true,
+        }
     }
 }
 

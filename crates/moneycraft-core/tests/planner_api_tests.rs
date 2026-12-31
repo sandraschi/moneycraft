@@ -9,18 +9,21 @@ use serde_json::{json, Value};
 fn every_topic_answers_with_empty_input() {
     for topic in TOPICS {
         let out = run(topic, Some("at"), None, json!({}));
-        // Health costs are a USA topic; Austria gets a hint, not a sum.
-        if topic == "health" || topic == "student_loan" {
+        // Health costs and student loans are USA topics, uk_home is for the
+        // United Kingdom; Austria gets a hint, not a sum.
+        if topic == "health" || topic == "student_loan" || topic == "uk_home" {
             assert_eq!(out["success"], false, "{out}");
             assert!(out["hint"]
                 .as_str()
-                .is_some_and(|h| h.contains("salary") || h.contains("debt")));
+                .is_some_and(|h| h.contains("salary") || h.contains("debt") || h.contains("uk")));
         } else {
             assert_eq!(out["success"], true, "{topic}: {out}");
         }
         let out = run(topic, Some("us"), None, Value::Null);
-        // The pension extras are for Austria and the United Kingdom.
-        assert_eq!(out["success"], topic != "pension_extras", "{topic}: {out}");
+        // The pension extras are for Austria and the United Kingdom, the
+        // Wohn-Ticket for Vienna, uk_home for the United Kingdom.
+        let not_us = ["pension_extras", "wohn_ticket", "uk_home"].contains(&topic);
+        assert_eq!(out["success"], !not_us, "{topic}: {out}");
     }
 }
 

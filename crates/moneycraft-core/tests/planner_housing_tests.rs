@@ -115,20 +115,10 @@ fn the_answers_lead_to_the_parts_of_the_plan() {
 }
 
 #[test]
-fn six_parts_of_the_housing_plan_are_built() {
+fn every_part_of_the_housing_plan_is_built() {
     let all = topics_for(LivingSituation::SharedFlat, &HousingPlan::ALL);
-    let built: Vec<_> = all.iter().filter(|topic| topic.built()).collect();
-    assert_eq!(
-        built,
-        vec![
-            &HousingTopic::MonthlyCost,
-            &HousingTopic::Sharing,
-            &HousingTopic::MovingOut,
-            &HousingTopic::Energy,
-            &HousingTopic::Mortgage,
-            &HousingTopic::PurchaseCosts
-        ]
-    );
+    assert_eq!(all.len(), 11);
+    assert!(all.iter().all(|topic| topic.built()));
 }
 
 #[test]
