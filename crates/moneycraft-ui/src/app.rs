@@ -247,6 +247,7 @@ impl MoneyCraftGui {
             None => {}
             Some("at") => self.planner.country = Country::At,
             Some("us") => self.planner.country = Country::Us,
+            Some("uk") => self.planner.country = Country::Uk,
             Some(other) => return Err(format!("Unknown country '{other}'. Use at or us.")),
         }
         if let Some(name) = tab {

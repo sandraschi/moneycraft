@@ -101,7 +101,7 @@ Arguments marked `*` are required by the schema. All others are optional.
 | `finance_historic_panics` | none | List of historical crises |
 | `finance_historic_instruments` | none | List of historical instruments |
 | `finance_simulate_personal_wealth` | `income`, `living_costs`, `checking`, `festgeld`, `festgeld_interest`, `bausparer_monthly`, `bausparer_balance`, `inflation` numbers, `years` integer | `report` with the projection |
-| `finance_plan` | `topic*` string, `country` string (`at` or `us`), `year` integer, `input` object | Planner report (section 4) |
+| `finance_plan` | `topic*` string, `country` string (`at`, `us` or `uk`), `year` integer, `input` object | Planner report (section 4) |
 | `finance_compare` | `symbols*` array of strings, `source` string, `bar_count` integer | One percent-return series per symbol |
 | `finance_derivatives` | `symbol*` string | `derivatives` demo data |
 | `finance_news` | none | `headlines` from the demo feed |
@@ -130,13 +130,14 @@ Differences from the CLI worth knowing:
 ## 4. Planner (`plan` / `finance_plan`)
 
 ```
-moneycraft-cli plan <topic> [--country at|us] [--year N] [--json '{...}']
+moneycraft-cli plan <topic> [--country at|us|uk] [--year N] [--json '{...}']
 ```
 
 Twelve topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
 `salary`, `retirement`, `health`, `student_loan`, `rules`. The first seven need no country and no year. `salary`,
-`retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`) and use a
-tax-year table. `health` and `student_loan` are for `--country us` only.
+`retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`, `uk`, `gb`) and use a
+tax-year table. `health` and `student_loan` are for `--country us` only. The United Kingdom has
+one table: 2026, which is the tax year 6 April 2026 to 5 April 2027.
 
 **Estimates, not advice.** Results of `salary`, `retirement`, `health`, `student_loan` and `rules` are estimates for
 planning, computed from the published rules of the tax year named in the result (`tax_year`).
@@ -348,6 +349,30 @@ Without the four health fields the same wages give `"net_annual": 63947.5`: the 
 ```
 Estimate for tax year 2026, federal only, not tax advice.
 
+United Kingdom (`--country uk`):
+
+| Field | Type | Meaning |
+|---|---|---|
+| `gross_annual` | number | Gross pay per year, GBP |
+| `pension_rate` | fraction | Own pension contribution on qualifying earnings (default 0.05) |
+| `employer_pension_rate` | fraction | Employer's contribution on qualifying earnings (default 0.03) |
+
+`moneycraft-cli plan salary --country uk --json '{"gross_annual": 42000}'`
+
+```json
+{ "tax_year": 2026, "currency": "GBP", "estimate": true,
+  "report": { "personal_allowance": 12570.0, "qualifying_earnings": 35760.0, "pension_own": 1788.0,
+    "pension_employer": 1072.8, "taxable_income": 27642.0, "income_tax": 5528.4,
+    "national_insurance": 2354.4, "net_annual": 32329.2, "net_monthly": 2694.1,
+    "marginal_rate": 0.27, "employer_ni": 5550.0, "employer_cost": 48622.8 } }
+```
+
+Estimate for the tax year 6 April 2026 to 5 April 2027. Income tax for England, Wales and
+Northern Ireland; Scottish rates are not built. The pension contribution is taken off before
+income tax (a net pay arrangement); National Insurance is worked out on the year. Student loan
+repayments are not included. The figures and their quotes are in
+`docs/HOUSING_SOURCES_UK.md` (section 11) and `docs/PENSION_SOURCES_UK.md`.
+
 ### retirement
 
 Austria (`--country at`). The retirement age is limited to 62 to 68.
@@ -401,6 +426,39 @@ USA (`--country us`). The claim age is limited to 62 to 70.
 Estimate from the 2027 table. `savings_income_monthly` is 4 percent of the real balance per
 year, in today's dollars, before tax. Run with no `--json`, the same command succeeds with every
 amount 0 and `claim_age` 62.
+
+United Kingdom (`--country uk`). The new State Pension and a workplace pension pot.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `birth_year`, `birth_month`, `birth_day` | integers | Date of birth; it sets the State Pension age (default 1986-06-15) |
+| `age` | integer | Age today (default 40) |
+| `qualifying_years` | integer | Qualifying years on the National Insurance record so far |
+| `keep_building` | boolean | Whether the years until State Pension age will count (default true) |
+| `defer_weeks` | integer | Weeks the State Pension is put off; fewer than 9 add nothing |
+| `forecast_weekly` | number | Weekly amount from the official forecast; above 0 it replaces the estimate from years |
+| `gross_annual` | number | Gross pay per year, GBP |
+| `pot_now` | number | Workplace and private pensions today |
+| `pension_rate`, `employer_pension_rate` | fractions | Contributions on qualifying earnings (default 0.05 and 0.03) |
+| `retire_age` | integer | Age at which paying into the pot stops (default 67) |
+| `annual_return`, `annual_inflation` | fractions | Default 0.05 and 0.025 |
+
+`moneycraft-cli plan retirement --country uk --json '{"birth_year": 1991, "birth_month": 6, "birth_day": 15, "age": 35, "qualifying_years": 12, "gross_annual": 42000, "pot_now": 25000, "retire_age": 68}'`
+
+```json
+{ "tax_year": 2026, "currency": "GBP", "estimate": true,
+  "report": { "pension_age_months": 816, "pension_year": 2059, "pension_month": 6,
+    "years_at_pension_age": 45, "years_counted": 35, "qualifies": true, "share_of_full": 1.0,
+    "state_pension_weekly": 241.3, "state_pension_monthly": 1045.63, "state_pension_yearly": 12547.6,
+    "weekly_per_year": 6.89, "contribution_yearly": 2860.8, "pot_real": 163541.59,
+    "tax_free_lump_sum": 40885.4, "pot_income_monthly": 545.14 } }
+```
+
+Estimate from the 2026 table (tax year 2026 to 2027). Limits: the estimate from years does not
+know a starting amount from before April 2016 or contracted-out years, so a person who worked
+before then should pass `forecast_weekly` from gov.uk/check-state-pension. The State Pension
+age for people born from April 1977 is the law as it stands and is under review.
+`pot_income_monthly` is 4 percent of the real pot per year, before tax.
 
 ### health
 
@@ -510,7 +568,7 @@ Example: `moneycraft-cli plan salary --country at --json '{"gross_monthly": "a l
 
 | Case | `error` | `hint` |
 |---|---|---|
-| No country for salary, retirement, rules | `This topic needs a country.` | `Add country "at" (Austria) or "us" (USA).` |
+| No country for salary, retirement, rules | `This topic needs a country.` | `Add country "at" (Austria), "us" (USA) or "uk" (United Kingdom).` |
 | `--year 2020` | `No rule table for tax year 2020.` | `Available years: [2026, 2027]. Leave year out for 2027.` |
 | `plan pension` | `Unknown planner topic 'pension'.` | Lists the ten topics |
 | `plan health --country at` | `The health topic covers the USA only.` | Points to `salary` with country `at` |

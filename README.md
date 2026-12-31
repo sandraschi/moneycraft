@@ -1,6 +1,6 @@
 # MoneyCraft
 
-A personal finance planner for Austria and the USA, a local ledger of what you own, and a
+A personal finance planner for Austria, the USA and the United Kingdom, a local ledger of what you own, and a
 markets terminal with delayed quotes, in one desktop app that keeps your numbers on your own
 computer.
 
@@ -84,6 +84,7 @@ Checked against the code on 2026-12-29.
 | Planner from the CLI and MCP (`plan`, `finance_plan`) | Implemented | [docs/TOOLS.md](docs/TOOLS.md) |
 | Planner report as a web page (Planner > Export report, `--export-plan`) | Implemented | No other app needed; [docs/EXPORTS.md](docs/EXPORTS.md) |
 | Planner report as PDF, Word, Excel workbook and DesignCraft layout | Partial | Made by WordCraft, GridCraft and DesignCraft when they are installed; tried with one version of each; the workbook has a summary with charts, styled sheets, a cash flow sheet and a PivotTable; PDF and Word have no charts; designed layout has plain tables |
+| United Kingdom in the planner (pay, new State Pension, workplace pension) | Partial | Tax year 2026 to 2027 only; income tax for England, Wales and Northern Ireland, no Scottish rates; no student finance; a State Pension record from before April 2016 needs the official forecast typed in. Sources: [docs/PENSION_SOURCES_UK.md](docs/PENSION_SOURCES_UK.md), `docs/HOUSING_SOURCES_UK.md` section 11. Figures not yet checked by a second reader |
 | Housing planner (rent or buy, running costs, public and cooperative housing) | Partial | Built: Planner > Housing with living situation and monthly housing cost, topic `housing_cost`. Planned: the other ten slices in [docs/HOUSING_PLAN.md](docs/HOUSING_PLAN.md). Official figures are recorded in `docs/HOUSING_SOURCES_*.md`, not yet used by the app |
 | Holdings ledger (FIFO, CSV import, valuation, KESt estimate) | Implemented | No crypto; re-importing a file books it twice |
 | Charts, indices, forex, multi-asset compare | Implemented | Yahoo quotes delayed 15 minutes; ECB daily fixing |
@@ -175,6 +176,7 @@ moneycraft-cli plan salary --country at --year 2026 --json '{"gross_monthly": 35
 | [docs/MONEY_BASICS_AT.md](docs/MONEY_BASICS_AT.md) | Money basics for Austria, with worked examples |
 | [docs/MONEY_BASICS_US.md](docs/MONEY_BASICS_US.md) | Money basics for the USA, with worked examples |
 | [docs/TAX_SOURCES_AT.md](docs/TAX_SOURCES_AT.md), [docs/TAX_SOURCES_US.md](docs/TAX_SOURCES_US.md) | Every tax figure with its official source |
+| [docs/PENSION_SOURCES_UK.md](docs/PENSION_SOURCES_UK.md), [docs/UK_AND_SOCIAL_PLAN.md](docs/UK_AND_SOCIAL_PLAN.md) | UK State Pension and workplace pension figures with their sources; the plan for the UK and the social provision slices |
 | [docs/TOOLS.md](docs/TOOLS.md) | Every CLI command and MCP tool |
 | [docs/EXPORTS.md](docs/EXPORTS.md) | The plan report: kinds, the craft apps that make them, command line, limits |
 | [docs/HOUSING_PLAN.md](docs/HOUSING_PLAN.md), [docs/HOUSING_APP_ALTERNATIVE.md](docs/HOUSING_APP_ALTERNATIVE.md) | Plan for a housing planner inside MoneyCraft, and the alternative as its own app |

@@ -56,6 +56,7 @@ pub fn file_name(country: Country, date: &str, kind: ExportKind) -> String {
     let code = match country {
         Country::At => "at",
         Country::Us => "us",
+        Country::Uk => "uk",
     };
     let tail = if kind == ExportKind::DesignedPdf {
         "-designed"
@@ -204,7 +205,8 @@ pub fn export_to(
         None => {}
         Some("at") => state.country = Country::At,
         Some("us") => state.country = Country::Us,
-        Some(other) => return Err(format!("Unknown country '{other}'. Use at or us.")),
+        Some("uk") => state.country = Country::Uk,
+        Some(other) => return Err(format!("Unknown country '{other}'. Use at, us or uk.")),
     }
     let report = crate::planner_report::build(&state);
     export(&report, kind, out).map_err(|error| error.to_string())
@@ -234,8 +236,8 @@ mod tests {
         assert!(odd.is_err_and(|m| m.contains(".xlsx")));
         let dir = std::env::temp_dir().join(format!("moneycraft-test-{}", std::process::id()));
         let out = dir.join("plan.html");
-        let bad = export_to(&out, false, Some("uk"), true);
-        assert!(bad.is_err_and(|m| m.contains("at or us")));
+        let bad = export_to(&out, false, Some("xx"), true);
+        assert!(bad.is_err_and(|m| m.contains("at, us or uk")));
     }
 
     #[test]

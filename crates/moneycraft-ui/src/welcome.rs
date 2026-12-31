@@ -217,6 +217,7 @@ fn draw(
                     let plan_buttons = [
                         (tl!("ui.plan.country.at"), WelcomeAction::Plan(Country::At)),
                         (tl!("ui.plan.country.us"), WelcomeAction::Plan(Country::Us)),
+                        (tl!("ui.plan.country.uk"), WelcomeAction::Plan(Country::Uk)),
                     ];
                     let track_buttons = [(tl!("ui.welcome.track.button"), WelcomeAction::Track)];
                     let market_buttons =

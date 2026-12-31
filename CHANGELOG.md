@@ -51,6 +51,15 @@ Work of 2026-12-29, in the source but not in a download yet.
   `housing_cost` (`moneycraft-cli plan housing_cost`, `finance_plan`), as a tile on the
   Overview, a fourth step in the first-run guide and a section in the report. The other
   slices of `docs/HOUSING_PLAN.md` are not built.
+- United Kingdom, 2026-12-31: a third country in the Planner, in pounds, for the tax year
+  6 April 2026 to 5 April 2027. Income: income tax (England, Wales, Northern Ireland),
+  National Insurance and the workplace pension contribution. Retirement: State Pension age
+  from the date of birth, the new State Pension from qualifying years or from the official
+  forecast, putting it off, and a pension pot with the tax-free lump sum. On the command line
+  and in `finance_plan` as `--country uk`. Not built: Scottish rates, student finance, any
+  other tax year. Sources in `docs/PENSION_SOURCES_UK.md`, `docs/SOCIAL_SOURCES_*.md` (read
+  from official pages, not yet checked by a second reader, the social ones not yet used by
+  the app) and the plan in `docs/UK_AND_SOCIAL_PLAN.md`.
 - Housing sources, 2026-12-30: official pages read and recorded with quotes in
   `docs/HOUSING_SOURCES_AT_RENT.md`, `_AT_BUY.md`, `_AT_VIENNA.md`, `_US.md` and `_UK.md`.
   Not yet checked by a second reader; not yet used by the app.
