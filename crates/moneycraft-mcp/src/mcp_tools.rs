@@ -155,7 +155,7 @@ pub(crate) fn tool_definitions() -> Value {
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "topic": { "type": "string", "enum": ["budget", "housing_cost", "emergency", "net_worth", "goal", "debt", "savings", "salary", "retirement", "health", "student_loan", "rules"] },
+                    "topic": { "type": "string", "enum": ["budget", "housing_cost", "emergency", "net_worth", "goal", "debt", "savings", "salary", "retirement", "health", "student_loan", "support", "rules"] },
                     "country": { "type": "string", "enum": ["at", "us", "uk"], "description": "Needed for salary, retirement, health (us only), student_loan (us only) and rules" },
                     "year": { "type": "integer", "description": "Tax year, 2026 or 2027. Default: newest table. An unknown year is an error, never a fallback." },
                     "input": { "type": "object", "description": "Inputs for the topic, e.g. salary/at: {\"gross_monthly\": 3500, \"vienna\": true}; salary/us: {\"gross_annual\": 85000, \"filing_status\": \"Single\"}" }

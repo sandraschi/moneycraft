@@ -29,6 +29,7 @@ pub mod salary_at;
 pub mod salary_uk;
 pub mod savings;
 pub mod student_loan_us;
+pub mod support;
 pub mod tax_us;
 pub mod workbook;
 

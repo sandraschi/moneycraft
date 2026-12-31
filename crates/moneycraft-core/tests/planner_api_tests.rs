@@ -19,7 +19,8 @@ fn every_topic_answers_with_empty_input() {
             assert_eq!(out["success"], true, "{topic}: {out}");
         }
         let out = run(topic, Some("us"), None, Value::Null);
-        assert_eq!(out["success"], true, "{topic}: {out}");
+        // The support finder is built for Austria only so far.
+        assert_eq!(out["success"], topic != "support", "{topic}: {out}");
     }
 }
 
