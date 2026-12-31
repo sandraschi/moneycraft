@@ -12,11 +12,13 @@ use super::{
 };
 
 /// Every topic [`run`] accepts. `health` and `student_loan` are for the USA only.
-pub const TOPICS: [&str; 19] = [
+pub const TOPICS: [&str; 21] = [
     "budget",
     "housing_cost",
     "moving",
     "energy",
+    "purchase",
+    "mortgage",
     "emergency",
     "net_worth",
     "goal",
@@ -152,6 +154,28 @@ fn run_inner(
                 r#"{"use_kwh_year": 3000, "offers": [{"base_fee_year": 60, "price_kwh": 0.30}, {"base_fee_year": 48, "price_kwh": 0.25, "bonus_first_year": 100}]}"#,
             )?),
         ),
+        "purchase" => plain(
+            topic,
+            super::housing::purchase(
+                &read(
+                    input,
+                    r#"{"price": 400000, "own_funds": 100000, "agent": true, "contract_costs": 6000}"#,
+                )?,
+                parse_country(country)?,
+            ),
+        ),
+        "mortgage" => {
+            let country = parse_country(country)?;
+            let year = pick_year(year, &super::housing::mortgage::MORTGAGE_YEARS)?;
+            let input = read(
+                input,
+                r#"{"price": 400000, "loan": 300000, "rate": 0.04, "years": 30, "extra_monthly": 0, "rate_rise": 0.02, "net_income_monthly": 4500, "other_debts_monthly": 0, "accepted_share": 0.35}"#,
+            )?;
+            let report = super::housing::mortgage(&input, country, year)
+                .ok_or_else(|| missing(year))?;
+            let sources = report.sources.clone();
+            with_rules(topic, country, year, report, sources)
+        }
         "emergency" => plain(
             topic,
             emergency_fund(&read(
