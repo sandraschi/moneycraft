@@ -63,6 +63,12 @@ Work of 2026-12-29, in the source but not in a download yet.
   loan and own funds needed, the monthly payment, interest, payoff, a rate-rise test, the
   largest loan for your income and the reference points of the country. Topics `purchase`
   and `mortgage`; lines in the report; seven languages (67 rows).
+- Housing, 2026-12-31, slices H6 to H10: the Housing tab has a bar of sections. New: "Rent or
+  buy" (topic `rent_or_buy`), Vienna's Wohn-Ticket checklist and cooperative flats (topics
+  `wohn_ticket`, `coop_flat`), "New build and house" (topic `new_build`), "Inherited home"
+  (topic `inherited_home`), and for the United Kingdom Council Tax, leasehold, energy cap,
+  Lifetime ISA and shared ownership (topic `uk_home`). 27 planner topics. Lines in the report;
+  seven languages (194 rows). `--plan-tab housing:PART` opens a part of the tab.
 - Long illness, 2026-12-31: Planner > Safety has a card "If you fall ill for a long time" for
   all three countries: who pays in which order, for how many weeks, about how much per month,
   the waiting period for the Austrian invalidity pension, how long the cash lasts, and the

@@ -22,9 +22,9 @@ as a separate craft app). The decision for now is: build it inside MoneyCraft.
 
 ## Status on 2026-12-31
 
-Built: slices H1 to H5 (H3 in part). Planner > Housing asks the two onboarding questions, takes the
+Built: slices H1 to H11, each with the parts left out that are listed below. Planner > Housing asks the two onboarding questions, takes the
 monthly costs and shows the total, the share of net income and what is left. The topic
-`housing_cost` does the same from the command line and MCP. The other six parts are listed
+`housing_cost` does the same from the command line and MCP. Since H6 the tab has a bar of sections, one per part. No part is listed
 on the tab as "planned". H2 (topic `moving`) uses two source figures: the usual Austrian deposit
 of 3 gross monthly rents and the English deposit cap. H3 (topic `energy`) uses typed prices
 only; not built from it: typical use without a bill, the split of the yearly running-cost
@@ -34,6 +34,18 @@ points, not limits; it has one fixed rate, no Bauspardarlehen, no mortgage insur
 H5 (topic `purchase`) works out the Austrian tax and register fees and the Stamp Duty Land
 Tax; not built from it: flat or house and new-build or existing as inputs, VAT in the price
 of a new-build, family transfers, Scotland and Wales, US state and county taxes.
+H6 (topic `rent_or_buy`): no tax on a sale, no US mortgage interest deduction, one rate for
+every year; the Austrian rent caps are a note. H7 (topics `wohn_ticket`, `coop_flat`): the
+five access conditions and the income limits of 2026 and 2027 are checked; not built: the
+bonus points, the documents to bring, Wohnbeihilfe, the income check for the city loan, the
+comparison with a purchase, any province but Vienna. H8 (topic `new_build`): the payment
+stages of the Bautraegervertragsgesetz; not built: provincial subsidies, building cost
+levels, connection charges, payment stages by date. H9 (topic `inherited_home`): Austrian
+Grunderwerbsteuer in steps and the upper end of the register fee; not built: tax on rent and
+on a sale, estate taxes, UK rules. H10 (topic `uk_home`): Council Tax typed or the Wandsworth
+band table, energy at the Ofgem cap, Lifetime ISA, shared ownership; not built: a council
+housing checklist, Right to Buy, Local Housing Allowance, Scotland, Wales, Northern Ireland.
+H11 was done with H1 to H5: every part adds its lines to the Housing section of the report.
 
 Sources read on 2026-12-30, each value with its page and a quote:
 

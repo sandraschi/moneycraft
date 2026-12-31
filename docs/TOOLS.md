@@ -133,8 +133,8 @@ Differences from the CLI worth knowing:
 moneycraft-cli plan <topic> [--country at|us|uk] [--year N] [--json '{...}']
 ```
 
-Twenty-one topics: `budget`, `housing_cost`, `moving`, `energy`, `purchase`, `mortgage`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
-`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `sickness`, `pension_extras`, `work`, `rules`. `moving` and `purchase` need a country and no year, `mortgage` a country and a year (2026, 2027); the other topics up to `savings` need neither. `salary`,
+Twenty-seven topics: `budget`, `housing_cost`, `moving`, `energy`, `purchase`, `mortgage`, `rent_or_buy`, `wohn_ticket`, `coop_flat`, `new_build`, `inherited_home`, `uk_home`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
+`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `sickness`, `pension_extras`, `work`, `rules`. `moving`, `purchase`, `rent_or_buy`, `new_build` and `inherited_home` need a country and no year; `mortgage`, `wohn_ticket` (`at` only) and `uk_home` (`uk` only) a country and a year (2026, 2027); `coop_flat` needs neither; the other topics up to `savings` need neither. `salary`,
 `retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`, `uk`, `gb`) and use a
 tax-year table. `health` and `student_loan` are for `--country us` only, `support`, `job_loss`, `sickness` and `work` answer for all three countries, `pension_extras` for `at` and `uk`. The United Kingdom has
 one table: 2026, which is the tax year 6 April 2026 to 5 April 2027.
@@ -363,6 +363,226 @@ the Austrian burden uses twelve monthly net pays, not the yearly income with the
 14th salary; no private mortgage insurance or FHA premium, no high-cost-area limits, no
 fees. Sources: `docs/HOUSING_SOURCES_AT_BUY.md` section 4, `docs/HOUSING_SOURCES_US.md`
 sections 1 to 4, `docs/HOUSING_SOURCES_UK.md` section 4; not checked by a second reader.
+
+### rent_or_buy
+
+Rent or buy over time: the wealth of a renter and of a buyer year by year, in today's money.
+Needs `--country` (for the notes), no year.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `rent_monthly`, `rent_rise` | number | Rent today and its yearly rise (default 0.03) |
+| `price`, `own_funds`, `side_costs` | number | The purchase; the loan is what is missing |
+| `rate`, `loan_years` | number, integer | Loan interest (default 0.035) and term (default 25) |
+| `owner_costs_monthly` | number | Running costs and repair reserve of the owner, today; they rise with inflation |
+| `value_growth`, `return_rate`, `inflation` | number | Per year; defaults 0.02, 0.04, 0.025 |
+| `tax_on_gains` | number | Share of the return taken as tax (Austria: 0.275 for securities) |
+| `years` | integer | Years to look ahead (default 20, at most 60) |
+| `selling_cost_share` | number | Share of the value lost when selling (default 0.03, typed, no source) |
+
+`moneycraft-cli plan rent_or_buy --country at --json '{"rent_monthly": 1200, "price": 350000, "own_funds": 90000, "side_costs": 30000, "owner_costs_monthly": 350, "tax_on_gains": 0.275}'`
+
+```json
+{ "success": true, "topic": "rent_or_buy",
+  "report": { "loan": 290000.0, "payment_monthly": 1451.81, "difference_end": 98557.0, "overtake_year": 8,
+    "strongest": "value_growth",
+    "years": [ { "year": 5, "renter": 122927.0, "buyer": 110045.0 }, { "year": 20, "renter": 161643.0, "buyer": 260200.0 } ],
+    "cases": [ { "key": "lower", "difference_end": 43496.0, "overtake_year": 13 },
+               { "key": "typed", "difference_end": 98557.0, "overtake_year": 8 },
+               { "key": "higher", "difference_end": 164891.0, "overtake_year": 5 } ],
+    "levers": [ { "key": "rent_rise", "change": 30376.0 }, { "key": "value_growth", "change": 66334.0 },
+                { "key": "return_rate", "change": -21512.0 }, { "key": "rate", "change": -35661.0 } ] } }
+```
+
+Method: both start with the own funds. Each month the one who pays less puts the difference
+aside at the return after tax. The buyer's wealth is the home's value less selling costs and
+the loan, plus what was put aside. `cases` shifts the value growth by one point each way;
+`levers` says what one more point of an input does to the end difference.
+
+Limits: one return, one growth rate and one loan rate for every year; no forecast. No tax
+on a sale (the rules are in the notes: Austria Immobilienertragsteuer and the main-residence
+exemption, USA gain exclusion, UK Private Residence Relief). No US mortgage interest
+deduction. The rent rise is typed; the Austrian caps are a note, not a limit on the input.
+Sources: `docs/HOUSING_SOURCES_AT_RENT.md` section 4c, `docs/HOUSING_SOURCES_AT_BUY.md`
+section 5, `docs/HOUSING_SOURCES_US.md` section 6, `docs/HOUSING_SOURCES_UK.md` section 10;
+not checked by a second reader.
+
+### wohn_ticket
+
+Vienna: a person's answers against the published access conditions of the Wiener
+Wohn-Ticket (allocation rules in force since 22 September 2026). A checklist, no decision.
+Country `at` only; years 2026 and 2027 (income limits).
+
+| Field | Type | Meaning |
+|---|---|---|
+| `age` | integer | 0: not said |
+| `years_in_vienna` | number | Years of main residence in Vienna without a break |
+| `status_ok` | boolean or null | Austrian, EU, EEA or Swiss citizen, recognised refugee, or Daueraufenthalt EU |
+| `household` | integer | Persons who will live in the flat |
+| `net_income_year` | number | Net household income per year with 13th and 14th salary; 0: not said |
+| `tenancy_trouble` | boolean or null | Tenancy ended by a court for misconduct in the last five years, or serious arrears |
+
+`moneycraft-cli plan wohn_ticket --country at --json '{"age": 27, "years_in_vienna": 6, "status_ok": true, "household": 2, "net_income_year": 52000, "tenancy_trouble": false}'`
+
+```json
+{ "tax_year": 2027, "currency": "EUR", "estimate": true,
+  "report": { "income_limit": 94250.0, "met": 5, "not_met": 0, "cannot_tell": 0,
+    "conditions": [ { "key": "age", "verdict": "met" }, { "key": "residence", "verdict": "met" },
+                    { "key": "status", "verdict": "met" }, { "key": "income", "verdict": "met" },
+                    { "key": "tenancy", "verdict": "met" } ] } }
+```
+
+Each condition is `met`, `not_met` or `cannot_tell` (nothing said). Income limits, net per
+year: 2026 61,280 / 91,320 / 103,330 / 115,360 for one to four persons, plus 6,730 each
+further; 2027 63,240 / 94,250 / 106,650 / 119,040, plus 6,940.
+
+Limits: the bonus points that decide the ranking are named, not worked out; no documents
+list; no waiting times; the rent ceiling of 50 % of household income is a note. Other
+Austrian provinces and cities: not built. Source: `docs/HOUSING_SOURCES_AT_VIENNA.md`
+sections 1 and 2; not checked by a second reader.
+
+### coop_flat
+
+A flat of a non-profit housing association (Genossenschaftswohnung) over the years, with the
+part of the entry contribution that comes back, next to a private rent. Austrian law and the
+Vienna city loan; no country, no year.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `contribution` | number | Entry contribution (Finanzierungsbeitrag) |
+| `charge_monthly`, `charge_rise` | number | Monthly charge with running costs and its yearly rise (default 0.025) |
+| `years` | integer | Years you plan to stay (default 10) |
+| `building_age` | integer | Age of the building when you move in |
+| `city_loan`, `city_loan_years` | number, integer | Eigenmittelersatzdarlehen of the city of Vienna and its term (10, 15, 20 or 25) |
+| `private_rent_monthly`, `private_rent_rise` | number | A comparable private rent and its rise (default 0.03) |
+
+`moneycraft-cli plan coop_flat --json '{"contribution": 20000, "charge_monthly": 750, "years": 10, "city_loan": 10000, "city_loan_years": 15, "private_rent_monthly": 1100}'`
+
+```json
+{ "report": { "cash_first": 10000.0, "charges_total": 100830.44, "refund": 18000.0, "written_down": 2000.0,
+    "city_loan_payment": 359.79, "city_loan_interest": 696.68, "city_loan_open": 3500.9,
+    "cost_total": 103527.12, "cost_monthly": 862.73, "private_total": 151323.21, "saved": 47796.09 } }
+```
+
+The entry contribution is written down by 1 % for each year since the building was first
+used (Wohnungsgemeinnuetzigkeitsgesetz section 17); the city loan costs 1 % interest and is
+repaid half-yearly; what is still owed is due on moving out.
+
+Limits: sums in the money of each year, no inflation and no return on the money tied up; the
+income limits and the other conditions of the city loan are a note, not a check; the purchase
+option (after 5 and up to 20 years) is a note; Wohnbeihilfe is not worked out; no comparison
+with buying (see `rent_or_buy`). Source: `docs/HOUSING_SOURCES_AT_VIENNA.md` sections 3 to
+5; not checked by a second reader.
+
+### new_build
+
+A flat bought before completion, or a house built on a plot: cash per stage, the months
+with two housing costs, the total with a reserve, the monthly cost after moving in. Needs
+`--country`, no year.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `flat_price` | number | Price of the new-build flat; 0 means a house is built |
+| `payment_plan` | text | Austria: `a` or `b` (Ratenplan of the contract, default `b`) |
+| `land_price`, `building_budget`, `reserve_share` | number | House: plot, budget and reserve for overrun (default 0.10 of the budget) |
+| `side_costs`, `own_funds` | number | Purchase side costs with connection charges; money of your own |
+| `months_until_move_in`, `rent_monthly` | integer, number | Months until you move in (default 18) and the rent paid until then |
+| `rate`, `loan_years` | number, integer | Loan interest and term |
+| `running_costs_monthly`, `commute_monthly` | number | After moving in |
+
+`moneycraft-cli plan new_build --country at --json '{"flat_price": 320000, "side_costs": 30000, "own_funds": 90000, "months_until_move_in": 18, "rent_monthly": 950, "running_costs_monthly": 300}'`
+
+```json
+{ "report": { "kind": "flat", "total": 350000.0, "loan": 260000.0, "own_funds_used": 90000.0,
+    "rent_until_move_in": 17100.0, "interest_while_building": 6825.0, "double_cost": 23925.0,
+    "payment_monthly": 1301.62, "monthly_after": 1601.62,
+    "stages": [ { "key": "start", "share": 0.1, "amount": 32000.0 }, { "key": "shell", "share": 0.3, "amount": 96000.0 },
+                { "key": "installations", "amount": 64000.0 }, { "key": "facade", "amount": 38400.0 },
+                { "key": "ready", "amount": 54400.0 }, { "key": "complete", "amount": 28800.0 },
+                { "key": "rest", "amount": 6400.0 } ] } }
+```
+
+`stages` is filled for a flat in Austria only: the most that may fall due at each stage
+under the Bautraegervertragsgesetz, section 10 (plan A 15, 35, 20, 12, 12, 4 %; plan B 10,
+30, 20, 12, 17, 9 %; 2 % three years after handover).
+
+Limits: interest while building assumes the loan is drawn evenly; no building cost per
+square metre, no provincial housing subsidy, no connection charge figures, no commuter
+allowance, no VAT question. Source: `docs/HOUSING_SOURCES_AT_BUY.md` section 6; not checked
+by a second reader.
+
+### inherited_home
+
+An inherited home on three paths: live in it, let it, sell it. Needs `--country`, no year.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `value` | number | Market value of the whole home, typed |
+| `tax_value` | number | Austria: Grundstueckswert of the whole home; 0 uses the market value (too high) |
+| `share`, `family` | number, boolean | Your share (default 1.0); Austria: heir in the family group (default true) |
+| `loan_left` | number | Loan left on your share |
+| `keeping_costs_monthly`, `renovation` | number | Costs of keeping it (loan payments included) and the renovation budget |
+| `rent_monthly`, `current_housing_monthly` | number | Rent it could earn; what you pay for housing today |
+| `years`, `value_growth`, `selling_cost_share` | integer, number | Defaults 10, 0.02, 0.03 |
+
+`moneycraft-cli plan inherited_home --country at --json '{"value": 400000, "tax_value": 300000, "keeping_costs_monthly": 300, "renovation": 20000, "rent_monthly": 1100, "current_housing_monthly": 900}'`
+
+```json
+{ "report": { "transfer_tax": 2250.0, "register_fee": 1320.0, "register_fee_at_most": true, "transfer_costs": 3570.0,
+    "best": "let",
+    "paths": [ { "key": "live", "cash_first": 23570.0, "monthly": 600.0, "wealth_after": 536028.0 },
+               { "key": "let", "cash_first": 23570.0, "monthly": 800.0, "wealth_after": 560028.0 },
+               { "key": "sell", "cash_first": 3570.0, "monthly": 0.0, "wealth_after": 384430.0 } ] } }
+```
+
+Austria: Grunderwerbsteuer in steps on the Grundstueckswert (0.5 % to 250,000, 2 % to
+400,000, 3.5 % above); the land register fee is 1.1 %, for the family group on at most 30 %
+of the value, so that line is an upper end. USA and United Kingdom: `transfer_tax` is null.
+
+Limits: no income tax on the rent, no tax on a later sale, no estate or inheritance tax, no
+valuation, no division among heirs; sold money is cash without a return, so the comparison
+leans towards keeping the home; acquisitions of the last five years are not added up; the
+loan is counted as it stands today. UK tax rules for an inherited home were not read.
+Sources: `docs/HOUSING_SOURCES_AT_BUY.md` sections 1, 2, 5 and 8,
+`docs/HOUSING_SOURCES_US.md` section 7; not checked by a second reader.
+
+### uk_home
+
+England, London first: Council Tax, leasehold charges, energy at the Ofgem price cap, the
+Lifetime ISA bonus and a shared ownership home. Country `uk` only; years 2026 and 2027.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `council_tax_year` | number | From your council's page; 0 uses `band` |
+| `band` | text | A to H: the Wandsworth 2026/27 charge as a worked case |
+| `single_adult` | boolean | One adult in the home: 25 % off |
+| `service_charge_year`, `ground_rent_year` | number | Leasehold costs |
+| `electricity_kwh`, `gas_kwh` | number | Use per year |
+| `lisa_saving_year` | number | Paid into a Lifetime ISA per year |
+| `shared_full_price`, `shared_share`, `shared_deposit_share`, `shared_rent_monthly` | number | Shared ownership (defaults: share 0.25, deposit 0.10) |
+| `rate`, `loan_years` | number, integer | Loan for the share (defaults 0.045, 25) |
+
+`moneycraft-cli plan uk_home --country uk --year 2026 --json '{"band": "D", "service_charge_year": 1800, "ground_rent_year": 250, "electricity_kwh": 2500, "gas_kwh": 9500, "lisa_saving_year": 4000, "shared_full_price": 400000, "shared_share": 0.4, "shared_rent_monthly": 550}'`
+
+```json
+{ "tax_year": 2026, "currency": "GBP", "estimate": true,
+  "report": { "council_tax_year": 1020.35, "council_tax_basis": "wandsworth", "leasehold_year": 2050.0,
+    "cap_period": "1 October to 31 December 2026", "electricity_year": 858.13, "gas_year": 865.48,
+    "energy_year": 1723.61, "monthly": 399.5, "lisa_bonus_year": 1000.0, "lisa_price_too_high": false,
+    "shared": { "share_price": 160000.0, "deposit": 16000.0, "loan": 144000.0, "payment_monthly": 800.4,
+                "monthly": 1500.4, "usual_share": true } } }
+```
+
+Year 2026 uses the cap period 1 October to 31 December 2026 (electricity 26.32 p/kWh and
+54.83 p a day, gas 7.97 p/kWh and 29.68 p a day); year 2027 uses 1 January to 31 March 2027
+(32.69 and 54.77; 10.96 and 29.65). Typical use (2,500 and 9,500 kWh) gives the yearly
+figures Ofgem publishes: 1,723 and 2,166 GBP.
+
+Limits: a year at one cap period's prices; Direct Debit, average region. Wandsworth has the
+lowest Council Tax in England, so the worked case is a floor, not a guess for your council.
+Council housing: links and a note, no checklist. No Right to Buy, no Local Housing
+Allowance, no Capital Gains Tax. Scotland, Wales and Northern Ireland: not built. Source:
+`docs/HOUSING_SOURCES_UK.md` sections 2, 3, 7 and 8; not checked by a second reader.
 
 ### emergency
 

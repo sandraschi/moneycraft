@@ -28,6 +28,11 @@ gets a date and stays in the list.
 | USA: RAP bands and the poverty guideline are held at 2026 values | Whether the RAP income bands are adjusted for inflation was not read from a source; the 2027 poverty guideline was not published on 2026-12-30. Long projections with rising income therefore overstate the payment somewhat. | Open |
 | Both countries: no cost of care in old age | Care at home, retirement and nursing homes, Pflegegeld (Austria), long-term care insurance and Medicaid (USA) are not modelled, in neither the retirement estimate nor the goals. | Open |
 | One goal, no history | The Goals tab holds one goal; net worth has no yearly history. | Open |
+| Housing: no tax on selling a home | "Rent or buy" and "Inherited home" count no Immobilienertragsteuer (Austria), no gain exclusion (USA), no Capital Gains Tax (UK). The rules are named in the notes. A buyer or heir who would owe tax is shown too rich. | Open |
+| Housing: no income tax on rent from an inherited home | The "let it" path shows rent before tax in every country. | Open |
+| Housing: sold money earns nothing in "Inherited home" | The "sell it" path counts the proceeds as cash, while the other two paths get the value growth. The comparison leans towards keeping the home. | Open |
+| Housing: public housing checklist for Vienna only | Other Austrian provinces and cities, US housing vouchers and English council housing have no checklist. The Vienna bonus points are named, not worked out. | Open |
+| Housing: UK energy uses one price cap period for a whole year | 2026 uses October to December 2026, 2027 uses January to March 2027. Ofgem sets the cap every 3 months. | Open |
 
 ## Other screens
 
