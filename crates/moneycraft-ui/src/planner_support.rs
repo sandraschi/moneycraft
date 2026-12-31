@@ -1,5 +1,6 @@
 //! Planner tab "Support": public support a household could claim, from a
-//! few answers. Austria with Vienna. The list and its figures come from
+//! few answers. Austria with Vienna, and the United Kingdom. The list and its
+//! figures come from
 //! `moneycraft_core::planner::support`; the texts shown are its entries
 //! translated through the catalog.
 
@@ -11,9 +12,9 @@ use crate::ws_planner::{symbol, two};
 use crate::{tl, tlf};
 use egui::{RichText, Ui};
 use moneycraft_core::planner::support::{
-    at_support, Fit, Group, SupportEntry, SupportInput, SupportReport,
+    at_support, uk_support, us_support, Fit, Group, SupportEntry, SupportInput, SupportReport,
 };
-use moneycraft_core::planner::{Cell, ReportSection};
+use moneycraft_core::planner::{Cell, Country, ReportSection};
 
 /// Catalog ids of an entry's name, what it gives, and who gets it and how.
 /// `None` for an entry the catalog does not know yet: its English text from
@@ -44,6 +45,43 @@ fn text_ids(key: &str) -> Option<[&'static str; 3]> {
         "rail_senior" => ids!("rail_senior"),
         "klimaticket_senior" => ids!("klimaticket_senior"),
         "museums_young" => ids!("museums_young"),
+        "pension_credit" => ids!("pension_credit"),
+        "universal_credit" => ids!("universal_credit"),
+        "new_style_jsa" => ids!("new_style_jsa"),
+        "uk_council_single" => ids!("uk_council_single"),
+        "uk_council_reduction" => ids!("uk_council_reduction"),
+        "warm_home_discount" => ids!("warm_home_discount"),
+        "winter_fuel" => ids!("winter_fuel"),
+        "cold_weather" => ids!("cold_weather"),
+        "uk_tv_licence" => ids!("uk_tv_licence"),
+        "uk_prescriptions" => ids!("uk_prescriptions"),
+        "uk_prepay" => ids!("uk_prepay"),
+        "nhs_low_income" => ids!("nhs_low_income"),
+        "uk_bus_pass" => ids!("uk_bus_pass"),
+        "attendance_allowance" => ids!("attendance_allowance"),
+        "pip" => ids!("pip"),
+        "carers_allowance" => ids!("carers_allowance"),
+        "marriage_allowance" => ids!("marriage_allowance"),
+        "healthy_start" => ids!("healthy_start"),
+        "blue_badge" => ids!("blue_badge"),
+        "crisis_fund" => ids!("crisis_fund"),
+        "ssi" => ids!("ssi"),
+        "medicare_savings" => ids!("medicare_savings"),
+        "extra_help" => ids!("extra_help"),
+        "snap" => ids!("snap"),
+        "liheap" => ids!("liheap"),
+        "weatherization" => ids!("weatherization"),
+        "lifeline" => ids!("lifeline"),
+        "eitc" => ids!("eitc"),
+        "senior_deduction" => ids!("senior_deduction"),
+        "elderly_credit" => ids!("elderly_credit"),
+        "unemployment_insurance" => ids!("unemployment_insurance"),
+        "marketplace_job_loss" => ids!("marketplace_job_loss"),
+        "cobra" => ids!("cobra"),
+        "ssdi" => ids!("ssdi"),
+        "medicaid_long_term_care" => ids!("medicaid_long_term_care"),
+        "senior_food" => ids!("senior_food"),
+        "eldercare_locator" => ids!("eldercare_locator"),
         _ => return None,
     })
 }
@@ -67,26 +105,48 @@ fn group_id(group: Group) -> &'static str {
     }
 }
 
+/// The answers of the Support tab for the country on screen.
+fn answers(state: &PlannerState) -> &SupportInput {
+    match state.country {
+        Country::At => &state.support,
+        Country::Us => &state.us_support,
+        Country::Uk => &state.uk_support,
+    }
+}
+
+fn answers_mut(state: &mut PlannerState) -> &mut SupportInput {
+    match state.country {
+        Country::At => &mut state.support,
+        Country::Us => &mut state.us_support,
+        Country::Uk => &mut state.uk_support,
+    }
+}
+
 /// The list for the answers on the tab. `None` without a table for the year.
 pub(crate) fn report(state: &PlannerState) -> Option<SupportReport> {
-    at_support(&state.support, state.at.year)
+    match state.country {
+        Country::Uk => uk_support(&state.uk_support, state.uk.year),
+        Country::Us => us_support(&state.us_support, state.us.year),
+        Country::At => at_support(&state.support, state.at.year),
+    }
 }
 
 pub(crate) fn support_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     let sym = symbol(state);
-    let year = state.at.year;
+    let country = state.country;
+    let year = state.plan_ref().year;
     let Some(found) = report(state) else {
         warning(ui, pal, tlf!("ui.plan.no_rules", year = year));
         return;
     };
     let mut use_budget = false;
-    let budget_income = state.at.budget.net_income;
-    let input = &mut state.support;
+    let budget_income = state.plan_ref().budget.net_income;
+    let input = answers_mut(state);
     two(
         ui,
         |ui| {
             card(ui, tl!("ui.support.inputs"), |ui| {
-                inputs(ui, input, sym);
+                inputs(ui, input, country, sym);
                 if (input.net_income - budget_income).abs() > 0.5 {
                     use_budget = ui
                         .button(tlf!(
@@ -95,8 +155,13 @@ pub(crate) fn support_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) 
                         ))
                         .clicked();
                 }
-                hint(ui, tl!("ui.support.income_hint"));
-                hint(ui, tl!("ui.support.scope"));
+                let (income_hint, scope) = match country {
+                    Country::At => (tl!("ui.support.income_hint"), tl!("ui.support.scope")),
+                    Country::Us => (tl!("ui.support.us.income_hint"), tl!("ui.support.us.scope")),
+                    Country::Uk => (tl!("ui.support.uk.income_hint"), tl!("ui.support.uk.scope")),
+                };
+                hint(ui, income_hint);
+                hint(ui, scope);
             });
         },
         |ui| {
@@ -131,17 +196,28 @@ pub(crate) fn support_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) 
         },
     );
     if use_budget {
-        state.support.net_income = budget_income;
+        answers_mut(state).net_income = budget_income;
     }
 }
 
-fn inputs(ui: &mut Ui, input: &mut SupportInput, sym: &str) {
+fn inputs(ui: &mut Ui, input: &mut SupportInput, country: Country, sym: &str) {
+    let uk = country != Country::At;
     rows(ui, "plan_support_in", |ui| {
         whole(ui, tl!("ui.plan.age"), &mut input.age, 0..=110);
         amount(ui, tl!("ui.support.income"), &mut input.net_income, sym);
         whole(ui, tl!("ui.support.adults"), &mut input.adults, 1..=10);
-        whole(ui, tl!("ui.support.children"), &mut input.children, 0..=12);
-        if input.pensioner {
+        if uk {
+            whole(
+                ui,
+                tl!("ui.support.uk.children"),
+                &mut input.children,
+                0..=12,
+            );
+            amount(ui, tl!("ui.support.uk.savings"), &mut input.savings, sym);
+        } else {
+            whole(ui, tl!("ui.support.children"), &mut input.children, 0..=12);
+        }
+        if input.pensioner && !uk {
             whole(
                 ui,
                 tl!("ui.support.years"),
@@ -150,11 +226,29 @@ fn inputs(ui: &mut Ui, input: &mut SupportInput, sym: &str) {
             );
         }
     });
-    ui.checkbox(&mut input.vienna, tl!("ui.support.vienna"));
-    ui.checkbox(&mut input.pensioner, tl!("ui.support.pensioner"));
-    ui.checkbox(&mut input.jobless, tl!("ui.support.jobless"));
-    ui.checkbox(&mut input.care_need, tl!("ui.support.care"));
-    ui.checkbox(&mut input.disability, tl!("ui.support.disability"));
+    match country {
+        Country::Uk => {
+            ui.checkbox(&mut input.scotland, tl!("ui.plan.uk.income.scotland"));
+            ui.checkbox(&mut input.pensioner, tl!("ui.support.uk.pensioner"));
+            ui.checkbox(&mut input.jobless, tl!("ui.support.uk.jobless"));
+            ui.checkbox(&mut input.care_need, tl!("ui.support.uk.care"));
+            ui.checkbox(&mut input.disability, tl!("ui.support.uk.disability"));
+            ui.checkbox(&mut input.carer, tl!("ui.support.uk.carer"));
+        }
+        Country::Us => {
+            ui.checkbox(&mut input.pensioner, tl!("ui.support.us.medicare"));
+            ui.checkbox(&mut input.jobless, tl!("ui.support.uk.jobless"));
+            ui.checkbox(&mut input.care_need, tl!("ui.support.us.care"));
+            ui.checkbox(&mut input.disability, tl!("ui.support.uk.disability"));
+        }
+        Country::At => {
+            ui.checkbox(&mut input.vienna, tl!("ui.support.vienna"));
+            ui.checkbox(&mut input.pensioner, tl!("ui.support.pensioner"));
+            ui.checkbox(&mut input.jobless, tl!("ui.support.jobless"));
+            ui.checkbox(&mut input.care_need, tl!("ui.support.care"));
+            ui.checkbox(&mut input.disability, tl!("ui.support.disability"));
+        }
+    }
 }
 
 /// The entries with one fit, each as a block of its own.
@@ -208,7 +302,13 @@ fn list(ui: &mut Ui, found: &SupportReport, fit: Fit, year: u16, sym: &str, pal:
 pub(crate) fn report_section(state: &PlannerState, sym: &str) -> Option<ReportSection> {
     // The example answers are nobody's household: leave the section out
     // until the person has made the tab their own.
-    if state.support == PlannerState::default().support {
+    let untouched = PlannerState::default();
+    if answers(state)
+        == answers(&PlannerState {
+            country: state.country,
+            ..untouched
+        })
+    {
         return None;
     }
     let found = report(state)?;
@@ -238,16 +338,34 @@ mod tests {
 
     #[test]
     fn every_entry_of_the_core_has_catalog_texts() {
-        let state = PlannerState::default();
-        let found = report(&state);
-        assert!(found.is_some());
-        for entry in found.iter().flat_map(|found| found.entries.iter()) {
-            let ids = text_ids(entry.key);
-            assert!(ids.is_some(), "{} has no catalog ids", entry.key);
-            for id in ids.into_iter().flatten() {
-                // A missing row comes back as the id itself.
-                assert_ne!(tl(id), id, "{id} is not in the catalog");
+        for country in [Country::At, Country::Us, Country::Uk] {
+            let state = PlannerState {
+                country,
+                ..Default::default()
+            };
+            let found = report(&state);
+            assert!(found.is_some(), "{country:?} has no list");
+            for entry in found.iter().flat_map(|found| found.entries.iter()) {
+                let ids = text_ids(entry.key);
+                assert!(ids.is_some(), "{} has no catalog ids", entry.key);
+                for id in ids.into_iter().flatten() {
+                    // A missing row comes back as the id itself.
+                    assert_ne!(tl(id), id, "{id} is not in the catalog");
+                }
             }
+        }
+    }
+
+    #[test]
+    fn the_untouched_answers_of_any_country_stay_out_of_the_report() {
+        for country in [Country::At, Country::Us, Country::Uk] {
+            let mut state = PlannerState {
+                country,
+                ..Default::default()
+            };
+            assert!(report_section(&state, "x").is_none(), "{country:?}");
+            answers_mut(&mut state).age = 71;
+            assert!(report_section(&state, "x").is_some(), "{country:?}");
         }
     }
 

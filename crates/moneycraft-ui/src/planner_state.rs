@@ -28,7 +28,7 @@ pub enum PlanTab {
     Goals,
     Savings,
     Retirement,
-    /// Public support the household could claim. Austria only so far.
+    /// Public support the household could claim.
     Support,
 }
 
@@ -75,7 +75,7 @@ impl PlanTab {
     pub fn shown_for(self, country: Country) -> bool {
         match self {
             Self::Health | Self::Loans => country == Country::Us,
-            Self::Support => country == Country::At,
+
             _ => true,
         }
     }
@@ -295,6 +295,10 @@ pub struct PlannerState {
     pub housing: crate::housing_state::HousingState,
     /// Answers of the Support tab.
     pub support: moneycraft_core::planner::support::SupportInput,
+    /// Answers of the Support tab for the USA.
+    pub us_support: moneycraft_core::planner::support::SupportInput,
+    /// Answers of the Support tab for the United Kingdom.
+    pub uk_support: moneycraft_core::planner::support::SupportInput,
 }
 
 impl Default for PlannerState {
@@ -369,6 +373,14 @@ impl Default for PlannerState {
             housing: crate::housing_state::HousingState::default(),
             support: moneycraft_core::planner::support::SupportInput {
                 net_income: CountryPlan::example(Country::At).budget.net_income,
+                ..Default::default()
+            },
+            us_support: moneycraft_core::planner::support::SupportInput {
+                net_income: CountryPlan::example(Country::Us).budget.net_income,
+                ..Default::default()
+            },
+            uk_support: moneycraft_core::planner::support::SupportInput {
+                net_income: CountryPlan::example(Country::Uk).budget.net_income,
                 ..Default::default()
             },
             us_loan: UsStudentLoanInput {

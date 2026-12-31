@@ -160,4 +160,31 @@ Hiring and career paths as advice are not planned: there is no official source f
     sources; such a household gets "worth checking" without a limit.
   - Children are taken as under 14 for the Kulturpass factor (0.3); a child over 14 counts
     0.5 there and is not asked for.
-- Not built yet: S1 for the United Kingdom and the USA, S2 to S5, W1.
+- S1, second part, is built (2026-12-31): the support finder for the United Kingdom
+  (`support/uk.rs`, 20 entries) and the USA (`support/us.rs`, 17 entries), on the same tab
+  and topic. Three answers were added: savings, Scotland, caring for someone. Found while
+  building:
+  - United Kingdom: rules of England, tax year 2026 to 2027. Scotland is a tick box: it
+    changes the bus pass (from 60) and the winter payments, and every entry names its
+    Scottish replacement. Wales and Northern Ireland are named where the sources name them
+    and are otherwise not worked out.
+  - State Pension age is taken as reached at 67, or at 66 when a State Pension is drawn; at
+    66 without one the entries tied to it come as "worth checking".
+  - Universal Credit is worked out without help with rent and with the income taken as
+    take-home pay; above the point where that reaches zero the entry stays "worth checking",
+    because help with rent moves the limit.
+  - Pension Credit: each 500 of savings above 10,000 counts as 1 a week; a part of 500 is
+    not counted (inference, the page does not say).
+  - Free prescriptions in Scotland could not be confirmed: nhsinform.scot refuses automated
+    reading (403, tried twice on 2026-12-31). The entry says so.
+  - USA: federal programs only. For programs the states run (SNAP, LIHEAP, Weatherization)
+    no income limit was readable, so "worth checking" is triggered by a yardstick of this
+    app: a federal test is met (SSI, Medicare Savings Programs, Extra Help, 135 % of the
+    poverty guideline for one person) or the income is below the EITC limit for the
+    household. The poverty guideline is known for one person only (derived from the
+    Lifeline figure of 21,546 at 135 %).
+  - The SSI and Medicare Savings resource limits used for 2026 are the ones read as
+    effective 1 January 2027 (SSI) and for 2026 (Medicare Savings).
+  - No UK or US entry carries the "little known" mark: the pages read give no take-up
+    figures, and the mark is not set on a guess.
+- Not built yet: S2 to S5, W1.

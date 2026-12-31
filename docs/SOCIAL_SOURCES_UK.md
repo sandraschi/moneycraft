@@ -608,6 +608,14 @@ Weekly rate. England and Wales (Scotland: Carer Support Payment).
   over". These are not in the tables because the source is not an official government page.
 - Scotland, free prescriptions. Not confirmed. nhsinform.scot returned 403 and two guessed gov.scot and
   mygov.scot addresses returned 404. Wales is confirmed (WALES-PRESC).
+- Scotland, free prescriptions, second attempt on 2026-12-31: nhsinform.scot returned 403 again,
+  mygov.scot/free-prescriptions returned 404, and the gov.scot primary care page (read, 200) does
+  not say. Still not confirmed; the app's entry says the official page could not be read.
+- Scottish Welfare Fund, read on 2026-12-31 from https://www.mygov.scot/scottish-welfare-fund
+  (page says "Last updated 4 Jun 2025"): two grants, the Crisis Grant and the Community Care Grant
+  ("is made up of 2 different grants"); not repaid ("You do not need to pay these grants back.");
+  for people "16 or older" who are "on a low income or getting certain benefits"; "You can only
+  apply through your local council."
 - Wales, bus pass. Only the one-line statement on BUS was read. Guessed gov.wales and tfw.wales
   addresses returned 404.
 - Free TV licence. Only GOV.UK was read. tvlicensing.co.uk returned 403. The standard licence fee was

@@ -59,7 +59,13 @@ Work of 2026-12-29, in the source but not in a download yet.
   senior tickets. Each entry has its income limit, an amount where one can be worked out,
   where to apply and its official page; little-used ones are marked. Also as the topic
   `support` (`moneycraft-cli plan support --country at`, `finance_plan`) and as a section
-  of the report. Not built: the United Kingdom, the USA, other Laender.
+  of the report. Second part, same day: the United Kingdom (20 entries, rules of England for
+  2026 to 2027 with the Scottish replacements named: Pension Credit, Universal Credit, Council
+  Tax discounts, winter payments, help with NHS costs, bus pass, disability and carer
+  payments) and the USA (17 entries, federal only: SSI, Medicare Savings Programs, Extra
+  Help, SNAP, LIHEAP, Lifeline, tax credits, health cover after a job loss, Medicaid for
+  long-term care). New answers: savings, Scotland, caring for someone. Not built: other
+  Austrian cities and Laender, Wales and Northern Ireland, US state rules.
 - United Kingdom, 2026-12-31: a third country in the Planner, in pounds, for the tax year
   6 April 2026 to 5 April 2027. Income: income tax (England, Wales, Northern Ireland),
   National Insurance and the workplace pension contribution. Retirement: State Pension age

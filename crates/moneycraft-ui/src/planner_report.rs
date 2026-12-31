@@ -530,7 +530,7 @@ pub fn build(state: &PlannerState) -> PlanReport {
     }
 
     // Support: only once the person has answered the questions of the tab.
-    if country == Country::At {
+    {
         if let Some(section) = crate::planner_support::report_section(state, sym) {
             sections.push(section);
         }

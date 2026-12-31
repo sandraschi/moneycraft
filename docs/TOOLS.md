@@ -543,23 +543,39 @@ bands of RAP and the poverty guideline are held at their 2026 values for every l
 
 ### support
 
-Austria only so far (`--country at`, years 2026 and 2027). Public support a household could
-claim, from a few answers. 15 entries, among them the Ausgleichszulage, the pension bonus,
-the prescription fee exemption and cap, the ORF fee exemption with the social tariff for
-electricity, Pflegegeld, and for Vienna the Mindestsicherung, the Kulturpass and the Mobilpass.
+Public support a household could claim, from a few answers. Three countries:
+
+- `--country at`, years 2026 and 2027: 15 entries, among them the Ausgleichszulage, the
+  pension bonus, the prescription fee exemption and cap, the ORF fee exemption with the
+  social tariff for electricity, Pflegegeld, and for Vienna the Mindestsicherung, the
+  Kulturpass and the Mobilpass. City entries are for Vienna only.
+- `--country uk`, year 2026 (tax year 2026 to 2027): 20 entries on the rules of England,
+  with the Scottish replacements named: Pension Credit, Universal Credit, New Style
+  Jobseeker's Allowance, Council Tax discounts, Warm Home Discount, Winter Fuel and Cold
+  Weather Payment, free TV licence, prescriptions, NHS Low Income Scheme, bus pass,
+  Attendance Allowance, PIP, Carer's Allowance, Marriage Allowance, Healthy Start, Blue
+  Badge, help from the council in a crisis.
+- `--country us`, years 2026 and 2027 (figures of 2026): 17 entries, federal programs and
+  the federal frame only: SSI, Medicare Savings Programs, Extra Help, SNAP, LIHEAP,
+  Weatherization, Lifeline, EITC, the deduction and the credit for people aged 65 or over,
+  unemployment insurance, Marketplace cover and COBRA after a job loss, SSDI, Medicaid for
+  long-term care, food programs from 60, the Eldercare Locator.
 
 | Field | Type | Meaning |
 |---|---|---|
 | `age` | integer | Age (default 40) |
 | `net_income` | number | Household net income per month; for a pension the monthly pension before tax plus other net income |
 | `adults` | integer | Adults in the household, at least 1 |
-| `children` | integer | Children under 14 |
+| `children` | integer | Children: under 14 in Austria, children who live with you elsewhere |
 | `vienna` | boolean | Main residence in Vienna |
-| `pensioner` | boolean | Draws a pension |
+| `pensioner` | boolean | Draws a pension (UK: a State Pension; USA: has Medicare) |
 | `contribution_years` | integer | Years with contributions from work, for the pension bonus |
-| `jobless` | boolean | Draws unemployment benefit or Notstandshilfe |
+| `jobless` | boolean | Out of work (Austria: draws unemployment benefit or Notstandshilfe) |
 | `care_need` | boolean | Someone needs care for more than 65 hours a month |
-| `disability` | boolean | Degree of disability of at least 50 % |
+| `disability` | boolean | Austria: degree of disability of at least 50 %. Elsewhere: a long-term condition or disability |
+| `scotland` | boolean | United Kingdom: lives in Scotland |
+| `savings` | number | United Kingdom and USA: money, savings and investments of the household |
+| `carer` | boolean | United Kingdom: cares for someone at least 35 hours a week |
 
 `moneycraft-cli plan support --country at --year 2026 --json '{"age": 70, "net_income": 1100, "vienna": true, "pensioner": true}'`
 
@@ -579,10 +595,18 @@ electricity, Pflegegeld, and for Vienna the Mindestsicherung, the Kulturpass and
 `amount` is per month or per year as the entry's `gives` text says. The list decides nothing:
 the office named in each entry does. Limits: an entry with `figures_year` 2026 under
 `--year 2027` uses figures read for 2026 only; the comparison uses one income figure, while
-each office has its own rules for what counts as income; city entries are for Vienna only, other cities and the other Laender have
-support of their own that is not listed. Every figure is in
-`docs/SOCIAL_SOURCES_AT_SUPPORT.md` with its page and quote; that file was written from
-official pages and has not been checked by a second reader.
+each office has its own rules for what counts as income; city entries are for Vienna only,
+other cities and the other Laender have support of their own that is not listed. United
+Kingdom: the Universal Credit amount takes the income as take-home pay and leaves out help
+with rent; at age 66 State Pension age depends on the date of birth, so entries tied to it
+come as "check" unless a State Pension is drawn; Wales and Northern Ireland are not worked
+out, and free prescriptions in Scotland could not be confirmed from an official page. USA:
+state limits and amounts are not worked out; "low income" for the state-run entries (SNAP,
+LIHEAP, Weatherization) is a yardstick of this app (a federal test met, or income below the
+EITC limit for the household), not a rule of those programs. Every figure is in
+`docs/SOCIAL_SOURCES_AT_SUPPORT.md`, `docs/SOCIAL_SOURCES_UK.md`, `docs/PENSION_SOURCES_UK.md`
+or `docs/SOCIAL_SOURCES_US.md` with its page and quote; those files were written from
+official pages and have not been checked by a second reader.
 
 ### rules
 
