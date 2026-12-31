@@ -1647,3 +1647,70 @@
 @id	ui.energy.note	Precios tal como los ha escrito, con impuestos y peajes de red si los ha incluido. Compruebe el periodo de permanencia antes de cambiar.
 @id	ui.energy.report_today	Energía al año, contrato actual
 @id	ui.energy.report_offer	Energía al año, oferta {number}
+@id	ui.buy.cost.at_transfer_tax	Grunderwerbsteuer, impuesto sobre la compra de inmuebles (3.5 %)
+@id	ui.buy.cost.at_register_ownership	Registro de la propiedad, inscripción de la propiedad (1.1 %)
+@id	ui.buy.cost.at_register_mortgage	Registro de la propiedad, inscripción de la hipoteca (1.2 % del préstamo)
+@id	ui.buy.cost.at_filing_fee	Registro de la propiedad, tasa de presentación
+@id	ui.buy.cost.at_agent	Comisión del agente, máximo legal con IVA
+@id	ui.buy.cost.contract	Contrato, abogado o notario
+@id	ui.buy.cost.other	Otros gastos
+@id	ui.buy.step.at_tax	El Grunderwerbsteuer (impuesto sobre la compra de inmuebles) es el 3.5 % del precio, incluido el IVA contenido en el precio. Las transmisiones dentro de la familia y las herencias tributan en cambio por tramos sobre el Grundstueckswert (valor fiscal del inmueble); no se calculan aquí.
+@id	ui.buy.step.at_register	El registro de la propiedad cobra el 1.1 % del precio por inscribir la propiedad y el 1.2 % del importe garantizado por inscribir la hipoteca; los bancos suelen garantizar más que el préstamo. La exención de tasas para la vivienda propia terminó para las solicitudes presentadas desde el 1 de julio de 2026.
+@id	ui.buy.step.at_agent	La comisión del agente está limitada al 3 % del precio más el 20 % de IVA (4 % para valores de hasta 36,336.42); se puede negociar. El contrato, el notario y la cuenta fiduciaria no tienen tarifa oficial: escriba lo que le presupuesten.
+@id	ui.buy.check.at_ltv	Relación préstamo-valor, orientación 90 %
+@id	ui.buy.check.at_burden	Carga del préstamo sobre los ingresos netos, orientación 40 %
+@id	ui.buy.check.at_term	Plazo, orientación 35 años
+@id	ui.buy.step.at_guidance	La norma vinculante sobre concesión de préstamos (KIM-Verordnung) terminó el 30 de junio de 2025. Desde entonces la FMA (autoridad de supervisión financiera) y el comité de estabilidad nombran los mismos tres puntos como orientación: un préstamo de como máximo el 90 % del valor, una carga anual del préstamo de como máximo el 40 % de los ingresos netos anuales (contando las pagas 13.ª y 14.ª), un plazo de como máximo 35 años. Los bancos pueden apartarse de ello.
+@id	ui.buy.step.at_income	La proporción de ingresos usa aquí su salario neto mensual tal como figura en la pestaña Ingresos. Contando las pagas 13.ª y 14.ª la proporción es menor.
+@id	ui.buy.cost.uk_sdlt	Stamp Duty Land Tax
+@id	ui.buy.step.uk_sdlt	El Stamp Duty Land Tax se aplica en Inglaterra e Irlanda del Norte, por tramos desde el 1 de abril de 2025. Quienes compran por primera vez no pagan nada hasta 300,000 y el 5 % desde ahí hasta 500,000; por encima de 500,000 no hay reducción. Una vivienda adicional cuesta 5 puntos porcentuales más en cada tramo.
+@id	ui.buy.step.uk_nations	Escocia y Gales tienen sus propios impuestos sobre la compra de vivienda; no se han consultado para esta tarjeta. Los honorarios del abogado (solicitor) y de la tasación (survey) no tienen cifra oficial: escriba lo que le presupuesten.
+@id	ui.buy.step.uk_lti	Aquí no se comprueba ningún límite fijo. Los prestamistas tienen limitado el número de hipotecas nuevas de 4.5 veces los ingresos o más que pueden conceder (15 % de los préstamos nuevos, medido en el conjunto de los prestamistas desde el 28 de octubre de 2026), por lo que un préstamo así es más difícil de conseguir.
+@id	ui.buy.step.us_closing	Los gastos de cierre suelen suponer entre el 2 y el 5 % del precio, sin contar la entrada. El prestamista debe entregarle un Loan Estimate (estimación del préstamo) en un plazo de tres días hábiles desde su solicitud: escriba aquí su total.
+@id	ui.buy.step.us_taxes	Los impuestos de transmisión y el impuesto sobre bienes inmuebles son derecho de cada estado y condado y no se calculan aquí.
+@id	ui.buy.check.us_pmi	Entrada del 20 % o más (sin private mortgage insurance)
+@id	ui.buy.check.us_term	Plazo, qualified mortgage 30 años
+@id	ui.buy.check.us_conforming	Préstamo dentro del límite conforme (una unidad, límite base)
+@id	ui.buy.step.us_atr	El prestamista debe averiguar, considerar y documentar sus ingresos, su patrimonio, su empleo, su historial de crédito y sus gastos mensuales. Una qualified mortgage (hipoteca cualificada) no tiene periodo de solo intereses, ni pago global final, y su plazo es de como máximo 30 años. En general no se aplica ningún límite fijo de deuda sobre ingresos; los límites varían según el producto de préstamo y el prestamista.
+@id	ui.buy.step.us_pmi	Con una entrada inferior al 20 %, un préstamo convencional puede exigir private mortgage insurance (seguro hipotecario privado). Puede pedir su cancelación cuando esté previsto que el saldo llegue al 80 % del valor original; termina por sí solo al 78 %. Su coste no se calcula aquí.
+@id	ui.buy.step.us_fha	Los préstamos FHA (administración federal de vivienda) permiten entradas desde el 3.5 % y llevan su propia prima de seguro hipotecario (1.75 % por adelantado y una prima anual); no se calculan aquí. Los préstamos por encima del límite conforme son préstamos jumbo, con condiciones propias.
+@id	ui.buy.title	Comprar una vivienda
+@id	ui.buy.intro	Lo que cuesta la compra además del precio, el préstamo que requiere y si sus ingresos lo soportan.
+@id	ui.buy.price	Precio de la vivienda
+@id	ui.buy.own_funds	Sus fondos propios
+@id	ui.buy.contract	Contrato, abogado o notario
+@id	ui.buy.other	Otros gastos
+@id	ui.buy.closing	Gastos de cierre según el Loan Estimate
+@id	ui.buy.agent	Pago a un agente inmobiliario
+@id	ui.buy.first_time	Todos los compradores compran por primera vez
+@id	ui.buy.additional	Tendré además otra vivienda en propiedad
+@id	ui.buy.loan_terms	El préstamo
+@id	ui.buy.rate	Tipo de interés anual
+@id	ui.buy.years	Plazo en años
+@id	ui.buy.extra	Pago extra al mes
+@id	ui.buy.rise	Subida del tipo que se prueba, en puntos
+@id	ui.buy.other_debts	Otras cuotas de préstamos al mes
+@id	ui.buy.accepted	Proporción del salario neto que acepta para préstamos
+@id	ui.buy.income_hint	El salario neto procede de la pestaña Ingresos.
+@id	ui.buy.costs_title	Gastos adicionales y fondos propios
+@id	ui.buy.costs_total	Gastos adicionales en total
+@id	ui.buy.costs_total_value	{total} ({share} del precio)
+@id	ui.buy.loan	Préstamo necesario
+@id	ui.buy.own_needed	Fondos propios utilizados
+@id	ui.buy.us_range	Para este precio, los gastos de cierre suelen estar entre {low} y {high}.
+@id	ui.buy.relief	Se ha aplicado la reducción por primera compra.
+@id	ui.buy.loan_title	Lo que cuesta el préstamo
+@id	ui.buy.payment	Cuota al mes
+@id	ui.buy.payment_rise	Cuota al mes tras la subida del tipo
+@id	ui.buy.interest	Intereses durante todo el plazo
+@id	ui.buy.payoff	Amortizado al cabo de
+@id	ui.buy.payoff_value	{years} años, {months} meses
+@id	ui.buy.interest_saved	Intereses ahorrados con los pagos extra
+@id	ui.buy.balance_after	Aún debido al cabo de {years} años
+@id	ui.buy.burden	Todas las cuotas de préstamos como proporción del salario neto
+@id	ui.buy.largest	Mayor préstamo que soporta la proporción que acepta
+@id	ui.buy.too_large	El préstamo necesario es mayor que el que soporta la proporción de ingresos que acepta.
+@id	ui.buy.checks_title	Puntos de referencia
+@id	ui.buy.inside	Dentro
+@id	ui.buy.outside	Fuera
+@id	ui.buy.note	Una estimación con un tipo fijo durante todo el plazo. Un banco decide según sus propios criterios; esto no es una oferta ni un asesoramiento.

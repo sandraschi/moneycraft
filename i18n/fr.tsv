@@ -1646,3 +1646,70 @@
 @id	ui.energy.note	Prix tels que vous les avez saisis, avec les taxes et les frais de réseau si vous les avez inclus. Vérifiez la durée d'engagement avant de changer.
 @id	ui.energy.report_today	Énergie par an, contrat aujourd'hui
 @id	ui.energy.report_offer	Énergie par an, offre {number}
+@id	ui.buy.cost.at_transfer_tax	Grunderwerbsteuer, droits de mutation (3,5 %)
+@id	ui.buy.cost.at_register_ownership	Registre foncier, propriété (1,1 %)
+@id	ui.buy.cost.at_register_mortgage	Registre foncier, hypothèque (1,2 % du prêt)
+@id	ui.buy.cost.at_filing_fee	Registre foncier, frais de dépôt
+@id	ui.buy.cost.at_agent	Frais d'agence, maximum légal avec TVA
+@id	ui.buy.cost.contract	Contrat, avocat ou notaire
+@id	ui.buy.cost.other	Autres frais
+@id	ui.buy.step.at_tax	La Grunderwerbsteuer (droits de mutation) est de 3,5 % du prix, TVA comprise dans le prix incluse. Les transmissions dans la famille et les successions sont imposées par tranches sur le Grundstueckswert (valeur du bien fixée par la loi) à la place. Elles ne sont pas calculées ici.
+@id	ui.buy.step.at_register	Le registre foncier prélève 1,1 % du prix pour l'inscription de la propriété et 1,2 % du montant garanti pour l'inscription de l'hypothèque. Les banques garantissent souvent plus que le prêt. L'exonération de frais pour un logement a pris fin pour les dépôts à partir du 1er juillet 2026.
+@id	ui.buy.step.at_agent	Les frais d'agence sont limités à 3 % du prix plus 20 % de TVA (4 % pour les valeurs jusqu'à 36 336,42). Ils peuvent se négocier. Le contrat, le notaire et le compte séquestre n'ont pas de tarif officiel : saisissez ce qui vous est proposé.
+@id	ui.buy.check.at_ltv	Prêt par rapport à la valeur, repère 90 %
+@id	ui.buy.check.at_burden	Charge du prêt par rapport au revenu net, repère 40 %
+@id	ui.buy.check.at_term	Durée, repère 35 ans
+@id	ui.buy.step.at_guidance	La règle de prêt obligatoire (KIM-Verordnung, règlement sur l'octroi des crédits immobiliers) a pris fin le 30 juin 2025. Depuis, la FMA (autorité des marchés financiers) et le comité de stabilité des marchés financiers citent les trois mêmes points comme repères : un prêt d'au plus 90 % de la valeur, une charge annuelle du prêt d'au plus 40 % du revenu net annuel (13e et 14e salaires comptés), une durée d'au plus 35 ans. Les banques peuvent s'en écarter.
+@id	ui.buy.step.at_income	La part du revenu utilise ici votre salaire net mensuel tel qu'il figure dans l'onglet Revenus. Avec les 13e et 14e salaires comptés, la part est plus basse.
+@id	ui.buy.cost.uk_sdlt	Stamp Duty Land Tax
+@id	ui.buy.step.uk_sdlt	La Stamp Duty Land Tax s'applique en Angleterre et en Irlande du Nord, par tranches à partir du 1er avril 2025. Les primo-accédants ne paient rien jusqu'à 300 000 et 5 % de là jusqu'à 500 000. Au-dessus de 500 000, il n'y a pas d'allègement. Un logement supplémentaire coûte 5 points de pourcentage de plus dans chaque tranche.
+@id	ui.buy.step.uk_nations	L'Écosse et le pays de Galles ont leurs propres taxes sur l'achat d'un logement. Elles n'ont pas été lues pour cette carte. Les frais de solicitor (juriste) et d'expertise (survey) n'ont pas de montant officiel : saisissez ce qui vous est proposé.
+@id	ui.buy.step.uk_lti	Aucune limite fixe n'est vérifiée ici. Les prêteurs sont limités dans le nombre de nouveaux prêts immobiliers de 4,5 fois le revenu ou plus qu'ils peuvent accorder (15 % des nouveaux prêts, mesurés sur l'ensemble des prêteurs depuis le 28 octobre 2026). Un tel prêt est donc plus difficile à obtenir.
+@id	ui.buy.step.us_closing	Les frais de clôture (closing costs) représentent en général 2 à 5 % du prix, apport non compté. Le prêteur doit vous remettre un Loan Estimate (estimation du prêt) dans les trois jours ouvrables suivant votre demande : saisissez son total ici.
+@id	ui.buy.step.us_taxes	Les taxes de mutation et la taxe foncière relèvent du droit des États et des comtés et ne sont pas calculées ici.
+@id	ui.buy.check.us_pmi	Apport de 20 % ou plus (pas de private mortgage insurance)
+@id	ui.buy.check.us_term	Durée, qualified mortgage 30 ans
+@id	ui.buy.check.us_conforming	Prêt dans la limite conforming (un logement, valeur de base)
+@id	ui.buy.step.us_atr	Un prêteur doit établir, prendre en compte et documenter vos revenus, votre patrimoine, votre emploi, votre historique de crédit et vos dépenses mensuelles. Un qualified mortgage (prêt conforme à la norme légale) n'a pas de période où seuls les intérêts sont payés, pas de forte échéance finale et une durée d'au plus 30 ans. Aucune limite fixe du rapport entre dettes et revenus ne s'applique de façon générale. Les limites varient selon le produit de prêt et le prêteur.
+@id	ui.buy.step.us_pmi	Avec un apport inférieur à 20 %, un prêt classique peut exiger une private mortgage insurance (assurance hypothécaire privée). Vous pouvez demander à la résilier quand le solde doit, selon l'échéancier, atteindre 80 % de la valeur d'origine. Elle prend fin d'elle-même à 78 %. Son coût n'est pas calculé ici.
+@id	ui.buy.step.us_fha	Les prêts FHA (assurés par l'État fédéral) admettent des apports à partir de 3,5 % et comportent leur propre prime d'assurance hypothécaire (1,75 % au départ et une prime annuelle). Ils ne sont pas calculés ici. Les prêts au-dessus de la limite conforming sont des prêts jumbo, avec leurs propres conditions.
+@id	ui.buy.title	Acheter un logement
+@id	ui.buy.intro	Ce que l'achat coûte en plus du prix, le prêt qu'il exige et si votre revenu le supporte.
+@id	ui.buy.price	Prix du logement
+@id	ui.buy.own_funds	Vos fonds propres
+@id	ui.buy.contract	Contrat, avocat ou notaire
+@id	ui.buy.other	Autres frais
+@id	ui.buy.closing	Frais de clôture d'après le Loan Estimate
+@id	ui.buy.agent	Je paie un agent immobilier
+@id	ui.buy.first_time	Tous les acheteurs sont primo-accédants
+@id	ui.buy.additional	Je posséderai aussi un autre logement
+@id	ui.buy.loan_terms	Le prêt
+@id	ui.buy.rate	Taux d'intérêt par an
+@id	ui.buy.years	Durée en années
+@id	ui.buy.extra	Versement supplémentaire par mois
+@id	ui.buy.rise	Hausse de taux à tester, en points
+@id	ui.buy.other_debts	Autres mensualités de prêt par mois
+@id	ui.buy.accepted	Part du salaire net que vous acceptez pour les prêts
+@id	ui.buy.income_hint	Le salaire net vient de l'onglet Revenus.
+@id	ui.buy.costs_title	Frais annexes et fonds propres
+@id	ui.buy.costs_total	Frais annexes au total
+@id	ui.buy.costs_total_value	{total} ({share} du prix)
+@id	ui.buy.loan	Prêt nécessaire
+@id	ui.buy.own_needed	Fonds propres utilisés
+@id	ui.buy.us_range	Les frais de clôture se situent en général entre {low} et {high} pour ce prix.
+@id	ui.buy.relief	Allègement pour primo-accédants appliqué.
+@id	ui.buy.loan_title	Ce que coûte le prêt
+@id	ui.buy.payment	Mensualité
+@id	ui.buy.payment_rise	Mensualité après la hausse de taux
+@id	ui.buy.interest	Intérêts sur toute la durée
+@id	ui.buy.payoff	Remboursé après
+@id	ui.buy.payoff_value	{years} ans, {months} mois
+@id	ui.buy.interest_saved	Intérêts économisés grâce aux versements supplémentaires
+@id	ui.buy.balance_after	Reste dû après {years} ans
+@id	ui.buy.burden	Toutes les mensualités de prêt en part du salaire net
+@id	ui.buy.largest	Prêt le plus élevé que supporte la part acceptée
+@id	ui.buy.too_large	Le prêt nécessaire dépasse ce que supporte la part de revenu que vous acceptez.
+@id	ui.buy.checks_title	Repères
+@id	ui.buy.inside	Dans le repère
+@id	ui.buy.outside	Hors repère
+@id	ui.buy.note	Une estimation à taux fixe sur toute la durée. Une banque décide selon ses propres critères. Ceci n'est ni une offre ni un conseil.

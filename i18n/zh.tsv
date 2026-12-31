@@ -1646,3 +1646,70 @@
 @id	ui.energy.note	价格以您输入的为准,如果您已计入税费和电网费,则包含在内。更换之前请先查看合同约束期。
 @id	ui.energy.report_today	每年能源费用,现在的合同
 @id	ui.energy.report_offer	每年能源费用,报价 {number}
+@id	ui.buy.cost.at_transfer_tax	Grunderwerbsteuer(不动产购置税,3.5 %)
+@id	ui.buy.cost.at_register_ownership	土地登记簿,所有权登记(1.1 %)
+@id	ui.buy.cost.at_register_mortgage	土地登记簿,抵押权登记(贷款的 1.2 %)
+@id	ui.buy.cost.at_filing_fee	土地登记簿,申请费
+@id	ui.buy.cost.at_agent	中介费,含增值税的法定上限
+@id	ui.buy.cost.contract	合同、律师或公证人
+@id	ui.buy.cost.other	其他费用
+@id	ui.buy.step.at_tax	Grunderwerbsteuer(不动产购置税)为价格的 3.5 %,价格中所含的增值税也计算在内。家庭内部的转让和继承则按 Grundstueckswert(不动产计税价值)分级征税;这里不作计算。
+@id	ui.buy.step.at_register	土地登记簿登记所有权收取价格的 1.1 %,登记抵押权收取担保金额的 1.2 %;银行担保的金额往往高于贷款。自住房的费用减免对 2026 年 7 月 1 日起提交的申请已经终止。
+@id	ui.buy.step.at_agent	中介费以价格的 3 % 加 20 % 增值税为限(价值不超过 36,336.42 的为 4 %);可以协商。合同、公证人和托管账户没有官方收费标准:请输入对方给您的报价。
+@id	ui.buy.check.at_ltv	贷款与价值之比,指导值 90 %
+@id	ui.buy.check.at_burden	贷款负担占净收入之比,指导值 40 %
+@id	ui.buy.check.at_term	期限,指导值 35 年
+@id	ui.buy.step.at_guidance	有约束力的放贷规则(KIM-Verordnung)已于 2025 年 6 月 30 日终止。此后,FMA(金融市场监管局)和稳定委员会把同样的三点列为指导:贷款最多为价值的 90 %,每年的贷款负担最多为年净收入的 40 %(第 13 和第 14 个月工资计算在内),期限最长 35 年。银行可以偏离。
+@id	ui.buy.step.at_income	这里的收入占比使用「收入」选项卡上现有的每月实得工资。把第 13 和第 14 个月工资计算在内,占比会更低。
+@id	ui.buy.cost.uk_sdlt	Stamp Duty Land Tax
+@id	ui.buy.step.uk_sdlt	Stamp Duty Land Tax(土地印花税)适用于英格兰和北爱尔兰,自 2025 年 4 月 1 日起按档征收。首次购房者在 300,000 以内不用缴纳,从这里到 500,000 的部分缴纳 5 %;超过 500,000 则没有减免。再购置一套住房,每一档都要多付 5 个百分点。
+@id	ui.buy.step.uk_nations	苏格兰和威尔士对购房有各自的税种;本卡片没有查阅这些规则。事务律师(solicitor)费和房屋勘测(survey)费没有官方数字:请输入对方给您的报价。
+@id	ui.buy.step.uk_lti	这里不检查任何固定上限。贷款机构可以发放的、金额为收入 4.5 倍或以上的新按揭贷款数量受到限制(新增贷款的 15 %,自 2026 年 10 月 28 日起按各贷款机构合计衡量),因此这样的贷款更难获得。
+@id	ui.buy.step.us_closing	过户结算费用通常为价格的 2 % 到 5 %,首付不计算在内。贷款机构必须在您提出申请后的三个工作日内给您一份 Loan Estimate(贷款估算书):请在这里输入其中的总额。
+@id	ui.buy.step.us_taxes	转让税和房产税属于各州和各县的法律,这里不作计算。
+@id	ui.buy.check.us_pmi	首付为 20 % 或以上(无需 private mortgage insurance)
+@id	ui.buy.check.us_term	期限,qualified mortgage 30 年
+@id	ui.buy.check.us_conforming	贷款在合规贷款限额之内(单套住房,基准限额)
+@id	ui.buy.step.us_atr	贷款机构必须查明、考虑并记录您的收入、资产、就业情况、信用记录和每月支出。qualified mortgage(合格按揭贷款)没有只付利息的时期,没有期末一次性大额还款,期限最长 30 年。一般没有固定的债务收入比上限;上限因贷款产品和贷款机构而异。
+@id	ui.buy.step.us_pmi	首付低于 20 % 时,常规贷款可能要求 private mortgage insurance(私人按揭保险)。当余额按计划将降到原始价值的 80 % 时,您可以要求取消;到 78 % 时它会自行终止。它的费用这里不作计算。
+@id	ui.buy.step.us_fha	FHA(联邦住房管理局)贷款允许首付低至 3.5 %,并带有自己的按揭保险费(预付 1.75 % 外加每年的保险费);这里不作计算。超过合规贷款限额的贷款是 jumbo(大额)贷款,有各自的条件。
+@id	ui.buy.title	购买住房
+@id	ui.buy.intro	除价格之外购房还要花多少钱,需要多少贷款,以及您的收入能否承担。
+@id	ui.buy.price	住房价格
+@id	ui.buy.own_funds	您的自有资金
+@id	ui.buy.contract	合同、律师或公证人
+@id	ui.buy.other	其他费用
+@id	ui.buy.closing	Loan Estimate 上的过户结算费用
+@id	ui.buy.agent	我要付费给房产中介
+@id	ui.buy.first_time	所有购房人都是首次购房
+@id	ui.buy.additional	我同时还将拥有另一套住房
+@id	ui.buy.loan_terms	贷款
+@id	ui.buy.rate	年利率
+@id	ui.buy.years	期限(年)
+@id	ui.buy.extra	每月额外还款
+@id	ui.buy.rise	要测试的利率上升幅度(百分点)
+@id	ui.buy.other_debts	每月其他贷款还款
+@id	ui.buy.accepted	您接受用于贷款的实得工资比例
+@id	ui.buy.income_hint	实得工资取自「收入」选项卡。
+@id	ui.buy.costs_title	附带费用与自有资金
+@id	ui.buy.costs_total	附带费用合计
+@id	ui.buy.costs_total_value	{total}(占价格的 {share})
+@id	ui.buy.loan	所需贷款
+@id	ui.buy.own_needed	动用的自有资金
+@id	ui.buy.us_range	按这个价格,过户结算费用通常在 {low} 到 {high} 之间。
+@id	ui.buy.relief	已应用首次购房者减免。
+@id	ui.buy.loan_title	贷款的花费
+@id	ui.buy.payment	每月还款
+@id	ui.buy.payment_rise	利率上升后的每月还款
+@id	ui.buy.interest	整个期限内的利息
+@id	ui.buy.payoff	还清所需时间
+@id	ui.buy.payoff_value	{years} 年 {months} 个月
+@id	ui.buy.interest_saved	额外还款节省的利息
+@id	ui.buy.balance_after	{years} 年后仍欠
+@id	ui.buy.burden	全部贷款还款占实得工资的比例
+@id	ui.buy.largest	您接受的比例所能承担的最大贷款
+@id	ui.buy.too_large	所需贷款大于您接受的收入比例所能承担的金额。
+@id	ui.buy.checks_title	参考标准
+@id	ui.buy.inside	在范围内
+@id	ui.buy.outside	超出范围
+@id	ui.buy.note	按整个期限内利率固定作出的估算。银行按自己的标准决定;这不是报价,也不是建议。

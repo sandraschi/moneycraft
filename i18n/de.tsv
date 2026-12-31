@@ -1646,3 +1646,70 @@
 @id	ui.energy.note	Preise, wie Sie sie eingetragen haben, mit Steuern und Netzentgelten, falls Sie sie eingerechnet haben. Prüfen Sie die Bindungsfrist, bevor Sie wechseln.
 @id	ui.energy.report_today	Energie pro Jahr, Vertrag heute
 @id	ui.energy.report_offer	Energie pro Jahr, Angebot {number}
+@id	ui.buy.cost.at_transfer_tax	Grunderwerbsteuer (3,5 %)
+@id	ui.buy.cost.at_register_ownership	Grundbuch, Eintragung des Eigentums (1,1 %)
+@id	ui.buy.cost.at_register_mortgage	Grundbuch, Eintragung des Pfandrechts (1,2 % des Kredits)
+@id	ui.buy.cost.at_filing_fee	Grundbuch, Eingabengebühr
+@id	ui.buy.cost.at_agent	Maklerprovision, gesetzlicher Höchstbetrag mit USt.
+@id	ui.buy.cost.contract	Kaufvertrag, Anwalt oder Notar
+@id	ui.buy.cost.other	Sonstige Kosten
+@id	ui.buy.step.at_tax	Die Grunderwerbsteuer beträgt 3,5 % des Kaufpreises, samt der im Preis enthaltenen Umsatzsteuer. Übertragungen in der Familie und Erbschaften werden stattdessen nach einem Stufentarif vom Grundstückswert besteuert. Sie werden hier nicht berechnet.
+@id	ui.buy.step.at_register	Das Grundbuch verlangt als Eintragungsgebühr 1,1 % des Kaufpreises für die Eintragung des Eigentums und 1,2 % des besicherten Betrags für die Eintragung des Pfandrechts. Banken besichern oft mehr als den Kredit. Die Gebührenbefreiung für das Eigenheim gilt für Anträge ab 1. Juli 2026 nicht mehr.
+@id	ui.buy.step.at_agent	Die Maklerprovision ist auf 3 % des Kaufpreises zuzüglich 20 % USt. begrenzt (4 % bei Werten bis 36.336,42). Sie ist verhandelbar. Für Kaufvertrag, Notar und Treuhandkonto gibt es keinen amtlichen Tarif: Tragen Sie ein, was Ihnen angeboten wird.
+@id	ui.buy.check.at_ltv	Beleihungsquote, Richtwert 90 %
+@id	ui.buy.check.at_burden	Schuldendienstquote zum Nettoeinkommen, Richtwert 40 %
+@id	ui.buy.check.at_term	Laufzeit, Richtwert 35 Jahre
+@id	ui.buy.step.at_guidance	Die verbindliche Regel für die Kreditvergabe (KIM-Verordnung) ist am 30. Juni 2025 ausgelaufen. Seither nennen die FMA und das Finanzmarktstabilitätsgremium dieselben drei Punkte als Richtwerte: eine Beleihungsquote von höchstens 90 % des Werts, eine Schuldendienstquote von höchstens 40 % des Jahresnettoeinkommens (13. und 14. Gehalt eingerechnet), eine Laufzeit von höchstens 35 Jahren. Banken dürfen abweichen.
+@id	ui.buy.step.at_income	Der Einkommensanteil verwendet hier Ihren monatlichen Nettolohn, wie er im Tab Einkommen steht. Mit eingerechnetem 13. und 14. Gehalt ist der Anteil niedriger.
+@id	ui.buy.cost.uk_sdlt	Stamp Duty Land Tax
+@id	ui.buy.step.uk_sdlt	Stamp Duty Land Tax gilt in England und Nordirland, nach Stufen ab 1. April 2025. Wer zum ersten Mal kauft, zahlt bis 300.000 nichts und von dort bis 500.000 5 %. Über 500.000 gibt es keine Begünstigung. Eine weitere Wohnimmobilie kostet in jeder Stufe 5 Prozentpunkte mehr.
+@id	ui.buy.step.uk_nations	Schottland und Wales haben eigene Steuern auf den Kauf einer Wohnimmobilie. Sie wurden für diese Karte nicht gelesen. Für Anwalt (solicitor) und Gutachten (survey) gibt es keinen amtlichen Betrag: Tragen Sie ein, was Ihnen angeboten wird.
+@id	ui.buy.step.uk_lti	Hier wird keine feste Grenze geprüft. Kreditgeber sind darin beschränkt, wie viele neue Hypothekarkredite in Höhe des 4,5-Fachen des Einkommens oder mehr sie vergeben dürfen (15 % der Neuvergabe, seit 28. Oktober 2026 über die Kreditgeber hinweg gemessen). Ein solcher Kredit ist daher schwerer zu bekommen.
+@id	ui.buy.step.us_closing	Die Abschlusskosten (closing costs) betragen meist 2 bis 5 % des Kaufpreises, die Anzahlung nicht mitgerechnet. Der Kreditgeber muss Ihnen binnen drei Werktagen nach Ihrem Antrag einen Loan Estimate (Kostenaufstellung zum Kredit) geben: Tragen Sie dessen Summe hier ein.
+@id	ui.buy.step.us_taxes	Steuern auf die Übertragung und Grundsteuer sind Recht der Bundesstaaten und Countys und werden hier nicht berechnet.
+@id	ui.buy.check.us_pmi	Anzahlung von 20 % oder mehr (keine private mortgage insurance)
+@id	ui.buy.check.us_term	Laufzeit, qualified mortgage 30 Jahre
+@id	ui.buy.check.us_conforming	Kredit innerhalb des conforming limit (eine Wohneinheit, Basiswert)
+@id	ui.buy.step.us_atr	Ein Kreditgeber muss Ihr Einkommen, Ihr Vermögen, Ihre Beschäftigung, Ihre Kredithistorie und Ihre monatlichen Ausgaben ermitteln, berücksichtigen und dokumentieren. Eine qualified mortgage (Hypothekarkredit nach gesetzlichem Standard) hat keine Phase, in der nur Zinsen gezahlt werden, keine hohe Schlussrate und eine Laufzeit von höchstens 30 Jahren. Eine feste Grenze für das Verhältnis von Schulden zu Einkommen gilt nicht allgemein. Grenzen hängen vom Kreditprodukt und vom Kreditgeber ab.
+@id	ui.buy.step.us_pmi	Bei einer Anzahlung unter 20 % kann ein herkömmlicher Kredit eine private mortgage insurance (private Kreditausfallversicherung) verlangen. Sie können die Kündigung beantragen, wenn die Restschuld laut Plan 80 % des ursprünglichen Werts erreicht. Bei 78 % endet sie von selbst. Ihre Kosten werden hier nicht berechnet.
+@id	ui.buy.step.us_fha	FHA-Kredite (staatlich versichert) erlauben Anzahlungen ab 3,5 % und haben eine eigene Prämie für die Hypothekenversicherung (1,75 % vorab und eine jährliche Prämie). Sie werden hier nicht berechnet. Kredite über dem conforming limit sind jumbo-Kredite mit eigenen Bedingungen.
+@id	ui.buy.title	Eigenheim kaufen
+@id	ui.buy.intro	Was der Kauf zusätzlich zum Preis kostet, welchen Kredit er braucht und ob Ihr Einkommen ihn trägt.
+@id	ui.buy.price	Kaufpreis
+@id	ui.buy.own_funds	Ihre Eigenmittel
+@id	ui.buy.contract	Kaufvertrag, Anwalt oder Notar
+@id	ui.buy.other	Sonstige Kosten
+@id	ui.buy.closing	Abschlusskosten laut Loan Estimate
+@id	ui.buy.agent	Ich zahle einen Makler
+@id	ui.buy.first_time	Alle Käufer kaufen zum ersten Mal
+@id	ui.buy.additional	Ich werde auch eine weitere Wohnimmobilie besitzen
+@id	ui.buy.loan_terms	Der Kredit
+@id	ui.buy.rate	Zinssatz pro Jahr
+@id	ui.buy.years	Laufzeit in Jahren
+@id	ui.buy.extra	Zusätzliche Zahlung pro Monat
+@id	ui.buy.rise	Zinsanstieg zum Testen, in Punkten
+@id	ui.buy.other_debts	Andere Kreditraten pro Monat
+@id	ui.buy.accepted	Anteil des Nettolohns, den Sie für Kredite akzeptieren
+@id	ui.buy.income_hint	Der Nettolohn kommt aus dem Tab Einkommen.
+@id	ui.buy.costs_title	Kaufnebenkosten und Eigenmittel
+@id	ui.buy.costs_total	Kaufnebenkosten gesamt
+@id	ui.buy.costs_total_value	{total} ({share} des Kaufpreises)
+@id	ui.buy.loan	Benötigter Kredit
+@id	ui.buy.own_needed	Eingesetzte Eigenmittel
+@id	ui.buy.us_range	Die Abschlusskosten liegen bei diesem Preis meist zwischen {low} und {high}.
+@id	ui.buy.relief	Begünstigung für Erstkäufer angewendet.
+@id	ui.buy.loan_title	Was der Kredit kostet
+@id	ui.buy.payment	Rate pro Monat
+@id	ui.buy.payment_rise	Rate pro Monat nach dem Zinsanstieg
+@id	ui.buy.interest	Zinsen über die gesamte Laufzeit
+@id	ui.buy.payoff	Zurückgezahlt nach
+@id	ui.buy.payoff_value	{years} Jahre, {months} Monate
+@id	ui.buy.interest_saved	Durch die zusätzlichen Zahlungen gesparte Zinsen
+@id	ui.buy.balance_after	Restschuld nach {years} Jahren
+@id	ui.buy.burden	Alle Kreditraten als Anteil am Nettolohn
+@id	ui.buy.largest	Größter Kredit, den Ihr akzeptierter Anteil trägt
+@id	ui.buy.too_large	Der benötigte Kredit ist größer als das, was Ihr akzeptierter Anteil am Einkommen trägt.
+@id	ui.buy.checks_title	Orientierungspunkte
+@id	ui.buy.inside	Innerhalb
+@id	ui.buy.outside	Außerhalb
+@id	ui.buy.note	Eine Schätzung mit festem Zinssatz über die gesamte Laufzeit. Eine Bank entscheidet nach eigenen Maßstäben. Das ist kein Angebot und keine Beratung.

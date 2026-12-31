@@ -1648,3 +1648,70 @@
 @id	ui.energy.note	Prices as you typed them, with taxes and grid fees if you included them. Check the binding period before you switch.
 @id	ui.energy.report_today	Energy per year, contract today
 @id	ui.energy.report_offer	Energy per year, offer {number}
+@id	ui.buy.cost.at_transfer_tax	Grunderwerbsteuer (3.5 %)
+@id	ui.buy.cost.at_register_ownership	Land register, ownership (1.1 %)
+@id	ui.buy.cost.at_register_mortgage	Land register, mortgage (1.2 % of the loan)
+@id	ui.buy.cost.at_filing_fee	Land register, filing fee
+@id	ui.buy.cost.at_agent	Agent fee, legal maximum with VAT
+@id	ui.buy.cost.contract	Contract, lawyer or notary
+@id	ui.buy.cost.other	Other costs
+@id	ui.buy.step.at_tax	The Grunderwerbsteuer is 3.5 % of the price, VAT in the price included. Transfers within the family and inheritances are taxed by steps on the Grundstueckswert instead; they are not worked out here.
+@id	ui.buy.step.at_register	The land register takes 1.1 % of the price for entering ownership and 1.2 % of the secured amount for entering the mortgage; banks often secure more than the loan. The fee exemption for a home ended for filings from 1 July 2026.
+@id	ui.buy.step.at_agent	The agent fee is limited to 3 % of the price plus 20 % VAT (4 % for values up to 36,336.42); it can be negotiated. Contract, notary and trust account have no official tariff: type what you are quoted.
+@id	ui.buy.check.at_ltv	Loan to value, guidance 90 %
+@id	ui.buy.check.at_burden	Loan burden to net income, guidance 40 %
+@id	ui.buy.check.at_term	Term, guidance 35 years
+@id	ui.buy.step.at_guidance	The binding lending rule (KIM-Verordnung) ended on 30 June 2025. Since then the FMA and the stability board name the same three points as guidance: a loan of at most 90 % of the value, a yearly loan burden of at most 40 % of yearly net income (13th and 14th salary counted), a term of at most 35 years. Banks may deviate.
+@id	ui.buy.step.at_income	The income share here uses your monthly take-home pay as it stands on the Income tab. With the 13th and 14th salary counted the share is lower.
+@id	ui.buy.cost.uk_sdlt	Stamp Duty Land Tax
+@id	ui.buy.step.uk_sdlt	Stamp Duty Land Tax applies in England and Northern Ireland, by bands from 1 April 2025. First-time buyers pay nothing up to 300,000 and 5 % from there to 500,000; above 500,000 there is no relief. A further home costs 5 percentage points more in every band.
+@id	ui.buy.step.uk_nations	Scotland and Wales have their own taxes on buying a home; they were not read for this card. Solicitor and survey fees have no official figure: type what you are quoted.
+@id	ui.buy.step.uk_lti	No fixed limit is checked here. Lenders are limited in how many new mortgages of 4.5 times income or more they may grant (15 % of new lending, measured across lenders since 28 October 2026), so such a loan is harder to get.
+@id	ui.buy.step.us_closing	Closing costs usually come to 2 to 5 % of the price, the down payment not counted. The lender must give you a Loan Estimate within three business days of your application: type its total here.
+@id	ui.buy.step.us_taxes	Transfer taxes and property tax are state and county law and are not worked out here.
+@id	ui.buy.check.us_pmi	Down payment of 20 % or more (no private mortgage insurance)
+@id	ui.buy.check.us_term	Term, qualified mortgage 30 years
+@id	ui.buy.check.us_conforming	Loan within the conforming limit (one unit, baseline)
+@id	ui.buy.step.us_atr	A lender must find out, consider and document your income, assets, employment, credit history and monthly expenses. A qualified mortgage has no interest-only period, no balloon payment and a term of at most 30 years. No fixed debt-to-income limit applies in general; limits vary by loan product and lender.
+@id	ui.buy.step.us_pmi	With a down payment below 20 % a conventional loan may require private mortgage insurance. You can ask to cancel it when the balance is scheduled to reach 80 % of the original value; it ends by itself at 78 %. Its cost is not worked out here.
+@id	ui.buy.step.us_fha	FHA loans allow down payments from 3.5 % and carry their own mortgage insurance premium (1.75 % up front and a yearly premium); they are not worked out here. Loans above the conforming limit are jumbo loans with terms of their own.
+@id	ui.buy.title	Buying a home
+@id	ui.buy.intro	What the purchase costs on top of the price, the loan it needs and whether your income carries it.
+@id	ui.buy.price	Price of the home
+@id	ui.buy.own_funds	Your own funds
+@id	ui.buy.contract	Contract, lawyer or notary
+@id	ui.buy.other	Other costs
+@id	ui.buy.closing	Closing costs from the Loan Estimate
+@id	ui.buy.agent	I pay an estate agent
+@id	ui.buy.first_time	Everyone buying is a first-time buyer
+@id	ui.buy.additional	I will own another home as well
+@id	ui.buy.loan_terms	The loan
+@id	ui.buy.rate	Interest rate per year
+@id	ui.buy.years	Term in years
+@id	ui.buy.extra	Extra payment per month
+@id	ui.buy.rise	Rate rise to test, in points
+@id	ui.buy.other_debts	Other loan payments per month
+@id	ui.buy.accepted	Share of take-home pay you accept for loans
+@id	ui.buy.income_hint	The take-home pay comes from the Income tab.
+@id	ui.buy.costs_title	Side costs and own funds
+@id	ui.buy.costs_total	Side costs in all
+@id	ui.buy.costs_total_value	{total} ({share} of the price)
+@id	ui.buy.loan	Loan needed
+@id	ui.buy.own_needed	Own funds used
+@id	ui.buy.us_range	Closing costs usually come to between {low} and {high} for this price.
+@id	ui.buy.relief	First-time buyer relief applied.
+@id	ui.buy.loan_title	What the loan costs
+@id	ui.buy.payment	Payment per month
+@id	ui.buy.payment_rise	Payment per month after the rate rise
+@id	ui.buy.interest	Interest over the whole term
+@id	ui.buy.payoff	Repaid after
+@id	ui.buy.payoff_value	{years} years, {months} months
+@id	ui.buy.interest_saved	Interest saved by the extra payments
+@id	ui.buy.balance_after	Still owed after {years} years
+@id	ui.buy.burden	All loan payments as a share of take-home pay
+@id	ui.buy.largest	Largest loan your accepted share carries
+@id	ui.buy.too_large	The loan needed is larger than what your accepted share of income carries.
+@id	ui.buy.checks_title	Reference points
+@id	ui.buy.inside	Inside
+@id	ui.buy.outside	Outside
+@id	ui.buy.note	An estimate with a fixed rate over the whole term. A bank decides by its own standards; this is not an offer and not advice.

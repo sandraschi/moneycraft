@@ -1646,3 +1646,70 @@
 @id	ui.energy.note	価格は入力したとおりで、税と送配電料金は、含めて入力した場合に含まれます。切り替える前に、契約の拘束期間を確認してください。
 @id	ui.energy.report_today	年間のエネルギー費用、現在の契約
 @id	ui.energy.report_offer	年間のエネルギー費用、オファー{number}
+@id	ui.buy.cost.at_transfer_tax	Grunderwerbsteuer(不動産取得税、3.5 %)
+@id	ui.buy.cost.at_register_ownership	土地登記簿、所有権(1.1 %)
+@id	ui.buy.cost.at_register_mortgage	土地登記簿、抵当権(ローン額の1.2 %)
+@id	ui.buy.cost.at_filing_fee	土地登記簿、申請手数料
+@id	ui.buy.cost.at_agent	仲介手数料、付加価値税込みの法定上限
+@id	ui.buy.cost.contract	契約、弁護士または公証人
+@id	ui.buy.cost.other	その他の費用
+@id	ui.buy.step.at_tax	Grunderwerbsteuer(不動産取得税)は価格の3.5 %で、価格に含まれる付加価値税も対象になります。家族内の譲渡と相続は、代わりにGrundstueckswert(土地価値)に対して段階的に課税されます。それらはここでは計算しません。
+@id	ui.buy.step.at_register	土地登記簿は、所有権の登記に価格の1.1 %、抵当権の登記に担保される額の1.2 %を徴収します。銀行はローン額より多い額を担保にすることがよくあります。住まいについての手数料免除は、2026年7月1日以降の申請分から終了しました。
+@id	ui.buy.step.at_agent	仲介手数料は、価格の3 %に20 %の付加価値税を加えた額までに制限されています(36,336.42までの価額では4 %)。交渉することができます。契約、公証人、信託口座には公定の料金表がありません。提示された額を入力してください。
+@id	ui.buy.check.at_ltv	物件価値に対するローンの割合、目安90 %
+@id	ui.buy.check.at_burden	手取り収入に対するローン負担、目安40 %
+@id	ui.buy.check.at_term	期間、目安35年
+@id	ui.buy.step.at_guidance	拘束力のある融資規則(KIM-Verordnung、住宅ローンの融資基準を定めた規則)は2025年6月30日に終了しました。それ以降、FMA(金融市場監督庁)と安定委員会は、同じ3点を目安として示しています。物件価値の90 %以下のローン、年間の手取り収入(13か月目と14か月目の給与を含む)の40 %以下の年間ローン負担、35年以下の期間です。銀行はこれと異なる扱いをすることができます。
+@id	ui.buy.step.at_income	ここでの収入に対する割合には、「収入」タブにある現在の月々の手取りを使います。13か月目と14か月目の給与を含めると、割合は低くなります。
+@id	ui.buy.cost.uk_sdlt	Stamp Duty Land Tax(土地印紙税)
+@id	ui.buy.step.uk_sdlt	Stamp Duty Land Taxはイングランドと北アイルランドで適用され、2025年4月1日からの税率区分によります。初めて購入する人は300,000まで何も支払わず、そこから500,000までは5 %を支払います。500,000を超えると軽減はありません。追加の住まいは、すべての区分で5パーセントポイント高くなります。
+@id	ui.buy.step.uk_nations	スコットランドとウェールズには、住まいの購入にかかる独自の税があります。このカードではそれらを調べていません。solicitor(事務弁護士)と建物調査の費用には公定の額がありません。提示された額を入力してください。
+@id	ui.buy.step.uk_lti	ここでは固定の上限を確認しません。貸し手は、収入の4.5倍以上の新規住宅ローンを供与できる件数に制限を受けています(新規融資の15 %、2026年10月28日からは貸し手全体を通じて測定)。そのため、そのようなローンは受けにくくなります。
+@id	ui.buy.step.us_closing	クロージング費用は通常、価格の2から5 %で、頭金は含みません。貸し手は、申し込みから3営業日以内にLoan Estimate(融資見積書)をあなたに渡さなければなりません。その合計をここに入力してください。
+@id	ui.buy.step.us_taxes	譲渡税と固定資産税は州と郡の法律によるもので、ここでは計算しません。
+@id	ui.buy.check.us_pmi	頭金20 %以上(private mortgage insuranceなし)
+@id	ui.buy.check.us_term	期間、qualified mortgageは30年
+@id	ui.buy.check.us_conforming	適合ローン上限内のローン(1戸、基準額)
+@id	ui.buy.step.us_atr	貸し手は、あなたの収入、資産、雇用、信用履歴、毎月の支出を調べ、考慮し、記録しなければなりません。qualified mortgage(適格住宅ローン)には、利息のみを支払う期間もバルーン返済(最終回の一括返済)もなく、期間は30年以下です。収入に対する債務の比率の固定上限は、一般には適用されません。上限はローン商品と貸し手によって異なります。
+@id	ui.buy.step.us_pmi	頭金が20 %未満の場合、通常のローン(conventional loan)ではprivate mortgage insurance(民間住宅ローン保険)が求められることがあります。残高が当初の価値の80 %に達する予定の時点で、解約を求めることができます。78 %になると自動的に終了します。その費用はここでは計算しません。
+@id	ui.buy.step.us_fha	FHAローン(連邦住宅局の保険が付くローン)は3.5 %からの頭金を認め、独自の住宅ローン保険料(前払いの1.75 %と年間保険料)がかかります。これらはここでは計算しません。適合ローン上限を超えるローンはjumboローン(大口ローン)で、独自の条件があります。
+@id	ui.buy.title	住まいの購入
+@id	ui.buy.intro	購入で価格に加えてかかる費用、必要なローン、そしてあなたの収入でそれを負担できるかどうかです。
+@id	ui.buy.price	住まいの価格
+@id	ui.buy.own_funds	あなたの自己資金
+@id	ui.buy.contract	契約、弁護士または公証人
+@id	ui.buy.other	その他の費用
+@id	ui.buy.closing	Loan Estimateにあるクロージング費用
+@id	ui.buy.agent	不動産仲介業者に支払う
+@id	ui.buy.first_time	購入者全員が初めての購入
+@id	ui.buy.additional	ほかにも住まいを所有することになる
+@id	ui.buy.loan_terms	ローン
+@id	ui.buy.rate	年利
+@id	ui.buy.years	期間(年)
+@id	ui.buy.extra	1か月あたりの追加返済
+@id	ui.buy.rise	試す金利上昇(ポイント)
+@id	ui.buy.other_debts	1か月あたりのほかのローン返済
+@id	ui.buy.accepted	ローンに充ててよいとする手取りの割合
+@id	ui.buy.income_hint	手取りは「収入」タブから取得します。
+@id	ui.buy.costs_title	諸費用と自己資金
+@id	ui.buy.costs_total	諸費用の合計
+@id	ui.buy.costs_total_value	{total}(価格の{share})
+@id	ui.buy.loan	必要なローン
+@id	ui.buy.own_needed	使う自己資金
+@id	ui.buy.us_range	この価格では、クロージング費用は通常{low}から{high}の間です。
+@id	ui.buy.relief	初めての購入者向けの軽減を適用しました。
+@id	ui.buy.loan_title	ローンにかかる費用
+@id	ui.buy.payment	1か月あたりの返済
+@id	ui.buy.payment_rise	金利上昇後の1か月あたりの返済
+@id	ui.buy.interest	全期間の利息
+@id	ui.buy.payoff	完済までの期間
+@id	ui.buy.payoff_value	{years}年{months}か月
+@id	ui.buy.interest_saved	追加返済で節約できる利息
+@id	ui.buy.balance_after	{years}年後の残高
+@id	ui.buy.burden	手取りに対するすべてのローン返済の割合
+@id	ui.buy.largest	充ててよいとした割合で負担できる最大のローン
+@id	ui.buy.too_large	必要なローンは、充ててよいとした収入の割合で負担できる額を超えています。
+@id	ui.buy.checks_title	参考基準
+@id	ui.buy.inside	範囲内
+@id	ui.buy.outside	範囲外
+@id	ui.buy.note	全期間を固定金利とした概算です。銀行は独自の基準で判断します。これはオファーでも助言でもありません。
