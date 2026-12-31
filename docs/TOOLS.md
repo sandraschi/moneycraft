@@ -133,10 +133,10 @@ Differences from the CLI worth knowing:
 moneycraft-cli plan <topic> [--country at|us|uk] [--year N] [--json '{...}']
 ```
 
-Fifteen topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
-`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `sickness`, `rules`. The first seven need no country and no year. `salary`,
+Seventeen topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
+`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `sickness`, `pension_extras`, `work`, `rules`. The first seven need no country and no year. `salary`,
 `retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`, `uk`, `gb`) and use a
-tax-year table. `health` and `student_loan` are for `--country us` only, `support`, `job_loss` and `sickness` answer for all three countries. The United Kingdom has
+tax-year table. `health` and `student_loan` are for `--country us` only, `support`, `job_loss`, `sickness` and `work` answer for all three countries, `pension_extras` for `at` and `uk`. The United Kingdom has
 one table: 2026, which is the tax year 6 April 2026 to 5 April 2027.
 
 **Estimates, not advice.** Results of `salary`, `retirement`, `health`, `student_loan` and `rules` are estimates for
@@ -708,6 +708,83 @@ pay. UK contracts with better sick pay, the ESA work-related activity group (365
 the higher health element of 429.80 are in the steps, not in the amounts. Sources:
 `docs/SOCIAL_SOURCES_AT_WORK.md` sections 5 and 6, `docs/SOCIAL_SOURCES_UK.md` sections 4, 5
 and 7, `docs/SOCIAL_SOURCES_US.md` sections 6 to 8; not checked by a second reader.
+
+### pension_extras
+
+Pension rules beside the main estimate: what can raise a state pension, start it earlier or
+top up a low one. `--country at` (2026, 2027) and `uk` (2026). The USA gets a hint, not a list.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `age` | integer | Age today (default 45) |
+| `pension_monthly` | number | The state pension you expect per month, before tax; Austria: one of the 14 payments |
+| `other_income_monthly` | number | Other net income per month in retirement |
+| `couple` | boolean | Living with a spouse or registered partner |
+| `children` | integer | Children you mainly raised |
+| `insured_years`, `heavy_work_years`, `months_before_20` | number | Austria: insured years so far, heavy-work years in the last 20, months worked before 20 |
+| `qualifying_years`, `savings`, `defer_years` | number | United Kingdom: qualifying years at State Pension age, savings, years of putting the pension off |
+
+`moneycraft-cli plan pension_extras --country at --year 2026 --json '{"age": 58, "pension_monthly": 1100, "insured_years": 38, "heavy_work_years": 12, "months_before_20": 30, "children": 2}'`
+
+```json
+{ "tax_year": 2026, "currency": "EUR", "estimate": true,
+  "report": { "figures_year": 2026, "options": [
+    { "key": "at_ausgleichszulage", "fit": "likely", "amount_monthly": 208.39, "cost": null, "payback_years": null,
+      "name": "Ausgleichszulage (top-up of a low pension)", "text": "...", "source": { "label": "...", "url": "..." } },
+    { "key": "at_schwerarbeit", "fit": "check", "amount_monthly": null },
+    { "key": "at_fruehstarter", "fit": "likely", "amount_monthly": 36.6 },
+    { "key": "at_kindererziehung", "fit": "likely", "amount_monthly": 301.24 } ] } }
+```
+
+`fit` is `likely`, `check` or `no`, as in `support`. Austria has seven options:
+Ausgleichszulage, Schwerarbeitspension, Langzeitversichertenpension, Fruehstarterbonus,
+Kindererziehungszeiten, Pensionssplitting, Teilpension. The United Kingdom has four: Pension
+Credit, voluntary contributions for missing years (with `cost` and `payback_years`),
+National Insurance credits, and deferring. With `{"age": 60, "pension_monthly": 780,
+"qualifying_years": 27, "savings": 12000, "defer_years": 1}`: Pension Credit 234.00 a month;
+six missing years cost 5,740.80 for 179.25 a month, paid back after 2.7 years; one year of
+deferral gives up 9,360.00 for 45.07 a month, paid back after 17.3 years.
+
+Limits: the early pensions are judged from the insured years reached by 60 or 62, counting
+every year from today as insured; unemployment years and the birth-year rule for women are
+in the text, not in the test. The child-raising figure is the most (four years per child at
+the 2026 value). The Pensionsbonus is in topic `support`. Savings Credit, the additions to
+Pension Credit and the contracted-out deduction are not worked out. Sources:
+`docs/SOCIAL_SOURCES_AT_SUPPORT.md` section 1, `docs/SOCIAL_SOURCES_AT_WORK.md` section 7,
+`docs/PENSION_SOURCES_UK.md` sections 1, 3, 4 and 5; not checked by a second reader.
+
+### work
+
+Work in change: what a pay cut does to the plan, what a retraining costs against the cash at
+hand, what a basic income would change, and links to published occupation outlooks. All
+three countries, 2026 and 2027. No forecast figures and no verdict on a job.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `net_monthly`, `monthly_costs`, `cash` | number | Take-home pay, household costs, cash that can be used |
+| `pay_drop` | number | Share of the pay that falls away, 0 to 1 (default 0.2) |
+| `basic_income_monthly` | number | A basic income per month, if one were paid |
+| `course_cost` | number | Cost of a course or degree in all |
+| `months_training` | integer | Months of training without pay (default 6) |
+| `training_support_monthly` | number | Support per month you expect; 0 uses the published Austrian minimum where one is known |
+
+`moneycraft-cli plan work --country at --year 2027 --json '{"net_monthly": 3000, "monthly_costs": 2600, "cash": 6000, "pay_drop": 0.2, "course_cost": 2000, "months_training": 6}'`
+
+```json
+{ "tax_year": 2027, "currency": "EUR", "estimate": true,
+  "report": { "income_after_cut": 2400.0, "shortfall_after_cut": 200.0, "months_covered": 30.0,
+    "cut_without_gap": 0.133, "training_support_used": 1304.88, "support_is_minimum": true,
+    "training_cash_needed": 9770.75, "training_cash_left": -3770.75,
+    "steps": [ { "key": "at_wbz_what", "text": "Weiterbildungszeit replaced the Bildungskarenz on 1 January 2026: ..." } ],
+    "outlook": [ { "key": "...", "title": "...", "publisher": "...", "date": "...", "url": "..." } ],
+    "training": [] } }
+```
+
+The one published figure in the sums is the Austrian minimum of the Weiterbildungsbeihilfe,
+42.90 a day in 2027; no value for 2026 was found, so 2026 counts no support unless you give
+one. `outlook` and `training` are links from `docs/WORK_SOURCES.md`, each with the date
+printed on the page. Sources: `docs/SOCIAL_SOURCES_AT_WORK.md` section 3,
+`docs/WORK_SOURCES.md`; not checked by a second reader.
 
 ### rules
 

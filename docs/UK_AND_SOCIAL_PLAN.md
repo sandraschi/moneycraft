@@ -137,8 +137,8 @@ Hiring and career paths as advice are not planned: there is no official source f
    Income tab (`docs/TAX_SOURCES_UK_SCOTLAND.md`).
 2. Support finder: answered by Sandra on 2026-12-31: Vienna only; other cities and Laender
    are to be done and the app says so.
-3. W1: is linking to published occupation studies enough, or should figures from one
-   named study be shown inside the app?
+3. W1: answered by Sandra on 2026-12-31: links only. The app links to published occupation
+   studies and shows no forecast figures.
 
 ## 8. Status, 2026-12-31
 
@@ -213,4 +213,4 @@ Hiring and career paths as advice are not planned: there is no official source f
     and says so.
   - USA: the sources name no federal sick pay and only California's state program; SSDI has
     no formula in the sources. Three lines, one amount (SSI).
-- Not built yet: S4, S5, W1.
+- Built on 2026-12-31: S4 and S5 as "More pension rules" (topic `pension_extras`), W1 as "Work in change" (topic `work`) with links only. Open in them: Savings Credit, the contracted-out deduction, widow and orphan pensions; retraining support in the UK and the USA is linked, not worked out; no IMF report and nothing for Scotland, Wales and Northern Ireland was read for W1.

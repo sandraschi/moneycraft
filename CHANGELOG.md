@@ -56,6 +56,16 @@ Work of 2026-12-29, in the source but not in a download yet.
   the waiting period for the Austrian invalidity pension, how long the cash lasts, and the
   steps with deadlines. Also as the topic `sickness` and as a report section once the answers
   are changed. Pensions and US disability insurance are named without an amount.
+- More pension rules for Austria and the United Kingdom (Planner > Retirement, topic
+  `pension_extras`): Ausgleichszulage, Schwerarbeitspension, Langzeitversichertenpension,
+  Fruehstarterbonus, Kindererziehungszeiten, Pensionssplitting and Teilpension; Pension Credit,
+  voluntary contributions for missing years with cost and payback, National Insurance credits
+  and deferring. Each with how well your answers fit and the official page.
+- Work in change (Planner > Safety, topic `work`): what a pay cut does to the plan, what a
+  retraining costs against your cash, a basic income as a line of income, the Austrian
+  Weiterbildungszeit, and links to published occupation outlooks with their dates
+  (`docs/WORK_SOURCES.md`). The app shows no forecast figures and gives no verdict on a job.
+  Both cards in seven languages (61 rows).
 - Losing a job, 2026-12-31: Planner > Safety has a card "If you lose your job" for all three
   countries: the benefit per month, for how many weeks, the wait at the start, what follows
   (Notstandshilfe, Universal Credit), statutory redundancy pay in the United Kingdom, the
