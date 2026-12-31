@@ -51,6 +51,12 @@ Work of 2026-12-29, in the source but not in a download yet.
   `housing_cost` (`moneycraft-cli plan housing_cost`, `finance_plan`), as a tile on the
   Overview, a fourth step in the first-run guide and a section in the report. The other
   slices of `docs/HOUSING_PLAN.md` are not built.
+- Housing, 2026-12-31, slices H2 and H3: Planner > Housing has "Moving out and sharing" (cash
+  needed on day one, months of saving, rent split by room size and bills by head; the deposit
+  assumed as usual in Austria or at the legal cap in England when none is typed) and "Energy
+  offers" (today's contract against up to two offers, first year and after, from typed
+  prices). Topics `moving` and `energy`; lines in the Housing section of the report; seven
+  languages (59 rows).
 - Long illness, 2026-12-31: Planner > Safety has a card "If you fall ill for a long time" for
   all three countries: who pays in which order, for how many weeks, about how much per month,
   the waiting period for the Austrian invalidity pension, how long the cash lasts, and the

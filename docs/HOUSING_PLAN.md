@@ -22,11 +22,13 @@ as a separate craft app). The decision for now is: build it inside MoneyCraft.
 
 ## Status on 2026-12-31
 
-Built: slice H1 only. Planner > Housing asks the two onboarding questions, takes the
+Built: slices H1, H2 and H3 (H3 in part). Planner > Housing asks the two onboarding questions, takes the
 monthly costs and shows the total, the share of net income and what is left. The topic
-`housing_cost` does the same from the command line and MCP. The other ten parts are listed
-on the tab as "planned". No figure from the source files is used by the app yet; H1 needs
-none.
+`housing_cost` does the same from the command line and MCP. The other eight parts are listed
+on the tab as "planned". H2 (topic `moving`) uses two source figures: the usual Austrian deposit
+of 3 gross monthly rents and the English deposit cap. H3 (topic `energy`) uses typed prices
+only; not built from it: typical use without a bill, the split of the yearly running-cost
+statement, the district heating price build-up.
 
 Sources read on 2026-12-30, each value with its page and a quote:
 

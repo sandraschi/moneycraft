@@ -133,8 +133,8 @@ Differences from the CLI worth knowing:
 moneycraft-cli plan <topic> [--country at|us|uk] [--year N] [--json '{...}']
 ```
 
-Seventeen topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
-`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `sickness`, `pension_extras`, `work`, `rules`. The first seven need no country and no year. `salary`,
+Nineteen topics: `budget`, `housing_cost`, `moving`, `energy`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
+`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `sickness`, `pension_extras`, `work`, `rules`. `moving` needs a country and no year; the other topics up to `savings` need neither. `salary`,
 `retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`, `uk`, `gb`) and use a
 tax-year table. `health` and `student_loan` are for `--country us` only, `support`, `job_loss`, `sickness` and `work` answer for all three countries, `pension_extras` for `at` and `uk`. The United Kingdom has
 one table: 2026, which is the tax year 6 April 2026 to 5 April 2027.
@@ -216,6 +216,67 @@ year, no built-in figures.
 
 `by_use` is heating plus electricity, the part that changes with use. `share_of_income` is
 missing when `net_income` is 0.
+
+### moving
+
+Moving out and sharing: the cash a move needs on day one, how long saving for it takes, and
+a split of rent by room size and of bills by head. Needs `--country`, no year.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `rent_monthly`, `bills_monthly` | number | Rent and bills of the whole new home per month |
+| `people` | integer | People living there, you included (default 1) |
+| `room_sizes` | list of numbers | Room sizes, yours first; one per person, else the rent is split equally |
+| `deposit` | number | Your part of the deposit; 0 uses the usual Austrian amount or the English cap |
+| `agent_fee`, `furnishing`, `moving_costs` | number | One-off costs |
+| `overlap_months`, `cost_today_monthly` | number | Months the old home is still paid, and what it costs per month |
+| `saved`, `saving_monthly` | number | Money set aside and what you can save per month |
+
+`moneycraft-cli plan moving --country at --json '{"rent_monthly": 1200, "bills_monthly": 180, "people": 3, "room_sizes": [20, 15, 15], "furnishing": 800, "moving_costs": 200, "saved": 1000, "saving_monthly": 300}'`
+
+```json
+{ "success": true, "topic": "moving",
+  "report": { "my_monthly": 540.0, "change_monthly": 540.0, "deposit_used": 1620.0, "deposit_basis": "at_usual",
+    "deposit_above_cap": false, "agent_fee_to_check": false, "overlap_cost": 0.0,
+    "cash_day_one": 2620.0, "still_missing": 1620.0, "months_to_save": 5.4,
+    "shares": [ { "person": 1, "rent": 480.0, "bills": 60.0, "total": 540.0 },
+                { "person": 2, "rent": 360.0, "bills": 60.0, "total": 420.0 } ],
+    "steps": [ { "key": "at_deposit", "text": "..." } ], "sources": [ { "label": "...", "url": "..." } ] } }
+```
+
+`deposit_basis` is `own`, `at_usual` (Austria: 3 gross monthly rents are usual; the law names
+no maximum), `uk_cap` (England: 5 weeks' rent, 6 from a yearly rent of 50,000) or `none` (USA:
+state law, nothing assumed). `cash_day_one` is deposit, agent fee, furnishing, moving costs
+and the overlap; the first rent of the new home is not in it. `months_to_save` counts no
+interest. Scotland, Wales and Northern Ireland and US state rules were not read. Sources:
+`docs/HOUSING_SOURCES_AT_RENT.md` sections 2 and 3, `docs/HOUSING_SOURCES_UK.md` section 5,
+`docs/HOUSING_SOURCES_US.md` section 11; not checked by a second reader.
+
+### energy
+
+Energy offers: what today's contract and up to two offers cost in the first year and from
+the second, so a welcome bonus does not hide the lasting price. No country, no year; every
+price is typed, the app holds no tariffs.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `use_kwh_year` | number | Use per year in kWh, from the last bill |
+| `offers` | list | Up to three; the first is today's contract. Each: `base_fee_year`, `price_kwh`, `bonus_first_year` |
+
+`moneycraft-cli plan energy --json '{"use_kwh_year": 3000, "offers": [{"base_fee_year": 60, "price_kwh": 0.30}, {"base_fee_year": 48, "price_kwh": 0.25, "bonus_first_year": 100}]}'`
+
+```json
+{ "success": true, "topic": "energy",
+  "report": { "cheapest_later": 2, "cheapest_first_year": 2, "bonus_hides_price": false,
+    "offers": [ { "offer": 1, "first_year": 960.0, "later_year": 960.0, "later_monthly": 80.0,
+                  "saving_first_year": 0.0, "saving_later_year": 0.0 },
+                { "offer": 2, "first_year": 698.0, "later_year": 798.0, "later_monthly": 66.5,
+                  "saving_first_year": 262.0, "saving_later_year": 162.0 } ] } }
+```
+
+Savings are against today's contract at its lasting price. Not built from slice H3: typical
+use when the bill is unknown, a split of the yearly running-cost statement, district heating
+price build-up, binding periods in the sums.
 
 ### emergency
 
