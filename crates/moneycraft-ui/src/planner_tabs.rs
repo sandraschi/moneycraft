@@ -318,6 +318,7 @@ pub(crate) fn safety_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     );
     crate::planner_job_loss::job_loss_card(ui, state, pal);
     crate::planner_sickness::sickness_card(ui, state, pal);
+    crate::planner_work::work_card(ui, state, pal);
 }
 
 fn items_editor(ui: &mut Ui, id: &str, items: &mut Vec<Item>, sym: &str, new_name: &str) {
@@ -624,6 +625,7 @@ pub(crate) fn retirement_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palett
         Country::Us => retirement_us(ui, state, pal),
         Country::Uk => crate::planner_uk::retirement_tab(ui, state, pal),
     }
+    crate::planner_pension_extras::pension_extras_card(ui, state, pal);
 }
 
 fn retirement_at(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {

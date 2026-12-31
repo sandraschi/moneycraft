@@ -529,11 +529,17 @@ pub fn build(state: &PlannerState) -> PlanReport {
         sections.push(s);
     }
 
+    if let Some(section) = crate::planner_pension_extras::report_section(state, sym) {
+        sections.push(section);
+    }
     // Losing a job: only once the person has changed the answers of the card.
     if let Some(section) = crate::planner_job_loss::report_section(state, sym) {
         sections.push(section);
     }
     if let Some(section) = crate::planner_sickness::report_section(state, sym) {
+        sections.push(section);
+    }
+    if let Some(section) = crate::planner_work::report_section(state, sym) {
         sections.push(section);
     }
 

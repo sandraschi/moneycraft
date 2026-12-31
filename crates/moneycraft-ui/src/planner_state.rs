@@ -299,6 +299,10 @@ pub struct PlannerState {
     pub job_loss: moneycraft_core::planner::job_loss::JobLossInput,
     /// Answers of "If you fall ill for a long time" on the Safety tab.
     pub sickness: moneycraft_core::planner::sickness::SicknessInput,
+    /// Answers of "Work in change" on the Safety tab.
+    pub work_change: moneycraft_core::planner::work_change::WorkChangeInput,
+    /// Answers of "More pension rules" on the Retirement tab.
+    pub pension_extras: moneycraft_core::planner::pension_extras::PensionExtrasInput,
     /// Answers of the Support tab for the USA.
     pub us_support: moneycraft_core::planner::support::SupportInput,
     /// Answers of the Support tab for the United Kingdom.
@@ -381,6 +385,8 @@ impl Default for PlannerState {
             },
             job_loss: moneycraft_core::planner::job_loss::JobLossInput::default(),
             sickness: moneycraft_core::planner::sickness::SicknessInput::default(),
+            work_change: moneycraft_core::planner::work_change::WorkChangeInput::default(),
+            pension_extras: moneycraft_core::planner::pension_extras::PensionExtrasInput::default(),
             us_support: moneycraft_core::planner::support::SupportInput {
                 net_income: CountryPlan::example(Country::Us).budget.net_income,
                 ..Default::default()

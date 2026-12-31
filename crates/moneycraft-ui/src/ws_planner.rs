@@ -192,7 +192,7 @@ fn tiles(ui: &mut Ui, pal: &Palette, items: &[(&str, String, egui::Color32, Opti
 }
 
 /// The sibling app for scenario planning of the whole economy.
-const UBICRAFT_URL: &str = "https://github.com/sandraschi/ubicraft";
+pub(crate) const UBICRAFT_URL: &str = "https://github.com/sandraschi/ubicraft";
 
 fn overview(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     crate::planner_guide::guide(ui, state, pal);
