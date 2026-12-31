@@ -1435,3 +1435,51 @@
 @id	ui.support.us.care	Alguien del hogar necesita cuidados de larga duración
 @id	ui.support.us.income_hint	Cuente lo que el hogar recibe al mes después de impuestos, incluido Social Security.
 @id	ui.support.us.scope	Solo los programas federales y el marco federal, con las cifras consultadas para 2026. Los estados gestionan muchos de estos programas y fijan sus propios límites e importes, que aquí no se han desarrollado.
+@id	ui.jobloss.step.at_day_one	Preséntese ante el AMS a más tardar el primer día sin trabajo, en línea a través de MeinAMS o en persona en su oficina regional. Puede presentar la solicitud antes de que termine el empleo. Una solicitud tardía deja lagunas en el seguro de enfermedad y de pensiones.
+@id	ui.jobloss.step.at_quit	Si es usted quien ha dimitido, no hay prestación durante las primeras 4 semanas; la duración total sigue siendo la misma. Terminar el empleo de mutuo acuerdo no conlleva ese bloqueo. Aun así, presente la solicitud el primer día, para seguir asegurado.
+@id	ui.jobloss.step.at_application	La solicitud de la prestación también le inscribe como demandante de empleo. Tenga a mano su número de la seguridad social, su dirección, teléfono y correo electrónico, y los datos de su último empleo y de su formación.
+@id	ui.jobloss.step.at_agreement	Acuerde la Betreuungsvereinbarung con su asesor: un plan vinculante de lo que harán usted y el AMS. Acuda a todas las citas; una cita de control a la que no acuda detiene el dinero hasta que vuelva a presentarse en persona.
+@id	ui.jobloss.step.at_offers	Comunique el estado de cada oferta de empleo en un plazo de 8 días y lleve una lista de sus candidaturas. Rechazar un empleo o una formación razonables cuesta la prestación durante al menos 6 semanas, 8 semanas cada vez posterior.
+@id	ui.jobloss.step.at_changes	Comunique de inmediato el trabajo, la enfermedad y los viajes al extranjero, y todo lo demás en el plazo de una semana. Tras una interrupción, vuelva a presentarse al día siguiente: el dinero solo se paga desde el día en que vuelve a presentarse.
+@id	ui.jobloss.step.at_side_job	Desde el 1 de enero de 2026, un empleo menor mientras se cobra la prestación solo está permitido en cinco casos fijados por la ley, por ejemplo un empleo menor que usted ya tenía desde hacía 26 semanas junto a su empleo principal. En los demás casos no se paga dinero mientras dure.
+@id	ui.jobloss.step.at_notice	Usted recibe una comunicación con el inicio, el fin y el importe. Si el importe le parece incorrecto, pida una resolución formal (Bescheid) en un plazo de 3 meses; el recurso contra ella debe presentarse en un plazo de 4 semanas.
+@id	ui.jobloss.step.at_after	Cuando se agote la prestación, solicite la Notstandshilfe: el 92 % del importe básico, el 95 % en caso de prestación baja, sin límite total de tiempo; vuelva a solicitarla cada 52 semanas. Sus demás ingresos propios cuentan.
+@id	ui.jobloss.step.uk_redundancy	Si le despidieron por supresión del puesto (redundancy) tras 2 años o más con el empleador, le corresponde la indemnización legal por despido (statutory redundancy pay): media semana de salario por cada año completo con menos de 22 años de edad, una semana de los 22 a los 40, una semana y media a partir de los 41, durante 20 años como máximo y con un salario semanal limitado a 751. Si no se paga, reclámela en un plazo de 6 meses desde el fin del empleo.
+@id	ui.jobloss.step.uk_jsa	Solicite en línea la New Style Jobseeker's Allowance si trabajó por cuenta ajena y pagó National Insurance en los dos últimos ejercicios fiscales completos. Se paga cada dos semanas durante un máximo de 182 días; los ahorros y los ingresos de la pareja no cuentan. En algunos casos puede concederse con hasta 3 meses de efecto retroactivo.
+@id	ui.jobloss.step.uk_uc	Solicite en línea el Universal Credit el mismo día si los ingresos de su hogar van a ser bajos y tiene 16,000 o menos en ahorros; una pareja lo solicita conjuntamente. Termine la solicitud en un plazo de 28 días desde que la empezó. La fecha de la solicitud es el día en que la envía.
+@id	ui.jobloss.step.uk_wait	El primer pago del Universal Credit llega unas cinco semanas después de la solicitud. Si no puede esperar, pida un anticipo de hasta el importe del primer pago; normalmente se decide el mismo día y se devuelve con cargo a los pagos posteriores en un plazo de 24 meses.
+@id	ui.jobloss.step.uk_interview	Jobcentre Plus le cita a una entrevista, en la que usted acredita su identidad y acepta el compromiso del solicitante (claimant commitment): lo que hará para encontrar trabajo. Sin él no se paga nada; no cumplirlo puede reducir o detener el pago.
+@id	ui.jobloss.step.uk_council	Pida a su ayuntamiento la Council Tax Reduction, y compruebe las recetas gratuitas y el NHS Low Income Scheme: la pestaña Ayudas los enumera.
+@id	ui.jobloss.step.us_file	Presente la solicitud en el programa de desempleo del estado donde trabajó, lo antes posible tras el fin del empleo, en línea o por teléfono. Tenga a mano las direcciones y las fechas de sus empleos anteriores.
+@id	ui.jobloss.step.us_fault	La prestación es para quienes perdieron el empleo por causas ajenas a su voluntad; cada estado fija sus normas, y muchos tienen en cuenta su salario de los últimos 12 a 24 meses.
+@id	ui.jobloss.step.us_certify	Mantenga viva la solicitud: los estados le piden que busque trabajo, que esté en condiciones de trabajar y disponible, y que lo confirme con regularidad. California, por ejemplo, tiene una semana sin pago al principio y lo pregunta cada dos semanas.
+@id	ui.jobloss.step.us_tax	La prestación es un ingreso sujeto a impuestos. Puede pedir que se le retenga el impuesto federal con el Form W-4V; el estado envía el Form 1099-G una vez terminado el año.
+@id	ui.jobloss.step.us_health	Resuelva la cobertura médica en un plazo de 60 días: perder la cobertura de un empleo abre un Special Enrollment Period para un plan del Marketplace, que empieza el primer día del mes siguiente al fin de la cobertura anterior. COBRA mantiene el plan del empleador durante 18 meses, a un máximo del 102 % de su coste íntegro, y debe elegirse en un plazo de 60 días.
+@id	ui.jobloss.step.us_support	Con ingresos bajos, compruebe SNAP y la ayuda con las facturas de energía en su estado: la pestaña Ayudas las enumera.
+@id	ui.jobloss.title	Si pierde su empleo
+@id	ui.jobloss.steps	Qué hacer, por orden
+@id	ui.jobloss.years	Años de trabajo asegurado
+@id	ui.jobloss.years_uk	Años con su empleador
+@id	ui.jobloss.state	Estado (CA, NY, TX, FL, MA u otro)
+@id	ui.jobloss.own	Prestación semanal según la calculadora de su estado
+@id	ui.jobloss.quit	He dimitido yo
+@id	ui.jobloss.from_tabs	El salario procede de la pestaña Ingresos; los gastos y el efectivo, del fondo de emergencia de arriba.
+@id	ui.jobloss.not_due	Según estas respuestas, la prestación del seguro no corresponde. Los pasos de la derecha indican qué más se aplica.
+@id	ui.jobloss.benefit	Prestación al mes
+@id	ui.jobloss.no_estimate	No hay estimación para este estado: introduzca la prestación semanal que muestra la calculadora de su estado.
+@id	ui.jobloss.range	Rango publicado por semana
+@id	ui.jobloss.weeks	Se paga durante
+@id	ui.jobloss.weeks_value	{weeks} semanas
+@id	ui.jobloss.weeks_range	De {low} a {high} semanas
+@id	ui.jobloss.wait	Semanas sin dinero al principio
+@id	ui.jobloss.rate	Proporción de su salario neto
+@id	ui.jobloss.after_at	Después, Notstandshilfe al mes
+@id	ui.jobloss.after_uk	Después, Universal Credit al mes
+@id	ui.jobloss.lump	Indemnización legal por despido, pago único
+@id	ui.jobloss.shortfall	Déficit al mes mientras dura la prestación
+@id	ui.jobloss.covered	Su efectivo alcanza para
+@id	ui.jobloss.covered_value	{months} meses
+@id	ui.jobloss.covered_all	Hasta el final: los ingresos cubren los gastos
+@id	ui.jobloss.note_at	Una estimación: el AMS parte de su propio registro de su salario en meses anteriores. La prestación es el 55 % del ingreso neto diario, incrementada en caso de prestación baja, más 0.97 al día por cada hijo. El seguro de enfermedad continúa mientras usted la cobra.
+@id	ui.jobloss.note_uk	La prestación indicada es la más alta entre la New Style Jobseeker's Allowance y el Universal Credit, porque la una se descuenta del otro. El Universal Credit se indica sin ayuda para el alquiler. La indemnización por despido se cuenta junto con su efectivo.
+@id	ui.jobloss.note_us	Cada estado tiene su propia ley. La estimación usa la fórmula de la tabla comparativa federal de julio de 2026 para California, Texas y Massachusetts; para Nueva York y Florida solo se conoce el rango. Las semanas adicionales en tiempos difíciles no se cuentan. No sigue nada cuando se acaban las semanas.

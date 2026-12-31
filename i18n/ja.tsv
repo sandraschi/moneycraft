@@ -1434,3 +1434,51 @@
 @id	ui.support.us.care	世帯に長期介護が必要な人がいます
 @id	ui.support.us.income_hint	世帯が1か月に受け取る税引き後の額を、Social Securityも含めて数えてください。
 @id	ui.support.us.scope	連邦のプログラムと連邦の枠組みのみを扱い、数値は2026年のものです。これらのプログラムの多くは州が運営し、州が独自の上限と金額を定めていますが、ここでは扱っていません。
+@id	ui.jobloss.step.at_day_one	遅くとも仕事がなくなった最初の日に、MeinAMSからオンラインで、または地域の事務所で直接、AMSに届け出てください。仕事が終わる前でも申請できます。申請が遅れると、健康保険と年金保険に空白が生じます。
+@id	ui.jobloss.step.at_quit	自分から退職を申し出た場合、最初の4週間は給付がありません。給付期間の合計は変わりません。合意による退職にはこの制限はありません。それでも保険を切らさないために、初日に申請してください。
+@id	ui.jobloss.step.at_application	給付の申請をすると、求職者としても登録されます。社会保険番号、住所、電話番号、メールアドレス、および直近の仕事と受けた教育・訓練の詳細を用意してください。
+@id	ui.jobloss.step.at_agreement	担当のアドバイザーとBetreuungsvereinbarungを取り決めてください。これは、あなたとAMSがそれぞれ何をするかを定めた拘束力のある計画です。約束の日時はすべて守ってください。決められた出頭を1回でも欠かすと、あらためて本人が直接届け出るまで支給が止まります。
+@id	ui.jobloss.step.at_offers	紹介された求人ごとに、その状況を8日以内に報告し、応募の一覧をつけてください。妥当な仕事や職業訓練を断ると、少なくとも6週間、2回目以降はそのたびに8週間、給付を受けられなくなります。
+@id	ui.jobloss.step.at_changes	就労、病気、国外への渡航はただちに、それ以外はすべて1週間以内に届け出てください。中断のあとは翌日に再び届け出てください。支給は再び届け出た日からに限られます。
+@id	ui.jobloss.step.at_side_job	2026年1月1日から、給付を受けながらの少額就労は、法律で定められた5つの場合にのみ認められます。たとえば、本業のかたわらすでに26週間続けていた少額就労です。それ以外の場合、その就労が続く間は支給されません。
+@id	ui.jobloss.step.at_notice	開始日、終了日、金額が書かれた通知が届きます。金額が誤っていると思われる場合は、3か月以内に正式な決定(Bescheid)を求めてください。それに対する不服申し立ては4週間以内に行う必要があります。
+@id	ui.jobloss.step.at_after	給付が終わったら、Notstandshilfeを申請してください。基本額の92%、給付が低い場合は95%で、合計の期間に上限はありません。52週間ごとにあらためて申請してください。ご自身のほかの収入は算入されます。
+@id	ui.jobloss.step.uk_redundancy	雇用主のもとで2年以上働いたあとに整理解雇された場合、法定の整理解雇手当(statutory redundancy pay)を受け取る権利があります。22歳未満の満1年ごとに半週分、22歳から40歳は1週分、41歳からは1週半分の賃金で、最長20年分、1週分の賃金の上限は751です。支払われない場合は、仕事が終わってから6か月以内に請求してください。
+@id	ui.jobloss.step.uk_jsa	被用者として働き、直近2年の課税年度を通してNational Insuranceを納めた方は、New Style Jobseeker's Allowanceをオンラインで請求してください。最長182日間、2週間ごとに支給されます。貯蓄とパートナーの収入は問われません。場合によっては3か月前までさかのぼれます。
+@id	ui.jobloss.step.uk_uc	世帯の収入が少なくなる見込みで、貯蓄が16,000以下の場合は、同じ日にUniversal Creditをオンラインで請求してください。カップルは一緒に請求します。請求を始めてから28日以内に完了させてください。請求日は提出した日です。
+@id	ui.jobloss.step.uk_wait	Universal Creditの最初の支給は、請求から約5週間後です。待てない場合は、最初の支給額までの前払いを求めてください。通常はその日のうちに決定され、その後の支給から24か月以内に返済します。
+@id	ui.jobloss.step.uk_interview	Jobcentre Plusから面談の案内があります。そこで本人確認をし、仕事を見つけるために何をするかを定めた求職者の誓約(claimant commitment)に同意します。これがなければ何も支給されません。守らないと、支給が減ったり止まったりすることがあります。
+@id	ui.jobloss.step.uk_council	お住まいの地方自治体にCouncil Tax Reductionを申請し、処方薬の無料化とNHS Low Income Schemeを確認してください。「支援制度」タブに一覧があります。
+@id	ui.jobloss.step.us_file	働いていた州の失業保険プログラムに、仕事が終わったあとできるだけ早く、オンラインまたは電話で申請してください。以前の勤務先の住所と勤務した日付を用意してください。
+@id	ui.jobloss.step.us_fault	この給付は、自分に落ち度がなく失業した方のためのものです。規則は州ごとに決められ、多くの州は直近12か月から24か月の賃金を見ます。
+@id	ui.jobloss.step.us_certify	請求を有効に保ってください。州は、仕事を探すこと、働くことができてすぐに就労できる状態にあること、そしてそれを定期的に確認することを求めます。たとえばカリフォルニア州では、最初に支給のない週が1週あり、2週間ごとに確認が求められます。
+@id	ui.jobloss.step.us_tax	この給付は課税対象の収入です。Form W-4Vで連邦税を源泉徴収してもらうことができます。年が終わると、州からForm 1099-Gが届きます。
+@id	ui.jobloss.step.us_health	60日以内に医療保険を手配してください。勤務先の医療保険を失うと、Marketplaceの保険のためのSpecial Enrollment Periodが始まります。この保険は、以前の保険が終わった月の翌月1日から始まります。COBRAでは勤務先の保険を18か月間続けられます。費用は保険の全額の102%が上限で、60日以内に選択する必要があります。
+@id	ui.jobloss.step.us_support	収入が少ない場合は、お住まいの州のSNAPと光熱費の支援を確認してください。「支援制度」タブに一覧があります。
+@id	ui.jobloss.title	仕事を失ったとき
+@id	ui.jobloss.steps	やること(順番に)
+@id	ui.jobloss.years	保険に加入して働いた年数
+@id	ui.jobloss.years_uk	雇用主のもとで働いた年数
+@id	ui.jobloss.state	州(CA、NY、TX、FL、MA、またはその他)
+@id	ui.jobloss.own	お住まいの州の計算ツールによる週あたりの給付額
+@id	ui.jobloss.quit	自分から退職を申し出ました
+@id	ui.jobloss.from_tabs	賃金は「収入」タブから、費用と現金は上の緊急予備資金から取得します。
+@id	ui.jobloss.not_due	これらの回答によると、保険給付は受けられません。ほかに何が当てはまるかは、右の手順に書かれています。
+@id	ui.jobloss.benefit	1か月あたりの給付
+@id	ui.jobloss.no_estimate	この州の見積もりはありません。お住まいの州の計算ツールに表示される週あたりの給付額を入力してください。
+@id	ui.jobloss.range	公表されている週あたりの範囲
+@id	ui.jobloss.weeks	支給期間
+@id	ui.jobloss.weeks_value	{weeks}週間
+@id	ui.jobloss.weeks_range	{low}週間から{high}週間
+@id	ui.jobloss.wait	最初の支給のない週数
+@id	ui.jobloss.rate	手取り給与に対する割合
+@id	ui.jobloss.after_at	その後のNotstandshilfe(1か月あたり)
+@id	ui.jobloss.after_uk	その後のUniversal Credit(1か月あたり)
+@id	ui.jobloss.lump	法定の整理解雇手当(1回限り)
+@id	ui.jobloss.shortfall	給付を受けている間の1か月あたりの不足額
+@id	ui.jobloss.covered	手持ちの現金がもつ期間
+@id	ui.jobloss.covered_value	{months}か月
+@id	ui.jobloss.covered_all	最後まで:収入で費用をまかなえます
+@id	ui.jobloss.note_at	見積もりです。AMSは、過去の月の賃金についての独自の記録をもとに計算します。給付は1日あたりの手取り収入の55%で、給付が低い場合は引き上げられ、子ども1人につき1日0.97が加算されます。受給中は健康保険が継続します。
+@id	ui.jobloss.note_uk	表示の給付は、New Style Jobseeker's AllowanceとUniversal Creditのうち高いほうです。一方が他方から差し引かれるためです。Universal Creditは家賃の支援を含まない額です。整理解雇手当は手持ちの現金に含めて数えます。
+@id	ui.jobloss.note_us	州ごとに独自の法律があります。見積もりは、カリフォルニア州、テキサス州、マサチューセッツ州については2026年7月の連邦の比較表にある計算式を使います。ニューヨーク州とフロリダ州については範囲しか分かっていません。景気が厳しい時期の追加の週は数えていません。週数が尽きたあとに続く給付はありません。

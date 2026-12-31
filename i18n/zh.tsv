@@ -1434,3 +1434,51 @@
 @id	ui.support.us.care	家庭中有人需要长期照护
 @id	ui.support.us.income_hint	请计入家庭每月的税后所得,包括 Social Security。
 @id	ui.support.us.scope	仅包括联邦项目和联邦框架,采用为 2026 年查得的数字。其中许多项目由各州运营,各州自定上限和金额,这里没有逐项核算。
+@id	ui.jobloss.step.at_day_one	最迟在失业的第一天向 AMS 报到,可通过 MeinAMS 在网上办理,也可亲自到您所在地区的办事处办理。工作结束之前就可以申请。申请晚了会在医疗保险和养老保险上留下空档。
+@id	ui.jobloss.step.at_quit	自己提出辞职的,最初 4 周没有津贴;总的领取期限不变。经双方协议终止工作的没有这一停发期。即便如此,也请在第一天申请,以保持参保。
+@id	ui.jobloss.step.at_application	申请津贴的同时也就登记为求职者。请准备好您的社会保险号、地址、电话和电子邮箱,以及您最近一份工作和所受培训的情况。
+@id	ui.jobloss.step.at_agreement	与您的顾问商定 Betreuungsvereinbarung:一份有约束力的计划,写明您和 AMS 各自要做的事。每次约见都要到场;错过一次报到,款项就会停发,直到您再次亲自报到。
+@id	ui.jobloss.step.at_offers	请在 8 天内报告每个工作机会的进展,并保留一份求职申请清单。拒绝合理的工作或培训会失去津贴至少 6 周,此后每次 8 周。
+@id	ui.jobloss.step.at_changes	工作、生病和出国要立即报告,其他情况在一周内报告。中断之后,请在第二天重新报到:款项只从您重新报到之日起发放。
+@id	ui.jobloss.step.at_side_job	自 2026 年 1 月 1 日起,领取津贴期间只有在法律规定的五种情形下才可以做小额工作,例如您在主要工作之外已经做了 26 周的小额工作。否则在该工作期间不发放款项。
+@id	ui.jobloss.step.at_notice	您会收到一份通知,写明起始日、结束日和金额。如果金额看起来不对,请在 3 个月内要求出具正式决定(Bescheid);对该决定不服的,必须在 4 周内提出申诉。
+@id	ui.jobloss.step.at_after	津贴期满后,请申请 Notstandshilfe:基本金额的 92 %,津贴较低的为 95 %,没有总的期限限制;每 52 周重新申请一次。您自己的其他收入会计入。
+@id	ui.jobloss.step.uk_redundancy	如果您在为雇主工作满 2 年或以上后被裁员,您有权得到法定裁员补偿(statutory redundancy pay):22 岁以下的每个完整年度为半周工资,22 至 40 岁为一周,41 岁起为一周半,最多按 20 年计算,每周工资以 751 为上限。如果没有支付,请在工作结束后 6 个月内提出索赔。
+@id	ui.jobloss.step.uk_jsa	如果您曾受雇工作,并在最近两个完整纳税年度内缴纳了 National Insurance,请在网上申请 New Style Jobseeker's Allowance。它每两周发放一次,最长 182 天;存款和伴侣的收入不计入。在某些情况下最多可以追溯 3 个月。
+@id	ui.jobloss.step.uk_uc	如果您家庭的收入将会很低,并且存款不超过 16,000,请在同一天在网上申请 Universal Credit;伴侣双方一起申请。请在开始申请后 28 天内完成申请。申请日期是您提交申请的那一天。
+@id	ui.jobloss.step.uk_wait	Universal Credit 的第一笔款项在申请后大约五周到账。如果您等不了,可以申请预支,金额最多为第一笔款项;通常当天就会作出决定,并在 24 个月内从以后的款项中扣还。
+@id	ui.jobloss.step.uk_interview	Jobcentre Plus 会约您面谈,您在面谈时证明自己的身份,并接受申请人承诺(claimant commitment):您为找工作要做的事。没有它就不会发放任何款项;不遵守它可能使款项减少或停发。
+@id	ui.jobloss.step.uk_council	请向您当地的地方议会申请 Council Tax Reduction,并查看免费处方和 NHS Low Income Scheme:「补助」选项卡列出了这些项目。
+@id	ui.jobloss.step.us_file	请在工作结束后尽快向您工作所在州的失业项目提出申请,可在网上或电话办理。请准备好以前各份工作的地址和日期。
+@id	ui.jobloss.step.us_fault	这项津贴适用于非因本人过错失业的人;各州自定规则,许多州会看您最近 12 至 24 个月的工资。
+@id	ui.jobloss.step.us_certify	让申请保持有效:各州要求您找工作、有能力工作并且随时可以上岗,并定期确认。例如,California 在开始时有一周不发放,并且每两周询问一次。
+@id	ui.jobloss.step.us_tax	这项津贴属于应税收入。您可以用 Form W-4V 让联邦税预先扣缴;该年度结束后,州会寄出 Form 1099-G。
+@id	ui.jobloss.step.us_health	请在 60 天内安排好医疗保障:失去工作提供的保障会开启 Special Enrollment Period,可以参加 Marketplace 的计划,该计划自原有保障结束后下个月的第一天开始。COBRA 可以把雇主的计划保留 18 个月,费用最高为其全部成本的 102 %,并且必须在 60 天内选择。
+@id	ui.jobloss.step.us_support	收入低时,请查看您所在州的 SNAP 和能源账单帮助:「补助」选项卡列出了这些项目。
+@id	ui.jobloss.title	如果您失业
+@id	ui.jobloss.steps	按顺序该做的事
+@id	ui.jobloss.years	参保工作的年数
+@id	ui.jobloss.years_uk	在雇主处工作的年数
+@id	ui.jobloss.state	州(CA、NY、TX、FL、MA 或其他)
+@id	ui.jobloss.own	您所在州的计算器给出的每周津贴
+@id	ui.jobloss.quit	我是自己提出辞职的
+@id	ui.jobloss.from_tabs	工资取自「收入」选项卡,支出和现金取自上方的应急资金。
+@id	ui.jobloss.not_due	按这些回答,不能领取保险津贴。右侧的步骤说明还有哪些适用。
+@id	ui.jobloss.benefit	每月津贴
+@id	ui.jobloss.no_estimate	这个州没有估算:请输入您所在州的计算器显示的每周津贴。
+@id	ui.jobloss.range	公布的每周金额范围
+@id	ui.jobloss.weeks	发放期限
+@id	ui.jobloss.weeks_value	{weeks} 周
+@id	ui.jobloss.weeks_range	{low} 至 {high} 周
+@id	ui.jobloss.wait	开始时没有款项的周数
+@id	ui.jobloss.rate	占您实得工资的比例
+@id	ui.jobloss.after_at	之后每月的 Notstandshilfe
+@id	ui.jobloss.after_uk	之后每月的 Universal Credit
+@id	ui.jobloss.lump	法定裁员补偿,一次性
+@id	ui.jobloss.shortfall	领取津贴期间每月的缺口
+@id	ui.jobloss.covered	您的现金可以维持
+@id	ui.jobloss.covered_value	{months} 个月
+@id	ui.jobloss.covered_all	直到期满:收入可以覆盖支出
+@id	ui.jobloss.note_at	这是估算:AMS 以它自己记录的您此前各月的工资为依据。津贴为每日净收入的 55 %,津贴较低的会提高,每个子女每天另加 0.97。领取期间医疗保险继续有效。
+@id	ui.jobloss.note_uk	显示的津贴是 New Style Jobseeker's Allowance 和 Universal Credit 中较高的一项,因为其中一项会从另一项中扣除。显示的 Universal Credit 不含房租帮助。裁员补偿计入您的现金。
+@id	ui.jobloss.note_us	各州有自己的法律。估算采用 2026 年 7 月联邦比较表中的公式,适用于 California、Texas 和 Massachusetts;New York 和 Florida 只知道金额范围。困难时期的额外周数没有计入。周数用完后没有后续项目。

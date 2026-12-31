@@ -1434,3 +1434,51 @@
 @id	ui.support.us.care	Jemand im Haushalt braucht Langzeitpflege
 @id	ui.support.us.income_hint	Zählen Sie, was der Haushalt pro Monat nach Steuern bekommt, Social Security eingeschlossen.
 @id	ui.support.us.scope	Nur Bundesprogramme und der Rahmen des Bundes, mit den für 2026 abgelesenen Werten. Die Bundesstaaten führen viele dieser Programme durch und legen eigene Grenzen und Beträge fest, die hier nicht ausgearbeitet sind.
+@id	ui.jobloss.step.at_day_one	Melden Sie sich spätestens am ersten Tag ohne Arbeit beim AMS, online über MeinAMS oder persönlich bei Ihrer regionalen Geschäftsstelle. Sie können den Antrag stellen, bevor die Arbeit endet. Ein verspäteter Antrag hinterlässt Lücken in der Krankenversicherung und der Pensionsversicherung.
+@id	ui.jobloss.step.at_quit	Nach einer eigenen Kündigung gibt es in den ersten 4 Wochen kein Arbeitslosengeld. Die Gesamtdauer bleibt gleich. Bei einer einvernehmlichen Auflösung gibt es diese Sperre nicht. Stellen Sie den Antrag trotzdem am ersten Tag, damit Sie versichert bleiben.
+@id	ui.jobloss.step.at_application	Der Antrag auf Arbeitslosengeld meldet Sie zugleich als arbeitsuchend. Halten Sie Sozialversicherungsnummer, Adresse, Telefon und E-Mail bereit, dazu die Angaben zu Ihrer letzten Arbeit und Ihrer Ausbildung.
+@id	ui.jobloss.step.at_agreement	Schließen Sie mit Ihrer Beraterin oder Ihrem Berater die Betreuungsvereinbarung ab: ein verbindlicher Plan dessen, was Sie und das AMS tun werden. Halten Sie jeden Termin ein. Eine versäumte Kontrollmeldung stoppt das Geld, bis Sie sich wieder persönlich melden.
+@id	ui.jobloss.step.at_offers	Melden Sie den Stand jedes Stellenangebots binnen 8 Tagen und führen Sie eine Liste Ihrer Bewerbungen. Wer eine zumutbare Arbeit oder Schulung ablehnt, verliert das Arbeitslosengeld für mindestens 6 Wochen, bei jedem weiteren Mal für 8 Wochen.
+@id	ui.jobloss.step.at_changes	Melden Sie Arbeit, Krankheit und Auslandsreisen sofort, alles andere binnen einer Woche. Nach einer Unterbrechung melden Sie sich am nächsten Tag wieder: Geld wird erst ab dem Tag gezahlt, an dem Sie sich wieder melden.
+@id	ui.jobloss.step.at_side_job	Seit 1. Jänner 2026 ist eine geringfügige Beschäftigung während des Leistungsbezugs nur in fünf gesetzlich festgelegten Fällen erlaubt, zum Beispiel eine geringfügige Beschäftigung, die Sie schon 26 Wochen neben Ihrer Hauptarbeit hatten. Sonst wird kein Geld gezahlt, solange sie läuft.
+@id	ui.jobloss.step.at_notice	Sie bekommen eine Mitteilung mit Beginn, Ende und Höhe. Wenn der Betrag falsch aussieht, verlangen Sie binnen 3 Monaten einen Bescheid. Eine Beschwerde dagegen muss binnen 4 Wochen eingebracht werden.
+@id	ui.jobloss.step.at_after	Wenn das Arbeitslosengeld ausläuft, beantragen Sie Notstandshilfe: 92 % des Grundbetrags, 95 % bei niedrigem Arbeitslosengeld, ohne zeitliche Gesamtgrenze. Stellen Sie den Antrag alle 52 Wochen neu. Ihr eigenes sonstiges Einkommen wird angerechnet.
+@id	ui.jobloss.step.uk_redundancy	Wenn Sie nach 2 oder mehr Jahren beim Arbeitgeber wegen Stellenabbaus gekündigt wurden (redundancy), steht Ihnen die gesetzliche Abfertigung (statutory redundancy pay) zu: ein halber Wochenlohn für jedes volle Jahr im Alter unter 22, ein Wochenlohn von 22 bis 40, eineinhalb ab 41, für höchstens 20 Jahre und mit einem Wochenlohn von höchstens 751. Wird sie nicht gezahlt, fordern Sie sie binnen 6 Monaten nach dem Ende der Arbeit ein.
+@id	ui.jobloss.step.uk_jsa	Beantragen Sie New Style Jobseeker's Allowance online, wenn Sie als Arbeitnehmerin oder Arbeitnehmer gearbeitet und in den letzten zwei vollen Steuerjahren National Insurance gezahlt haben. Sie wird alle zwei Wochen für bis zu 182 Tage gezahlt. Ersparnisse und das Einkommen eines Partners zählen nicht. In manchen Fällen kann sie bis zu 3 Monate rückwirkend gewährt werden.
+@id	ui.jobloss.step.uk_uc	Beantragen Sie am selben Tag online Universal Credit, wenn das Einkommen Ihres Haushalts niedrig sein wird und Sie Ersparnisse von höchstens 16.000 haben. Ein Paar stellt den Antrag gemeinsam. Schließen Sie den Antrag binnen 28 Tagen nach dem Beginn ab. Als Antragsdatum gilt der Tag, an dem Sie ihn absenden.
+@id	ui.jobloss.step.uk_wait	Die erste Zahlung von Universal Credit kommt etwa fünf Wochen nach dem Antrag. Wenn Sie nicht warten können, beantragen Sie einen Vorschuss bis zur Höhe der ersten Zahlung. Darüber wird meist am selben Tag entschieden, und er wird binnen 24 Monaten aus späteren Zahlungen zurückgezahlt.
+@id	ui.jobloss.step.uk_interview	Jobcentre Plus lädt Sie zu einem Gespräch ein, in dem Sie Ihre Identität nachweisen und die Vereinbarung über Ihre Pflichten (claimant commitment) annehmen: was Sie für die Arbeitssuche tun werden. Ohne sie wird nichts gezahlt. Wird sie nicht eingehalten, kann die Zahlung gekürzt oder eingestellt werden.
+@id	ui.jobloss.step.uk_council	Beantragen Sie bei Ihrer Gemeindeverwaltung (Council) Council Tax Reduction, und prüfen Sie kostenlose Rezepte und das NHS Low Income Scheme: Der Tab Unterstützung führt sie an.
+@id	ui.jobloss.step.us_file	Stellen Sie den Antrag beim Arbeitslosenprogramm des Bundesstaats, in dem Sie gearbeitet haben, so bald wie möglich nach dem Ende der Arbeit, online oder telefonisch. Halten Sie Adressen und Daten Ihrer früheren Arbeitsstellen bereit.
+@id	ui.jobloss.step.us_fault	Die Leistung ist für Personen, die ihre Arbeit unverschuldet verloren haben. Jeder Bundesstaat legt seine Regeln fest, und viele sehen sich Ihren Lohn der letzten 12 bis 24 Monate an.
+@id	ui.jobloss.step.us_certify	Halten Sie den Anspruch aufrecht: Die Bundesstaaten verlangen, dass Sie Arbeit suchen, arbeitsfähig und verfügbar sind und das regelmäßig bestätigen. Kalifornien zum Beispiel hat am Anfang eine unbezahlte Woche und fragt alle zwei Wochen nach.
+@id	ui.jobloss.step.us_tax	Die Leistung ist steuerpflichtiges Einkommen. Mit Form W-4V können Sie Bundessteuer einbehalten lassen. Der Bundesstaat schickt nach dem Jahr Form 1099-G.
+@id	ui.jobloss.step.us_health	Regeln Sie die Krankenversicherung binnen 60 Tagen: Der Verlust des Schutzes über die Arbeit öffnet eine Special Enrollment Period für einen Marketplace-Plan, der am ersten Tag des Monats beginnt, nachdem der alte Schutz endet. COBRA erhält den Plan des Arbeitgebers für 18 Monate, zu bis zu 102 % seiner vollen Kosten, und muss binnen 60 Tagen gewählt werden.
+@id	ui.jobloss.step.us_support	Prüfen Sie bei niedrigem Einkommen SNAP und Hilfe bei Energierechnungen in Ihrem Bundesstaat: Der Tab Unterstützung führt sie an.
+@id	ui.jobloss.title	Wenn Sie Ihre Arbeit verlieren
+@id	ui.jobloss.steps	Was zu tun ist, der Reihe nach
+@id	ui.jobloss.years	Jahre versicherter Arbeit
+@id	ui.jobloss.years_uk	Jahre bei Ihrem Arbeitgeber
+@id	ui.jobloss.state	Bundesstaat (CA, NY, TX, FL, MA oder ein anderer)
+@id	ui.jobloss.own	Wöchentliche Leistung laut Rechner Ihres Bundesstaats
+@id	ui.jobloss.quit	Ich habe selbst gekündigt
+@id	ui.jobloss.from_tabs	Das Gehalt kommt aus dem Tab Einkommen, Kosten und verfügbares Geld aus dem Notgroschen oben.
+@id	ui.jobloss.not_due	Nach diesen Angaben steht die Versicherungsleistung nicht zu. Die Schritte rechts sagen, was sonst gilt.
+@id	ui.jobloss.benefit	Leistung pro Monat
+@id	ui.jobloss.no_estimate	Keine Schätzung für diesen Bundesstaat: Geben Sie die wöchentliche Leistung ein, die der Rechner Ihres Bundesstaats anzeigt.
+@id	ui.jobloss.range	Veröffentlichte Spanne pro Woche
+@id	ui.jobloss.weeks	Gezahlt für
+@id	ui.jobloss.weeks_value	{weeks} Wochen
+@id	ui.jobloss.weeks_range	{low} bis {high} Wochen
+@id	ui.jobloss.wait	Wochen ohne Geld am Anfang
+@id	ui.jobloss.rate	Anteil an Ihrem Nettolohn
+@id	ui.jobloss.after_at	Danach Notstandshilfe pro Monat
+@id	ui.jobloss.after_uk	Danach Universal Credit pro Monat
+@id	ui.jobloss.lump	Gesetzliche Abfertigung (statutory redundancy pay), einmalig
+@id	ui.jobloss.shortfall	Fehlbetrag pro Monat, solange die Leistung läuft
+@id	ui.jobloss.covered	Ihr verfügbares Geld reicht
+@id	ui.jobloss.covered_value	{months} Monate
+@id	ui.jobloss.covered_all	Bis zum Ende: Das Einkommen deckt die Kosten
+@id	ui.jobloss.note_at	Eine Schätzung: Das AMS rechnet mit seinen eigenen Aufzeichnungen über Ihren Lohn in früheren Monaten. Das Arbeitslosengeld beträgt 55 % des täglichen Nettoeinkommens, erhöht bei niedrigem Arbeitslosengeld, plus 0,97 pro Tag für jedes Kind. Die Krankenversicherung läuft weiter, solange Sie es beziehen.
+@id	ui.jobloss.note_uk	Die angezeigte Leistung ist der höhere Betrag aus New Style Jobseeker's Allowance und Universal Credit, weil die eine von der anderen abgezogen wird. Universal Credit wird ohne Hilfe zur Miete angezeigt. Die Abfertigung (redundancy pay) wird zu Ihrem verfügbaren Geld gezählt.
+@id	ui.jobloss.note_us	Jeder Bundesstaat hat sein eigenes Gesetz. Die Schätzung verwendet für Kalifornien, Texas und Massachusetts die Formel aus der Vergleichstabelle des Bundes vom Juli 2026. Für New York und Florida ist nur die Spanne bekannt. Zusätzliche Wochen in schweren Zeiten sind nicht mitgezählt. Wenn die Wochen auslaufen, folgt nichts.

@@ -1434,3 +1434,51 @@
 @id	ui.support.us.care	Une personne du ménage a besoin de soins de longue durée
 @id	ui.support.us.income_hint	Comptez ce que le ménage reçoit par mois après impôt, Social Security comprise.
 @id	ui.support.us.scope	Programmes fédéraux et cadre fédéral uniquement, avec les chiffres relevés pour 2026. Les États gèrent beaucoup de ces programmes et fixent leurs propres plafonds et montants, qui ne sont pas traités ici.
+@id	ui.jobloss.step.at_day_one	Signalez-vous à l'AMS au plus tard le premier jour sans travail, en ligne par MeinAMS ou sur place à votre agence régionale. Vous pouvez faire la demande avant la fin de l'emploi. Une demande tardive laisse des trous dans l'assurance maladie et l'assurance pension.
+@id	ui.jobloss.step.at_quit	Si vous avez démissionné vous-même, aucune allocation n'est versée pendant les 4 premières semaines. La durée totale reste la même. La fin de l'emploi d'un commun accord n'entraîne pas ce blocage. Faites quand même la demande le premier jour, pour rester assuré.
+@id	ui.jobloss.step.at_application	La demande d'allocation vous inscrit aussi comme demandeur d'emploi. Préparez votre numéro d'assurance sociale, votre adresse, votre téléphone et votre e-mail, ainsi que les détails de votre dernier emploi et de votre formation.
+@id	ui.jobloss.step.at_agreement	Convenez de la Betreuungsvereinbarung avec votre conseiller : un plan contraignant de ce que vous et l'AMS ferez. Respectez chaque rendez-vous. Un rendez-vous de contrôle manqué arrête les versements jusqu'à ce que vous vous présentiez de nouveau en personne.
+@id	ui.jobloss.step.at_offers	Signalez l'état de chaque offre d'emploi dans les 8 jours et tenez une liste de vos candidatures. Refuser un emploi ou une formation raisonnable coûte l'allocation pendant au moins 6 semaines, 8 semaines à chaque nouvelle fois.
+@id	ui.jobloss.step.at_changes	Signalez tout de suite le travail, la maladie et les voyages à l'étranger, tout le reste dans un délai d'une semaine. Après une interruption, signalez-vous de nouveau le lendemain : l'argent n'est versé qu'à partir du jour où vous vous signalez de nouveau.
+@id	ui.jobloss.step.at_side_job	Depuis le 1er janvier 2026, un emploi marginal pendant que vous touchez l'allocation n'est autorisé que dans cinq cas fixés par la loi, par exemple un emploi marginal que vous aviez déjà depuis 26 semaines à côté de votre emploi principal. Sinon, aucun argent n'est versé tant qu'il dure.
+@id	ui.jobloss.step.at_notice	Vous recevez un avis avec le début, la fin et le montant. Si le montant semble faux, demandez une décision formelle (Bescheid) dans un délai de 3 mois. Un recours contre cette décision doit être déposé dans les 4 semaines.
+@id	ui.jobloss.step.at_after	Quand l'allocation prend fin, demandez la Notstandshilfe : 92 % du montant de base, 95 % pour une allocation basse, sans limite de durée totale. Refaites la demande toutes les 52 semaines. Vos autres revenus propres comptent.
+@id	ui.jobloss.step.uk_redundancy	Si vous avez été licencié pour suppression de poste (redundancy) après 2 ans ou plus chez l'employeur, l'indemnité légale de licenciement (statutory redundancy pay) vous est due : une demi-semaine de salaire pour chaque année complète avant 22 ans, une semaine de 22 à 40 ans, une semaine et demie à partir de 41 ans, pour 20 années au maximum et avec un salaire hebdomadaire plafonné à 751. Si elle n'est pas payée, réclamez-la dans les 6 mois après la fin de l'emploi.
+@id	ui.jobloss.step.uk_jsa	Demandez la New Style Jobseeker's Allowance en ligne si vous avez travaillé comme salarié et payé la National Insurance pendant les deux dernières années fiscales complètes. Elle est versée toutes les deux semaines pendant 182 jours au maximum. L'épargne et le revenu d'un partenaire ne comptent pas. Dans certains cas, elle peut avoir un effet rétroactif de 3 mois au maximum.
+@id	ui.jobloss.step.uk_uc	Demandez l'Universal Credit en ligne le même jour si le revenu de votre ménage sera faible et si vous avez 16 000 ou moins d'épargne. Un couple fait la demande ensemble. Terminez la demande dans les 28 jours après l'avoir commencée. La date de la demande est le jour où vous l'envoyez.
+@id	ui.jobloss.step.uk_wait	Le premier versement de l'Universal Credit arrive environ cinq semaines après la demande. Si vous ne pouvez pas attendre, demandez une avance allant jusqu'au montant du premier versement. La décision est en général prise le jour même, et l'avance est remboursée sur les versements suivants en 24 mois au plus.
+@id	ui.jobloss.step.uk_interview	Jobcentre Plus vous invite à un entretien, où vous prouvez votre identité et acceptez l'engagement du demandeur (claimant commitment) : ce que vous ferez pour trouver du travail. Sans cet engagement, rien n'est versé. Ne pas le respecter peut réduire ou arrêter le versement.
+@id	ui.jobloss.step.uk_council	Demandez la Council Tax Reduction à votre collectivité locale (council), et vérifiez les ordonnances gratuites et le NHS Low Income Scheme : l'onglet Aides les présente.
+@id	ui.jobloss.step.us_file	Faites la demande auprès du programme de chômage de l'État où vous avez travaillé, le plus tôt possible après la fin de l'emploi, en ligne ou par téléphone. Préparez les adresses et les dates de vos anciens emplois.
+@id	ui.jobloss.step.us_fault	L'allocation est destinée aux personnes qui ont perdu leur emploi sans faute de leur part. Chaque État fixe ses règles, et beaucoup regardent votre salaire des 12 à 24 derniers mois.
+@id	ui.jobloss.step.us_certify	Gardez la demande active : les États vous demandent de chercher du travail, d'être apte et disponible, et de le confirmer régulièrement. La Californie, par exemple, a une semaine non payée au début et pose la question toutes les deux semaines.
+@id	ui.jobloss.step.us_tax	L'allocation est un revenu imposable. Vous pouvez faire retenir l'impôt fédéral avec le Form W-4V. L'État envoie le Form 1099-G après la fin de l'année.
+@id	ui.jobloss.step.us_health	Réglez votre couverture santé dans les 60 jours : la perte de la couverture liée à un emploi ouvre une Special Enrollment Period pour un plan du Marketplace, qui commence le premier jour du mois qui suit la fin de l'ancienne couverture. COBRA maintient le plan de l'employeur pendant 18 mois, jusqu'à 102 % de son coût total, et doit être choisi dans les 60 jours.
+@id	ui.jobloss.step.us_support	Avec un faible revenu, vérifiez SNAP et l'aide pour les factures d'énergie dans votre État : l'onglet Aides les présente.
+@id	ui.jobloss.title	Si vous perdez votre emploi
+@id	ui.jobloss.steps	Que faire, dans l'ordre
+@id	ui.jobloss.years	Années de travail assuré
+@id	ui.jobloss.years_uk	Années chez votre employeur
+@id	ui.jobloss.state	État (CA, NY, TX, FL, MA ou un autre)
+@id	ui.jobloss.own	Allocation hebdomadaire selon le calculateur de votre État
+@id	ui.jobloss.quit	J'ai démissionné moi-même
+@id	ui.jobloss.from_tabs	Le salaire vient de l'onglet Revenus, les dépenses et les liquidités de l'épargne de précaution ci-dessus.
+@id	ui.jobloss.not_due	D'après ces réponses, l'allocation d'assurance n'est pas due. Les étapes à droite indiquent ce qui s'applique par ailleurs.
+@id	ui.jobloss.benefit	Allocation par mois
+@id	ui.jobloss.no_estimate	Pas d'estimation pour cet État : saisissez l'allocation hebdomadaire qu'indique le calculateur de votre État.
+@id	ui.jobloss.range	Fourchette publiée par semaine
+@id	ui.jobloss.weeks	Versée pendant
+@id	ui.jobloss.weeks_value	{weeks} semaines
+@id	ui.jobloss.weeks_range	{low} à {high} semaines
+@id	ui.jobloss.wait	Semaines sans argent au début
+@id	ui.jobloss.rate	Part de votre salaire net
+@id	ui.jobloss.after_at	Ensuite Notstandshilfe par mois
+@id	ui.jobloss.after_uk	Ensuite Universal Credit par mois
+@id	ui.jobloss.lump	Indemnité légale de licenciement (statutory redundancy pay), une fois
+@id	ui.jobloss.shortfall	Manque par mois tant que l'allocation est versée
+@id	ui.jobloss.covered	Vos liquidités durent
+@id	ui.jobloss.covered_value	{months} mois
+@id	ui.jobloss.covered_all	Jusqu'à la fin : le revenu couvre les dépenses
+@id	ui.jobloss.note_at	Une estimation : l'AMS se fonde sur ses propres données concernant votre salaire des mois précédents. L'allocation est de 55 % du revenu net journalier, majorée pour une allocation basse, plus 0,97 par jour pour chaque enfant. L'assurance maladie continue tant que vous touchez l'allocation.
+@id	ui.jobloss.note_uk	L'allocation affichée est la plus élevée entre la New Style Jobseeker's Allowance et l'Universal Credit, parce que l'une est déduite de l'autre. L'Universal Credit est affiché sans aide au loyer. L'indemnité de licenciement (redundancy pay) est comptée avec vos liquidités.
+@id	ui.jobloss.note_us	Chaque État a sa propre loi. L'estimation utilise la formule du tableau comparatif fédéral de juillet 2026 pour la Californie, le Texas et le Massachusetts. Pour New York et la Floride, seule la fourchette est connue. Les semaines supplémentaires en période difficile ne sont pas comptées. Rien ne suit quand les semaines sont épuisées.

@@ -1436,3 +1436,51 @@
 @id	ui.support.us.care	Someone in the household needs long-term care
 @id	ui.support.us.income_hint	Count what the household gets per month after tax, Social Security included.
 @id	ui.support.us.scope	Federal programs and the federal frame only, with the figures read for 2026. The states run many of these programs and set their own limits and amounts, which are not worked out here.
+@id	ui.jobloss.step.at_day_one	Report to the AMS on the first day without work at the latest, online through MeinAMS or in person at your regional office. You can apply before the job ends. A late application leaves gaps in health and pension insurance.
+@id	ui.jobloss.step.at_quit	After giving notice yourself there is no benefit in the first 4 weeks; the total duration stays the same. Ending the job by mutual agreement has no such block. Apply on day one all the same, to stay insured.
+@id	ui.jobloss.step.at_application	The application for the benefit also registers you as looking for work. Have your social insurance number, address, phone and e-mail ready, and the details of your last job and training.
+@id	ui.jobloss.step.at_agreement	Agree the Betreuungsvereinbarung with your adviser: a binding plan of what you and the AMS will do. Keep every appointment; a missed check-in stops the money until you report in person again.
+@id	ui.jobloss.step.at_offers	Report the state of each job offer within 8 days and keep a list of your applications. Refusing a reasonable job or training costs the benefit for at least 6 weeks, 8 weeks each further time.
+@id	ui.jobloss.step.at_changes	Report work, illness and travel abroad at once, everything else within one week. After a break, report back the next day: money is paid only from the day you report back.
+@id	ui.jobloss.step.at_side_job	Since 1 January 2026 a minor job while on benefit is allowed only in five cases set by law, for example a minor job you already had for 26 weeks beside your main job. Otherwise no money is paid while it runs.
+@id	ui.jobloss.step.at_notice	You get a notice with start, end and amount. If the amount looks wrong, ask for a formal decision (Bescheid) within 3 months; a complaint against it must be made within 4 weeks.
+@id	ui.jobloss.step.at_after	When the benefit runs out, apply for Notstandshilfe: 92 % of the basic amount, 95 % for a low benefit, with no total time limit; apply again every 52 weeks. Your own other income counts.
+@id	ui.jobloss.step.uk_redundancy	If you were made redundant after 2 years or more with the employer, you are owed statutory redundancy pay: half a week's pay for each full year under 22, one week from 22 to 40, one and a half from 41, for at most 20 years and with a week's pay capped at 751. If it is not paid, claim within 6 months of the end of the job.
+@id	ui.jobloss.step.uk_jsa	Claim New Style Jobseeker's Allowance online if you worked as an employee and paid National Insurance in the last two full tax years. It is paid every two weeks for up to 182 days; savings and a partner's income do not count. It can be backdated up to 3 months in some cases.
+@id	ui.jobloss.step.uk_uc	Claim Universal Credit online on the same day if your household's income will be low and you have 16,000 or less in savings; a couple claims together. Finish the claim within 28 days of starting it. The claim date is the day you submit it.
+@id	ui.jobloss.step.uk_wait	The first Universal Credit payment comes about five weeks after the claim. If you cannot wait, ask for an advance of up to the first payment; it is usually decided the same day and is paid back out of later payments within 24 months.
+@id	ui.jobloss.step.uk_interview	Jobcentre Plus invites you to an interview, where you prove who you are and accept the claimant commitment: what you will do to find work. Without it nothing is paid; not keeping it can reduce or stop the payment.
+@id	ui.jobloss.step.uk_council	Ask your local council for Council Tax Reduction, and check free prescriptions and the NHS Low Income Scheme: the Support tab lists them.
+@id	ui.jobloss.step.us_file	File with the unemployment program of the state where you worked, as soon as possible after the job ends, online or by phone. Have the addresses and dates of your former jobs ready.
+@id	ui.jobloss.step.us_fault	The benefit is for people who lost the job through no fault of their own; each state sets its rules, and many look at your pay in the last 12 to 24 months.
+@id	ui.jobloss.step.us_certify	Keep the claim alive: states ask you to look for work, be able and available, and confirm that regularly. California, for example, has one unpaid week at the start and asks every two weeks.
+@id	ui.jobloss.step.us_tax	The benefit is taxable income. You can have federal tax withheld with Form W-4V; the state sends Form 1099-G after the year.
+@id	ui.jobloss.step.us_health	Sort out health cover within 60 days: losing cover from a job opens a Special Enrollment Period for a Marketplace plan, which starts on the first day of the month after the old cover ends. COBRA keeps the employer's plan for 18 months, at up to 102 % of its full cost, and must be chosen within 60 days.
+@id	ui.jobloss.step.us_support	With a low income, check SNAP and help with energy bills in your state: the Support tab lists them.
+@id	ui.jobloss.title	If you lose your job
+@id	ui.jobloss.steps	What to do, in order
+@id	ui.jobloss.years	Years of insured work
+@id	ui.jobloss.years_uk	Years with your employer
+@id	ui.jobloss.state	State (CA, NY, TX, FL, MA or another)
+@id	ui.jobloss.own	Weekly benefit from your state's calculator
+@id	ui.jobloss.quit	I gave notice myself
+@id	ui.jobloss.from_tabs	Pay comes from the Income tab, costs and cash from the emergency fund above.
+@id	ui.jobloss.not_due	By these answers the insurance benefit is not due. The steps on the right say what else applies.
+@id	ui.jobloss.benefit	Benefit per month
+@id	ui.jobloss.no_estimate	No estimate for this state: enter the weekly benefit your state's calculator shows.
+@id	ui.jobloss.range	Published range per week
+@id	ui.jobloss.weeks	Paid for
+@id	ui.jobloss.weeks_value	{weeks} weeks
+@id	ui.jobloss.weeks_range	{low} to {high} weeks
+@id	ui.jobloss.wait	Weeks without money at the start
+@id	ui.jobloss.rate	Share of your take-home pay
+@id	ui.jobloss.after_at	Then Notstandshilfe per month
+@id	ui.jobloss.after_uk	Then Universal Credit per month
+@id	ui.jobloss.lump	Statutory redundancy pay, once
+@id	ui.jobloss.shortfall	Short per month while the benefit runs
+@id	ui.jobloss.covered	Your cash lasts
+@id	ui.jobloss.covered_value	{months} months
+@id	ui.jobloss.covered_all	To the end: the income covers the costs
+@id	ui.jobloss.note_at	An estimate: the AMS works from its own record of your pay in earlier months. The benefit is 55 % of the daily net income, raised for a low benefit, plus 0.97 a day for each child. Health insurance continues while you draw it.
+@id	ui.jobloss.note_uk	The benefit shown is the higher of New Style Jobseeker's Allowance and Universal Credit, because the one is taken off the other. Universal Credit is shown without help with rent. Redundancy pay is counted with your cash.
+@id	ui.jobloss.note_us	Each state has its own law. The estimate uses the formula in the federal comparison table of July 2026 for California, Texas and Massachusetts; for New York and Florida only the range is known. Extra weeks in hard times are not counted. Nothing follows when the weeks run out.

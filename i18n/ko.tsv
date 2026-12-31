@@ -1435,3 +1435,51 @@
 @id	ui.support.us.care	가구에 장기 요양이 필요한 사람이 있습니다
 @id	ui.support.us.income_hint	가구가 한 달에 세후로 받는 금액을 Social Security를 포함해 합산하세요.
 @id	ui.support.us.scope	연방 프로그램과 연방의 틀만 다루며, 수치는 2026년 기준입니다. 이 프로그램 중 다수는 주가 운영하고 주마다 한도와 금액을 따로 정하지만, 여기서는 다루지 않습니다.
+@id	ui.jobloss.step.at_day_one	늦어도 일자리가 없는 첫날에는 MeinAMS를 통해 온라인으로, 또는 지역 사무소를 직접 방문해 AMS에 신고하세요. 일이 끝나기 전에도 신청할 수 있습니다. 신청이 늦으면 건강보험과 연금보험에 공백이 생깁니다.
+@id	ui.jobloss.step.at_quit	스스로 사직을 통보한 경우 처음 4주 동안은 급여가 없으며, 전체 수급 기간은 그대로입니다. 합의에 의한 퇴직에는 이런 제한이 없습니다. 그래도 보험이 유지되도록 첫날에 신청하세요.
+@id	ui.jobloss.step.at_application	급여를 신청하면 구직자로도 등록됩니다. 사회보험 번호, 주소, 전화번호, 이메일, 그리고 마지막 직장과 교육 및 훈련에 관한 정보를 준비해 두세요.
+@id	ui.jobloss.step.at_agreement	담당 상담사와 Betreuungsvereinbarung을 맺으세요. 귀하와 AMS가 각각 무엇을 할지 정한 구속력 있는 계획입니다. 모든 약속을 지키세요. 정해진 출석을 한 번이라도 놓치면 다시 직접 방문해 신고할 때까지 지급이 중단됩니다.
+@id	ui.jobloss.step.at_offers	일자리 제안마다 진행 상황을 8일 안에 알리고, 지원한 곳의 목록을 작성해 두세요. 적절한 일자리나 훈련을 거절하면 최소 6주 동안, 그 뒤로는 매번 8주 동안 급여를 받지 못합니다.
+@id	ui.jobloss.step.at_changes	취업, 질병, 해외 여행은 즉시, 그 밖의 모든 것은 1주 안에 신고하세요. 중단된 뒤에는 다음 날 다시 신고하세요. 돈은 다시 신고한 날부터만 지급됩니다.
+@id	ui.jobloss.step.at_side_job	2026년 1월 1일부터 급여를 받는 동안의 소액 근로는 법으로 정한 다섯 가지 경우에만 허용됩니다. 예를 들어 본업과 함께 이미 26주 동안 해 온 소액 근로입니다. 그 밖의 경우에는 그 일을 하는 동안 돈이 지급되지 않습니다.
+@id	ui.jobloss.step.at_notice	시작일, 종료일, 금액이 적힌 통지를 받습니다. 금액이 잘못된 것 같으면 3개월 안에 정식 결정(Bescheid)을 요청하세요. 그 결정에 대한 이의 제기는 4주 안에 해야 합니다.
+@id	ui.jobloss.step.at_after	급여가 끝나면 Notstandshilfe를 신청하세요. 기본 금액의 92%, 급여가 낮은 경우 95%이며, 전체 기간에 제한이 없습니다. 52주마다 다시 신청하세요. 본인의 다른 소득은 계산에 들어갑니다.
+@id	ui.jobloss.step.uk_redundancy	고용주 밑에서 2년 이상 일한 뒤 정리해고되었다면 법정 정리해고 수당(statutory redundancy pay)을 받을 권리가 있습니다. 22세 미만의 근속 만 1년마다 반 주분, 22세부터 40세까지는 1주분, 41세부터는 1주 반분의 임금이며, 최대 20년까지이고 1주 임금의 상한은 751입니다. 지급되지 않으면 일이 끝난 날부터 6개월 안에 청구하세요.
+@id	ui.jobloss.step.uk_jsa	근로자로 일하면서 최근 두 개의 전체 과세 연도에 National Insurance를 납부했다면 New Style Jobseeker's Allowance를 온라인으로 청구하세요. 최대 182일 동안 2주마다 지급됩니다. 저축과 배우자의 소득은 따지지 않습니다. 경우에 따라 3개월 전까지 소급할 수 있습니다.
+@id	ui.jobloss.step.uk_uc	가구 소득이 낮아질 예정이고 저축이 16,000 이하라면 같은 날 Universal Credit을 온라인으로 청구하세요. 커플은 함께 청구합니다. 청구를 시작한 날부터 28일 안에 마치세요. 청구일은 제출한 날입니다.
+@id	ui.jobloss.step.uk_wait	Universal Credit의 첫 지급은 청구 후 약 5주 뒤에 나옵니다. 기다릴 수 없다면 첫 지급액까지의 선지급을 요청하세요. 보통 당일에 결정되며, 이후 지급액에서 24개월 안에 상환됩니다.
+@id	ui.jobloss.step.uk_interview	Jobcentre Plus가 면담에 초대합니다. 면담에서 본인임을 증명하고, 일자리를 찾기 위해 무엇을 할지 정한 구직자 서약(claimant commitment)을 수락합니다. 이것이 없으면 아무것도 지급되지 않습니다. 지키지 않으면 지급이 줄거나 중단될 수 있습니다.
+@id	ui.jobloss.step.uk_council	거주지의 지방 의회에 Council Tax Reduction을 신청하고, 무료 처방약과 NHS Low Income Scheme을 확인하세요. 지원 제도 탭에 목록이 있습니다.
+@id	ui.jobloss.step.us_file	일했던 주의 실업 보험 프로그램에, 일이 끝난 뒤 가능한 한 빨리 온라인 또는 전화로 신청하세요. 이전 직장들의 주소와 근무 날짜를 준비해 두세요.
+@id	ui.jobloss.step.us_fault	이 급여는 본인의 잘못 없이 일자리를 잃은 분을 위한 것입니다. 규칙은 주마다 정하며, 많은 주가 최근 12개월에서 24개월의 임금을 봅니다.
+@id	ui.jobloss.step.us_certify	청구를 유지하세요. 주는 일자리를 찾을 것, 일할 수 있고 바로 취업할 수 있는 상태일 것, 그리고 이를 정기적으로 확인할 것을 요구합니다. 예를 들어 캘리포니아는 처음에 지급되지 않는 1주가 있고 2주마다 확인을 요구합니다.
+@id	ui.jobloss.step.us_tax	이 급여는 과세 대상 소득입니다. Form W-4V로 연방 세금을 원천징수하게 할 수 있습니다. 해가 끝나면 주가 Form 1099-G를 보냅니다.
+@id	ui.jobloss.step.us_health	60일 안에 건강보험을 해결하세요. 직장 건강보험을 잃으면 Marketplace 보험을 위한 Special Enrollment Period가 열리며, 이 보험은 이전 보험이 끝난 달의 다음 달 1일에 시작됩니다. COBRA는 직장 보험을 18개월 동안 유지해 주며, 비용은 보험 전체 비용의 최대 102%이고, 60일 안에 선택해야 합니다.
+@id	ui.jobloss.step.us_support	소득이 낮다면 거주하는 주의 SNAP과 에너지 요금 지원을 확인하세요. 지원 제도 탭에 목록이 있습니다.
+@id	ui.jobloss.title	일자리를 잃었을 때
+@id	ui.jobloss.steps	해야 할 일(순서대로)
+@id	ui.jobloss.years	보험에 가입해 일한 햇수
+@id	ui.jobloss.years_uk	고용주 밑에서 일한 햇수
+@id	ui.jobloss.state	주(CA, NY, TX, FL, MA 또는 그 밖의 주)
+@id	ui.jobloss.own	거주하는 주의 계산기에 나온 주간 급여액
+@id	ui.jobloss.quit	스스로 사직을 통보했습니다
+@id	ui.jobloss.from_tabs	임금은 소득 탭에서, 비용과 현금은 위의 비상 자금에서 가져옵니다.
+@id	ui.jobloss.not_due	이 답변에 따르면 보험 급여를 받을 수 없습니다. 그 밖에 무엇이 해당되는지는 오른쪽 단계에 나와 있습니다.
+@id	ui.jobloss.benefit	월 수급액
+@id	ui.jobloss.no_estimate	이 주에 대한 추정치가 없습니다. 거주하는 주의 계산기에 표시되는 주간 급여액을 입력하세요.
+@id	ui.jobloss.range	공표된 주간 범위
+@id	ui.jobloss.weeks	지급 기간
+@id	ui.jobloss.weeks_value	{weeks}주
+@id	ui.jobloss.weeks_range	{low}주에서 {high}주
+@id	ui.jobloss.wait	처음에 돈이 나오지 않는 주 수
+@id	ui.jobloss.rate	실수령 급여 대비 비율
+@id	ui.jobloss.after_at	그 뒤 Notstandshilfe 월 금액
+@id	ui.jobloss.after_uk	그 뒤 Universal Credit 월 금액
+@id	ui.jobloss.lump	법정 정리해고 수당(1회)
+@id	ui.jobloss.shortfall	급여를 받는 동안의 월 부족액
+@id	ui.jobloss.covered	보유 현금으로 버티는 기간
+@id	ui.jobloss.covered_value	{months}개월
+@id	ui.jobloss.covered_all	끝까지: 소득으로 비용이 충당됩니다
+@id	ui.jobloss.note_at	추정치입니다. AMS는 이전 달들의 임금에 대한 자체 기록을 바탕으로 계산합니다. 급여는 일일 순소득의 55%이며, 급여가 낮으면 인상되고, 자녀 1명당 하루 0.97이 더해집니다. 급여를 받는 동안 건강보험이 유지됩니다.
+@id	ui.jobloss.note_uk	표시된 급여는 New Style Jobseeker's Allowance와 Universal Credit 중 높은 쪽입니다. 한쪽이 다른 쪽에서 차감되기 때문입니다. Universal Credit은 임차료 지원을 뺀 금액으로 표시됩니다. 정리해고 수당은 보유 현금에 포함해 계산합니다.
+@id	ui.jobloss.note_us	주마다 자체 법이 있습니다. 추정치는 캘리포니아, 텍사스, 매사추세츠에 대해 2026년 7월 연방 비교표의 산식을 사용합니다. 뉴욕과 플로리다는 범위만 알려져 있습니다. 경기가 어려운 시기의 추가 주는 계산하지 않습니다. 주 수가 끝난 뒤에 이어지는 것은 없습니다.
