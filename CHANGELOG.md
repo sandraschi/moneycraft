@@ -45,6 +45,19 @@ Work of 2026-12-29, in the source but not in a download yet.
 - Plans, 2026-12-30, nothing built: `docs/HOUSING_PLAN.md` (a housing planner inside
   MoneyCraft, in eleven slices) and `docs/HOUSING_APP_ALTERNATIVE.md` (the same as its own
   app). No figure in them is sourced yet.
+- Housing, 2026-12-31, first slice: Planner > Housing asks where you live now and what you
+  are thinking about, takes the monthly costs of the home and shows the total, the share of
+  net pay and what is left, with a warning level you choose. Also as the topic
+  `housing_cost` (`moneycraft-cli plan housing_cost`, `finance_plan`), as a tile on the
+  Overview, a fourth step in the first-run guide and a section in the report. The other
+  slices of `docs/HOUSING_PLAN.md` are not built.
+- Housing sources, 2026-12-30: official pages read and recorded with quotes in
+  `docs/HOUSING_SOURCES_AT_RENT.md`, `_AT_BUY.md`, `_AT_VIENNA.md`, `_US.md` and `_UK.md`.
+  Not yet checked by a second reader; not yet used by the app.
+- Excel workbook of the plan report, 2026-12-31: rebuilt with a summary sheet (key figures,
+  spending per group with a chart, links to every sheet), a coloured and formatted sheet
+  per section, a cash flow sheet and a PivotTable of it. Layout and limits:
+  `docs/EXPORTS.md`.
 - Planner, USA: a Health tab and the topic `health` (`moneycraft-cli plan health --country us`,
   MCP `finance_plan`), added 2026-12-30. From the plan's premium, deductible, coinsurance and
   out-of-pocket maximum it shows a typical year and the worst year, checks whether the plan

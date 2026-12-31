@@ -64,6 +64,25 @@ estimate, not advice.
 The workbook has one sheet per section. Amounts are numbers, not text, rounded as shown
 (whole units, or cents where the tab shows cents); shares are fractions (0.285 for 28.5 %).
 
+Layout of the workbook (since 2026-12-31):
+
+- **Summary**, the first sheet: a title band, the key figures, "Where the month goes"
+  (spending per group with bars in the cells and a bar chart), links to every other sheet,
+  and the first year-by-year chart of the plan (long-term saving).
+- **One sheet per section**, each with its own tab colour: title band, shaded head row,
+  banded rows, currency and percent formats (negative amounts in red), notes in grey
+  italics. A table that runs over years gets a line chart beside it.
+- **Cash flow**: one row per amount of the month (group, item, per month, per year), income
+  positive and spending negative, housing item by item, with a total row that is a formula.
+  The head row stays in view when scrolling.
+- **By group**: a PivotTable over the cash flow sheet, grouped by group and item, with
+  subtotals and a grand total. It can be regrouped in GridCraft or Excel.
+
+Limits: grid lines are hidden and no theme is set, so the colours are fixed and do not
+follow a theme chosen later. The PivotTable's own labels ("Row Labels", "Grand Total") are
+GridCraft's and stay English. The sheets were looked at as GridCraft renders them to PDF;
+the file was not opened in Microsoft Excel.
+
 Paper: A4 for Austria, US Letter for the USA, whatever the computer's region is.
 
 ## How the other apps are found
@@ -81,7 +100,8 @@ What is run:
 
 - PDF and Word: `wordcraft-cli convert plan.html <out>` with `WORDCRAFT_REGION` set for the paper.
 - Workbook: `gridcraft-cli run --script plan.jsonl --out <out>`; the script renames and adds
-  sheets, writes the cells, makes the head rows bold and fits the column widths.
+  sheets, writes the cells, styles them, and adds the charts and the PivotTable
+  (`crates/moneycraft-core/src/planner/workbook.rs`).
 - Designed PDF and DesignCraft document: WordCraft first turns the report (without its title)
   into a Word file; `designcraft-cli run` then makes a page with a colour band and the title
   in white, flows the Word file in below over as many pages as it needs, and exports.

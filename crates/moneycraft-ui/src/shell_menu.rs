@@ -415,7 +415,7 @@ impl MoneyCraftGui {
                         self.welcome.open = true;
                         ui.close();
                     }
-                    if ui.button("User Guide...").clicked() {
+                    if ui.button(tl!("ui.menu.user_guide")).clicked() {
                         let url = moneycraft_user_guide_url();
                         ui.ctx().open_url(egui::OpenUrl::new_tab(url));
                         ui.close();

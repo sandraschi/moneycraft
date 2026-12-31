@@ -133,8 +133,8 @@ Differences from the CLI worth knowing:
 moneycraft-cli plan <topic> [--country at|us] [--year N] [--json '{...}']
 ```
 
-Eleven topics: `budget`, `emergency`, `net_worth`, `goal`, `debt`, `savings`, `salary`,
-`retirement`, `health`, `student_loan`, `rules`. The first six need no country and no year. `salary`,
+Twelve topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
+`salary`, `retirement`, `health`, `student_loan`, `rules`. The first seven need no country and no year. `salary`,
 `retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`) and use a
 tax-year table. `health` and `student_loan` are for `--country us` only.
 
@@ -187,6 +187,34 @@ The example outputs below are real runs, shortened to the key fields.
 { "leftover": 500.0, "overspent": false, "savings_rate": 0.1333,
   "split": [0.5, 0.2, 0.1333], "reference_50_30_20": [1500.0, 900.0, 600.0] }
 ```
+
+### housing_cost
+
+What the home costs each month and how much of the net income that is. No country, no
+year, no built-in figures.
+
+| Field | Meaning | Default |
+|---|---|---|
+| `net_income` | Monthly income after tax | 0 |
+| `rent_or_loan` | Rent, cooperative charge or loan payment | 0 |
+| `running_costs` | Running costs billed with the home (Betriebskosten, HOA fee) | 0 |
+| `heating` | Heating and hot water | 0 |
+| `electricity` | Electricity | 0 |
+| `internet_phone` | Internet and phone | 0 |
+| `insurance` | Household insurance | 0 |
+| `repair_reserve` | Money put aside for repairs | 0 |
+| `other` | Anything else for the home | 0 |
+| `warn_share` | Share of net income (0.4 is 40 %) above which `above_level` is true; your choice, no law sets one | 0 (no warning) |
+
+`moneycraft-cli plan housing_cost --json '{"net_income": 2600, "rent_or_loan": 620, "running_costs": 180, "heating": 70, "electricity": 55, "internet_phone": 45, "insurance": 15}'`
+
+```json
+{ "monthly": 985.0, "yearly": 11820.0, "fixed": 860.0, "by_use": 125.0,
+  "share_of_income": 0.3788, "left_after": 1615.0, "above_level": false }
+```
+
+`by_use` is heating plus electricity, the part that changes with use. `share_of_income` is
+missing when `net_income` is 0.
 
 ### emergency
 

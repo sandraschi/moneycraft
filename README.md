@@ -83,8 +83,8 @@ Checked against the code on 2026-12-29.
 | Planner: retirement, USA | Partial | Assumes 35 working years at today's pay; before tax |
 | Planner from the CLI and MCP (`plan`, `finance_plan`) | Implemented | [docs/TOOLS.md](docs/TOOLS.md) |
 | Planner report as a web page (Planner > Export report, `--export-plan`) | Implemented | No other app needed; [docs/EXPORTS.md](docs/EXPORTS.md) |
-| Planner report as PDF, Word, Excel workbook and DesignCraft layout | Partial | Made by WordCraft, GridCraft and DesignCraft when they are installed; tried with one version of each; no charts; designed layout has plain tables |
-| Housing planner (rent or buy, running costs, public and cooperative housing) | Planned | [docs/HOUSING_PLAN.md](docs/HOUSING_PLAN.md); nothing built, no figure sourced |
+| Planner report as PDF, Word, Excel workbook and DesignCraft layout | Partial | Made by WordCraft, GridCraft and DesignCraft when they are installed; tried with one version of each; the workbook has a summary with charts, styled sheets, a cash flow sheet and a PivotTable; PDF and Word have no charts; designed layout has plain tables |
+| Housing planner (rent or buy, running costs, public and cooperative housing) | Partial | Built: Planner > Housing with living situation and monthly housing cost, topic `housing_cost`. Planned: the other ten slices in [docs/HOUSING_PLAN.md](docs/HOUSING_PLAN.md). Official figures are recorded in `docs/HOUSING_SOURCES_*.md`, not yet used by the app |
 | Holdings ledger (FIFO, CSV import, valuation, KESt estimate) | Implemented | No crypto; re-importing a file books it twice |
 | Charts, indices, forex, multi-asset compare | Implemented | Yahoo quotes delayed 15 minutes; ECB daily fixing |
 | Wealth and inflation simulator | Implemented | Girokonto, Festgeld, Bausparer |

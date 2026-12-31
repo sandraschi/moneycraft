@@ -15,8 +15,47 @@ as a separate craft app). The decision for now is: build it inside MoneyCraft.
   `docs/TAX_SOURCES_US.md` does. Until then the feature shows no number for it.
 - "Unverified background" marks a general statement written from memory. It explains why
   a feature is planned. It must not reach the app or the help text before it is sourced.
-- No web page was opened for this plan. Every source below is "not read".
+- No web page was opened when this plan was written (2026-12-30). The official pages were
+  read afterwards; see "Status" below. Where a section still says "not read" or "must be
+  sourced", look in the source file first.
 - German terms are written with ae, oe, ue.
+
+## Status on 2026-12-31
+
+Built: slice H1 only. Planner > Housing asks the two onboarding questions, takes the
+monthly costs and shows the total, the share of net income and what is left. The topic
+`housing_cost` does the same from the command line and MCP. The other ten parts are listed
+on the tab as "planned". No figure from the source files is used by the app yet; H1 needs
+none.
+
+Sources read on 2026-12-30, each value with its page and a quote:
+
+| File | Covers |
+| :--- | :--- |
+| [HOUSING_SOURCES_AT_RENT.md](HOUSING_SOURCES_AT_RENT.md) | Austria, renting: Betriebskosten list, deposit, agent fees, Richtwert, rent caps, fixed terms |
+| [HOUSING_SOURCES_AT_BUY.md](HOUSING_SOURCES_AT_BUY.md) | Austria, buying: transfer tax, land register fees, agent cap, lending guidance, sale tax, new-build payment plans |
+| [HOUSING_SOURCES_AT_VIENNA.md](HOUSING_SOURCES_AT_VIENNA.md) | Vienna: municipal and cooperative flats, income limits, district heating, energy tariffs |
+| [HOUSING_SOURCES_US.md](HOUSING_SOURCES_US.md) | USA: loan limits, mortgage insurance, closing costs, tax rules for owners, cost burden |
+| [HOUSING_SOURCES_UK.md](HOUSING_SOURCES_UK.md) | United Kingdom: stamp duty, council tax, energy cap, deposits, renters' rights, social housing |
+
+These files were written by research agents and have not been checked line by line by a
+second reader. Many quotes came through a page-to-text tool. Each file ends with what was
+not found or is uncertain. Check a value against its page before it reaches the app.
+
+Findings that change this plan:
+
+- Vienna replaced its allocation system for municipal flats on 22 September 2026 (bonus
+  points instead of grounds of need). Slice H7 must be built on the new rules; what this
+  plan says about the old ones is out of date.
+- The Austrian land register fee exemption for a first home ended on 1 July 2026. Slice H5
+  must not offer it for new purchases.
+- The Austrian lending rule (KIM-V: 90 % loan to value, 40 % debt service, 35 years) was
+  binding only until 30 June 2025 and is guidance since. Slice H4 may show it as a
+  reference, not as a limit.
+- E-Control's tariff data is not open data; access is on request under its own terms.
+  Slice H3 cannot compare suppliers automatically. It can take the user's own prices.
+- District heating in Vienna has no choice of supplier; its price is set by decision of
+  the Landeshauptmann. H3 treats it as a given price, not a comparison.
 
 ## 1. Goal
 
@@ -600,8 +639,9 @@ Result: no existing app covers rent or buy, mortgages, purchase costs or public 
 
 ## 10. Sources to read, per slice
 
-All "not read". Organisations are named; exact page addresses are to be recorded when the
-page is opened.
+This table was written before any page was opened ("not read" then). The pages have since
+been read; addresses, values and quotes are in the five `HOUSING_SOURCES_*.md` files named
+under "Status" above. The table stays as the list of what each slice needs.
 
 | Slice | Source | For |
 | :--- | :--- | :--- |
