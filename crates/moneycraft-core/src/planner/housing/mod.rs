@@ -4,13 +4,17 @@
 //! `docs/HOUSING_PLAN.md`). Like the rest of the planner these are pure
 //! functions over plain inputs. Housing code uses no ledger, feed or broker.
 //!
-//! Not calculated here yet: moving out, energy offers, mortgages, purchase
+//! Not calculated here yet: mortgages, purchase
 //! side costs, rent or buy, public and cooperative housing. They are later
 //! slices of the plan.
 
 pub mod cost;
+pub mod energy;
+pub mod moving;
 
 pub use cost::{housing_cost, HousingCostInput, HousingCostReport};
+pub use energy::{energy, energy_link, EnergyInput, EnergyOffer, EnergyReport, OfferCost};
+pub use moving::{moving, DepositBasis, MovingInput, MovingReport, Share};
 
 use serde::{Deserialize, Serialize};
 
@@ -104,7 +108,7 @@ impl HousingPlan {
     }
 }
 
-/// A part of the housing planner. Only [`HousingTopic::MonthlyCost`] is
+/// A part of the housing planner. Monthly cost, moving out, sharing and energy are
 /// built; the others are named so the answers can already say what they
 /// will lead to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -142,7 +146,10 @@ impl HousingTopic {
 
     /// Whether the app can calculate this part today.
     pub fn built(self) -> bool {
-        matches!(self, Self::MonthlyCost)
+        matches!(
+            self,
+            Self::MonthlyCost | Self::MovingOut | Self::Sharing | Self::Energy
+        )
     }
 }
 

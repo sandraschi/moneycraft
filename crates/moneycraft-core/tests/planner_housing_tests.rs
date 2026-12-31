@@ -115,10 +115,18 @@ fn the_answers_lead_to_the_parts_of_the_plan() {
 }
 
 #[test]
-fn only_the_monthly_cost_is_built_so_far() {
+fn monthly_cost_moving_sharing_and_energy_are_built() {
     let all = topics_for(LivingSituation::SharedFlat, &HousingPlan::ALL);
     let built: Vec<_> = all.iter().filter(|topic| topic.built()).collect();
-    assert_eq!(built, vec![&HousingTopic::MonthlyCost]);
+    assert_eq!(
+        built,
+        vec![
+            &HousingTopic::MonthlyCost,
+            &HousingTopic::Sharing,
+            &HousingTopic::MovingOut,
+            &HousingTopic::Energy
+        ]
+    );
 }
 
 #[test]
