@@ -1189,3 +1189,45 @@
 @id	ui.plan.book.other_needs	Besoins hors logement
 @id	ui.plan.book.flow_note	Les revenus sont positifs, les dépenses négatives. Le logement est retiré des besoins. Le total est ce que le budget n'a pas encore attribué.
 @id	ui.menu.user_guide	Guide d'utilisation...
+@id	ui.plan.country.uk	Royaume-Uni (GBP)
+@id	ui.plan.emergency.hint_uk	Conseil courant : 3 à 6 mois de dépenses essentielles sur un compte disponible tout de suite.
+@id	ui.plan.savings.hint_uk	Royaume-Uni : aucun taux d'impôt sur les plus-values n'est intégré. Saisissez le taux qui vous concerne, et 0 là où vos gains ne sont pas imposés.
+@id	ui.plan.house.running_hint_uk	Mettez la council tax, l'eau et les éventuelles charges de service dans les charges courantes.
+@id	ui.plan.uk.age_years	{years} ans
+@id	ui.plan.uk.age_years_months	{years} ans et {months} mois
+@id	ui.plan.uk.income.inputs	Votre salaire (salarié)
+@id	ui.plan.uk.income.pension_rate	Votre cotisation de retraite
+@id	ui.plan.uk.income.employer_rate	Cotisation de retraite de l'employeur
+@id	ui.plan.uk.income.pension_hint	Les cotisations sont calculées sur le salaire entre {lower} et {upper} par an. Le minimum légal est de {own} pour vous et de {employer} pour votre employeur.
+@id	ui.plan.uk.income.not_enrolled	En dessous de {trigger} par an, votre employeur n'est pas tenu de vous inscrire à un régime de retraite. Vous pouvez demander à y adhérer.
+@id	ui.plan.uk.income.allowance	Abattement personnel (Personal Allowance)
+@id	ui.plan.uk.income.tax	Impôt sur le revenu
+@id	ui.plan.uk.income.ni	National Insurance (cotisations sociales)
+@id	ui.plan.uk.income.pension_own	Votre cotisation de retraite par an
+@id	ui.plan.uk.income.pension_employer	Cotisation de retraite de l'employeur par an
+@id	ui.plan.uk.income.marginal	Impôt et National Insurance sur votre prochaine livre
+@id	ui.plan.uk.income.employer_cost	Ce que votre poste coûte à l'employeur par an
+@id	ui.plan.uk.income.scope	Impôt sur le revenu pour l'Angleterre, le pays de Galles et l'Irlande du Nord. L'Écosse a ses propres taux, qui ne sont pas inclus. Un seul emploi, année fiscale du 6 avril 2026 au 5 avril 2027. La cotisation de retraite est prélevée avant l'impôt sur le revenu ; d'autres régimes accordent l'avantage fiscal autrement. La National Insurance est calculée sur l'année. Les remboursements de prêts étudiants ne sont pas inclus.
+@id	ui.plan.uk.retire.birth_day	Jour de naissance
+@id	ui.plan.uk.retire.years_now	Années validées à ce jour
+@id	ui.plan.uk.retire.defer_weeks	Semaines de report de la State Pension
+@id	ui.plan.uk.retire.forecast	Montant hebdomadaire de votre estimation officielle (facultatif)
+@id	ui.plan.uk.retire.pot_now	Retraites d'entreprise et privées aujourd'hui
+@id	ui.plan.uk.retire.pot_age	Âge auquel vous cessez de cotiser
+@id	ui.plan.uk.retire.keep_building	Les années jusqu'à l'âge de la State Pension compteront (travail, crédits ou cotisations volontaires)
+@id	ui.plan.uk.retire.pay_from_income	Le salaire de {pay} par an et les taux de cotisation viennent de l'onglet Revenu.
+@id	ui.plan.uk.retire.forecast_hint	Votre relevé de National Insurance et votre estimation sont sur gov.uk/check-state-pension. Si vous avez travaillé avant avril 2016, utilisez l'estimation officielle : ce calcul ne connaît ni votre montant de départ ni vos années « contracted-out ».
+@id	ui.plan.uk.retire.state_month	State Pension par mois
+@id	ui.plan.uk.retire.state_week	State Pension par semaine
+@id	ui.plan.uk.retire.state_year	State Pension par an
+@id	ui.plan.uk.retire.too_few	Avec {years} années validées, il n'y a pas de State Pension : il en faut au moins {needed}.
+@id	ui.plan.uk.retire.pension_age	Âge de la State Pension
+@id	ui.plan.uk.retire.pension_age_value	{age}, atteint en {month}/{year}
+@id	ui.plan.uk.retire.years_then	Années validées à l'âge de la State Pension
+@id	ui.plan.uk.retire.years_of	{years} sur {full}
+@id	ui.plan.uk.retire.share_full	Part de la State Pension complète
+@id	ui.plan.uk.retire.per_year	Une année validée de plus ajoute par semaine
+@id	ui.plan.uk.retire.deferred	Majoration pour le report
+@id	ui.plan.uk.retire.pot_real	Épargne retraite à cet âge, en pouvoir d'achat d'aujourd'hui
+@id	ui.plan.uk.retire.lump_sum	Dont en capital non imposé
+@id	ui.plan.uk.retire.scope	La State Pension est un revenu imposable. L'âge de la retraite pour les personnes nées à partir d'avril 1977 est le droit en vigueur et fait l'objet d'un réexamen. Le retrait de 4 % est une règle empirique, pas une garantie.

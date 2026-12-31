@@ -1189,3 +1189,45 @@
 @id	ui.plan.book.other_needs	Notwendiges ohne Wohnen
 @id	ui.plan.book.flow_note	Einkommen ist positiv, Ausgaben sind negativ. Wohnen ist aus dem Notwendigen herausgerechnet. Die Summe ist, was im Budget noch nicht verteilt ist.
 @id	ui.menu.user_guide	Benutzerhandbuch...
+@id	ui.plan.country.uk	Vereinigtes Königreich (GBP)
+@id	ui.plan.emergency.hint_uk	Üblicher Rat: 3 bis 6 Monate der notwendigen Kosten auf einem Konto, auf das Sie sofort zugreifen können.
+@id	ui.plan.savings.hint_uk	Vereinigtes Königreich: Es ist kein Steuersatz auf Kursgewinne hinterlegt. Tragen Sie den Satz ein, der für Sie gilt, und 0, wo Ihre Gewinne nicht besteuert werden.
+@id	ui.plan.house.running_hint_uk	Council Tax, Wasser und eine allfällige Service Charge gehören zu den laufenden Kosten.
+@id	ui.plan.uk.age_years	{years} Jahre
+@id	ui.plan.uk.age_years_months	{years} Jahre und {months} Monate
+@id	ui.plan.uk.income.inputs	Ihr Gehalt (angestellt)
+@id	ui.plan.uk.income.pension_rate	Ihr Pensionsbeitrag
+@id	ui.plan.uk.income.employer_rate	Pensionsbeitrag des Arbeitgebers
+@id	ui.plan.uk.income.pension_hint	Die Beiträge werden vom Gehalt zwischen {lower} und {upper} im Jahr berechnet. Das gesetzliche Minimum sind {own} von Ihnen und {employer} vom Arbeitgeber.
+@id	ui.plan.uk.income.not_enrolled	Unter {trigger} im Jahr muss Ihr Arbeitgeber Sie nicht in eine Betriebspension aufnehmen. Sie können die Aufnahme verlangen.
+@id	ui.plan.uk.income.allowance	Steuerfreibetrag (Personal Allowance)
+@id	ui.plan.uk.income.tax	Einkommensteuer
+@id	ui.plan.uk.income.ni	National Insurance (Sozialversicherung)
+@id	ui.plan.uk.income.pension_own	Ihr Pensionsbeitrag pro Jahr
+@id	ui.plan.uk.income.pension_employer	Pensionsbeitrag des Arbeitgebers pro Jahr
+@id	ui.plan.uk.income.marginal	Steuer und National Insurance auf Ihr nächstes Pfund
+@id	ui.plan.uk.income.employer_cost	Was Ihre Stelle den Arbeitgeber pro Jahr kostet
+@id	ui.plan.uk.income.scope	Einkommensteuer für England, Wales und Nordirland. Schottland hat eigene Sätze; sie sind nicht enthalten. Eine Stelle, Steuerjahr 6. April 2026 bis 5. April 2027. Der Pensionsbeitrag wird vor der Einkommensteuer abgezogen; andere Modelle geben die Steuerbegünstigung auf anderem Weg. National Insurance ist aufs Jahr gerechnet. Rückzahlungen von Studienkrediten sind nicht enthalten.
+@id	ui.plan.uk.retire.birth_day	Geburtstag (Tag)
+@id	ui.plan.uk.retire.years_now	Anrechenbare Jahre bisher
+@id	ui.plan.uk.retire.defer_weeks	Wochen, um die Sie die State Pension aufschieben
+@id	ui.plan.uk.retire.forecast	Wochenbetrag aus Ihrer amtlichen Vorausberechnung (optional)
+@id	ui.plan.uk.retire.pot_now	Betriebliche und private Pensionen heute
+@id	ui.plan.uk.retire.pot_age	Alter, in dem Sie aufhören einzuzahlen
+@id	ui.plan.uk.retire.keep_building	Die Jahre bis zum Pensionsalter zählen (Arbeit, Gutschriften oder freiwillige Beiträge)
+@id	ui.plan.uk.retire.pay_from_income	Das Gehalt von {pay} im Jahr und die Beitragssätze kommen aus dem Reiter Einkommen.
+@id	ui.plan.uk.retire.forecast_hint	Ihr Versicherungsverlauf und Ihre Vorausberechnung stehen auf gov.uk/check-state-pension. Wenn Sie vor April 2016 gearbeitet haben, nehmen Sie die Vorausberechnung: Diese Schätzung kennt weder Ihren Ausgangsbetrag noch Ihre Contracted-out-Jahre.
+@id	ui.plan.uk.retire.state_month	State Pension pro Monat
+@id	ui.plan.uk.retire.state_week	State Pension pro Woche
+@id	ui.plan.uk.retire.state_year	State Pension pro Jahr
+@id	ui.plan.uk.retire.too_few	Mit {years} anrechenbaren Jahren gibt es keine State Pension: Mindestens {needed} sind nötig.
+@id	ui.plan.uk.retire.pension_age	Alter für die State Pension
+@id	ui.plan.uk.retire.pension_age_value	{age}, erreicht {month}/{year}
+@id	ui.plan.uk.retire.years_then	Anrechenbare Jahre beim Pensionsalter
+@id	ui.plan.uk.retire.years_of	{years} von {full}
+@id	ui.plan.uk.retire.share_full	Anteil an der vollen State Pension
+@id	ui.plan.uk.retire.per_year	Ein weiteres anrechenbares Jahr bringt pro Woche
+@id	ui.plan.uk.retire.deferred	Zuschlag für das Aufschieben
+@id	ui.plan.uk.retire.pot_real	Pensionsguthaben in diesem Alter, in heutiger Kaufkraft
+@id	ui.plan.uk.retire.lump_sum	Davon steuerfrei als Einmalbetrag
+@id	ui.plan.uk.retire.scope	Die State Pension ist steuerpflichtiges Einkommen. Das Pensionsalter für ab April 1977 Geborene ist geltendes Recht und wird überprüft. Die Entnahme von 4 % ist eine Faustregel, keine Garantie.

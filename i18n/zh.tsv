@@ -1189,3 +1189,45 @@
 @id	ui.plan.book.other_needs	住房以外的必需支出
 @id	ui.plan.book.flow_note	收入为正,支出为负。住房已从必需支出中扣除。合计是预算中尚未分配的金额。
 @id	ui.menu.user_guide	用户指南...
+@id	ui.plan.country.uk	英国 (GBP)
+@id	ui.plan.emergency.hint_uk	常见建议:把 3 到 6 个月的必要开支放在随时可取的账户里。
+@id	ui.plan.savings.hint_uk	英国:未内置投资收益的税率。请填写适用于您的税率,收益不征税时填 0。
+@id	ui.plan.house.running_hint_uk	市政税、水费和物业服务费请计入日常费用。
+@id	ui.plan.uk.age_years	{years} 岁
+@id	ui.plan.uk.age_years_months	{years} 岁 {months} 个月
+@id	ui.plan.uk.income.inputs	您的工资(雇员)
+@id	ui.plan.uk.income.pension_rate	您的养老金缴费
+@id	ui.plan.uk.income.employer_rate	雇主的养老金缴费
+@id	ui.plan.uk.income.pension_hint	缴费按年薪中 {lower} 到 {upper} 之间的部分计算。法定最低为本人 {own}、雇主 {employer}。
+@id	ui.plan.uk.income.not_enrolled	年薪低于 {trigger} 时,雇主没有义务为您办理养老金参保。您可以提出加入。
+@id	ui.plan.uk.income.allowance	个人免税额(Personal Allowance)
+@id	ui.plan.uk.income.tax	所得税
+@id	ui.plan.uk.income.ni	国民保险(National Insurance)
+@id	ui.plan.uk.income.pension_own	您每年的养老金缴费
+@id	ui.plan.uk.income.pension_employer	雇主每年的养老金缴费
+@id	ui.plan.uk.income.marginal	下一英镑要缴的税和国民保险
+@id	ui.plan.uk.income.employer_cost	您的岗位每年给雇主带来的成本
+@id	ui.plan.uk.income.scope	适用于英格兰、威尔士和北爱尔兰的所得税。苏格兰有自己的税率,未包含在内。一份工作,纳税年度为 2026 年 4 月 6 日至 2027 年 4 月 5 日。养老金缴费按在所得税前扣除计算;其他方案以别的方式给予税收优惠。国民保险按全年计算。不含学生贷款还款。
+@id	ui.plan.uk.retire.birth_day	出生日
+@id	ui.plan.uk.retire.years_now	目前的合格年数
+@id	ui.plan.uk.retire.defer_weeks	推迟领取国家养老金的周数
+@id	ui.plan.uk.retire.forecast	官方预测的每周金额(可选)
+@id	ui.plan.uk.retire.pot_now	目前的职场和个人养老金
+@id	ui.plan.uk.retire.pot_age	停止缴费的年龄
+@id	ui.plan.uk.retire.keep_building	到领取年龄前的年份也计入(工作、抵免或自愿缴费)
+@id	ui.plan.uk.retire.pay_from_income	年薪 {pay} 和缴费比例取自「收入」页。
+@id	ui.plan.uk.retire.forecast_hint	您的国民保险记录和预测可在 gov.uk/check-state-pension 查看。如果您在 2016 年 4 月之前工作过,请使用官方预测:本估算不了解您的起始金额和协议退出年份。
+@id	ui.plan.uk.retire.state_month	国家养老金(每月)
+@id	ui.plan.uk.retire.state_week	国家养老金(每周)
+@id	ui.plan.uk.retire.state_year	国家养老金(每年)
+@id	ui.plan.uk.retire.too_few	合格年数为 {years} 年时没有国家养老金:至少需要 {needed} 年。
+@id	ui.plan.uk.retire.pension_age	国家养老金领取年龄
+@id	ui.plan.uk.retire.pension_age_value	{age},{year} 年 {month} 月达到
+@id	ui.plan.uk.retire.years_then	到领取年龄时的合格年数
+@id	ui.plan.uk.retire.years_of	{full} 年中的 {years} 年
+@id	ui.plan.uk.retire.share_full	占全额的比例
+@id	ui.plan.uk.retire.per_year	每多一个合格年每周增加
+@id	ui.plan.uk.retire.deferred	推迟领取的增额
+@id	ui.plan.uk.retire.pot_real	该年龄时的养老金积累(按今天的购买力)
+@id	ui.plan.uk.retire.lump_sum	其中可免税一次性领取
+@id	ui.plan.uk.retire.scope	国家养老金属于应税收入。1977 年 4 月及以后出生者的领取年龄为现行法律规定,正在复审中。4 % 提取是经验法则,不是保证。

@@ -1190,3 +1190,45 @@
 @id	ui.plan.book.other_needs	Necesidades sin vivienda
 @id	ui.plan.book.flow_note	Los ingresos son positivos y los gastos negativos. La vivienda se descuenta de las necesidades. El total es lo que el presupuesto aún no ha asignado.
 @id	ui.menu.user_guide	Guía del usuario...
+@id	ui.plan.country.uk	Reino Unido (GBP)
+@id	ui.plan.emergency.hint_uk	Consejo habitual: de 3 a 6 meses de gastos esenciales en una cuenta disponible al momento.
+@id	ui.plan.savings.hint_uk	Reino Unido: no hay ningún tipo impositivo sobre las ganancias de inversión incorporado. Introduzca el tipo que le corresponda, y 0 donde sus ganancias no tributen.
+@id	ui.plan.house.running_hint_uk	Ponga el council tax, el agua y los posibles gastos de comunidad en los gastos corrientes.
+@id	ui.plan.uk.age_years	{years} años
+@id	ui.plan.uk.age_years_months	{years} años y {months} meses
+@id	ui.plan.uk.income.inputs	Su sueldo (asalariado)
+@id	ui.plan.uk.income.pension_rate	Su aportación a la pensión
+@id	ui.plan.uk.income.employer_rate	Aportación de la empresa a la pensión
+@id	ui.plan.uk.income.pension_hint	Las aportaciones se calculan sobre el sueldo entre {lower} y {upper} al año. El mínimo legal es {own} por su parte y {employer} por parte de la empresa.
+@id	ui.plan.uk.income.not_enrolled	Por debajo de {trigger} al año la empresa no está obligada a inscribirle en un plan de pensiones. Puede pedir que le incluyan.
+@id	ui.plan.uk.income.allowance	Mínimo exento (Personal Allowance)
+@id	ui.plan.uk.income.tax	Impuesto sobre la renta
+@id	ui.plan.uk.income.ni	National Insurance (seguridad social)
+@id	ui.plan.uk.income.pension_own	Su aportación a la pensión al año
+@id	ui.plan.uk.income.pension_employer	Aportación de la empresa a la pensión al año
+@id	ui.plan.uk.income.marginal	Impuesto y National Insurance sobre su próxima libra
+@id	ui.plan.uk.income.employer_cost	Lo que su puesto cuesta a la empresa al año
+@id	ui.plan.uk.income.scope	Impuesto sobre la renta de Inglaterra, Gales e Irlanda del Norte. Escocia tiene sus propios tipos, que no están incluidos. Un solo empleo, año fiscal del 6 de abril de 2026 al 5 de abril de 2027. La aportación a la pensión se descuenta antes del impuesto sobre la renta; otros planes dan la ventaja fiscal de otra forma. La National Insurance se calcula sobre el año. No se incluyen las devoluciones de préstamos de estudios.
+@id	ui.plan.uk.retire.birth_day	Día de nacimiento
+@id	ui.plan.uk.retire.years_now	Años computables hasta hoy
+@id	ui.plan.uk.retire.defer_weeks	Semanas que aplaza la State Pension
+@id	ui.plan.uk.retire.forecast	Importe semanal de su previsión oficial (opcional)
+@id	ui.plan.uk.retire.pot_now	Pensiones de empresa y privadas hoy
+@id	ui.plan.uk.retire.pot_age	Edad a la que deja de aportar
+@id	ui.plan.uk.retire.keep_building	Los años hasta la edad de la State Pension contarán (trabajo, créditos o cotizaciones voluntarias)
+@id	ui.plan.uk.retire.pay_from_income	El sueldo de {pay} al año y los porcentajes de aportación vienen de la pestaña Ingresos.
+@id	ui.plan.uk.retire.forecast_hint	Su historial de National Insurance y su previsión están en gov.uk/check-state-pension. Si trabajó antes de abril de 2016, use la previsión oficial: este cálculo no conoce su importe inicial ni sus años «contracted-out».
+@id	ui.plan.uk.retire.state_month	State Pension al mes
+@id	ui.plan.uk.retire.state_week	State Pension a la semana
+@id	ui.plan.uk.retire.state_year	State Pension al año
+@id	ui.plan.uk.retire.too_few	Con {years} años computables no hay State Pension: hacen falta al menos {needed}.
+@id	ui.plan.uk.retire.pension_age	Edad de la State Pension
+@id	ui.plan.uk.retire.pension_age_value	{age}, se alcanza en {month}/{year}
+@id	ui.plan.uk.retire.years_then	Años computables a la edad de la State Pension
+@id	ui.plan.uk.retire.years_of	{years} de {full}
+@id	ui.plan.uk.retire.share_full	Parte de la State Pension completa
+@id	ui.plan.uk.retire.per_year	Un año computable más añade a la semana
+@id	ui.plan.uk.retire.deferred	Incremento por aplazarla
+@id	ui.plan.uk.retire.pot_real	Ahorro para la pensión a esa edad, en dinero de hoy
+@id	ui.plan.uk.retire.lump_sum	De ello, libre de impuestos como pago único
+@id	ui.plan.uk.retire.scope	La State Pension es renta sujeta a impuestos. La edad de pensión para los nacidos desde abril de 1977 es la ley vigente y está en revisión. La retirada del 4 % es una regla práctica, no una garantía.

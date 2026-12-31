@@ -1190,3 +1190,45 @@
 @id	ui.plan.book.other_needs	주거비 외 필수 지출
 @id	ui.plan.book.flow_note	소득은 양수, 지출은 음수입니다. 주거비는 필수 지출에서 뺐습니다. 합계는 예산에서 아직 배정하지 않은 금액입니다.
 @id	ui.menu.user_guide	사용자 가이드...
+@id	ui.plan.country.uk	영국 (GBP)
+@id	ui.plan.emergency.hint_uk	일반적인 조언: 필수 생활비 3~6개월분을 바로 찾을 수 있는 계좌에 두세요.
+@id	ui.plan.savings.hint_uk	영국: 투자 수익에 대한 세율은 들어 있지 않습니다. 본인에게 해당하는 세율을 입력하고, 수익에 세금이 없으면 0으로 두세요.
+@id	ui.plan.house.running_hint_uk	카운슬세, 수도 요금, 관리비가 있으면 유지비에 넣으세요.
+@id	ui.plan.uk.age_years	{years}세
+@id	ui.plan.uk.age_years_months	{years}세 {months}개월
+@id	ui.plan.uk.income.inputs	급여(근로자)
+@id	ui.plan.uk.income.pension_rate	본인 연금 납입
+@id	ui.plan.uk.income.employer_rate	고용주 연금 납입
+@id	ui.plan.uk.income.pension_hint	납입액은 연봉 중 {lower}에서 {upper} 사이의 금액으로 계산합니다. 법정 최소는 본인 {own}, 고용주 {employer}입니다.
+@id	ui.plan.uk.income.not_enrolled	연봉이 {trigger} 미만이면 고용주가 연금에 가입시킬 의무가 없습니다. 가입을 요청할 수는 있습니다.
+@id	ui.plan.uk.income.allowance	기본 공제(Personal Allowance)
+@id	ui.plan.uk.income.tax	소득세
+@id	ui.plan.uk.income.ni	국민보험료(National Insurance)
+@id	ui.plan.uk.income.pension_own	본인 연금 납입(연간)
+@id	ui.plan.uk.income.pension_employer	고용주 연금 납입(연간)
+@id	ui.plan.uk.income.marginal	다음 1파운드에 붙는 세금과 국민보험료
+@id	ui.plan.uk.income.employer_cost	고용주가 부담하는 연간 비용
+@id	ui.plan.uk.income.scope	잉글랜드, 웨일스, 북아일랜드의 소득세입니다. 스코틀랜드는 세율이 따로 있으며 포함되지 않았습니다. 직장 한 곳, 과세 연도는 2026년 4월 6일부터 2027년 4월 5일까지입니다. 연금 납입은 소득세 전에 떼는 방식으로 계산했습니다. 다른 방식에서는 세금 혜택을 받는 방법이 다릅니다. 국민보험료는 연 단위로 계산했습니다. 학자금 대출 상환은 포함되지 않습니다.
+@id	ui.plan.uk.retire.birth_day	태어난 날
+@id	ui.plan.uk.retire.years_now	지금까지의 가입 연수
+@id	ui.plan.uk.retire.defer_weeks	국가연금 수령을 미루는 주 수
+@id	ui.plan.uk.retire.forecast	공식 예상액(주당, 선택)
+@id	ui.plan.uk.retire.pot_now	현재 직장 연금과 개인 연금
+@id	ui.plan.uk.retire.pot_age	납입을 멈추는 나이
+@id	ui.plan.uk.retire.keep_building	수령 나이까지의 기간도 가입 연수로 계산(근로, 크레딧, 임의 납부)
+@id	ui.plan.uk.retire.pay_from_income	연봉 {pay}와 납입 비율은 소득 탭에서 가져옵니다.
+@id	ui.plan.uk.retire.forecast_hint	국민보험 기록과 예상액은 gov.uk/check-state-pension 에서 볼 수 있습니다. 2016년 4월 이전에 일한 적이 있으면 공식 예상액을 쓰세요. 이 추정은 시작 금액과 적용 제외 기간을 알지 못합니다.
+@id	ui.plan.uk.retire.state_month	국가연금(월)
+@id	ui.plan.uk.retire.state_week	국가연금(주)
+@id	ui.plan.uk.retire.state_year	국가연금(연)
+@id	ui.plan.uk.retire.too_few	가입 연수 {years}년으로는 국가연금이 없습니다. 최소 {needed}년이 필요합니다.
+@id	ui.plan.uk.retire.pension_age	국가연금 수령 나이
+@id	ui.plan.uk.retire.pension_age_value	{age}, {year}년 {month}월 도달
+@id	ui.plan.uk.retire.years_then	수령 나이 시점의 가입 연수
+@id	ui.plan.uk.retire.years_of	{full}년 중 {years}년
+@id	ui.plan.uk.retire.share_full	전액 대비 비율
+@id	ui.plan.uk.retire.per_year	가입 연수 1년이 늘 때 주당 증가액
+@id	ui.plan.uk.retire.deferred	수령 연기에 따른 가산
+@id	ui.plan.uk.retire.pot_real	그 나이의 연금 적립금(현재 구매력 기준)
+@id	ui.plan.uk.retire.lump_sum	그중 비과세 일시금
+@id	ui.plan.uk.retire.scope	국가연금은 과세 대상 소득입니다. 1977년 4월 이후 출생자의 수령 나이는 현행법 기준이며 재검토 중입니다. 4 % 인출은 경험칙이며 보장이 아닙니다.

@@ -1189,3 +1189,45 @@
 @id	ui.plan.book.other_needs	住居費以外の必要な支出
 @id	ui.plan.book.flow_note	収入はプラス、支出はマイナスです。住居費は必要な支出から除いています。合計は予算でまだ割り当てていない金額です。
 @id	ui.menu.user_guide	ユーザーガイド...
+@id	ui.plan.country.uk	イギリス (GBP)
+@id	ui.plan.emergency.hint_uk	一般的な目安: 必要な生活費の3〜6か月分を、すぐに引き出せる口座に。
+@id	ui.plan.savings.hint_uk	イギリス: 運用益への税率は組み込まれていません。ご自身に当てはまる税率を入力し、非課税の場合は0にしてください。
+@id	ui.plan.house.running_hint_uk	カウンシル税、水道料金、管理費があれば、維持費に入れてください。
+@id	ui.plan.uk.age_years	{years}歳
+@id	ui.plan.uk.age_years_months	{years}歳{months}か月
+@id	ui.plan.uk.income.inputs	給与(被雇用者)
+@id	ui.plan.uk.income.pension_rate	ご自身の年金拠出
+@id	ui.plan.uk.income.employer_rate	雇用主の年金拠出
+@id	ui.plan.uk.income.pension_hint	拠出額は年収のうち{lower}から{upper}までの部分で計算されます。法定の最低は本人{own}、雇用主{employer}です。
+@id	ui.plan.uk.income.not_enrolled	年収が{trigger}未満の場合、雇用主に年金への加入手続きの義務はありません。加入を申し出ることはできます。
+@id	ui.plan.uk.income.allowance	基礎控除(Personal Allowance)
+@id	ui.plan.uk.income.tax	所得税
+@id	ui.plan.uk.income.ni	国民保険料(National Insurance)
+@id	ui.plan.uk.income.pension_own	ご自身の年金拠出(年額)
+@id	ui.plan.uk.income.pension_employer	雇用主の年金拠出(年額)
+@id	ui.plan.uk.income.marginal	次の1ポンドにかかる税と国民保険料
+@id	ui.plan.uk.income.employer_cost	雇用主にとっての年間コスト
+@id	ui.plan.uk.income.scope	イングランド、ウェールズ、北アイルランドの所得税です。スコットランドは独自の税率で、含まれていません。勤務先は1つ、課税年度は2026年4月6日から2027年4月5日。年金拠出は所得税の前に差し引く方式で計算しています。別の方式では税の軽減方法が異なります。国民保険料は年単位で計算しています。学生ローンの返済は含みません。
+@id	ui.plan.uk.retire.birth_day	生まれた日
+@id	ui.plan.uk.retire.years_now	これまでの加入年数
+@id	ui.plan.uk.retire.defer_weeks	国家年金の受給を遅らせる週数
+@id	ui.plan.uk.retire.forecast	公式の見込額(週額、任意)
+@id	ui.plan.uk.retire.pot_now	現在の職場年金と個人年金
+@id	ui.plan.uk.retire.pot_age	拠出をやめる年齢
+@id	ui.plan.uk.retire.keep_building	受給開始年齢までの年数も加入年数に数える(就労、クレジット、任意拠出)
+@id	ui.plan.uk.retire.pay_from_income	年収{pay}と拠出率は「収入」タブの値を使います。
+@id	ui.plan.uk.retire.forecast_hint	国民保険の記録と見込額は gov.uk/check-state-pension で確認できます。2016年4月より前に働いていた方は公式の見込額を使ってください。この試算は開始額や適用除外期間を把握していません。
+@id	ui.plan.uk.retire.state_month	国家年金(月額)
+@id	ui.plan.uk.retire.state_week	国家年金(週額)
+@id	ui.plan.uk.retire.state_year	国家年金(年額)
+@id	ui.plan.uk.retire.too_few	加入年数が{years}年では国家年金は受け取れません。最低{needed}年が必要です。
+@id	ui.plan.uk.retire.pension_age	国家年金の受給開始年齢
+@id	ui.plan.uk.retire.pension_age_value	{age}、{year}年{month}月に到達
+@id	ui.plan.uk.retire.years_then	受給開始年齢での加入年数
+@id	ui.plan.uk.retire.years_of	{full}年中{years}年
+@id	ui.plan.uk.retire.share_full	満額に対する割合
+@id	ui.plan.uk.retire.per_year	加入年数が1年増えるごとの週額の増加
+@id	ui.plan.uk.retire.deferred	繰り下げによる増額
+@id	ui.plan.uk.retire.pot_real	その年齢での年金資産(現在の購買力)
+@id	ui.plan.uk.retire.lump_sum	うち非課税で受け取れる一時金
+@id	ui.plan.uk.retire.scope	国家年金は課税対象の所得です。1977年4月以降生まれの受給開始年齢は現行法によるもので、見直しが進められています。4%の取り崩しは目安であり、保証ではありません。
