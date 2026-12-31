@@ -12,7 +12,7 @@ use super::{
 };
 
 /// Every topic [`run`] accepts. `health` and `student_loan` are for the USA only.
-pub const TOPICS: [&str; 15] = [
+pub const TOPICS: [&str; 17] = [
     "budget",
     "housing_cost",
     "emergency",
@@ -27,6 +27,8 @@ pub const TOPICS: [&str; 15] = [
     "support",
     "job_loss",
     "sickness",
+    "pension_extras",
+    "work",
     "rules",
 ];
 
@@ -378,6 +380,52 @@ fn run_inner(
             };
             let report = report.ok_or_else(|| missing(year))?;
             let sources = report.sources.clone();
+            with_rules(topic, country, year, report, sources)
+        }
+        "pension_extras" => {
+            use super::pension_extras::{
+                at_pension_extras, uk_pension_extras, AT_PENSION_EXTRAS_YEARS,
+                UK_PENSION_EXTRAS_YEARS,
+            };
+            match parse_country(country)? {
+                Country::At => {
+                    let year = pick_year(year, &AT_PENSION_EXTRAS_YEARS)?;
+                    let input = read(
+                        input,
+                        r#"{"age": 58, "pension_monthly": 1100, "insured_years": 38, "heavy_work_years": 12, "months_before_20": 30, "children": 2}"#,
+                    )?;
+                    let report = at_pension_extras(&input, year).ok_or_else(|| missing(year))?;
+                    let sources: Vec<_> = report.options.iter().map(|o| o.source).collect();
+                    with_rules(topic, Country::At, year, report, sources)
+                }
+                Country::Uk => {
+                    let year = pick_year(year, &UK_PENSION_EXTRAS_YEARS)?;
+                    let input = read(
+                        input,
+                        r#"{"age": 60, "pension_monthly": 780, "qualifying_years": 27, "savings": 12000, "defer_years": 1}"#,
+                    )?;
+                    let report = uk_pension_extras(&input, year).ok_or_else(|| missing(year))?;
+                    let sources: Vec<_> = report.options.iter().map(|o| o.source).collect();
+                    with_rules(topic, Country::Uk, year, report, sources)
+                }
+                Country::Us => {
+                    return Err(fail(
+                        "The pension_extras topic covers Austria and the United Kingdom.".to_string(),
+                        "For the USA see topic \"retirement\" for the claiming age and topic \"support\" for SSI and Medicare help.",
+                    ))
+                }
+            }
+        }
+        "work" => {
+            let country = parse_country(country)?;
+            let year = pick_year(year, &super::work_change::WORK_YEARS)?;
+            let input = read(
+                input,
+                r#"{"net_monthly": 3000, "monthly_costs": 2600, "cash": 6000, "pay_drop": 0.2, "basic_income_monthly": 0, "course_cost": 2000, "months_training": 6, "training_support_monthly": 1500}"#,
+            )?;
+            let report = super::work_change::work_change(&input, country, year)
+                .ok_or_else(|| missing(year))?;
+            let sources: Vec<_> = report.outlook.iter().chain(&report.training).copied().collect();
             with_rules(topic, country, year, report, sources)
         }
         "rules" => match parse_country(country)? {

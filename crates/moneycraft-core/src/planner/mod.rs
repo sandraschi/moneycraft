@@ -19,6 +19,7 @@ pub mod health_us;
 pub mod housing;
 pub mod job_loss;
 pub mod networth;
+pub mod pension_extras;
 pub mod report;
 pub mod retirement;
 pub mod retirement_uk;
@@ -33,6 +34,7 @@ pub mod sickness;
 pub mod student_loan_us;
 pub mod support;
 pub mod tax_us;
+pub mod work_change;
 pub mod workbook;
 
 pub use retirement_uk::{
