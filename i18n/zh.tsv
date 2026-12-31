@@ -1177,7 +1177,7 @@
 @id	ui.plan.house.above	住房占您净收入的{share},高于您设定的{level}。
 @id	ui.plan.house.no_income	请在"预算"标签页填写净收入以查看比例。
 @id	ui.plan.house.no_rule	没有法律为家庭规定上限。提醒水平由您自己决定。
-@id	ui.plan.house.scope	仅为合计。本标签页尚未应用任何税收或住房规则。
+@id	ui.plan.house.scope	仅作加总。上方的每月费用没有套用任何税务或住房规则。
 @id	ui.plan.book.summary	摘要
 @id	ui.plan.book.key_figures	关键数字
 @id	ui.plan.book.contents	本工作簿的工作表
@@ -1588,3 +1588,61 @@
 @id	ui.work.outlook	已公布的职业前景
 @id	ui.work.outlook_note	仅提供链接。每个页面都是其发布者的作品,日期印在页面上。
 @id	ui.work.ubicraft	要为整个国家模拟基本收入,请使用
+@id	ui.move.step.at_deposit	押金(Kaution)由双方约定:法律没有规定上限,通常为 3 个月的毛租金,最多 6 个月也是允许的。房东必须把现金存入计息的储蓄存折,并在租约结束时连同利息及时退还,扣除正当的索赔。
+@id	ui.move.step.at_agent	自 2023 年 7 月 1 日起,由最先委托房产中介的一方支付佣金。如果是房东委托了中介,或者房屋是经房东同意刊登广告的,您无须支付任何费用,仍然要求您付款的约定无效。
+@id	ui.move.step.at_support	Studienbeihilfe(助学金)和 Wohnbeihilfe(住房补贴)不在这里计算。「补助」选项卡列出了您可能可以申请的项目。
+@id	ui.move.step.uk_deposit	在英格兰,押金上限为 5 周租金;年租金为 50,000 或以上的,上限为 6 周。holding deposit(预留定金)最多为 1 周租金,大多数租赁收费被禁止(适用于 2019 年 6 月 1 日起的租约)。
+@id	ui.move.step.uk_scheme	房东必须把押金存入政府批准的 tenancy deposit scheme(租赁押金保护计划)。双方就金额达成一致后 10 天内,您可以拿回押金。
+@id	ui.move.step.uk_nations	苏格兰、威尔士和北爱尔兰有各自的规则;本卡片没有查阅这些规则。
+@id	ui.move.step.us_deposit	押金规则一般属于各州法律;没有找到针对私人租赁的联邦上限。请输入对方要求的押金,并查看您所在州的规定。
+@id	ui.move.title	搬出去住与合租
+@id	ui.move.intro	搬家第一天需要多少钱,以及新住处每月要花您多少钱。合租时,租金按房间面积分摊,杂费按人头分摊。
+@id	ui.move.rent	整套住房每月的租金
+@id	ui.move.bills	整套住房每月的杂费
+@id	ui.move.people	住在那里的人数,包括您
+@id	ui.move.rooms	房间面积,先填您的
+@id	ui.move.rooms_hint	面积保留为 0 即平均分摊租金。
+@id	ui.move.deposit	您承担的押金部分
+@id	ui.move.agent_fee	中介费
+@id	ui.move.furnishing	首次添置家具
+@id	ui.move.moving	搬家费用
+@id	ui.move.overlap	同时还要支付旧住处的月数
+@id	ui.move.saved	已为搬家存下的钱
+@id	ui.move.saving	您每月能存下的钱
+@id	ui.move.result	搬家需要多少
+@id	ui.move.my_monthly	您每月的租金和杂费
+@id	ui.move.change	与现在相比的变化
+@id	ui.move.deposit_used	押金
+@id	ui.move.deposit_usual_at	押金(假定:按惯例为 3 个月的毛租金)
+@id	ui.move.deposit_cap_uk	押金(假定:英格兰的法定上限)
+@id	ui.move.overlap_cost	重叠期间的旧住处
+@id	ui.move.cash	第一天需要的现金
+@id	ui.move.missing	还缺
+@id	ui.move.months	到那时为止的储蓄时间
+@id	ui.move.months_value	{months} 个月
+@id	ui.move.no_saving	请输入您每月能存下的钱
+@id	ui.move.ready	钱已经够了
+@id	ui.move.split	每月分摊
+@id	ui.move.you	您
+@id	ui.move.person	第 {number} 人
+@id	ui.move.share_value	{total}(租金 {rent},杂费 {bills})
+@id	ui.move.above_cap	您输入的押金高于英格兰的法定上限。
+@id	ui.move.fee_check	在奥地利,租客通常无须支付中介费。付款之前请先确认是谁委托了中介。
+@id	ui.energy.title	能源报价
+@id	ui.energy.intro	请输入上一份账单上的年用量,然后输入您的合同和最多两份报价的价格。本应用不存有任何资费表。
+@id	ui.energy.use	每年用量(kWh)
+@id	ui.energy.today	您现在的合同
+@id	ui.energy.offer	报价 {number}
+@id	ui.energy.base	每年固定费用
+@id	ui.energy.price	每 kWh 价格({currency})
+@id	ui.energy.bonus	第一年的优惠奖励
+@id	ui.energy.result	各自的费用
+@id	ui.energy.empty	请输入固定费用或每 kWh 价格以查看费用。
+@id	ui.energy.first_year	第一年
+@id	ui.energy.later_year	从第二年起
+@id	ui.energy.later_value	每年 {year},每月 {month}
+@id	ui.energy.saving	与现在相比每年节省
+@id	ui.energy.bonus_hides	第一年最便宜的报价在此之后并不是最便宜的:优惠奖励掩盖了更高的价格。
+@id	ui.energy.note	价格以您输入的为准,如果您已计入税费和电网费,则包含在内。更换之前请先查看合同约束期。
+@id	ui.energy.report_today	每年能源费用,现在的合同
+@id	ui.energy.report_offer	每年能源费用,报价 {number}

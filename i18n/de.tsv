@@ -1177,7 +1177,7 @@
 @id	ui.plan.house.above	Wohnen braucht {share} Ihres Nettoeinkommens. Das liegt über den {level}, die Sie eingestellt haben.
 @id	ui.plan.house.no_income	Tragen Sie Ihr Nettoeinkommen im Tab Budget ein, um den Anteil zu sehen.
 @id	ui.plan.house.no_rule	Kein Gesetz legt eine Grenze für einen Haushalt fest. Die Warnschwelle wählen Sie selbst.
-@id	ui.plan.house.scope	Nur Summen. Dieser Tab wendet noch keine Steuer- oder Wohnregel an.
+@id	ui.plan.house.scope	Nur Summen. Auf die monatlichen Kosten oben wird keine Steuer- oder Wohnregel angewendet.
 @id	ui.plan.book.summary	Zusammenfassung
 @id	ui.plan.book.key_figures	Kennzahlen
 @id	ui.plan.book.contents	Blätter in dieser Mappe
@@ -1588,3 +1588,61 @@
 @id	ui.work.outlook	Veröffentlichte Berufsausblicke
 @id	ui.work.outlook_note	Nur Links. Jede Seite ist das Werk ihres Herausgebers, mit dem dort angegebenen Datum.
 @id	ui.work.ubicraft	Um ein Grundeinkommen für ein ganzes Land zu modellieren, verwenden Sie
+@id	ui.move.step.at_deposit	Die Kaution ist Vereinbarungssache: Das Gesetz nennt keine Obergrenze, 3 Bruttomonatsmieten sind üblich, bis zu 6 wären zulässig. Der Vermieter muss Bargeld auf einem verzinsten Sparbuch anlegen und es bei Ende des Mietvertrags unverzüglich samt Zinsen zurückgeben, abzüglich berechtigter Forderungen.
+@id	ui.move.step.at_agent	Seit 1. Juli 2023 zahlt die Provision, wer den Makler zuerst beauftragt hat (Bestellerprinzip). Hat der Vermieter den Makler beauftragt oder wurde die Wohnung mit Zustimmung des Vermieters inseriert, schulden Sie nichts, und eine Vereinbarung, nach der Sie trotzdem zahlen, ist unwirksam.
+@id	ui.move.step.at_support	Studienbeihilfe und Wohnbeihilfe werden hier nicht berechnet. Der Tab Unterstützung führt an, was Sie möglicherweise beantragen können.
+@id	ui.move.step.uk_deposit	In England ist die Kaution auf 5 Wochenmieten begrenzt, oder auf 6 Wochenmieten, wenn die Jahresmiete 50.000 oder mehr beträgt. Ein holding deposit (Reservierungsanzahlung) darf höchstens 1 Wochenmiete betragen, und die meisten Vermittlungsgebühren sind verboten (Mietverhältnisse ab 1. Juni 2019).
+@id	ui.move.step.uk_scheme	Der Vermieter muss die Kaution in ein staatlich zugelassenes tenancy deposit scheme (Kautionssicherungssystem) einzahlen. Sie bekommen sie binnen 10 Tagen zurück, nachdem sich beide Seiten auf den Betrag geeinigt haben.
+@id	ui.move.step.uk_nations	Schottland, Wales und Nordirland haben eigene Regeln. Sie wurden für diese Karte nicht gelesen.
+@id	ui.move.step.us_deposit	Regeln zur Kaution (security deposit) sind in der Regel Recht der Bundesstaaten. Eine bundesweite Obergrenze für private Mietverhältnisse wurde nicht gefunden. Tragen Sie die Kaution ein, die von Ihnen verlangt wird, und prüfen Sie die Regel Ihres Bundesstaats.
+@id	ui.move.title	Ausziehen und Wohnung teilen
+@id	ui.move.intro	Was ein Umzug am ersten Tag braucht und was das neue Zuhause Sie pro Monat kostet. In einer Wohngemeinschaft wird die Miete nach Zimmergröße geteilt, die Nebenkosten nach Köpfen.
+@id	ui.move.rent	Miete der ganzen Wohnung pro Monat
+@id	ui.move.bills	Nebenkosten der ganzen Wohnung pro Monat
+@id	ui.move.people	Personen, die dort wohnen, Sie eingeschlossen
+@id	ui.move.rooms	Zimmergrößen, Ihres zuerst
+@id	ui.move.rooms_hint	Lassen Sie die Größen auf 0, um die Miete gleich zu teilen.
+@id	ui.move.deposit	Ihr Anteil an der Kaution
+@id	ui.move.agent_fee	Maklerprovision
+@id	ui.move.furnishing	Ersteinrichtung
+@id	ui.move.moving	Umzugskosten
+@id	ui.move.overlap	Monate, in denen Sie auch die alte Wohnung zahlen
+@id	ui.move.saved	Bereits für den Umzug gespart
+@id	ui.move.saving	Was Sie pro Monat sparen können
+@id	ui.move.result	Was der Umzug braucht
+@id	ui.move.my_monthly	Ihre Miete und Nebenkosten pro Monat
+@id	ui.move.change	Veränderung gegenüber heute
+@id	ui.move.deposit_used	Kaution
+@id	ui.move.deposit_usual_at	Kaution (Annahme: 3 Bruttomonatsmieten, wie üblich)
+@id	ui.move.deposit_cap_uk	Kaution (Annahme: die gesetzliche Obergrenze in England)
+@id	ui.move.overlap_cost	Alte Wohnung während der Überschneidung
+@id	ui.move.cash	Am ersten Tag nötiges Geld
+@id	ui.move.missing	Fehlt noch
+@id	ui.move.months	Sparen bis dahin
+@id	ui.move.months_value	{months} Monate
+@id	ui.move.no_saving	Tragen Sie ein, was Sie pro Monat sparen können
+@id	ui.move.ready	Das Geld ist da
+@id	ui.move.split	Aufteilung pro Monat
+@id	ui.move.you	Sie
+@id	ui.move.person	Person {number}
+@id	ui.move.share_value	{total} ({rent} Miete, {bills} Nebenkosten)
+@id	ui.move.above_cap	Die eingetragene Kaution liegt über der gesetzlichen Obergrenze für England.
+@id	ui.move.fee_check	In Österreich schuldet der Mieter meist keine Maklerprovision. Prüfen Sie, wer den Makler beauftragt hat, bevor Sie zahlen.
+@id	ui.energy.title	Energieangebote
+@id	ui.energy.intro	Tragen Sie Ihren Jahresverbrauch von der letzten Rechnung ein, dann die Preise Ihres Vertrags und von bis zu zwei Angeboten. Die App enthält keine Tarife.
+@id	ui.energy.use	Verbrauch pro Jahr in kWh
+@id	ui.energy.today	Ihr Vertrag heute
+@id	ui.energy.offer	Angebot {number}
+@id	ui.energy.base	Fixe Gebühr pro Jahr
+@id	ui.energy.price	Preis pro kWh in {currency}
+@id	ui.energy.bonus	Bonus im ersten Jahr
+@id	ui.energy.result	Was jedes davon kostet
+@id	ui.energy.empty	Tragen Sie eine fixe Gebühr oder einen Preis pro kWh ein, um die Kosten zu sehen.
+@id	ui.energy.first_year	Erstes Jahr
+@id	ui.energy.later_year	Ab dem zweiten Jahr
+@id	ui.energy.later_value	{year} pro Jahr, {month} pro Monat
+@id	ui.energy.saving	Ersparnis pro Jahr gegenüber heute
+@id	ui.energy.bonus_hides	Das Angebot, das im ersten Jahr am billigsten ist, ist danach nicht das billigste: Der Bonus verdeckt einen höheren Preis.
+@id	ui.energy.note	Preise, wie Sie sie eingetragen haben, mit Steuern und Netzentgelten, falls Sie sie eingerechnet haben. Prüfen Sie die Bindungsfrist, bevor Sie wechseln.
+@id	ui.energy.report_today	Energie pro Jahr, Vertrag heute
+@id	ui.energy.report_offer	Energie pro Jahr, Angebot {number}

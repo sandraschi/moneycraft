@@ -1179,7 +1179,7 @@
 @id	ui.plan.house.above	Housing takes {share} of your net income. That is above the {level} you set.
 @id	ui.plan.house.no_income	Enter your net income on the Budget tab to see the share.
 @id	ui.plan.house.no_rule	No law sets a limit for a household. The warning level is yours to choose.
-@id	ui.plan.house.scope	Sums only. This tab applies no tax or housing rule yet.
+@id	ui.plan.house.scope	Sums only. The monthly cost above applies no tax or housing rule.
 @id	ui.plan.book.summary	Summary
 @id	ui.plan.book.key_figures	Key figures
 @id	ui.plan.book.contents	Sheets in this workbook
@@ -1590,3 +1590,61 @@
 @id	ui.work.outlook	Published occupation outlooks
 @id	ui.work.outlook_note	Links only. Each page is the work of its publisher, with the date printed on it.
 @id	ui.work.ubicraft	To model a basic income for a whole country, use
+@id	ui.move.step.at_deposit	The deposit (Kaution) is a matter of agreement: the law names no maximum, 3 gross monthly rents are usual and up to 6 would be allowed. The landlord must keep cash in an interest-bearing savings book and return it with the interest without delay when the lease ends, minus justified claims.
+@id	ui.move.step.at_agent	Since 1 July 2023 the party who first ordered the estate agent pays the commission. If the landlord ordered the agent or the flat was advertised with the landlord's consent, you owe nothing, and an agreement that makes you pay anyway is void.
+@id	ui.move.step.at_support	Studienbeihilfe and Wohnbeihilfe are not worked out here. The Support tab lists what you may be able to claim.
+@id	ui.move.step.uk_deposit	In England the deposit is capped at 5 weeks' rent, or 6 weeks when the yearly rent is 50,000 or more. A holding deposit may be at most 1 week's rent, and most letting fees are banned (tenancies from 1 June 2019).
+@id	ui.move.step.uk_scheme	The landlord must put the deposit in a government-approved tenancy deposit scheme. You get it back within 10 days of both sides agreeing the amount.
+@id	ui.move.step.uk_nations	Scotland, Wales and Northern Ireland have their own rules; they were not read for this card.
+@id	ui.move.step.us_deposit	Security deposit rules are generally state law; no federal limit for private rentals was found. Type the deposit you are asked for and check your state's rule.
+@id	ui.move.title	Moving out and sharing
+@id	ui.move.intro	What a move needs on day one and what the new home costs you per month. For a shared flat, rent is split by room size and bills by head.
+@id	ui.move.rent	Rent of the whole home per month
+@id	ui.move.bills	Bills of the whole home per month
+@id	ui.move.people	People living there, you included
+@id	ui.move.rooms	Room sizes, yours first
+@id	ui.move.rooms_hint	Leave the sizes at 0 to split the rent equally.
+@id	ui.move.deposit	Your part of the deposit
+@id	ui.move.agent_fee	Agent fee
+@id	ui.move.furnishing	First furnishing
+@id	ui.move.moving	Moving costs
+@id	ui.move.overlap	Months you pay the old home as well
+@id	ui.move.saved	Already saved for the move
+@id	ui.move.saving	What you can save per month
+@id	ui.move.result	What the move takes
+@id	ui.move.my_monthly	Your rent and bills per month
+@id	ui.move.change	Change against today
+@id	ui.move.deposit_used	Deposit
+@id	ui.move.deposit_usual_at	Deposit (assumed: 3 gross monthly rents, as is usual)
+@id	ui.move.deposit_cap_uk	Deposit (assumed: the legal cap in England)
+@id	ui.move.overlap_cost	Old home during the overlap
+@id	ui.move.cash	Cash needed on day one
+@id	ui.move.missing	Still missing
+@id	ui.move.months	Saving until then
+@id	ui.move.months_value	{months} months
+@id	ui.move.no_saving	Enter what you can save per month
+@id	ui.move.ready	The money is there
+@id	ui.move.split	Split per month
+@id	ui.move.you	You
+@id	ui.move.person	Person {number}
+@id	ui.move.share_value	{total} ({rent} rent, {bills} bills)
+@id	ui.move.above_cap	The deposit you typed is above the legal cap for England.
+@id	ui.move.fee_check	In Austria the tenant usually owes no agent fee. Check who ordered the agent before you pay.
+@id	ui.energy.title	Energy offers
+@id	ui.energy.intro	Type your yearly use from the last bill, then the prices of your contract and of up to two offers. The app holds no tariffs.
+@id	ui.energy.use	Use per year in kWh
+@id	ui.energy.today	Your contract today
+@id	ui.energy.offer	Offer {number}
+@id	ui.energy.base	Fixed fee per year
+@id	ui.energy.price	Price per kWh in {currency}
+@id	ui.energy.bonus	Bonus in the first year
+@id	ui.energy.result	What each one costs
+@id	ui.energy.empty	Enter a fixed fee or a price per kWh to see the cost.
+@id	ui.energy.first_year	First year
+@id	ui.energy.later_year	From the second year
+@id	ui.energy.later_value	{year} a year, {month} a month
+@id	ui.energy.saving	Saved per year against today
+@id	ui.energy.bonus_hides	The offer that is cheapest in the first year is not the cheapest after it: the bonus hides a higher price.
+@id	ui.energy.note	Prices as you typed them, with taxes and grid fees if you included them. Check the binding period before you switch.
+@id	ui.energy.report_today	Energy per year, contract today
+@id	ui.energy.report_offer	Energy per year, offer {number}

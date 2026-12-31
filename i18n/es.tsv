@@ -1178,7 +1178,7 @@
 @id	ui.plan.house.above	La vivienda se lleva el {share} de su ingreso neto. Está por encima del {level} que usted fijó.
 @id	ui.plan.house.no_income	Introduzca su ingreso neto en la pestaña Presupuesto para ver la parte.
 @id	ui.plan.house.no_rule	Ninguna ley fija un límite para un hogar. El nivel de aviso lo elige usted.
-@id	ui.plan.house.scope	Solo sumas. Esta pestaña aún no aplica ninguna regla fiscal ni de vivienda.
+@id	ui.plan.house.scope	Solo sumas. El coste mensual de arriba no aplica ninguna norma fiscal ni de vivienda.
 @id	ui.plan.book.summary	Resumen
 @id	ui.plan.book.key_figures	Cifras clave
 @id	ui.plan.book.contents	Hojas de este libro
@@ -1589,3 +1589,61 @@
 @id	ui.work.outlook	Perspectivas profesionales publicadas
 @id	ui.work.outlook_note	Solo enlaces. Cada página es obra de quien la publica, con la fecha que figura en ella.
 @id	ui.work.ubicraft	Para modelar una renta básica para todo un país, use
+@id	ui.move.step.at_deposit	La fianza (Kaution) es cuestión de acuerdo: la ley no fija ningún máximo, lo habitual son 3 alquileres mensuales brutos y se admitirían hasta 6. El arrendador debe guardar el dinero en efectivo en una libreta de ahorro con intereses y devolverlo con los intereses sin demora cuando termine el contrato, menos las reclamaciones justificadas.
+@id	ui.move.step.at_agent	Desde el 1 de julio de 2023 paga la comisión la parte que encargó primero al agente inmobiliario. Si el arrendador encargó al agente o el piso se anunció con el consentimiento del arrendador, usted no debe nada, y un acuerdo que le haga pagar de todos modos es nulo.
+@id	ui.move.step.at_support	La Studienbeihilfe (beca de estudios) y la Wohnbeihilfe (ayuda a la vivienda) no se calculan aquí. La pestaña Ayudas enumera lo que quizá pueda solicitar.
+@id	ui.move.step.uk_deposit	En Inglaterra la fianza está limitada a 5 semanas de alquiler, o a 6 semanas cuando el alquiler anual es de 50,000 o más. Un holding deposit (depósito de reserva) puede ser como máximo de 1 semana de alquiler, y la mayoría de las comisiones de alquiler están prohibidas (arrendamientos desde el 1 de junio de 2019).
+@id	ui.move.step.uk_scheme	El arrendador debe depositar la fianza en un tenancy deposit scheme (sistema de protección de fianzas) aprobado por el gobierno. Usted la recupera en un plazo de 10 días desde que ambas partes acuerdan el importe.
+@id	ui.move.step.uk_nations	Escocia, Gales e Irlanda del Norte tienen sus propias normas; no se han consultado para esta tarjeta.
+@id	ui.move.step.us_deposit	Las normas sobre la fianza son en general derecho de cada estado; no se ha encontrado ningún límite federal para los alquileres privados. Escriba la fianza que le piden y compruebe la norma de su estado.
+@id	ui.move.title	Mudarse y compartir piso
+@id	ui.move.intro	Lo que una mudanza requiere el primer día y lo que la nueva vivienda le cuesta al mes. En un piso compartido, el alquiler se reparte según el tamaño de las habitaciones y los gastos por persona.
+@id	ui.move.rent	Alquiler de toda la vivienda al mes
+@id	ui.move.bills	Gastos de toda la vivienda al mes
+@id	ui.move.people	Personas que viven allí, usted incluido
+@id	ui.move.rooms	Tamaño de las habitaciones, la suya primero
+@id	ui.move.rooms_hint	Deje los tamaños en 0 para repartir el alquiler a partes iguales.
+@id	ui.move.deposit	Su parte de la fianza
+@id	ui.move.agent_fee	Comisión del agente
+@id	ui.move.furnishing	Primer mobiliario
+@id	ui.move.moving	Gastos de mudanza
+@id	ui.move.overlap	Meses en que paga también la vivienda anterior
+@id	ui.move.saved	Ya ahorrado para la mudanza
+@id	ui.move.saving	Lo que puede ahorrar al mes
+@id	ui.move.result	Lo que requiere la mudanza
+@id	ui.move.my_monthly	Su alquiler y sus gastos al mes
+@id	ui.move.change	Cambio respecto a hoy
+@id	ui.move.deposit_used	Fianza
+@id	ui.move.deposit_usual_at	Fianza (supuesto: 3 alquileres mensuales brutos, como es habitual)
+@id	ui.move.deposit_cap_uk	Fianza (supuesto: el límite legal en Inglaterra)
+@id	ui.move.overlap_cost	Vivienda anterior durante el solapamiento
+@id	ui.move.cash	Efectivo necesario el primer día
+@id	ui.move.missing	Aún falta
+@id	ui.move.months	Ahorro hasta entonces
+@id	ui.move.months_value	{months} meses
+@id	ui.move.no_saving	Introduzca lo que puede ahorrar al mes
+@id	ui.move.ready	El dinero está disponible
+@id	ui.move.split	Reparto al mes
+@id	ui.move.you	Usted
+@id	ui.move.person	Persona {number}
+@id	ui.move.share_value	{total} ({rent} de alquiler, {bills} de gastos)
+@id	ui.move.above_cap	La fianza que ha escrito supera el límite legal de Inglaterra.
+@id	ui.move.fee_check	En Austria el inquilino normalmente no debe ninguna comisión de agente. Compruebe quién encargó al agente antes de pagar.
+@id	ui.energy.title	Ofertas de energía
+@id	ui.energy.intro	Escriba su consumo anual según la última factura y, después, los precios de su contrato y de hasta dos ofertas. La aplicación no contiene tarifas.
+@id	ui.energy.use	Consumo al año en kWh
+@id	ui.energy.today	Su contrato actual
+@id	ui.energy.offer	Oferta {number}
+@id	ui.energy.base	Cuota fija al año
+@id	ui.energy.price	Precio por kWh en {currency}
+@id	ui.energy.bonus	Bonificación en el primer año
+@id	ui.energy.result	Lo que cuesta cada una
+@id	ui.energy.empty	Introduzca una cuota fija o un precio por kWh para ver el coste.
+@id	ui.energy.first_year	Primer año
+@id	ui.energy.later_year	A partir del segundo año
+@id	ui.energy.later_value	{year} al año, {month} al mes
+@id	ui.energy.saving	Ahorro al año respecto a hoy
+@id	ui.energy.bonus_hides	La oferta más barata en el primer año no es la más barata después: la bonificación oculta un precio más alto.
+@id	ui.energy.note	Precios tal como los ha escrito, con impuestos y peajes de red si los ha incluido. Compruebe el periodo de permanencia antes de cambiar.
+@id	ui.energy.report_today	Energía al año, contrato actual
+@id	ui.energy.report_offer	Energía al año, oferta {number}

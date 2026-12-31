@@ -1178,7 +1178,7 @@
 @id	ui.plan.house.above	주거비가 순소득의 {share}입니다. 설정하신 {level}보다 높습니다.
 @id	ui.plan.house.no_income	비율을 보려면 예산 탭에 순소득을 입력하십시오.
 @id	ui.plan.house.no_rule	가구에 대한 한도를 정한 법은 없습니다. 경고 기준은 직접 정하십시오.
-@id	ui.plan.house.scope	합계만 계산합니다. 이 탭은 아직 세금이나 주택 규칙을 적용하지 않습니다.
+@id	ui.plan.house.scope	계산만 합니다. 위의 월 비용에는 세금이나 주거 관련 규칙을 적용하지 않았습니다.
 @id	ui.plan.book.summary	요약
 @id	ui.plan.book.key_figures	주요 수치
 @id	ui.plan.book.contents	이 통합 문서의 시트
@@ -1589,3 +1589,61 @@
 @id	ui.work.outlook	공표된 직업 전망
 @id	ui.work.outlook_note	링크만 제공합니다. 각 페이지는 해당 발행처가 만든 것이며, 날짜는 페이지에 적혀 있습니다.
 @id	ui.work.ubicraft	나라 전체의 기본소득을 모델링하려면 다음을 사용하세요:
+@id	ui.move.step.at_deposit	Kaution(보증금)은 합의로 정합니다. 법에 상한은 없으며, 총 월세 3개월분이 일반적이고 6개월분까지는 허용되는 것으로 봅니다. 현금이면 집주인은 이자가 붙는 저축 통장에 보관해야 하고, 임대차가 끝나면 정당한 청구액을 뺀 뒤 이자와 함께 지체 없이 돌려주어야 합니다.
+@id	ui.move.step.at_agent	2023년 7월 1일부터 부동산 중개인에게 먼저 의뢰한 쪽이 중개 수수료를 냅니다. 집주인이 중개인에게 의뢰했거나 집주인의 동의로 집이 광고되었다면 귀하는 아무것도 내지 않아도 되며, 그래도 귀하가 내도록 한 합의는 무효입니다.
+@id	ui.move.step.at_support	Studienbeihilfe(학생 지원금)와 Wohnbeihilfe(주거 보조금)는 여기서 계산하지 않습니다. 청구할 수 있을 만한 것은 지원 제도 탭에 나와 있습니다.
+@id	ui.move.step.uk_deposit	잉글랜드에서는 보증금 상한이 5주분 집세이며, 연간 집세가 50,000 이상이면 6주분입니다. holding deposit(집을 잡아 두기 위한 예치금)은 최대 1주분 집세이고, 임대 관련 수수료는 대부분 금지되어 있습니다(2019년 6월 1일 이후의 임대차).
+@id	ui.move.step.uk_scheme	집주인은 보증금을 정부가 승인한 tenancy deposit scheme(보증금 보호 제도)에 맡겨야 합니다. 양쪽이 금액에 합의한 뒤 10일 안에 돌려받습니다.
+@id	ui.move.step.uk_nations	스코틀랜드, 웨일스, 북아일랜드에는 각자의 규칙이 있습니다. 이 카드에서는 그 규칙을 살펴보지 않았습니다.
+@id	ui.move.step.us_deposit	보증금 규칙은 일반적으로 주법입니다. 민간 임대에 대한 연방 차원의 상한은 찾지 못했습니다. 요구받은 보증금을 입력하고 귀하가 사는 주의 규칙을 확인하세요.
+@id	ui.move.title	이사와 공동 거주
+@id	ui.move.intro	이사 첫날에 필요한 것과 새 집에 드는 월 비용입니다. 함께 쓰는 집에서는 집세를 방 크기로, 공과금을 사람 수로 나눕니다.
+@id	ui.move.rent	집 전체의 월 집세
+@id	ui.move.bills	집 전체의 월 공과금
+@id	ui.move.people	사는 사람 수(본인 포함)
+@id	ui.move.rooms	방 크기(본인 방을 먼저)
+@id	ui.move.rooms_hint	집세를 똑같이 나누려면 크기를 0으로 두세요.
+@id	ui.move.deposit	보증금 중 귀하의 몫
+@id	ui.move.agent_fee	중개 수수료
+@id	ui.move.furnishing	첫 가구와 살림
+@id	ui.move.moving	이사 비용
+@id	ui.move.overlap	이전 집에도 돈을 내는 개월 수
+@id	ui.move.saved	이사를 위해 이미 모은 금액
+@id	ui.move.saving	월 저축 가능액
+@id	ui.move.result	이사에 드는 금액
+@id	ui.move.my_monthly	귀하의 월 집세와 공과금
+@id	ui.move.change	지금과의 차이
+@id	ui.move.deposit_used	보증금
+@id	ui.move.deposit_usual_at	보증금(가정: 일반적인 총 월세 3개월분)
+@id	ui.move.deposit_cap_uk	보증금(가정: 잉글랜드의 법정 상한)
+@id	ui.move.overlap_cost	겹치는 기간의 이전 집 비용
+@id	ui.move.cash	첫날에 필요한 현금
+@id	ui.move.missing	아직 부족한 금액
+@id	ui.move.months	그때까지 저축하는 기간
+@id	ui.move.months_value	{months}개월
+@id	ui.move.no_saving	월 저축 가능액을 입력하세요
+@id	ui.move.ready	돈이 마련되어 있습니다
+@id	ui.move.split	월별 분담
+@id	ui.move.you	본인
+@id	ui.move.person	사람 {number}
+@id	ui.move.share_value	{total}(집세 {rent}, 공과금 {bills})
+@id	ui.move.above_cap	입력한 보증금이 잉글랜드의 법정 상한을 넘습니다.
+@id	ui.move.fee_check	오스트리아에서는 보통 세입자가 중개 수수료를 내지 않아도 됩니다. 내기 전에 누가 중개인에게 의뢰했는지 확인하세요.
+@id	ui.energy.title	에너지 제안
+@id	ui.energy.intro	지난 청구서의 연간 사용량을 입력한 다음, 현재 계약의 가격과 최대 2개 제안의 가격을 입력하세요. 이 앱에는 요금표가 들어 있지 않습니다.
+@id	ui.energy.use	연간 사용량(kWh)
+@id	ui.energy.today	현재 계약
+@id	ui.energy.offer	제안 {number}
+@id	ui.energy.base	연간 고정 요금
+@id	ui.energy.price	kWh당 가격({currency})
+@id	ui.energy.bonus	첫해 보너스
+@id	ui.energy.result	각각의 비용
+@id	ui.energy.empty	비용을 보려면 고정 요금이나 kWh당 가격을 입력하세요.
+@id	ui.energy.first_year	첫해
+@id	ui.energy.later_year	둘째 해부터
+@id	ui.energy.later_value	연 {year}, 월 {month}
+@id	ui.energy.saving	지금과 비교한 연간 절감액
+@id	ui.energy.bonus_hides	첫해에 가장 싼 제안이 그 뒤에는 가장 싸지 않습니다. 보너스가 더 높은 가격을 가리고 있습니다.
+@id	ui.energy.note	가격은 입력한 그대로이며, 세금과 전력망 요금은 포함해서 입력한 경우에 들어 있습니다. 바꾸기 전에 약정 기간을 확인하세요.
+@id	ui.energy.report_today	연간 에너지 비용, 현재 계약
+@id	ui.energy.report_offer	연간 에너지 비용, 제안 {number}

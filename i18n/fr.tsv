@@ -1177,7 +1177,7 @@
 @id	ui.plan.house.above	Le logement prend {share} de votre revenu net. C'est au-dessus des {level} que vous avez fixés.
 @id	ui.plan.house.no_income	Saisissez votre revenu net dans l'onglet Budget pour voir la part.
 @id	ui.plan.house.no_rule	Aucune loi ne fixe de limite pour un ménage. Le seuil d'avertissement est à votre choix.
-@id	ui.plan.house.scope	Des sommes seulement. Cet onglet n'applique encore aucune règle fiscale ou de logement.
+@id	ui.plan.house.scope	Des sommes uniquement. Le coût mensuel ci-dessus n'applique aucune règle fiscale ni règle de logement.
 @id	ui.plan.book.summary	Synthèse
 @id	ui.plan.book.key_figures	Chiffres clés
 @id	ui.plan.book.contents	Feuilles de ce classeur
@@ -1588,3 +1588,61 @@
 @id	ui.work.outlook	Perspectives publiées par métier
 @id	ui.work.outlook_note	Liens uniquement. Chaque page est le travail de son éditeur, avec la date qui y figure.
 @id	ui.work.ubicraft	Pour modéliser un revenu de base pour tout un pays, utilisez
+@id	ui.move.step.at_deposit	La Kaution (dépôt de garantie) relève de l'accord entre les parties : la loi ne fixe aucun maximum, 3 loyers mensuels bruts sont habituels et jusqu'à 6 seraient admis. Le bailleur doit placer l'argent liquide sur un livret d'épargne rémunéré et le rendre sans délai avec les intérêts à la fin du bail, moins les créances justifiées.
+@id	ui.move.step.at_agent	Depuis le 1er juillet 2023, la partie qui a mandaté l'agent immobilier en premier paie la commission. Si le bailleur a mandaté l'agent ou si le logement a été annoncé avec l'accord du bailleur, vous ne devez rien, et un accord qui vous fait payer quand même est nul.
+@id	ui.move.step.at_support	La Studienbeihilfe (bourse d'études) et la Wohnbeihilfe (aide au logement) ne sont pas calculées ici. L'onglet Aides présente ce que vous pouvez peut-être demander.
+@id	ui.move.step.uk_deposit	En Angleterre, le dépôt de garantie est plafonné à 5 semaines de loyer, ou à 6 semaines lorsque le loyer annuel est de 50 000 ou plus. Un holding deposit (acompte de réservation) peut être d'au plus 1 semaine de loyer, et la plupart des frais de location sont interdits (baux à partir du 1er juin 2019).
+@id	ui.move.step.uk_scheme	Le bailleur doit placer le dépôt de garantie dans un tenancy deposit scheme (dispositif de protection des dépôts) agréé par l'État. Vous le récupérez dans les 10 jours après que les deux parties se sont accordées sur le montant.
+@id	ui.move.step.uk_nations	L'Écosse, le pays de Galles et l'Irlande du Nord ont leurs propres règles. Elles n'ont pas été lues pour cette carte.
+@id	ui.move.step.us_deposit	Les règles sur le dépôt de garantie (security deposit) relèvent en général du droit des États. Aucun plafond fédéral pour les locations privées n'a été trouvé. Saisissez le dépôt qui vous est demandé et vérifiez la règle de votre État.
+@id	ui.move.title	Déménager et partager un logement
+@id	ui.move.intro	Ce qu'un déménagement exige le premier jour et ce que le nouveau logement vous coûte par mois. En colocation, le loyer est réparti selon la taille des chambres et les charges par personne.
+@id	ui.move.rent	Loyer du logement entier par mois
+@id	ui.move.bills	Charges du logement entier par mois
+@id	ui.move.people	Personnes qui y vivent, vous compris
+@id	ui.move.rooms	Tailles des chambres, la vôtre en premier
+@id	ui.move.rooms_hint	Laissez les tailles à 0 pour répartir le loyer à parts égales.
+@id	ui.move.deposit	Votre part du dépôt de garantie
+@id	ui.move.agent_fee	Frais d'agence
+@id	ui.move.furnishing	Premier ameublement
+@id	ui.move.moving	Frais de déménagement
+@id	ui.move.overlap	Mois où vous payez aussi l'ancien logement
+@id	ui.move.saved	Déjà épargné pour le déménagement
+@id	ui.move.saving	Ce que vous pouvez épargner par mois
+@id	ui.move.result	Ce que le déménagement exige
+@id	ui.move.my_monthly	Votre loyer et vos charges par mois
+@id	ui.move.change	Écart par rapport à aujourd'hui
+@id	ui.move.deposit_used	Dépôt de garantie
+@id	ui.move.deposit_usual_at	Dépôt de garantie (hypothèse : 3 loyers mensuels bruts, comme il est d'usage)
+@id	ui.move.deposit_cap_uk	Dépôt de garantie (hypothèse : le plafond légal en Angleterre)
+@id	ui.move.overlap_cost	Ancien logement pendant le chevauchement
+@id	ui.move.cash	Liquidités nécessaires le premier jour
+@id	ui.move.missing	Manque encore
+@id	ui.move.months	Épargner jusque-là
+@id	ui.move.months_value	{months} mois
+@id	ui.move.no_saving	Saisissez ce que vous pouvez épargner par mois
+@id	ui.move.ready	L'argent est là
+@id	ui.move.split	Répartition par mois
+@id	ui.move.you	Vous
+@id	ui.move.person	Personne {number}
+@id	ui.move.share_value	{total} ({rent} de loyer, {bills} de charges)
+@id	ui.move.above_cap	Le dépôt de garantie saisi dépasse le plafond légal pour l'Angleterre.
+@id	ui.move.fee_check	En Autriche, le locataire ne doit en général pas de frais d'agence. Vérifiez qui a mandaté l'agent avant de payer.
+@id	ui.energy.title	Offres d'énergie
+@id	ui.energy.intro	Saisissez votre consommation annuelle d'après la dernière facture, puis les prix de votre contrat et de deux offres au maximum. L'application ne contient aucun tarif.
+@id	ui.energy.use	Consommation par an en kWh
+@id	ui.energy.today	Votre contrat aujourd'hui
+@id	ui.energy.offer	Offre {number}
+@id	ui.energy.base	Frais fixes par an
+@id	ui.energy.price	Prix par kWh en {currency}
+@id	ui.energy.bonus	Prime la première année
+@id	ui.energy.result	Ce que coûte chacun
+@id	ui.energy.empty	Saisissez des frais fixes ou un prix par kWh pour voir le coût.
+@id	ui.energy.first_year	Première année
+@id	ui.energy.later_year	À partir de la deuxième année
+@id	ui.energy.later_value	{year} par an, {month} par mois
+@id	ui.energy.saving	Économie par an par rapport à aujourd'hui
+@id	ui.energy.bonus_hides	L'offre la moins chère la première année n'est pas la moins chère ensuite : la prime cache un prix plus élevé.
+@id	ui.energy.note	Prix tels que vous les avez saisis, avec les taxes et les frais de réseau si vous les avez inclus. Vérifiez la durée d'engagement avant de changer.
+@id	ui.energy.report_today	Énergie par an, contrat aujourd'hui
+@id	ui.energy.report_offer	Énergie par an, offre {number}

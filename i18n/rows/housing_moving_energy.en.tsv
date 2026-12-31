@@ -1,0 +1,59 @@
+ui.move.step.at_deposit	The deposit (Kaution) is a matter of agreement: the law names no maximum, 3 gross monthly rents are usual and up to 6 would be allowed. The landlord must keep cash in an interest-bearing savings book and return it with the interest without delay when the lease ends, minus justified claims.
+ui.move.step.at_agent	Since 1 July 2023 the party who first ordered the estate agent pays the commission. If the landlord ordered the agent or the flat was advertised with the landlord's consent, you owe nothing, and an agreement that makes you pay anyway is void.
+ui.move.step.at_support	Studienbeihilfe and Wohnbeihilfe are not worked out here. The Support tab lists what you may be able to claim.
+ui.move.step.uk_deposit	In England the deposit is capped at 5 weeks' rent, or 6 weeks when the yearly rent is 50,000 or more. A holding deposit may be at most 1 week's rent, and most letting fees are banned (tenancies from 1 June 2019).
+ui.move.step.uk_scheme	The landlord must put the deposit in a government-approved tenancy deposit scheme. You get it back within 10 days of both sides agreeing the amount.
+ui.move.step.uk_nations	Scotland, Wales and Northern Ireland have their own rules; they were not read for this card.
+ui.move.step.us_deposit	Security deposit rules are generally state law; no federal limit for private rentals was found. Type the deposit you are asked for and check your state's rule.
+ui.plan.house.scope	Sums only. The monthly cost above applies no tax or housing rule.
+ui.move.title	Moving out and sharing
+ui.move.intro	What a move needs on day one and what the new home costs you per month. For a shared flat, rent is split by room size and bills by head.
+ui.move.rent	Rent of the whole home per month
+ui.move.bills	Bills of the whole home per month
+ui.move.people	People living there, you included
+ui.move.rooms	Room sizes, yours first
+ui.move.rooms_hint	Leave the sizes at 0 to split the rent equally.
+ui.move.deposit	Your part of the deposit
+ui.move.agent_fee	Agent fee
+ui.move.furnishing	First furnishing
+ui.move.moving	Moving costs
+ui.move.overlap	Months you pay the old home as well
+ui.move.saved	Already saved for the move
+ui.move.saving	What you can save per month
+ui.move.result	What the move takes
+ui.move.my_monthly	Your rent and bills per month
+ui.move.change	Change against today
+ui.move.deposit_used	Deposit
+ui.move.deposit_usual_at	Deposit (assumed: 3 gross monthly rents, as is usual)
+ui.move.deposit_cap_uk	Deposit (assumed: the legal cap in England)
+ui.move.overlap_cost	Old home during the overlap
+ui.move.cash	Cash needed on day one
+ui.move.missing	Still missing
+ui.move.months	Saving until then
+ui.move.months_value	{months} months
+ui.move.no_saving	Enter what you can save per month
+ui.move.ready	The money is there
+ui.move.split	Split per month
+ui.move.you	You
+ui.move.person	Person {number}
+ui.move.share_value	{total} ({rent} rent, {bills} bills)
+ui.move.above_cap	The deposit you typed is above the legal cap for England.
+ui.move.fee_check	In Austria the tenant usually owes no agent fee. Check who ordered the agent before you pay.
+ui.energy.title	Energy offers
+ui.energy.intro	Type your yearly use from the last bill, then the prices of your contract and of up to two offers. The app holds no tariffs.
+ui.energy.use	Use per year in kWh
+ui.energy.today	Your contract today
+ui.energy.offer	Offer {number}
+ui.energy.base	Fixed fee per year
+ui.energy.price	Price per kWh in {currency}
+ui.energy.bonus	Bonus in the first year
+ui.energy.result	What each one costs
+ui.energy.empty	Enter a fixed fee or a price per kWh to see the cost.
+ui.energy.first_year	First year
+ui.energy.later_year	From the second year
+ui.energy.later_value	{year} a year, {month} a month
+ui.energy.saving	Saved per year against today
+ui.energy.bonus_hides	The offer that is cheapest in the first year is not the cheapest after it: the bonus hides a higher price.
+ui.energy.note	Prices as you typed them, with taxes and grid fees if you included them. Check the binding period before you switch.
+ui.energy.report_today	Energy per year, contract today
+ui.energy.report_offer	Energy per year, offer {number}
