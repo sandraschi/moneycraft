@@ -5,8 +5,9 @@
 //!
 //! Read on 2026-12-30 and 2026-12-31 from GOV.UK and legislation.gov.uk;
 //! `docs/HOUSING_SOURCES_UK.md` (section 11) and `docs/PENSION_SOURCES_UK.md`
-//! hold the URL and a quote for every value. Scottish income tax was not
-//! read and is not here. No figure for 2027 to 2028 is used.
+//! hold the URL and a quote for every value. Scottish income tax was read on
+//! 2026-12-31 (`docs/TAX_SOURCES_UK_SCOTLAND.md`). No figure for 2027 to 2028
+//! is used.
 
 use super::rules::Source;
 use serde::Serialize;
@@ -26,6 +27,9 @@ pub struct UkRules {
     pub additional_from: f64,
     /// Basic, higher and additional rate.
     pub rates: (f64, f64, f64),
+    /// Scottish income tax: (taxable income from, rate) for the starter,
+    /// basic, intermediate, higher, advanced and top rate.
+    pub scottish_bands: &'static [(f64, f64)],
     /// Employee National Insurance, category A: yearly primary threshold.
     pub ni_primary_threshold: f64,
     /// Yearly upper earnings limit.
@@ -62,6 +66,10 @@ const SOURCES_2026: &[Source] = &[
         url: "https://www.gov.uk/income-tax-rates",
     },
     Source {
+        label: "GOV.UK: Income Tax in Scotland, current rates",
+        url: "https://www.gov.uk/scottish-income-tax",
+    },
+    Source {
         label: "GOV.UK: Rates and thresholds for employers 2026 to 2027",
         url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
     },
@@ -94,6 +102,16 @@ static UK_2026: UkRules = UkRules {
     basic_band: 37_700.0,
     additional_from: 125_140.0,
     rates: (0.20, 0.40, 0.45),
+    // Printed as total income with the standard allowance of 12,570:
+    // 12,571 to 16,537, to 29,526, to 43,662, to 75,000, to 125,140, above.
+    scottish_bands: &[
+        (0.0, 0.19),
+        (3_967.0, 0.20),
+        (16_956.0, 0.21),
+        (31_092.0, 0.42),
+        (62_430.0, 0.45),
+        (125_140.0, 0.48),
+    ],
     ni_primary_threshold: 12_570.0,
     ni_upper_limit: 50_270.0,
     ni_rates: (0.08, 0.02),

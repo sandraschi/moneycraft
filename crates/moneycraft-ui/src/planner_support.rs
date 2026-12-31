@@ -96,6 +96,7 @@ pub(crate) fn support_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) 
                         .clicked();
                 }
                 hint(ui, tl!("ui.support.income_hint"));
+                hint(ui, tl!("ui.support.scope"));
             });
         },
         |ui| {

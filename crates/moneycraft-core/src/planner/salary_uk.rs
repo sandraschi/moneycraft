@@ -1,10 +1,11 @@
-//! Take-home pay of an employee in England, Wales or Northern Ireland.
+//! Take-home pay of an employee in the United Kingdom: income tax of
+//! England, Wales and Northern Ireland, or Scottish income tax.
 //!
 //! Simplified: one job, National Insurance category A worked out on the
 //! year (employers work it out per pay period, which differs when pay is
 //! uneven), a workplace pension taken from pay before income tax (a "net
 //! pay arrangement") and not before National Insurance. No student loan
-//! repayments, no Marriage Allowance, no benefits in kind, no Scottish rates.
+//! repayments, no Marriage Allowance, no benefits in kind.
 
 use serde::{Deserialize, Serialize};
 
@@ -24,6 +25,8 @@ pub struct UkSalaryInput {
     pub pension_rate: f64,
     /// The employer's contribution as a share of qualifying earnings.
     pub employer_pension_rate: f64,
+    /// Lives in Scotland: Scottish income tax bands apply to the pay.
+    pub scotland: bool,
 }
 
 impl Default for UkSalaryInput {
@@ -32,6 +35,7 @@ impl Default for UkSalaryInput {
             gross_annual: 0.0,
             pension_rate: 0.05,
             employer_pension_rate: 0.03,
+            scotland: false,
         }
     }
 }
@@ -85,6 +89,21 @@ pub fn uk_income_tax(income: f64, rules: &UkRules) -> f64 {
         + (taxable - rules.additional_from).max(0.0) * additional
 }
 
+/// Scottish income tax on a year's income before the allowance. The
+/// Personal Allowance and its taper are the same as in the rest of the UK.
+pub fn uk_income_tax_scotland(income: f64, rules: &UkRules) -> f64 {
+    let taxable = (clean(income) - uk_personal_allowance(income, rules)).max(0.0);
+    let bands = rules.scottish_bands;
+    bands
+        .iter()
+        .enumerate()
+        .map(|(index, (from, rate))| {
+            let to = bands.get(index + 1).map_or(f64::INFINITY, |next| next.0);
+            (taxable.min(to) - from).max(0.0) * rate
+        })
+        .sum()
+}
+
 /// Employee National Insurance on a year's pay.
 pub fn uk_national_insurance(gross_annual: f64, rules: &UkRules) -> f64 {
     let pay = clean(gross_annual);
@@ -93,9 +112,13 @@ pub fn uk_national_insurance(gross_annual: f64, rules: &UkRules) -> f64 {
         + (pay - rules.ni_upper_limit).max(0.0) * upper
 }
 
-fn deductions(gross: f64, pension_rate: f64, rules: &UkRules) -> (f64, f64, f64) {
+fn deductions(gross: f64, pension_rate: f64, scotland: bool, rules: &UkRules) -> (f64, f64, f64) {
     let pension = uk_qualifying_earnings(gross, rules) * pension_rate;
-    let tax = uk_income_tax(gross - pension, rules);
+    let tax = if scotland {
+        uk_income_tax_scotland(gross - pension, rules)
+    } else {
+        uk_income_tax(gross - pension, rules)
+    };
     (pension, tax, uk_national_insurance(gross, rules))
 }
 
@@ -104,13 +127,14 @@ pub fn uk_net_salary(input: &UkSalaryInput, rules: &UkRules) -> UkSalaryReport {
     let own_rate = clean(input.pension_rate).min(1.0);
     let employer_rate = clean(input.employer_pension_rate).min(1.0);
     let qualifying = uk_qualifying_earnings(gross, rules);
-    let (pension_own, income_tax, national_insurance) = deductions(gross, own_rate, rules);
+    let (pension_own, income_tax, national_insurance) =
+        deductions(gross, own_rate, input.scotland, rules);
     let income = gross - pension_own;
     let allowance = uk_personal_allowance(income, rules);
     let net = gross - pension_own - income_tax - national_insurance;
 
     // The rate on the next pound, measured over the next hundred.
-    let (_, tax_more, ni_more) = deductions(gross + 100.0, own_rate, rules);
+    let (_, tax_more, ni_more) = deductions(gross + 100.0, own_rate, input.scotland, rules);
     let marginal = ((tax_more - income_tax) + (ni_more - national_insurance)) / 100.0;
 
     let pension_employer = qualifying * employer_rate;
@@ -156,6 +180,7 @@ mod tests {
                 gross_annual: gross,
                 pension_rate: 0.0,
                 employer_pension_rate: 0.0,
+                scotland: false,
             },
             rules(),
         )
@@ -220,6 +245,35 @@ mod tests {
         // Above the band the contribution stops growing.
         assert_eq!(uk_qualifying_earnings(90_000.0, rules()), 44_030.0);
         assert_eq!(uk_qualifying_earnings(5_000.0, rules()), 0.0);
+    }
+
+    #[test]
+    fn scotland_has_six_bands_and_the_same_national_insurance() {
+        let scot = |gross: f64, pension_rate: f64| {
+            uk_net_salary(
+                &UkSalaryInput {
+                    gross_annual: gross,
+                    pension_rate,
+                    scotland: true,
+                    ..Default::default()
+                },
+                rules(),
+            )
+        };
+        // Taxable 27,642: 3,967 at 19 %, 12,989 at 20 %, 10,686 at 21 %.
+        let report = scot(42_000.0, 0.05);
+        assert_eq!(report.income_tax, 5_595.59);
+        assert_eq!(report.national_insurance, 2_354.4);
+        // Taxable 67,430: the three lower bands in full (753.73, 2,597.80,
+        // 2,968.56), 31,338 at 42 % and 5,000 at 45 %.
+        let report = scot(80_000.0, 0.0);
+        assert_eq!(report.income_tax, 21_732.05);
+        // Above 125,140 there is no allowance and the top rate is 48 %.
+        let high = uk_income_tax_scotland(135_140.0, rules());
+        let edge = uk_income_tax_scotland(125_140.0, rules());
+        assert!((high - edge - 4_800.0).abs() < 1e-6);
+        // At 20,000 a Scot pays a little less than the rest of the UK.
+        assert!(uk_income_tax_scotland(20_000.0, rules()) < uk_income_tax(20_000.0, rules()));
     }
 
     #[test]

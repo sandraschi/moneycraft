@@ -356,6 +356,7 @@ United Kingdom (`--country uk`):
 | `gross_annual` | number | Gross pay per year, GBP |
 | `pension_rate` | fraction | Own pension contribution on qualifying earnings (default 0.05) |
 | `employer_pension_rate` | fraction | Employer's contribution on qualifying earnings (default 0.03) |
+| `scotland` | boolean | Lives in Scotland: Scottish income tax bands (default false) |
 
 `moneycraft-cli plan salary --country uk --json '{"gross_annual": 42000}'`
 
@@ -368,7 +369,7 @@ United Kingdom (`--country uk`):
 ```
 
 Estimate for the tax year 6 April 2026 to 5 April 2027. Income tax for England, Wales and
-Northern Ireland; Scottish rates are not built. The pension contribution is taken off before
+Northern Ireland; with `"scotland": true` the Scottish bands are used instead (`docs/TAX_SOURCES_UK_SCOTLAND.md`). The pension contribution is taken off before
 income tax (a net pay arrangement); National Insurance is worked out on the year. Student loan
 repayments are not included. The figures and their quotes are in
 `docs/HOUSING_SOURCES_UK.md` (section 11) and `docs/PENSION_SOURCES_UK.md`.
@@ -578,7 +579,7 @@ electricity, Pflegegeld, and for Vienna the Mindestsicherung, the Kulturpass and
 `amount` is per month or per year as the entry's `gives` text says. The list decides nothing:
 the office named in each entry does. Limits: an entry with `figures_year` 2026 under
 `--year 2027` uses figures read for 2026 only; the comparison uses one income figure, while
-each office has its own rules for what counts as income; other Laender than Vienna have
+each office has its own rules for what counts as income; city entries are for Vienna only, other cities and the other Laender have
 support of their own that is not listed. Every figure is in
 `docs/SOCIAL_SOURCES_AT_SUPPORT.md` with its page and quote; that file was written from
 official pages and has not been checked by a second reader.

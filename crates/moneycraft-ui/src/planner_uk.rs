@@ -83,6 +83,13 @@ pub(crate) fn income_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                         1.0,
                     );
                 });
+                ui.checkbox(
+                    &mut state.uk_salary.scotland,
+                    tl!("ui.plan.uk.income.scotland"),
+                );
+                if state.uk_salary.scotland {
+                    hint(ui, tl!("ui.plan.uk.income.scotland_note"));
+                }
                 hint(
                     ui,
                     tlf!(
@@ -397,6 +404,9 @@ pub(crate) fn income_lines(state: &PlannerState, s: &mut ReportSection, sym: &st
         cell(r.pension_employer, sym),
     );
     s.line(tl!("ui.plan.income.effective"), share(r.deduction_rate));
+    if state.uk_salary.scotland {
+        s.note(tl!("ui.plan.uk.income.scotland_note"));
+    }
     s.note(tl!("ui.plan.uk.income.scope"));
 }
 

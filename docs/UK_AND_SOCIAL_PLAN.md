@@ -133,8 +133,10 @@ Hiring and career paths as advice are not planned: there is no official source f
 
 ## 7. Open questions for Sandra
 
-1. UK scope: England, Wales and Northern Ireland only for now, Scotland later?
-2. Support finder: Vienna only for city entries, or other Austrian cities too?
+1. UK scope: answered by Sandra on 2026-12-31: include Scotland. Built as a tick box on the
+   Income tab (`docs/TAX_SOURCES_UK_SCOTLAND.md`).
+2. Support finder: answered by Sandra on 2026-12-31: Vienna only; other cities and Laender
+   are to be done and the app says so.
 3. W1: is linking to published occupation studies enough, or should figures from one
    named study be shown inside the app?
 

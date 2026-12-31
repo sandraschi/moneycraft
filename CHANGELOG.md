@@ -65,7 +65,7 @@ Work of 2026-12-29, in the source but not in a download yet.
   National Insurance and the workplace pension contribution. Retirement: State Pension age
   from the date of birth, the new State Pension from qualifying years or from the official
   forecast, putting it off, and a pension pot with the tax-free lump sum. On the command line
-  and in `finance_plan` as `--country uk`. Not built: Scottish rates, student finance, any
+  and in `finance_plan` as `--country uk`. Scottish income tax by a tick box (`docs/TAX_SOURCES_UK_SCOTLAND.md`). Not built: student finance, any
   other tax year. Sources in `docs/PENSION_SOURCES_UK.md`, `docs/SOCIAL_SOURCES_*.md` (read
   from official pages, not yet checked by a second reader, the social ones not yet used by
   the app) and the plan in `docs/UK_AND_SOCIAL_PLAN.md`.
