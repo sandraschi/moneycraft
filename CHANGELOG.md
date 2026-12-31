@@ -57,6 +57,12 @@ Work of 2026-12-29, in the source but not in a download yet.
   offers" (today's contract against up to two offers, first year and after, from typed
   prices). Topics `moving` and `energy`; lines in the Housing section of the report; seven
   languages (59 rows).
+- Housing, 2026-12-31, slices H4 and H5: Planner > Housing has "Buying a home": the side costs
+  of a purchase line by line (Austria: Grunderwerbsteuer, land register fees, agent limit;
+  United Kingdom: Stamp Duty Land Tax; USA: typed closing costs against the usual range), the
+  loan and own funds needed, the monthly payment, interest, payoff, a rate-rise test, the
+  largest loan for your income and the reference points of the country. Topics `purchase`
+  and `mortgage`; lines in the report; seven languages (67 rows).
 - Long illness, 2026-12-31: Planner > Safety has a card "If you fall ill for a long time" for
   all three countries: who pays in which order, for how many weeks, about how much per month,
   the waiting period for the Austrian invalidity pension, how long the cash lasts, and the

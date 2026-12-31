@@ -22,13 +22,18 @@ as a separate craft app). The decision for now is: build it inside MoneyCraft.
 
 ## Status on 2026-12-31
 
-Built: slices H1, H2 and H3 (H3 in part). Planner > Housing asks the two onboarding questions, takes the
+Built: slices H1 to H5 (H3 in part). Planner > Housing asks the two onboarding questions, takes the
 monthly costs and shows the total, the share of net income and what is left. The topic
-`housing_cost` does the same from the command line and MCP. The other eight parts are listed
+`housing_cost` does the same from the command line and MCP. The other six parts are listed
 on the tab as "planned". H2 (topic `moving`) uses two source figures: the usual Austrian deposit
 of 3 gross monthly rents and the English deposit cap. H3 (topic `energy`) uses typed prices
 only; not built from it: typical use without a bill, the split of the yearly running-cost
 statement, the district heating price build-up.
+H4 (topic `mortgage`) shows the Austrian lending guidance and the US marks as reference
+points, not limits; it has one fixed rate, no Bauspardarlehen, no mortgage insurance cost.
+H5 (topic `purchase`) works out the Austrian tax and register fees and the Stamp Duty Land
+Tax; not built from it: flat or house and new-build or existing as inputs, VAT in the price
+of a new-build, family transfers, Scotland and Wales, US state and county taxes.
 
 Sources read on 2026-12-30, each value with its page and a quote:
 

@@ -133,8 +133,8 @@ Differences from the CLI worth knowing:
 moneycraft-cli plan <topic> [--country at|us|uk] [--year N] [--json '{...}']
 ```
 
-Nineteen topics: `budget`, `housing_cost`, `moving`, `energy`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
-`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `sickness`, `pension_extras`, `work`, `rules`. `moving` needs a country and no year; the other topics up to `savings` need neither. `salary`,
+Twenty-one topics: `budget`, `housing_cost`, `moving`, `energy`, `purchase`, `mortgage`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
+`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `sickness`, `pension_extras`, `work`, `rules`. `moving` and `purchase` need a country and no year, `mortgage` a country and a year (2026, 2027); the other topics up to `savings` need neither. `salary`,
 `retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`, `uk`, `gb`) and use a
 tax-year table. `health` and `student_loan` are for `--country us` only, `support`, `job_loss`, `sickness` and `work` answer for all three countries, `pension_extras` for `at` and `uk`. The United Kingdom has
 one table: 2026, which is the tax year 6 April 2026 to 5 April 2027.
@@ -277,6 +277,92 @@ price is typed, the app holds no tariffs.
 Savings are against today's contract at its lasting price. Not built from slice H3: typical
 use when the bill is unknown, a split of the yearly running-cost statement, district heating
 price build-up, binding periods in the sums.
+
+### purchase
+
+Purchase side costs: every cost of buying a home as its own line, the total, the loan and
+the own funds the purchase needs. Needs `--country`, no year. Austrian figures are those in
+force on 30 December 2026.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `price`, `own_funds` | number | Price of the home and money of your own |
+| `loan` | number | The loan; 0 works out what is missing after the own funds |
+| `agent` | boolean | Austria: you pay an estate agent (the legal maximum is listed) |
+| `first_time_buyer`, `additional_home` | boolean | United Kingdom: relief for first-time buyers, surcharge for a further home |
+| `contract_costs`, `other_costs` | number | Typed costs without an official figure; USA: the closing costs from the Loan Estimate |
+
+`moneycraft-cli plan purchase --country at --json '{"price": 400000, "own_funds": 100000, "agent": true, "contract_costs": 6000}'`
+
+```json
+{ "success": true, "topic": "purchase",
+  "report": { "total": 43001.01, "share_of_price": 0.108, "loan": 343001.01,
+    "own_funds_needed": 100000.0, "own_funds_missing": 0.0, "first_time_relief": false,
+    "lines": [ { "key": "at_transfer_tax", "amount": 14000.0, "at_most": false, "label": "Grunderwerbsteuer (3.5 %)", "source": { "label": "...", "url": "..." } },
+               { "key": "at_register_ownership", "amount": 4400.0 },
+               { "key": "at_register_mortgage", "amount": 4116.01 },
+               { "key": "at_filing_fee", "amount": 85.0 },
+               { "key": "at_agent", "amount": 14400.0, "at_most": true },
+               { "key": "contract", "amount": 6000.0 } ],
+    "steps": [ { "key": "at_tax", "text": "..." } ] } }
+```
+
+Austria: Grunderwerbsteuer 3.5 % of the price, land register 1.1 % of the price and 1.2 % of
+the loan, filing fee 85, agent fee at most 3 % plus 20 % VAT (4 % up to 36,336.42, then
+1,453.46 up to 48,448.51). United Kingdom: Stamp Duty Land Tax for England and Northern
+Ireland from 1 April 2025, with first-time buyer relief up to 500,000 and 5 points more for
+a further home; with `{"price": 400000, "own_funds": 60000, "first_time_buyer": true}` the
+tax is 5,000.00. USA: nothing is worked out; `typical_low` and `typical_high` give 2 to 5 %
+of the price as the range the CFPB names.
+
+Limits: the mortgage fee is taken on the loan, although banks often secure more; family
+transfers and inheritances (stepped tax on the Grundstueckswert) are not worked out; the
+Austrian fee exemption for a home ended for filings from 1 July 2026 and is not offered;
+Scotland and Wales have their own taxes, not read; no non-resident surcharge. Sources:
+`docs/HOUSING_SOURCES_AT_BUY.md` sections 1 to 3, `docs/HOUSING_SOURCES_UK.md` section 1,
+`docs/HOUSING_SOURCES_US.md` section 5; not checked by a second reader.
+
+### mortgage
+
+Mortgage and affordability: the payment, the interest in all, the balance year by year, the
+payment after a rate rise, the largest loan the income carries, and the reference points of
+the country. Needs `--country`; years 2026 and 2027.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `price`, `loan` | number | Price of the home (for the loan-to-value share) and the loan |
+| `rate` | number | Yearly interest rate (default 0.035) |
+| `years` | integer | Term (default 25, at most 50) |
+| `extra_monthly` | number | Paid on top each month |
+| `rate_rise` | number | Rate rise to test, in points (default 0.02) |
+| `net_income_monthly`, `other_debts_monthly` | number | Take-home pay and other loan payments per month |
+| `accepted_share` | number | Share of net income you accept for all loan payments (default 0.35) |
+
+`moneycraft-cli plan mortgage --country at --year 2026 --json '{"price": 400000, "loan": 300000, "rate": 0.04, "years": 30, "net_income_monthly": 4500}'`
+
+```json
+{ "tax_year": 2026, "currency": "EUR", "estimate": true,
+  "report": { "payment_monthly": 1432.25, "payment_after_rise": 1798.65, "total_interest": 215608.52,
+    "months_to_payoff": 360, "interest_saved": 0.0, "loan_to_value": 0.75, "burden_share": 0.318,
+    "largest_loan": 329901.45, "balance_by_year": [ 294716.89, "..." ],
+    "checks": [ { "key": "at_ltv", "ok": true, "value": 0.75, "limit": 0.9 },
+                { "key": "at_burden", "ok": true, "value": 0.318, "limit": 0.4 },
+                { "key": "at_term", "ok": true, "value": 30.0, "limit": 35.0 } ],
+    "steps": [ { "key": "at_guidance", "text": "..." } ] } }
+```
+
+Reference points. Austria: the guidance of the FMA and the stability board (loan at most
+90 % of the value, loan burden at most 40 % of net income, term at most 35 years); the
+binding rule ended on 30 June 2025, so these are not limits. USA: a down payment of 20 % or
+more (below it private mortgage insurance may be required), the 30-year term of a qualified
+mortgage, the baseline conforming limit of the year (832,750 in 2026, 855,400 in 2027).
+United Kingdom: no check; the note names the limit on loans of 4.5 times income.
+
+Limits: one fixed rate over the whole term, the rate rise is applied from the first month;
+the Austrian burden uses twelve monthly net pays, not the yearly income with the 13th and
+14th salary; no private mortgage insurance or FHA premium, no high-cost-area limits, no
+fees. Sources: `docs/HOUSING_SOURCES_AT_BUY.md` section 4, `docs/HOUSING_SOURCES_US.md`
+sections 1 to 4, `docs/HOUSING_SOURCES_UK.md` section 4; not checked by a second reader.
 
 ### emergency
 
