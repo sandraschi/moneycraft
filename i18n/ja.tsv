@@ -1482,3 +1482,48 @@
 @id	ui.jobloss.note_at	見積もりです。AMSは、過去の月の賃金についての独自の記録をもとに計算します。給付は1日あたりの手取り収入の55%で、給付が低い場合は引き上げられ、子ども1人につき1日0.97が加算されます。受給中は健康保険が継続します。
 @id	ui.jobloss.note_uk	表示の給付は、New Style Jobseeker's AllowanceとUniversal Creditのうち高いほうです。一方が他方から差し引かれるためです。Universal Creditは家賃の支援を含まない額です。整理解雇手当は手持ちの現金に含めて数えます。
 @id	ui.jobloss.note_us	州ごとに独自の法律があります。見積もりは、カリフォルニア州、テキサス州、マサチューセッツ州については2026年7月の連邦の比較表にある計算式を使います。ニューヨーク州とフロリダ州については範囲しか分かっていません。景気が厳しい時期の追加の週は数えていません。週数が尽きたあとに続く給付はありません。
+@id	ui.sick.stage.at_full_pay	雇用主からの全額の賃金
+@id	ui.sick.stage.at_half_pay	雇用主からの半額の賃金と半額のKrankengeld
+@id	ui.sick.stage.at_krankengeld	健康保険からのKrankengeld
+@id	ui.sick.stage.at_after	Rehabilitationsgeld、Umschulungsgeld、または障害年金
+@id	ui.sick.step.at_sick_note	ただちに雇用主に知らせ、医師の診察を受けてください。病気休業の証明は、たいてい医師から健康保険に送られます。雇用主は賃金を払い続けます。勤続1年目は6週間、1年を過ぎると8週間、15年を過ぎると10週間、25年を過ぎると12週間は全額で、その後4週間は半額です。
+@id	ui.sick.step.at_krankengeld_start	OeGKからのKrankengeldは、雇用主の賃金が終わったとき、または半額に減ったときに始まり、早くても病気休業の4日目からです。42日目までは算定基礎の50%、43日目からは60%で、雇用主がまだ半額を払っている間はその半分です。
+@id	ui.sick.step.at_krankengeld_papers	OeGKには、雇用主が出すArbeits- und Entgeltbestaetigungと、あなたの銀行口座の情報が必要です。その後は申請は不要で、お金は4週間ごとに後払いで届きます。1日30.00までは賃金税がかからず、それを超える部分には20%がかかります。
+@id	ui.sick.step.at_krankengeld_length	Krankengeldは26週間、直近12か月のうち少なくとも6か月保険に加入していた場合は最長52週間、OeGKの規約で定められた場合は最長78週間支給されます。同じ病気による病気休業は、間隔が13週間以内であれば合算されます。
+@id	ui.sick.step.at_before_end	Krankengeldが終わる前にOeGKに連絡してください。Krankengeldが終わると、たいてい健康保険も終わります(Aussteuerung)。
+@id	ui.sick.step.at_pension_application	仕事に戻れない場合は、Pensionsversicherung(PV)に障害年金または職業不能年金を、オンラインまたは用紙で申請してください。医師の所見と直近15年間の職歴を添えます。こうした申請はすべて、まずリハビリテーションの申請として扱われます。2026年9月1日から、医師の診察に信頼できる人を同伴できます。
+@id	ui.sick.step.at_waiting	待機期間を満たしている必要があります。50歳になる前は直近120暦月のうち保険加入月が60か月、それ以降は年齢が1か月上がるごとに1か月ずつ増えて最大180か月まで、27歳になる前は6か月だけ、または年齢を問わず保険料納付月が180か月です。労働災害または職業病のあとには適用されません。
+@id	ui.sick.step.at_temporary	1964年以降に生まれ、状態が一時的で少なくとも6か月続く場合:年金はなく、その状態が続く間はOeGKからRehabilitationsgeldが支給され、少なくとも年1回の再審査があります。または、再訓練の間はAMSからUmschulungsgeldが支給されます。PVの決定から4週間以内にAMSで申請してください。そうしないと、申請した日からしか支給されません。
+@id	ui.sick.step.at_pension_amount	状態が恒久的な場合は年金が支給されます。年金は年金口座から計算されます。60歳になる前は、60歳までの月数が働いたものとして加算され、合計で469か月が上限です。また、通常の年金受給開始年齢より前の期間について年4.2%、最大13.8%が差し引かれます。その前に、仕事を終了または休止している必要があります。
+@id	ui.sick.step.at_care	少なくとも6か月間介護が必要になる見込みの場合は、Pflegegeldもあわせて申請してください。障害の程度が50%以上であれば、Behindertenpassでさらに負担が軽くなります。どちらも「支援制度」タブに一覧があります。
+@id	ui.sick.stage.uk_ssp	雇用主からのStatutory Sick Pay
+@id	ui.sick.stage.uk_assessment	審査を受けている間のNew Style ESAまたはUniversal Credit
+@id	ui.sick.stage.uk_after	審査のあと、働けないと認定された場合
+@id	ui.sick.step.uk_tell	雇用主が定めた期限までに、期限がない場合は7日以内に、雇用主に知らせてください。連続して7日を超えて休んだあとは、医師のfit note(就労の可否についての診断書)が必要です。
+@id	ui.sick.step.uk_ssp	Statutory Sick Payは週123.25、または平均週給の80%のほうが低ければその額で、最長28週間です。2026年4月6日から、病気で休んだ最初の丸1日から、収入の額にかかわらずすべての被用者に支払われます。雇用契約でこれより多く定められていることもあります。
+@id	ui.sick.step.uk_before_end	Statutory Sick Payが終わるか、拒否された場合、雇用主は7日以内にSSP1の用紙を渡します。New Style Employment and Support Allowanceは、Statutory Sick Payが終わる3か月前から請求できます。
+@id	ui.sick.step.uk_esa	New Style ESAには、請求する年の前の丸2課税年度にNational Insuranceを納めたか、納めたものとして記録されていることが必要です。自営業者も対象になりえます。オンライン、または電話0800 055 6688で請求してください。審査の13週間は週95.55まで(25歳未満は75.65)、その後はwork-related activity group(就労関連活動グループ)で95.55までとなり、この場合は365日後に終わります。support group(支援グループ)では145.90までで、期間の制限はありません。私的年金のうち週85を超える部分の半分が差し引かれます。
+@id	ui.sick.step.uk_uc	世帯の収入が少なく、貯蓄が16,000以下の場合は、Universal Creditもあわせて請求し、健康状態を申告してください。28日後に、WCA50の質問票が送られ、Work Capability Assessment(就労能力の審査)を受けることがあります。その決定が出るまで、新しい請求では標準手当(standard allowance)のみが支給されます。その後、health element(健康に関する加算)として月217.26、重い状態または生涯続く状態、あるいは人生の終わりが近い場合は429.80が加算されます。
+@id	ui.sick.step.uk_pip	Personal Independence Paymentは、長期にわたる健康状態による追加の費用のためのもので、収入や貯蓄には左右されません。「支援制度」タブに、Council Tax Reductionや医療費の制度とともに一覧があります。
+@id	ui.sick.stage.us_employer	雇用主の病気休暇と就労不能保険のプラン、または州のプログラム
+@id	ui.sick.stage.us_ssdi	Social Security Disability Insurance(収入記録にもとづく)
+@id	ui.sick.stage.us_ssi	Supplemental Security Income(収入と資産が少ない場合)
+@id	ui.sick.step.us_employer	まず、雇用主の病気休暇と短期の就労不能保険のプランを確認してください。独自の短期就労不能保険を運営している州もあり、カリフォルニア州のState Disability Insuranceはその一つです。ほかの州については、このアプリでは調べていません。
+@id	ui.sick.step.us_ssdi	Social Security Disability Insuranceは、オンライン、電話、またはSocial Security Administrationの窓口で直接申請してください。年齢、障害、そしてSocial Security税を納めて働いた十分な年数によって決まります。承認されたあと、最初の支給まで5か月の待機期間があります。
+@id	ui.sick.step.us_ssdi_work	金額は収入記録から決まり、Social Security statementに記載されています。2026年に月1,690(2027年は1,770)を超えて稼ぐと実質的な就労とみなされ、請求は終わります。試行就労期間(trial work period)では、1,210(2027年は1,270)を超える月が数えられます。
+@id	ui.sick.step.us_medicare	Medicare Part Aは、障害給付を24か月受けたあとにようやく始まります。それまではCOBRAまたはMarketplaceの保険で医療保険を維持してください。期限は、上の失業についてのカードに書かれています。
+@id	ui.sick.step.us_ssi	収入がほとんどないか全くなく、資産が2,000以下(カップルは3,000)の場合、Supplemental Security Incomeは2026年に月994まで、2027年に1,029まで、カップルには1,491と1,544までを支給します。就労歴は必要ありません。同じ方法で申請してください。
+@id	ui.sick.step.us_support	収入が少ない場合は、お住まいの州のSNAPと光熱費の支援を確認してください。「支援制度」タブに一覧があります。
+@id	ui.sick.title	長く病気になったとき
+@id	ui.sick.col_stage	誰が支払うか(順番に)
+@id	ui.sick.col_lasts	最長
+@id	ui.sick.col_month	1か月あたり
+@id	ui.sick.open	終了の定めなし
+@id	ui.sick.no_amount	あなたの記録によります
+@id	ui.sick.before	現在の手取り給与
+@id	ui.sick.waiting	年金の待機期間
+@id	ui.sick.waiting_met	必要な保険加入月数は{months}か月:満たしています
+@id	ui.sick.waiting_short	必要な保険加入月数は{months}か月:まだ満たしていません
+@id	ui.sick.note_at	見積もりです。Krankengeldは、保険料の上限額までの月給の60%とし、特別手当がなくなった時点で6分の1を上乗せし、賃金税を引いた額としています。OeGKは独自の算定基礎をもとに計算します。Rehabilitationsgeldと年金は保険の記録と医師の所見によって決まるため、金額は表示しません。
+@id	ui.sick.note_uk	Statutory Sick Payのあとの金額は、New Style ESAとUniversal Creditのうち高いほうです。一方が他方から差し引かれるためです。Universal Creditは家賃の支援を含まない額です。最後の行には、働けないと認定するWork Capability Assessmentが必要です。病気のときの賃金がより手厚い雇用契約は算入していません。
+@id	ui.sick.note_us	雇用主のプラン、州のプログラム、Social Security Disability Insuranceについては金額を表示しません。これらはあなたのプランと収入記録によって決まります。Supplemental Security Incomeは、手持ちの現金が資産の上限内にある場合にのみ表示されます。手持ちの現金がもつ月数では、これらの行を収入なしとして数えます。

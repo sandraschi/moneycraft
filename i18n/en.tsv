@@ -1484,3 +1484,48 @@
 @id	ui.jobloss.note_at	An estimate: the AMS works from its own record of your pay in earlier months. The benefit is 55 % of the daily net income, raised for a low benefit, plus 0.97 a day for each child. Health insurance continues while you draw it.
 @id	ui.jobloss.note_uk	The benefit shown is the higher of New Style Jobseeker's Allowance and Universal Credit, because the one is taken off the other. Universal Credit is shown without help with rent. Redundancy pay is counted with your cash.
 @id	ui.jobloss.note_us	Each state has its own law. The estimate uses the formula in the federal comparison table of July 2026 for California, Texas and Massachusetts; for New York and Florida only the range is known. Extra weeks in hard times are not counted. Nothing follows when the weeks run out.
+@id	ui.sick.stage.at_full_pay	Full pay from the employer
+@id	ui.sick.stage.at_half_pay	Half pay from the employer plus half Krankengeld
+@id	ui.sick.stage.at_krankengeld	Krankengeld from the health insurance
+@id	ui.sick.stage.at_after	Rehabilitationsgeld, Umschulungsgeld or invalidity pension
+@id	ui.sick.step.at_sick_note	Tell your employer at once and see a doctor; the sick note mostly goes to the health insurance from the doctor. The employer keeps paying: full pay for 6 weeks in the first year of service, 8 weeks after 1 year, 10 after 15 years, 12 after 25 years, then 4 weeks of half pay.
+@id	ui.sick.step.at_krankengeld_start	Krankengeld from the OeGK starts when the employer's pay has run out or is down to half, from day 4 of the sick leave at the earliest. It is 50 % of the assessment basis up to day 42 and 60 % from day 43, and half of that while the employer still pays half.
+@id	ui.sick.step.at_krankengeld_papers	The OeGK needs the Arbeits- und Entgeltbestaetigung from your employer and your bank details. No application is needed after that; the money comes every 4 weeks in arrears. It is free of wage tax up to 30.00 a day, with 20 % on the part above.
+@id	ui.sick.step.at_krankengeld_length	Krankengeld runs for 26 weeks, for up to 52 weeks if you were insured for at least 6 of the last 12 months, and in cases set by the OeGK's statutes for up to 78 weeks. Sick leaves for the same illness that are no more than 13 weeks apart are added up.
+@id	ui.sick.step.at_before_end	Contact the OeGK before the Krankengeld runs out: with its end the health insurance mostly ends too (Aussteuerung).
+@id	ui.sick.step.at_pension_application	If you cannot go back to work, apply to the Pensionsversicherung (PV) for an invalidity or occupational disability pension, online or on the form, with medical findings and your jobs of the last 15 years. Every such application is first treated as an application for rehabilitation. Since 1 September 2026 you may bring a person of trust to the medical examination.
+@id	ui.sick.step.at_waiting	The waiting period must be met: 60 insurance months in the last 120 calendar months before age 50, one more month for each month of age after that up to 180, only 6 months before age 27, or 180 contribution months at any age. It does not apply after a work accident or an occupational disease.
+@id	ui.sick.step.at_temporary	Born from 1964 and the condition is temporary, for at least 6 months: no pension, but Rehabilitationsgeld from the OeGK for as long as it lasts, with a re-examination at least once a year, or Umschulungsgeld from the AMS during retraining. Apply at the AMS within 4 weeks of the PV's decision, or it is paid only from the day you apply.
+@id	ui.sick.step.at_pension_amount	A permanent condition brings the pension. It comes from your pension account; before age 60 the months up to 60 are added as if worked, up to 469 months in all, and 4.2 % a year is taken off for the time before the regular pension age, at most 13.8 %. The job must be ended or suspended first.
+@id	ui.sick.step.at_care	If you are expected to need care for at least 6 months, apply for Pflegegeld as well; with a degree of disability of 50 % or more the Behindertenpass brings further relief. The Support tab lists both.
+@id	ui.sick.stage.uk_ssp	Statutory Sick Pay from the employer
+@id	ui.sick.stage.uk_assessment	New Style ESA or Universal Credit while you are assessed
+@id	ui.sick.stage.uk_after	After the assessment, if you are found unable to work
+@id	ui.sick.step.uk_tell	Tell your employer by their deadline, or within 7 days if they have none. After more than 7 days off in a row you need a fit note from your doctor.
+@id	ui.sick.step.uk_ssp	Statutory Sick Pay is 123.25 a week, or 80 % of your average weekly earnings if that is lower, for up to 28 weeks. Since 6 April 2026 it is paid from the first full day of sickness and to every employee, whatever the earnings. Your contract may give more.
+@id	ui.sick.step.uk_before_end	When Statutory Sick Pay ends or is refused, the employer gives you form SSP1 within 7 days. You can claim New Style Employment and Support Allowance up to 3 months before the sick pay ends.
+@id	ui.sick.step.uk_esa	New Style ESA needs National Insurance paid or credited in the 2 full tax years before the year of the claim; the self-employed can qualify. Claim online, or by phone on 0800 055 6688. It is up to 95.55 a week (75.65 under 25) for the 13 weeks of the assessment, then up to 95.55 in the work-related activity group, where it ends after 365 days, or up to 145.90 in the support group, with no time limit. Half of a private pension above 85 a week is taken off.
+@id	ui.sick.step.uk_uc	With a low household income and 16,000 or less in savings, claim Universal Credit too and report the health condition. After 28 days you may be sent the WCA50 questionnaire and have a Work Capability Assessment. Until it is decided a new claim gets the standard allowance only. Then the health element adds 217.26 a month, or 429.80 with a severe or lifelong condition or near the end of life.
+@id	ui.sick.step.uk_pip	Personal Independence Payment is for the extra costs of a long-term condition and does not depend on income or savings. The Support tab lists it with Council Tax Reduction and the health cost schemes.
+@id	ui.sick.stage.us_employer	Your employer's sick leave and disability plan, or a state program
+@id	ui.sick.stage.us_ssdi	Social Security Disability Insurance, from your earnings record
+@id	ui.sick.stage.us_ssi	Supplemental Security Income, with little income and few resources
+@id	ui.sick.step.us_employer	Check your employer's sick leave and short-term disability plan first. Some states run their own short-term disability insurance; California's State Disability Insurance is one. Other states were not read for this app.
+@id	ui.sick.step.us_ssdi	Apply for Social Security Disability Insurance online, by phone or in person at the Social Security Administration. It depends on your age, the disability and enough years of work with Social Security tax paid. After approval there is a five-month waiting period before the first payment.
+@id	ui.sick.step.us_ssdi_work	The amount comes from your earnings record; your Social Security statement shows it. Earning more than 1,690 a month in 2026 (1,770 in 2027) counts as substantial work and ends the claim; in a trial work period, months above 1,210 (1,270 in 2027) are counted.
+@id	ui.sick.step.us_medicare	Medicare Part A starts only after 24 months of disability benefits. Until then keep health cover through COBRA or a Marketplace plan: the card above on losing a job gives the deadlines.
+@id	ui.sick.step.us_ssi	With little or no income and resources of at most 2,000 (3,000 for a couple), Supplemental Security Income pays up to 994 a month in 2026 and 1,029 in 2027, for a couple 1,491 and 1,544. It needs no work history. Apply the same way.
+@id	ui.sick.step.us_support	With a low income, check SNAP and help with energy bills in your state: the Support tab lists them.
+@id	ui.sick.title	If you fall ill for a long time
+@id	ui.sick.col_stage	Who pays, in order
+@id	ui.sick.col_lasts	For at most
+@id	ui.sick.col_month	Per month
+@id	ui.sick.open	no fixed end
+@id	ui.sick.no_amount	depends on your record
+@id	ui.sick.before	Take-home pay today
+@id	ui.sick.waiting	Waiting period for the pension
+@id	ui.sick.waiting_met	{months} insurance months needed: reached
+@id	ui.sick.waiting_short	{months} insurance months needed: not reached yet
+@id	ui.sick.note_at	An estimate. Krankengeld is taken as 60 % of your monthly pay up to the contribution ceiling, raised by a sixth once the special payments stop, after wage tax. The OeGK works from its own assessment basis. Rehabilitationsgeld and the pension depend on your insurance record and a medical finding, so no amount is shown.
+@id	ui.sick.note_uk	The amounts after Statutory Sick Pay are the higher of New Style ESA and Universal Credit, because the one is taken off the other. Universal Credit is shown without help with rent. The last line needs a Work Capability Assessment that finds you unable to work; a contract with better sick pay is not counted.
+@id	ui.sick.note_us	No amount is shown for an employer plan, a state program or Social Security Disability Insurance: they depend on your plan and your earnings record. Supplemental Security Income is shown only when your cash is within the resource limit. The months your cash lasts count those lines as no income.

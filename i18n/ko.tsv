@@ -1483,3 +1483,48 @@
 @id	ui.jobloss.note_at	추정치입니다. AMS는 이전 달들의 임금에 대한 자체 기록을 바탕으로 계산합니다. 급여는 일일 순소득의 55%이며, 급여가 낮으면 인상되고, 자녀 1명당 하루 0.97이 더해집니다. 급여를 받는 동안 건강보험이 유지됩니다.
 @id	ui.jobloss.note_uk	표시된 급여는 New Style Jobseeker's Allowance와 Universal Credit 중 높은 쪽입니다. 한쪽이 다른 쪽에서 차감되기 때문입니다. Universal Credit은 임차료 지원을 뺀 금액으로 표시됩니다. 정리해고 수당은 보유 현금에 포함해 계산합니다.
 @id	ui.jobloss.note_us	주마다 자체 법이 있습니다. 추정치는 캘리포니아, 텍사스, 매사추세츠에 대해 2026년 7월 연방 비교표의 산식을 사용합니다. 뉴욕과 플로리다는 범위만 알려져 있습니다. 경기가 어려운 시기의 추가 주는 계산하지 않습니다. 주 수가 끝난 뒤에 이어지는 것은 없습니다.
+@id	ui.sick.stage.at_full_pay	고용주가 주는 전액 임금
+@id	ui.sick.stage.at_half_pay	고용주가 주는 절반 임금과 절반의 Krankengeld
+@id	ui.sick.stage.at_krankengeld	건강보험에서 주는 Krankengeld
+@id	ui.sick.stage.at_after	Rehabilitationsgeld, Umschulungsgeld 또는 장애 연금
+@id	ui.sick.step.at_sick_note	즉시 고용주에게 알리고 의사의 진료를 받으세요. 병가 증명은 대개 의사가 건강보험으로 보냅니다. 고용주는 임금을 계속 지급합니다. 근속 첫해에는 6주, 1년이 지나면 8주, 15년이 지나면 10주, 25년이 지나면 12주 동안 전액을, 그 뒤 4주 동안은 절반을 지급합니다.
+@id	ui.sick.step.at_krankengeld_start	OeGK의 Krankengeld는 고용주의 임금이 끝나거나 절반으로 줄었을 때 시작되며, 빨라도 병가 4일째부터입니다. 42일째까지는 산정 기준액의 50%, 43일째부터는 60%이고, 고용주가 아직 절반을 지급하는 동안에는 그 절반입니다.
+@id	ui.sick.step.at_krankengeld_papers	OeGK에는 고용주가 발급하는 Arbeits- und Entgeltbestaetigung과 귀하의 은행 계좌 정보가 필요합니다. 그 뒤에는 신청이 필요 없으며, 돈은 4주마다 후불로 들어옵니다. 하루 30.00까지는 임금세가 없고, 그 위의 부분에는 20%가 붙습니다.
+@id	ui.sick.step.at_krankengeld_length	Krankengeld는 26주 동안, 최근 12개월 중 6개월 이상 보험에 가입해 있었다면 최대 52주 동안, OeGK의 규약으로 정한 경우에는 최대 78주 동안 지급됩니다. 같은 질병으로 인한 병가는 간격이 13주 이하이면 합산됩니다.
+@id	ui.sick.step.at_before_end	Krankengeld가 끝나기 전에 OeGK에 연락하세요. Krankengeld가 끝나면 대개 건강보험도 끝납니다(Aussteuerung).
+@id	ui.sick.step.at_pension_application	일터로 돌아갈 수 없다면 Pensionsversicherung(PV)에 장애 연금 또는 직업 불능 연금을 온라인이나 서식으로 신청하세요. 의학적 소견과 최근 15년간의 직업 이력을 함께 냅니다. 이런 신청은 모두 먼저 재활 신청으로 다루어집니다. 2026년 9월 1일부터는 의료 검진에 신뢰하는 사람을 데려올 수 있습니다.
+@id	ui.sick.step.at_waiting	대기 기간을 충족해야 합니다. 50세 전에는 최근 120개 역월 중 보험 가입 월 60개월, 그 뒤로는 나이가 한 달 늘 때마다 한 달씩 더해 최대 180개월까지, 27세 전에는 6개월만, 또는 나이와 상관없이 보험료 납부 월 180개월입니다. 산업 재해나 직업병 뒤에는 적용되지 않습니다.
+@id	ui.sick.step.at_temporary	1964년 이후 출생이고 상태가 일시적이며 최소 6개월 지속되는 경우: 연금은 없고, 그 상태가 이어지는 동안 OeGK에서 Rehabilitationsgeld를 받으며 적어도 1년에 한 번 재검진이 있습니다. 또는 재교육을 받는 동안 AMS에서 Umschulungsgeld를 받습니다. PV의 결정이 나온 뒤 4주 안에 AMS에 신청하세요. 그러지 않으면 신청한 날부터만 지급됩니다.
+@id	ui.sick.step.at_pension_amount	상태가 영구적이면 연금이 나옵니다. 연금은 귀하의 연금 계좌에서 계산됩니다. 60세 전에는 60세까지의 개월 수가 일한 것으로 더해지며, 모두 합해 469개월까지입니다. 또한 정규 연금 수급 연령 이전의 기간에 대해 연 4.2%, 최대 13.8%가 차감됩니다. 그 전에 일을 끝내거나 중지해야 합니다.
+@id	ui.sick.step.at_care	최소 6개월 동안 돌봄이 필요할 것으로 예상되면 Pflegegeld도 함께 신청하세요. 장애 정도가 50% 이상이면 Behindertenpass로 추가 경감을 받습니다. 지원 제도 탭에 둘 다 나와 있습니다.
+@id	ui.sick.stage.uk_ssp	고용주가 주는 Statutory Sick Pay
+@id	ui.sick.stage.uk_assessment	심사를 받는 동안의 New Style ESA 또는 Universal Credit
+@id	ui.sick.stage.uk_after	심사 뒤, 일할 수 없다고 판정된 경우
+@id	ui.sick.step.uk_tell	고용주가 정한 기한까지, 기한이 없으면 7일 안에 고용주에게 알리세요. 연속으로 7일을 넘게 쉰 뒤에는 의사의 fit note(근로 가능 여부에 관한 진단서)가 필요합니다.
+@id	ui.sick.step.uk_ssp	Statutory Sick Pay는 주 123.25, 또는 평균 주급의 80%가 더 낮으면 그 금액이며, 최대 28주 동안입니다. 2026년 4월 6일부터는 아파서 쉰 첫 온전한 날부터, 소득과 상관없이 모든 근로자에게 지급됩니다. 근로 계약에서 더 많이 정했을 수도 있습니다.
+@id	ui.sick.step.uk_before_end	Statutory Sick Pay가 끝나거나 거절되면 고용주가 7일 안에 SSP1 서식을 줍니다. New Style Employment and Support Allowance는 Statutory Sick Pay가 끝나기 3개월 전부터 청구할 수 있습니다.
+@id	ui.sick.step.uk_esa	New Style ESA에는 청구하는 해 이전의 두 개의 전체 과세 연도에 National Insurance를 납부했거나 납부한 것으로 인정받은 기록이 필요합니다. 자영업자도 자격이 될 수 있습니다. 온라인으로, 또는 전화 0800 055 6688로 청구하세요. 심사 기간인 13주 동안은 주 95.55까지(25세 미만은 75.65), 그 뒤에는 work-related activity group(근로 관련 활동 그룹)에서 95.55까지이며 이 경우 365일 뒤에 끝나고, support group(지원 그룹)에서는 145.90까지이며 기간 제한이 없습니다. 개인 연금 중 주 85를 넘는 부분의 절반이 차감됩니다.
+@id	ui.sick.step.uk_uc	가구 소득이 낮고 저축이 16,000 이하라면 Universal Credit도 함께 청구하고 건강 상태를 알리세요. 28일 뒤에 WCA50 설문지를 받고 Work Capability Assessment(근로 능력 심사)를 받을 수 있습니다. 그 결정이 날 때까지 새 청구에는 기본 수당(standard allowance)만 지급됩니다. 그 뒤에는 health element(건강 관련 가산)로 월 217.26, 중증이거나 평생 지속되는 상태 또는 임종이 가까운 경우에는 429.80이 더해집니다.
+@id	ui.sick.step.uk_pip	Personal Independence Payment는 장기적인 건강 상태로 생기는 추가 비용을 위한 것이며, 소득이나 저축과는 관계가 없습니다. 지원 제도 탭에 Council Tax Reduction 및 의료비 제도와 함께 나와 있습니다.
+@id	ui.sick.stage.us_employer	고용주의 병가 및 장애 보험 플랜, 또는 주 프로그램
+@id	ui.sick.stage.us_ssdi	Social Security Disability Insurance(소득 기록 기준)
+@id	ui.sick.stage.us_ssi	Supplemental Security Income(소득과 자산이 적은 경우)
+@id	ui.sick.step.us_employer	먼저 고용주의 병가와 단기 장애 보험 플랜을 확인하세요. 일부 주는 자체 단기 장애 보험을 운영하며, 캘리포니아의 State Disability Insurance가 그중 하나입니다. 다른 주들은 이 앱에서 조사하지 않았습니다.
+@id	ui.sick.step.us_ssdi	Social Security Disability Insurance는 온라인, 전화 또는 Social Security Administration 방문으로 신청하세요. 나이, 장애, 그리고 Social Security 세금을 내며 일한 충분한 햇수에 따라 결정됩니다. 승인된 뒤 첫 지급까지 5개월의 대기 기간이 있습니다.
+@id	ui.sick.step.us_ssdi_work	금액은 귀하의 소득 기록에서 나오며, Social Security statement에 나와 있습니다. 2026년에 월 1,690(2027년에는 1,770)을 넘게 벌면 실질적인 근로로 간주되어 청구가 끝납니다. 시험 근로 기간(trial work period)에는 1,210(2027년에는 1,270)을 넘는 달이 계산됩니다.
+@id	ui.sick.step.us_medicare	Medicare Part A는 장애 급여를 24개월 받은 뒤에야 시작됩니다. 그때까지는 COBRA 또는 Marketplace 보험으로 건강보험을 유지하세요. 기한은 위의 실직에 관한 카드에 나와 있습니다.
+@id	ui.sick.step.us_ssi	소득이 거의 없거나 전혀 없고 자산이 2,000 이하(부부는 3,000)라면, Supplemental Security Income이 2026년에 월 994까지, 2027년에 1,029까지, 부부에게는 1,491과 1,544까지 지급합니다. 근로 이력은 필요 없습니다. 같은 방법으로 신청하세요.
+@id	ui.sick.step.us_support	소득이 낮다면 거주하는 주의 SNAP과 에너지 요금 지원을 확인하세요. 지원 제도 탭에 목록이 있습니다.
+@id	ui.sick.title	오랫동안 아플 때
+@id	ui.sick.col_stage	누가 지급하는지(순서대로)
+@id	ui.sick.col_lasts	최대 기간
+@id	ui.sick.col_month	월 금액
+@id	ui.sick.open	정해진 종료 없음
+@id	ui.sick.no_amount	귀하의 기록에 따라 다름
+@id	ui.sick.before	현재 실수령 급여
+@id	ui.sick.waiting	연금 대기 기간
+@id	ui.sick.waiting_met	필요한 보험 가입 월 {months}개월: 충족
+@id	ui.sick.waiting_short	필요한 보험 가입 월 {months}개월: 아직 미충족
+@id	ui.sick.note_at	추정치입니다. Krankengeld는 보험료 상한액까지의 월 급여의 60%로 하고, 특별 지급금이 끊기면 6분의 1을 올린 뒤 임금세를 뺀 금액으로 계산합니다. OeGK는 자체 산정 기준액을 바탕으로 계산합니다. Rehabilitationsgeld와 연금은 보험 기록과 의학적 소견에 따라 달라지므로 금액을 표시하지 않습니다.
+@id	ui.sick.note_uk	Statutory Sick Pay 이후의 금액은 New Style ESA와 Universal Credit 중 높은 쪽입니다. 한쪽이 다른 쪽에서 차감되기 때문입니다. Universal Credit은 임차료 지원을 뺀 금액으로 표시됩니다. 마지막 줄에는 일할 수 없다고 판정하는 Work Capability Assessment가 필요합니다. 병가 급여가 더 좋은 근로 계약은 계산에 넣지 않습니다.
+@id	ui.sick.note_us	고용주 플랜, 주 프로그램, Social Security Disability Insurance에는 금액을 표시하지 않습니다. 이들은 귀하의 플랜과 소득 기록에 따라 달라집니다. Supplemental Security Income은 보유 현금이 자산 한도 안에 있을 때만 표시됩니다. 보유 현금으로 버티는 개월 수는 이 줄들을 소득 없음으로 계산합니다.

@@ -1482,3 +1482,48 @@
 @id	ui.jobloss.note_at	这是估算:AMS 以它自己记录的您此前各月的工资为依据。津贴为每日净收入的 55 %,津贴较低的会提高,每个子女每天另加 0.97。领取期间医疗保险继续有效。
 @id	ui.jobloss.note_uk	显示的津贴是 New Style Jobseeker's Allowance 和 Universal Credit 中较高的一项,因为其中一项会从另一项中扣除。显示的 Universal Credit 不含房租帮助。裁员补偿计入您的现金。
 @id	ui.jobloss.note_us	各州有自己的法律。估算采用 2026 年 7 月联邦比较表中的公式,适用于 California、Texas 和 Massachusetts;New York 和 Florida 只知道金额范围。困难时期的额外周数没有计入。周数用完后没有后续项目。
+@id	ui.sick.stage.at_full_pay	雇主支付全额工资
+@id	ui.sick.stage.at_half_pay	雇主支付半额工资,另加一半的 Krankengeld
+@id	ui.sick.stage.at_krankengeld	医疗保险发放的 Krankengeld
+@id	ui.sick.stage.at_after	Rehabilitationsgeld、Umschulungsgeld 或伤残养老金
+@id	ui.sick.step.at_sick_note	请立即告知雇主并去看医生;病假证明大多由医生直接送交医疗保险。雇主继续支付工资:工作第一年内全额工资 6 周,满 1 年后 8 周,满 15 年后 10 周,满 25 年后 12 周,之后再付 4 周半额工资。
+@id	ui.sick.step.at_krankengeld_start	OeGK 的 Krankengeld 在雇主的工资付完或降到一半时开始发放,最早从病假的第 4 天起。到第 42 天为止是计算基数的 50 %,从第 43 天起是 60 %;雇主仍支付一半工资期间,只发其中的一半。
+@id	ui.sick.step.at_krankengeld_papers	OeGK 需要您雇主出具的 Arbeits- und Entgeltbestaetigung 和您的银行账户信息。此后不需要再申请;款项每 4 周发放一次,期后支付。每天 30.00 以内免征工资税,超出部分按 20 % 征税。
+@id	ui.sick.step.at_krankengeld_length	Krankengeld 发放 26 周;如果您在最近 12 个月中至少参保 6 个月,最长 52 周;在 OeGK 章程规定的情形下最长 78 周。因同一疾病请的病假,间隔不超过 13 周的,合并计算。
+@id	ui.sick.step.at_before_end	请在 Krankengeld 期满之前联系 OeGK:它一结束,医疗保险大多也随之结束(Aussteuerung)。
+@id	ui.sick.step.at_pension_application	如果您无法回去工作,请向 Pensionsversicherung(PV)申请伤残养老金或职业能力丧失养老金,可在网上或用表格办理,并附上医疗检查结果和您最近 15 年的工作情况。每一份这样的申请都先被当作康复申请处理。自 2026 年 9 月 1 日起,您可以带一位信任的人参加医学检查。
+@id	ui.sick.step.at_waiting	必须满足等待期:50 岁之前,最近 120 个日历月内有 60 个保险月;此后年龄每增加一个月就多一个月,直到 180 个月;27 岁之前只需 6 个月;或者不论年龄,有 180 个缴费月。工伤或职业病之后不适用等待期。
+@id	ui.sick.step.at_temporary	1964 年及以后出生,并且病情是暂时的、持续至少 6 个月:没有养老金,而是在病情持续期间由 OeGK 发放 Rehabilitationsgeld,每年至少复查一次,或者在转岗培训期间由 AMS 发放 Umschulungsgeld。请在 PV 作出决定后 4 周内向 AMS 申请,否则只从您申请之日起发放。
+@id	ui.sick.step.at_pension_amount	病情是永久性的,就可以领取养老金。金额取自您的养老金账户;60 岁之前,到 60 岁为止的月份按已工作计入,总共最多 469 个月;早于正常退休年龄的时间每年扣减 4.2 %,最多扣减 13.8 %。必须先终止或中止工作。
+@id	ui.sick.step.at_care	如果预计您需要护理至少 6 个月,请同时申请 Pflegegeld;残疾程度达到 50 % 或以上的,Behindertenpass 还能带来更多减免。「补助」选项卡列出了这两项。
+@id	ui.sick.stage.uk_ssp	雇主支付的 Statutory Sick Pay
+@id	ui.sick.stage.uk_assessment	评估期间的 New Style ESA 或 Universal Credit
+@id	ui.sick.stage.uk_after	评估之后,如果认定您无法工作
+@id	ui.sick.step.uk_tell	请在雇主规定的期限内告知雇主;雇主没有规定期限的,在 7 天内告知。连续请假超过 7 天后,您需要医生开具的 fit note(医生证明)。
+@id	ui.sick.step.uk_ssp	Statutory Sick Pay(法定病假工资)为每周 123.25,如果您平均周收入的 80 % 低于这个数,则按后者发放,最长 28 周。自 2026 年 4 月 6 日起,它从生病的第一个完整日起发放,并且发给每一位雇员,不论收入多少。您的合同可能给得更多。
+@id	ui.sick.step.uk_before_end	Statutory Sick Pay 结束或被拒绝时,雇主会在 7 天内给您 SSP1 表格。您最早可以在病假工资结束前 3 个月申请 New Style Employment and Support Allowance。
+@id	ui.sick.step.uk_esa	New Style ESA 要求在申请年度之前的 2 个完整纳税年度内已缴纳或已记入 National Insurance;自雇者也可能符合条件。请在网上申请,或拨打电话 0800 055 6688 申请。在 13 周的评估期内,每周最多 95.55(25 岁以下为 75.65);之后在与工作相关活动组(work-related activity group)每周最多 95.55,在该组发放 365 天后结束,或者在支持组(support group)每周最多 145.90,没有期限限制。私人养老金每周超过 85 的部分,扣减其一半。
+@id	ui.sick.step.uk_uc	如果家庭收入低,并且存款不超过 16,000,请同时申请 Universal Credit 并报告健康状况。28 天后,您可能会收到 WCA50 问卷,并接受 Work Capability Assessment(工作能力评估)。在作出决定之前,新的申请只能得到标准津贴(standard allowance)。之后,健康部分(health element)每月增加 217.26;病情严重或终身患病,或接近生命终点的,每月增加 429.80。
+@id	ui.sick.step.uk_pip	Personal Independence Payment 用于长期病情带来的额外开支,与收入和存款无关。「补助」选项卡把它与 Council Tax Reduction 和医疗费用方案一起列出。
+@id	ui.sick.stage.us_employer	您雇主的病假和伤残计划,或州的项目
+@id	ui.sick.stage.us_ssdi	Social Security Disability Insurance,依据您的收入记录
+@id	ui.sick.stage.us_ssi	Supplemental Security Income,适用于收入少、资产少的人
+@id	ui.sick.step.us_employer	请先查看您雇主的病假和短期伤残计划。有些州有自己的短期伤残保险;California 的 State Disability Insurance 就是其中之一。本应用没有查阅其他州的规定。
+@id	ui.sick.step.us_ssdi	请在网上、通过电话或亲自到 Social Security Administration 申请 Social Security Disability Insurance。它取决于您的年龄、残疾情况,以及缴纳了 Social Security 税的工作年数是否足够。获批之后,在第一笔款项之前有五个月的等待期。
+@id	ui.sick.step.us_ssdi_work	金额取自您的收入记录;您的 Social Security 对账单上有显示。2026 年每月收入超过 1,690(2027 年为 1,770)算作实质性工作,会使申领终止;在试工期内,超过 1,210(2027 年为 1,270)的月份会被计数。
+@id	ui.sick.step.us_medicare	Medicare Part A 要在领取伤残津贴 24 个月之后才开始。在此之前,请通过 COBRA 或 Marketplace 的计划保持医疗保障:上方关于失业的卡片列出了期限。
+@id	ui.sick.step.us_ssi	收入很少或没有收入,并且资产最多 2,000(伴侣双方为 3,000)的,Supplemental Security Income 在 2026 年每月最多发放 994,2027 年为 1,029;伴侣双方为 1,491 和 1,544。它不要求工作经历。申请方式相同。
+@id	ui.sick.step.us_support	收入低时,请查看您所在州的 SNAP 和能源账单帮助:「补助」选项卡列出了这些项目。
+@id	ui.sick.title	如果您长期生病
+@id	ui.sick.col_stage	按顺序由谁支付
+@id	ui.sick.col_lasts	最长期限
+@id	ui.sick.col_month	每月
+@id	ui.sick.open	没有固定期限
+@id	ui.sick.no_amount	取决于您的记录
+@id	ui.sick.before	目前的实得工资
+@id	ui.sick.waiting	养老金的等待期
+@id	ui.sick.waiting_met	需要 {months} 个保险月:已达到
+@id	ui.sick.waiting_short	需要 {months} 个保险月:尚未达到
+@id	ui.sick.note_at	这是估算。Krankengeld 按您月工资的 60 % 计算,以缴费上限为限,特别款项停发后提高六分之一,并扣除工资税。OeGK 以它自己的计算基数为依据。Rehabilitationsgeld 和养老金取决于您的保险记录和医学检查结果,因此不显示金额。
+@id	ui.sick.note_uk	Statutory Sick Pay 之后的金额是 New Style ESA 和 Universal Credit 中较高的一项,因为其中一项会从另一项中扣除。显示的 Universal Credit 不含房租帮助。最后一行需要 Work Capability Assessment 认定您无法工作;病假工资更高的合同没有计入。
+@id	ui.sick.note_us	雇主计划、州的项目和 Social Security Disability Insurance 不显示金额:它们取决于您的计划和您的收入记录。只有当您的现金在资产限额之内时,才显示 Supplemental Security Income。计算您的现金可以维持的月数时,这些行按没有收入计。
