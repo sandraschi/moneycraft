@@ -20,7 +20,7 @@ pub const UK_JOB_LOSS_YEARS: [u16; 1] = [2026];
 pub const US_JOB_LOSS_YEARS: [u16; 2] = [2026, 2027];
 
 const DAYS_PER_MONTH: f64 = 365.0 / 12.0;
-const WEEKS_PER_MONTH: f64 = 52.0 / 12.0;
+pub(crate) const WEEKS_PER_MONTH: f64 = 52.0 / 12.0;
 
 // Austria.
 /// Highest assessment basis per month, special payments included (2026; no
@@ -209,13 +209,13 @@ pub struct JobLossReport {
     pub sources: Vec<Source>,
 }
 
-fn cents(value: f64) -> f64 {
+pub(crate) fn cents(value: f64) -> f64 {
     (value * 100.0).round() / 100.0
 }
 
 /// Months the cash lasts through phases of (length in months, income per
 /// month); the last phase has no end.
-fn runway(cash: f64, costs: f64, phases: &[(f64, f64)], last: f64) -> Option<f64> {
+pub(crate) fn runway(cash: f64, costs: f64, phases: &[(f64, f64)], last: f64) -> Option<f64> {
     let mut cash = cash;
     let mut passed = 0.0;
     for (length, income) in phases {

@@ -29,6 +29,7 @@ pub mod rules_us;
 pub mod salary_at;
 pub mod salary_uk;
 pub mod savings;
+pub mod sickness;
 pub mod student_loan_us;
 pub mod support;
 pub mod tax_us;

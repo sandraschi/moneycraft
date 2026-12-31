@@ -12,7 +12,7 @@ use super::{
 };
 
 /// Every topic [`run`] accepts. `health` and `student_loan` are for the USA only.
-pub const TOPICS: [&str; 14] = [
+pub const TOPICS: [&str; 15] = [
     "budget",
     "housing_cost",
     "emergency",
@@ -26,6 +26,7 @@ pub const TOPICS: [&str; 14] = [
     "student_loan",
     "support",
     "job_loss",
+    "sickness",
     "rules",
 ];
 
@@ -337,6 +338,42 @@ fn run_inner(
                 Country::Us => {
                     let year = pick_year(year, &US_JOB_LOSS_YEARS)?;
                     (year, us_job_loss(&input, year))
+                }
+            };
+            let report = report.ok_or_else(|| missing(year))?;
+            let sources = report.sources.clone();
+            with_rules(topic, country, year, report, sources)
+        }
+        "sickness" => {
+            let country = parse_country(country)?;
+            let example = match country {
+                Country::At => {
+                    r#"{"gross_monthly": 3500, "age": 45, "years_with_employer": 6, "years_insured": 20, "monthly_costs": 2400, "cash": 6000}"#
+                }
+                Country::Uk => {
+                    r#"{"gross_monthly": 3000, "net_monthly": 2400, "age": 45, "years_insured": 20, "monthly_costs": 1500, "cash": 9000}"#
+                }
+                Country::Us => {
+                    r#"{"gross_monthly": 5000, "net_monthly": 4000, "adults": 1, "monthly_costs": 3600, "cash": 6000}"#
+                }
+            };
+            let input = read(input, example)?;
+            use super::sickness::{
+                at_sickness, uk_sickness, us_sickness, AT_SICKNESS_YEARS, UK_SICKNESS_YEARS,
+                US_SICKNESS_YEARS,
+            };
+            let (year, report) = match country {
+                Country::At => {
+                    let year = pick_year(year, &AT_SICKNESS_YEARS)?;
+                    (year, at_sickness(&input, year))
+                }
+                Country::Uk => {
+                    let year = pick_year(year, &UK_SICKNESS_YEARS)?;
+                    (year, uk_sickness(&input, year))
+                }
+                Country::Us => {
+                    let year = pick_year(year, &US_SICKNESS_YEARS)?;
+                    (year, us_sickness(&input, year))
                 }
             };
             let report = report.ok_or_else(|| missing(year))?;

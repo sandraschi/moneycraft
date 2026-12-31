@@ -44,6 +44,7 @@ mod planner_housing;
 mod planner_job_loss;
 mod planner_loans;
 pub mod planner_report;
+mod planner_sickness;
 pub mod planner_state;
 mod planner_support;
 mod planner_tabs;

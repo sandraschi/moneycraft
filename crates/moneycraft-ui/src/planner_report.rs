@@ -533,6 +533,9 @@ pub fn build(state: &PlannerState) -> PlanReport {
     if let Some(section) = crate::planner_job_loss::report_section(state, sym) {
         sections.push(section);
     }
+    if let Some(section) = crate::planner_sickness::report_section(state, sym) {
+        sections.push(section);
+    }
 
     // Support: only once the person has answered the questions of the tab.
     {
