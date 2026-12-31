@@ -133,10 +133,10 @@ Differences from the CLI worth knowing:
 moneycraft-cli plan <topic> [--country at|us|uk] [--year N] [--json '{...}']
 ```
 
-Thirteen topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
-`salary`, `retirement`, `health`, `student_loan`, `support`, `rules`. The first seven need no country and no year. `salary`,
+Fourteen topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
+`salary`, `retirement`, `health`, `student_loan`, `support`, `job_loss`, `rules`. The first seven need no country and no year. `salary`,
 `retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`, `uk`, `gb`) and use a
-tax-year table. `health` and `student_loan` are for `--country us` only, `support` is for `--country at` only so far. The United Kingdom has
+tax-year table. `health` and `student_loan` are for `--country us` only, `support` and `job_loss` answer for all three countries. The United Kingdom has
 one table: 2026, which is the tax year 6 April 2026 to 5 April 2027.
 
 **Estimates, not advice.** Results of `salary`, `retirement`, `health`, `student_loan` and `rules` are estimates for
@@ -607,6 +607,57 @@ EITC limit for the household), not a rule of those programs. Every figure is in
 `docs/SOCIAL_SOURCES_AT_SUPPORT.md`, `docs/SOCIAL_SOURCES_UK.md`, `docs/PENSION_SOURCES_UK.md`
 or `docs/SOCIAL_SOURCES_US.md` with its page and quote; those files were written from
 official pages and have not been checked by a second reader.
+
+### job_loss
+
+Losing a job: what the unemployment insurance pays, for how long, what follows, how long the
+cash lasts, and the steps to take with their deadlines. `--country at` (2026, 2027), `uk`
+(2026) and `us` (2026, 2027).
+
+| Field | Type | Meaning |
+|---|---|---|
+| `gross_monthly` | number | Pay before tax per month; Austria: the salary paid 14 times a year |
+| `net_monthly` | number | Take-home pay per month, for the comparison; Austria works it out itself |
+| `age` | integer | Age (default 40) |
+| `years_worked` | number | Years of insured work; United Kingdom: years with the last employer (default 5) |
+| `adults`, `children` | integer | Household; children bring family supplements (Austria), child amounts (UK), the dependents allowance (Massachusetts) |
+| `quit` | boolean | You gave notice yourself or lost the job through your own fault |
+| `monthly_costs`, `cash` | number | What the household spends per month, and the cash that can be used |
+| `us_state` | string | USA: `CA`, `NY`, `TX`, `FL` or `MA`; another state gives no estimate without the next field |
+| `own_weekly_benefit` | number | USA: the weekly benefit your state's calculator shows |
+
+`moneycraft-cli plan job_loss --country at --year 2026 --json '{"gross_monthly": 3500, "age": 45, "years_worked": 12, "children": 1, "monthly_costs": 2400, "cash": 6000}'`
+
+```json
+{ "tax_year": 2026, "currency": "EUR", "estimate": true,
+  "report": { "qualifies": true, "benefit_unit": 53.75, "benefit_monthly": 1634.77,
+    "weeks": [39, 39], "wait_weeks": 0.0, "after_monthly": 1506.35, "lump_sum": null,
+    "net_before_monthly": 2918.66, "replacement_rate": 0.56, "shortfall_monthly": 765.23,
+    "months_covered": 7.8,
+    "steps": [ { "key": "at_day_one", "text": "Report to the AMS on the first day without work at the latest, ..." } ] } }
+```
+
+- Austria: Arbeitslosengeld as 55 % of the daily net income (worked out from the gross pay
+  with the tax table of the year), raised for a low benefit towards the Ausgleichszulage
+  standard within 60 % (80 % with children) of the daily net income, plus 0.97 a day per
+  child; 20, 30, 39 or 52 weeks by age and years; 4 weeks without money after quitting;
+  then Notstandshilfe at 92 % or 95 %. `benefit_unit` is per day.
+- United Kingdom: the higher of New Style Jobseeker's Allowance (182 days, needs two years
+  as an employee) and Universal Credit without help with rent; statutory redundancy pay as
+  `lump_sum`, counted with the cash. At age 45 with 10 years with the employer and
+  3,500 a month: benefit 424.90 a month, redundancy pay 9,012. `benefit_unit` is per week.
+- USA: five example states from the federal comparison table of July 2026. California,
+  Texas and Massachusetts have a formula (high-quarter wages divided by 26, 25 and 26,
+  within the state's range); New York and Florida have the range only. Texas at 5,000 a
+  month: 600 a week for 10 to 26 weeks. `benefit_unit` is per week.
+
+`months_covered` counts the wait, the benefit for its longest duration and what follows;
+`null` means the income covers the costs to the end. Limits: the offices work from their own
+record of past pay (Austria: the months before the last 12), which this estimate does not
+have; the Austrian highest assessment basis of 2026 is used for 2027 too; UK redundancy pay
+takes the years as full years up to today; other US states and benefit extensions are not
+worked out. Sources: `docs/SOCIAL_SOURCES_AT_WORK.md`, `docs/SOCIAL_SOURCES_UK.md` sections
+1 to 3, `docs/SOCIAL_SOURCES_US.md` sections 1 to 5; not checked by a second reader.
 
 ### rules
 

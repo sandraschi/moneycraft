@@ -51,6 +51,12 @@ Work of 2026-12-29, in the source but not in a download yet.
   `housing_cost` (`moneycraft-cli plan housing_cost`, `finance_plan`), as a tile on the
   Overview, a fourth step in the first-run guide and a section in the report. The other
   slices of `docs/HOUSING_PLAN.md` are not built.
+- Losing a job, 2026-12-31: Planner > Safety has a card "If you lose your job" for all three
+  countries: the benefit per month, for how many weeks, the wait at the start, what follows
+  (Notstandshilfe, Universal Credit), statutory redundancy pay in the United Kingdom, the
+  share of take-home pay it replaces, how long the cash lasts, and a numbered list of steps
+  with deadlines. Also as the topic `job_loss` and as a report section once the answers are
+  changed. USA: five example states or your own weekly figure.
 - Support finder, 2026-12-31, first part: Planner > Support for Austria with Vienna. A few
   answers about the household give a list of public support that looks likely or is worth
   checking: Ausgleichszulage, pension bonus, Wiener Mindestsicherung, prescription fee

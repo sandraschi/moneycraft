@@ -187,4 +187,18 @@ Hiring and career paths as advice are not planned: there is no official source f
     effective 1 January 2027 (SSI) and for 2026 (Medicare Savings).
   - No UK or US entry carries the "little known" mark: the pages read give no take-up
     figures, and the mark is not set on a guess.
-- Not built yet: S2 to S5, W1.
+- S2 is built (2026-12-31): `planner/job_loss.rs`, topic `job_loss`, Planner > Safety >
+  "If you lose your job", report section. Found while building:
+  - Austria: the AMS takes the pay of the months before the last 12; the estimate takes
+    today's pay. The net income is worked out with the app's own tax table for the year.
+    The highest assessment basis (6,825, special payments included) was found for 2026 only
+    and is used for 2027 too. The top-up for a low benefit follows the two ceilings (60 %,
+    80 % with family supplements).
+  - United Kingdom: Jobseeker's Allowance is taken off Universal Credit, so the higher of
+    the two is shown. Two years with the employer stand in for the National Insurance
+    condition. Redundancy pay counts full years back from today's age.
+  - USA: the federal table gives a formula for California, Texas and Massachusetts only;
+    for California the lower end (one twenty-sixth) is used. Massachusetts is taken as half
+    the weekly wage of the high quarter. Other states need the person's own figure.
+  - The result does not change the emergency fund card; it reads its costs and cash.
+- Not built yet: S3 to S5, W1.
