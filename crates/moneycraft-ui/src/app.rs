@@ -251,6 +251,21 @@ impl MoneyCraftGui {
             Some(other) => return Err(format!("Unknown country '{other}'. Use at or us.")),
         }
         if let Some(name) = tab {
+            // "housing:buying" also picks the part of the Housing tab.
+            let (name, part) = match name.split_once(':') {
+                Some((name, part)) => (name, Some(part)),
+                None => (name, None),
+            };
+            if let Some(part) = part {
+                use crate::housing_state::HousingSection;
+                self.planner.housing.section = HousingSection::from_key(part).ok_or_else(|| {
+                    let keys: Vec<&str> = HousingSection::ALL.iter().map(|s| s.key()).collect();
+                    format!(
+                        "Unknown housing part '{part}'. Use one of: {}.",
+                        keys.join(", ")
+                    )
+                })?;
+            }
             self.planner.tab = PlanTab::from_key(name).ok_or_else(|| {
                 format!(
                     "Unknown planner tab '{name}'. Use one of: {}.",

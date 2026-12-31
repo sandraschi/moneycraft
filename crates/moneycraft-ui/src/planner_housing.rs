@@ -2,7 +2,7 @@
 //! the home costs per month. Slice 1 of `docs/HOUSING_PLAN.md`: sums only,
 //! no tax or housing rule.
 
-use crate::housing_state::{cost_input, plan_id, situation_id, topic_id};
+use crate::housing_state::{cost_input, plan_id, situation_id, topic_id, HousingSection};
 use crate::i18n::{money, percent, tl};
 use crate::planner_state::PlannerState;
 use crate::planner_ui::{amount, bar, card, headline, hint, line, line_in, rate, rows, warning};
@@ -21,6 +21,54 @@ pub(crate) fn cost_report(state: &PlannerState) -> HousingCostReport {
 }
 
 pub(crate) fn housing_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
+    let country = state.country;
+    if !state.housing.section.shown(country) {
+        state.housing.section = HousingSection::Home;
+    }
+    ui.horizontal_wrapped(|ui| {
+        for section in HousingSection::ALL {
+            if !section.shown(country) {
+                continue;
+            }
+            let on = state.housing.section == section;
+            let name = match (section, country) {
+                (HousingSection::Local, Country::Uk) => tl!("ui.plan.house.sec.local_uk"),
+                _ => tl(section_id(section)),
+            };
+            if ui.selectable_label(on, name).clicked() {
+                state.housing.section = section;
+            }
+        }
+    });
+    ui.add_space(6.0);
+    match state.housing.section {
+        HousingSection::Home => home_cards(ui, state, pal),
+        HousingSection::Moving => crate::planner_housing_more::more_cards(ui, state, pal),
+        HousingSection::Buying => crate::planner_housing_buy::buy_cards(ui, state, pal),
+        HousingSection::RentOrBuy => crate::planner_housing_time::rent_buy_cards(ui, state, pal),
+        HousingSection::Local if country == Country::Uk => {
+            crate::planner_housing_local::uk_cards(ui, state, pal);
+        }
+        HousingSection::Local => crate::planner_housing_local::vienna_cards(ui, state, pal),
+        HousingSection::Building => crate::planner_housing_time::project_cards(ui, state, pal),
+        HousingSection::Inherited => crate::planner_housing_time::inherited_cards(ui, state, pal),
+    }
+}
+
+fn section_id(section: HousingSection) -> &'static str {
+    match section {
+        HousingSection::Home => "ui.plan.house.sec.home",
+        HousingSection::Moving => "ui.plan.house.sec.moving",
+        HousingSection::Buying => "ui.plan.house.sec.buying",
+        HousingSection::RentOrBuy => "ui.plan.house.sec.rent_or_buy",
+        HousingSection::Local => "ui.plan.house.sec.local_at",
+        HousingSection::Building => "ui.plan.house.sec.building",
+        HousingSection::Inherited => "ui.plan.house.sec.inherited",
+    }
+}
+
+/// The two questions, the monthly costs and their sum.
+fn home_cards(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
     let sym = symbol(state);
     let country = state.country;
     let filled = cost_input(state);
@@ -86,8 +134,6 @@ pub(crate) fn housing_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) 
         |ui| result_card(ui, pal, &report, filled.warn_share, sym),
     );
     ui.label(RichText::new(tl!("ui.plan.house.scope")).color(pal.warn));
-    crate::planner_housing_more::more_cards(ui, state, pal);
-    crate::planner_housing_buy::buy_cards(ui, state, pal);
 }
 
 /// The two questions and the parts of the planner they lead to.
@@ -248,6 +294,8 @@ pub(crate) fn report_section(state: &PlannerState) -> ReportSection {
     }
     crate::planner_housing_more::report_lines(state, &mut s, sym);
     crate::planner_housing_buy::report_lines(state, &mut s, sym);
+    crate::planner_housing_time::report_lines(state, &mut s, sym);
+    crate::planner_housing_local::report_lines(state, &mut s, sym);
     s.note(tl!("ui.plan.house.no_rule"));
     s
 }

@@ -21,6 +21,14 @@ pub struct HousingInputs {
     pub energy: moneycraft_core::planner::housing::EnergyInput,
     /// Answers of "Buying a home".
     pub buy: crate::planner_housing_buy::BuyAnswers,
+    /// Answers of "Rent or buy"; price, own funds and rate come from `buy`.
+    pub rent_buy: moneycraft_core::planner::housing::RentBuyInput,
+    pub project: moneycraft_core::planner::housing::ProjectInput,
+    pub inherited: moneycraft_core::planner::housing::InheritedInput,
+    /// Vienna: answers for the Wohn-Ticket checklist.
+    pub ticket: moneycraft_core::planner::housing::WohnTicketInput,
+    pub coop: moneycraft_core::planner::housing::CoopInput,
+    pub uk_home: moneycraft_core::planner::housing::UkHomeInput,
 }
 
 impl HousingInputs {
@@ -45,6 +53,12 @@ impl HousingInputs {
                 moving: Default::default(),
                 energy: Default::default(),
                 buy: Default::default(),
+                rent_buy: Default::default(),
+                project: Default::default(),
+                inherited: Default::default(),
+                ticket: Default::default(),
+                coop: Default::default(),
+                uk_home: Default::default(),
             };
         }
         let us = country == Country::Us;
@@ -68,6 +82,12 @@ impl HousingInputs {
             moving: Default::default(),
             energy: Default::default(),
             buy: Default::default(),
+            rent_buy: Default::default(),
+            project: Default::default(),
+            inherited: Default::default(),
+            ticket: Default::default(),
+            coop: Default::default(),
+            uk_home: Default::default(),
         }
     }
 }
@@ -78,12 +98,61 @@ impl Default for HousingInputs {
     }
 }
 
+/// The part of the Housing tab on screen.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum HousingSection {
+    #[default]
+    Home,
+    Moving,
+    Buying,
+    RentOrBuy,
+    /// Vienna in Austria, London and England in the United Kingdom.
+    Local,
+    Building,
+    Inherited,
+}
+
+impl HousingSection {
+    pub const ALL: [Self; 7] = [
+        Self::Home,
+        Self::Moving,
+        Self::Buying,
+        Self::RentOrBuy,
+        Self::Local,
+        Self::Building,
+        Self::Inherited,
+    ];
+
+    /// A short fixed name for catalog ids and the command line.
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Home => "home",
+            Self::Moving => "moving",
+            Self::Buying => "buying",
+            Self::RentOrBuy => "rent_or_buy",
+            Self::Local => "local",
+            Self::Building => "building",
+            Self::Inherited => "inherited",
+        }
+    }
+
+    pub fn from_key(key: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|section| section.key() == key)
+    }
+
+    /// The United States have no local part.
+    pub fn shown(self, country: Country) -> bool {
+        self != Self::Local || country != Country::Us
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct HousingState {
     pub at: HousingInputs,
     pub us: HousingInputs,
     pub uk: HousingInputs,
+    pub section: HousingSection,
 }
 
 impl Default for HousingState {
@@ -92,6 +161,7 @@ impl Default for HousingState {
             at: HousingInputs::example(Country::At),
             us: HousingInputs::example(Country::Us),
             uk: HousingInputs::example(Country::Uk),
+            section: HousingSection::default(),
         }
     }
 }

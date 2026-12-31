@@ -24,7 +24,9 @@ Usage: moneycraft [options]
   --country CODE       start the planner for a country: at, us, uk
   --plan-tab NAME      start on a planner tab: overview, income, budget, safety,
                        health (USA), loans (USA), networth, goals, savings,
-                       retirement
+                       retirement, housing; housing:PART opens a part of it
+                       (home, moving, buying, rent_or_buy, local, building,
+                       inherited)
   --export-plan PATH   write the saved plan as a report to PATH and exit; the ending
                        picks the kind: .html (no other app needed), .pdf and
                        .docx (through WordCraft), .xlsx (through GridCraft),
