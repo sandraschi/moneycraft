@@ -1,0 +1,66 @@
+ui.plan.tab.housing	Housing
+ui.plan.tile.housing	Housing per month
+ui.plan.budget.housing	Of which housing, from the Housing tab: {amount}. Needs is not changed by it.
+ui.plan.guide.intro	The numbers below are a worked example. Replace them with your own step by step; every result updates as you type.
+ui.plan.guide.finished	All steps are done: the overview now shows your own numbers. Health, goals, savings and retirement have their own tabs.
+ui.plan.guide.home.title	Your home
+ui.plan.guide.home.text	Say how you live and enter what your home costs each month.
+ui.plan.house.situation.title	Your home
+ui.plan.house.q1	Where do you live now?
+ui.plan.house.q2	What are you thinking about?
+ui.plan.house.sit.not_set	Not said
+ui.plan.house.sit.shared_flat	Shared flat
+ui.plan.house.sit.with_parents	With my parents
+ui.plan.house.sit.private_rental	Private rental
+ui.plan.house.sit.public_housing	Public housing
+ui.plan.house.sit.coop_flat	Cooperative flat
+ui.plan.house.sit.owner_with_loan	My own home, loan running
+ui.plan.house.sit.owner_no_loan	My own home, no loan
+ui.plan.house.plan.stay	Stay as I am
+ui.plan.house.plan.move_out	Move out, first flat of my own
+ui.plan.house.plan.apply_public	Apply for public housing
+ui.plan.house.plan.coop	Get a cooperative flat
+ui.plan.house.plan.rent	Rent privately
+ui.plan.house.plan.buy_flat	Buy a flat
+ui.plan.house.plan.house	Build or buy a house
+ui.plan.house.plan.inherited	Decide about an inherited home
+ui.plan.house.topics.title	What matters for you
+ui.plan.house.topics.hint	Parts marked "planned" are not built yet. Your answers are kept for them.
+ui.plan.house.topic.ready	on this tab
+ui.plan.house.topic.planned	planned
+ui.plan.house.topic.monthly_cost	Monthly cost
+ui.plan.house.topic.moving_out	Moving out
+ui.plan.house.topic.sharing	Sharing a flat
+ui.plan.house.topic.energy	Running costs and energy
+ui.plan.house.topic.mortgage	Mortgage
+ui.plan.house.topic.purchase_costs	Purchase side costs
+ui.plan.house.topic.rent_or_buy	Rent or buy
+ui.plan.house.topic.public_housing	Public housing
+ui.plan.house.topic.coop_flat	Cooperative flat
+ui.plan.house.topic.house_project	House project
+ui.plan.house.topic.inherited_home	Inherited home
+ui.plan.house.inputs	Monthly housing costs
+ui.plan.house.rent	Rent, charge or loan payment
+ui.plan.house.running	Running costs of the building
+ui.plan.house.heating	Heating
+ui.plan.house.electricity	Electricity
+ui.plan.house.internet	Internet and phone
+ui.plan.house.insurance	Household insurance
+ui.plan.house.reserve	Reserve for repairs
+ui.plan.house.other	Other
+ui.plan.house.level	Warn above this share of income
+ui.plan.house.income_line	Net income (from the Budget tab)
+ui.plan.house.inputs_hint	Enter monthly amounts; divide a yearly bill by twelve. Leave running costs at zero when your rent already includes them.
+ui.plan.house.running_hint_at	In Austria the running costs of the building are the Betriebskosten: water, waste, chimney sweep, building insurance, caretaker and the like. Heating and electricity are separate lines here.
+ui.plan.house.running_hint_us	Owners: put property tax, homeowners insurance and HOA fees under running costs when they are not part of the loan payment.
+ui.plan.house.result	What your home costs
+ui.plan.house.monthly	Per month
+ui.plan.house.yearly	Per year
+ui.plan.house.share	Share of net income
+ui.plan.house.fixed	The same every month
+ui.plan.house.by_use	Moves with use (heating, electricity)
+ui.plan.house.left	Left after housing
+ui.plan.house.above	Housing takes {share} of your net income. That is above the {level} you set.
+ui.plan.house.no_income	Enter your net income on the Budget tab to see the share.
+ui.plan.house.no_rule	No law sets a limit for a household. The warning level is yours to choose.
+ui.plan.house.scope	Sums only. This tab applies no tax or housing rule yet.

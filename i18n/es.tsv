@@ -1085,8 +1085,8 @@
 @id	ui.welcome.plan.pick	¿Dónde vive y paga impuestos?
 @id	ui.plan.guide.title	Haga suyo este plan
 @id	ui.plan.guide.progress	{done} de {total} hechos
-@id	ui.plan.guide.intro	Las cifras de abajo son un ejemplo. Sustitúyalas por las suyas en tres pasos; cada resultado se actualiza mientras escribe.
-@id	ui.plan.guide.finished	Los tres pasos están hechos: el resumen muestra ahora sus propias cifras. Salud, metas, ahorro y jubilación tienen sus propias pestañas.
+@id	ui.plan.guide.intro	Las cifras de abajo son un ejemplo. Sustitúyalas por las suyas paso a paso; cada resultado se actualiza mientras escribe.
+@id	ui.plan.guide.finished	Todos los pasos están hechos: el resumen muestra ahora sus propias cifras. Salud, metas, ahorro y jubilación tienen sus propias pestañas.
 @id	ui.plan.guide.pay.title	Su sueldo
 @id	ui.plan.guide.pay.text	Indique su sueldo bruto y vea lo que llega después de impuestos y seguridad social.
 @id	ui.plan.guide.budget.title	Su mes
@@ -1115,3 +1115,77 @@
 @id	ui.plan.export.open	Abrir
 @id	ui.plan.export.folder	Mostrar en la carpeta
 @id	ui.plan.export.failed	No se pudo escribir el informe: {error}
+@id	ui.plan.tab.housing	Vivienda
+@id	ui.plan.tile.housing	Vivienda al mes
+@id	ui.plan.budget.housing	De ello vivienda, según la pestaña Vivienda: {amount}. Las necesidades no cambian por ello.
+@id	ui.plan.guide.home.title	Su vivienda
+@id	ui.plan.guide.home.text	Indique cómo vive y lo que cuesta su vivienda cada mes.
+@id	ui.plan.house.situation.title	Su vivienda
+@id	ui.plan.house.q1	¿Dónde vive ahora?
+@id	ui.plan.house.q2	¿En qué está pensando?
+@id	ui.plan.house.sit.not_set	Sin indicar
+@id	ui.plan.house.sit.shared_flat	Piso compartido
+@id	ui.plan.house.sit.with_parents	Con mis padres
+@id	ui.plan.house.sit.private_rental	Alquiler privado
+@id	ui.plan.house.sit.public_housing	Vivienda pública
+@id	ui.plan.house.sit.coop_flat	Vivienda cooperativa
+@id	ui.plan.house.sit.owner_with_loan	Vivienda propia, con préstamo
+@id	ui.plan.house.sit.owner_no_loan	Vivienda propia, sin préstamo
+@id	ui.plan.house.plan.stay	Seguir como estoy
+@id	ui.plan.house.plan.move_out	Independizarme, primer piso propio
+@id	ui.plan.house.plan.apply_public	Solicitar vivienda pública
+@id	ui.plan.house.plan.coop	Conseguir una vivienda cooperativa
+@id	ui.plan.house.plan.rent	Alquilar por lo privado
+@id	ui.plan.house.plan.buy_flat	Comprar un piso
+@id	ui.plan.house.plan.house	Construir o comprar una casa
+@id	ui.plan.house.plan.inherited	Decidir sobre una vivienda heredada
+@id	ui.plan.house.topics.title	Lo que importa en su caso
+@id	ui.plan.house.topics.hint	Las partes marcadas «previsto» aún no están hechas. Sus respuestas se guardan para ellas.
+@id	ui.plan.house.topic.ready	en esta pestaña
+@id	ui.plan.house.topic.planned	previsto
+@id	ui.plan.house.topic.monthly_cost	Coste mensual
+@id	ui.plan.house.topic.moving_out	Independizarse
+@id	ui.plan.house.topic.sharing	Compartir piso
+@id	ui.plan.house.topic.energy	Gastos corrientes y energía
+@id	ui.plan.house.topic.mortgage	Hipoteca
+@id	ui.plan.house.topic.purchase_costs	Gastos de compra
+@id	ui.plan.house.topic.rent_or_buy	Alquilar o comprar
+@id	ui.plan.house.topic.public_housing	Vivienda pública
+@id	ui.plan.house.topic.coop_flat	Vivienda cooperativa
+@id	ui.plan.house.topic.house_project	Proyecto de casa
+@id	ui.plan.house.topic.inherited_home	Vivienda heredada
+@id	ui.plan.house.inputs	Costes mensuales de la vivienda
+@id	ui.plan.house.rent	Alquiler, cuota o pago del préstamo
+@id	ui.plan.house.running	Gastos corrientes del edificio
+@id	ui.plan.house.heating	Calefacción
+@id	ui.plan.house.electricity	Electricidad
+@id	ui.plan.house.internet	Internet y teléfono
+@id	ui.plan.house.insurance	Seguro del hogar
+@id	ui.plan.house.reserve	Reserva para reparaciones
+@id	ui.plan.house.other	Otros
+@id	ui.plan.house.level	Avisar por encima de esta parte del ingreso
+@id	ui.plan.house.income_line	Ingreso neto (de la pestaña Presupuesto)
+@id	ui.plan.house.inputs_hint	Introduzca importes mensuales; divida una factura anual entre doce. Deje los gastos corrientes en cero si su alquiler ya los incluye.
+@id	ui.plan.house.running_hint_at	En Austria los gastos corrientes del edificio son los Betriebskosten: agua, basura, deshollinador, seguro del edificio, portería y similares. La calefacción y la electricidad tienen aquí sus propias líneas.
+@id	ui.plan.house.running_hint_us	Propietarios: ponga el impuesto sobre la propiedad, el seguro de la vivienda y las cuotas de la HOA en gastos corrientes si no forman parte del pago del préstamo.
+@id	ui.plan.house.result	Lo que cuesta su vivienda
+@id	ui.plan.house.monthly	Al mes
+@id	ui.plan.house.yearly	Al año
+@id	ui.plan.house.share	Parte del ingreso neto
+@id	ui.plan.house.fixed	Igual cada mes
+@id	ui.plan.house.by_use	Según el consumo (calefacción, electricidad)
+@id	ui.plan.house.left	Queda después de la vivienda
+@id	ui.plan.house.above	La vivienda se lleva el {share} de su ingreso neto. Está por encima del {level} que usted fijó.
+@id	ui.plan.house.no_income	Introduzca su ingreso neto en la pestaña Presupuesto para ver la parte.
+@id	ui.plan.house.no_rule	Ninguna ley fija un límite para un hogar. El nivel de aviso lo elige usted.
+@id	ui.plan.house.scope	Solo sumas. Esta pestaña aún no aplica ninguna regla fiscal ni de vivienda.
+@id	ui.plan.book.summary	Resumen
+@id	ui.plan.book.key_figures	Cifras clave
+@id	ui.plan.book.contents	Hojas de este libro
+@id	ui.plan.book.outgoings	A dónde va el mes
+@id	ui.plan.book.cash_flow	Flujo de dinero
+@id	ui.plan.book.by_group	Por grupo
+@id	ui.plan.book.group	Grupo
+@id	ui.plan.book.total	Total
+@id	ui.plan.book.other_needs	Necesidades sin vivienda
+@id	ui.plan.book.flow_note	Los ingresos son positivos y los gastos negativos. La vivienda se descuenta de las necesidades. El total es lo que el presupuesto aún no ha asignado.

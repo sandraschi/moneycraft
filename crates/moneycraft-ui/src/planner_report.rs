@@ -353,6 +353,8 @@ pub fn build(state: &PlannerState) -> PlanReport {
         }
     }
 
+    sections.push(crate::planner_housing::report_section(state));
+
     // Net worth: what is owned, then what is owed as negative amounts.
     let mut s = ReportSection::new(tl!("ui.plan.tab.net_worth"));
     s.line(tl!("ui.plan.worth.assets"), amount(n.assets_total, sym));
@@ -541,6 +543,8 @@ pub fn build(state: &PlannerState) -> PlanReport {
             tlf!("ui.plan.estimate_note", year = plan.year),
             tl!("ui.plan.sources_file").to_string(),
         ],
+        flows: crate::planner_flows::flows(state),
+        book: crate::planner_flows::book_labels(),
     }
 }
 

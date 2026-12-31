@@ -1084,8 +1084,8 @@
 @id	ui.welcome.plan.pick	Wo leben Sie und zahlen Steuern?
 @id	ui.plan.guide.title	Machen Sie diesen Plan zu Ihrem eigenen
 @id	ui.plan.guide.progress	{done} von {total} erledigt
-@id	ui.plan.guide.intro	Die Zahlen unten sind ein Rechenbeispiel. Ersetzen Sie sie in drei Schritten durch Ihre eigenen; jedes Ergebnis ändert sich beim Tippen mit.
-@id	ui.plan.guide.finished	Alle drei Schritte sind erledigt: Der Überblick zeigt jetzt Ihre eigenen Zahlen. Gesundheit, Ziele, Sparen und Ruhestand haben eigene Tabs.
+@id	ui.plan.guide.intro	Die Zahlen unten sind ein Rechenbeispiel. Ersetzen Sie sie Schritt für Schritt durch Ihre eigenen; jedes Ergebnis ändert sich beim Tippen mit.
+@id	ui.plan.guide.finished	Alle Schritte sind erledigt: Der Überblick zeigt jetzt Ihre eigenen Zahlen. Gesundheit, Ziele, Sparen und Ruhestand haben eigene Tabs.
 @id	ui.plan.guide.pay.title	Ihr Gehalt
 @id	ui.plan.guide.pay.text	Geben Sie Ihr Bruttogehalt ein und sehen Sie, was nach Steuern und Sozialversicherung ankommt.
 @id	ui.plan.guide.budget.title	Ihr Monat
@@ -1114,3 +1114,77 @@
 @id	ui.plan.export.open	Öffnen
 @id	ui.plan.export.folder	Im Ordner anzeigen
 @id	ui.plan.export.failed	Der Bericht konnte nicht geschrieben werden: {error}
+@id	ui.plan.tab.housing	Wohnen
+@id	ui.plan.tile.housing	Wohnen pro Monat
+@id	ui.plan.budget.housing	Davon Wohnen, aus dem Tab Wohnen: {amount}. Notwendiges wird dadurch nicht geändert.
+@id	ui.plan.guide.home.title	Ihr Zuhause
+@id	ui.plan.guide.home.text	Geben Sie an, wie Sie wohnen und was Ihr Zuhause im Monat kostet.
+@id	ui.plan.house.situation.title	Ihr Zuhause
+@id	ui.plan.house.q1	Wie wohnen Sie derzeit?
+@id	ui.plan.house.q2	Worüber denken Sie nach?
+@id	ui.plan.house.sit.not_set	Keine Angabe
+@id	ui.plan.house.sit.shared_flat	Wohngemeinschaft
+@id	ui.plan.house.sit.with_parents	Bei den Eltern
+@id	ui.plan.house.sit.private_rental	Private Mietwohnung
+@id	ui.plan.house.sit.public_housing	Gemeindewohnung
+@id	ui.plan.house.sit.coop_flat	Genossenschaftswohnung
+@id	ui.plan.house.sit.owner_with_loan	Eigentum, Kredit läuft
+@id	ui.plan.house.sit.owner_no_loan	Eigentum, kein Kredit
+@id	ui.plan.house.plan.stay	Bleiben, wie es ist
+@id	ui.plan.house.plan.move_out	Ausziehen, erste eigene Wohnung
+@id	ui.plan.house.plan.apply_public	Für eine Gemeindewohnung anmelden
+@id	ui.plan.house.plan.coop	Genossenschaftswohnung nehmen
+@id	ui.plan.house.plan.rent	Privat mieten
+@id	ui.plan.house.plan.buy_flat	Wohnung kaufen
+@id	ui.plan.house.plan.house	Haus bauen oder kaufen
+@id	ui.plan.house.plan.inherited	Über ein geerbtes Zuhause entscheiden
+@id	ui.plan.house.topics.title	Was für Sie wichtig ist
+@id	ui.plan.house.topics.hint	Teile mit "geplant" sind noch nicht gebaut. Ihre Antworten bleiben dafür gespeichert.
+@id	ui.plan.house.topic.ready	in diesem Tab
+@id	ui.plan.house.topic.planned	geplant
+@id	ui.plan.house.topic.monthly_cost	Monatliche Kosten
+@id	ui.plan.house.topic.moving_out	Ausziehen
+@id	ui.plan.house.topic.sharing	Wohnung teilen
+@id	ui.plan.house.topic.energy	Betriebskosten und Energie
+@id	ui.plan.house.topic.mortgage	Wohnkredit
+@id	ui.plan.house.topic.purchase_costs	Kaufnebenkosten
+@id	ui.plan.house.topic.rent_or_buy	Mieten oder kaufen
+@id	ui.plan.house.topic.public_housing	Gemeindewohnung
+@id	ui.plan.house.topic.coop_flat	Genossenschaftswohnung
+@id	ui.plan.house.topic.house_project	Hausprojekt
+@id	ui.plan.house.topic.inherited_home	Geerbtes Zuhause
+@id	ui.plan.house.inputs	Monatliche Wohnkosten
+@id	ui.plan.house.rent	Miete, Nutzungsentgelt oder Kreditrate
+@id	ui.plan.house.running	Betriebskosten
+@id	ui.plan.house.heating	Heizung
+@id	ui.plan.house.electricity	Strom
+@id	ui.plan.house.internet	Internet und Telefon
+@id	ui.plan.house.insurance	Haushaltsversicherung
+@id	ui.plan.house.reserve	Rücklage für Reparaturen
+@id	ui.plan.house.other	Sonstiges
+@id	ui.plan.house.level	Warnen ab diesem Anteil am Einkommen
+@id	ui.plan.house.income_line	Nettoeinkommen (aus dem Tab Budget)
+@id	ui.plan.house.inputs_hint	Geben Sie Monatsbeträge ein; eine Jahresrechnung teilen Sie durch zwölf. Lassen Sie die Betriebskosten auf null, wenn Ihre Miete sie schon enthält.
+@id	ui.plan.house.running_hint_at	Betriebskosten sind die laufenden Kosten des Hauses: Wasser, Müll, Rauchfangkehrer, Gebäudeversicherung, Hausbetreuung und Ähnliches. Heizung und Strom stehen hier in eigenen Zeilen.
+@id	ui.plan.house.running_hint_us	Eigentümer: Tragen Sie Grundsteuer, Gebäudeversicherung und HOA-Gebühren bei den Betriebskosten ein, wenn sie nicht in der Kreditrate stecken.
+@id	ui.plan.house.result	Was Ihr Zuhause kostet
+@id	ui.plan.house.monthly	Pro Monat
+@id	ui.plan.house.yearly	Pro Jahr
+@id	ui.plan.house.share	Anteil am Nettoeinkommen
+@id	ui.plan.house.fixed	Jeden Monat gleich
+@id	ui.plan.house.by_use	Je nach Verbrauch (Heizung, Strom)
+@id	ui.plan.house.left	Bleibt nach dem Wohnen
+@id	ui.plan.house.above	Wohnen braucht {share} Ihres Nettoeinkommens. Das liegt über den {level}, die Sie eingestellt haben.
+@id	ui.plan.house.no_income	Tragen Sie Ihr Nettoeinkommen im Tab Budget ein, um den Anteil zu sehen.
+@id	ui.plan.house.no_rule	Kein Gesetz legt eine Grenze für einen Haushalt fest. Die Warnschwelle wählen Sie selbst.
+@id	ui.plan.house.scope	Nur Summen. Dieser Tab wendet noch keine Steuer- oder Wohnregel an.
+@id	ui.plan.book.summary	Zusammenfassung
+@id	ui.plan.book.key_figures	Kennzahlen
+@id	ui.plan.book.contents	Blätter in dieser Mappe
+@id	ui.plan.book.outgoings	Wohin der Monat geht
+@id	ui.plan.book.cash_flow	Geldfluss
+@id	ui.plan.book.by_group	Nach Gruppe
+@id	ui.plan.book.group	Gruppe
+@id	ui.plan.book.total	Summe
+@id	ui.plan.book.other_needs	Notwendiges ohne Wohnen
+@id	ui.plan.book.flow_note	Einkommen ist positiv, Ausgaben sind negativ. Wohnen ist aus dem Notwendigen herausgerechnet. Die Summe ist, was im Budget noch nicht verteilt ist.

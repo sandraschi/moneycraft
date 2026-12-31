@@ -124,7 +124,7 @@ pub enum Command {
     SimulatePersonalWealth {
         config: PersonalWealthConfig,
     },
-    /// Personal finance planner. Topics: budget, emergency, net_worth, goal,
+    /// Personal finance planner. Topics: budget, housing_cost, emergency, net_worth, goal,
     /// debt, savings, salary, retirement, health, student_loan, rules. Salary, retirement
     /// and rules need a country ("at" or "us"); health and student_loan are for "us" only. Year
     /// defaults to the newest rule table.

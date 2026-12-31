@@ -16,6 +16,7 @@ pub mod emergency;
 pub mod export;
 pub mod goals;
 pub mod health_us;
+pub mod housing;
 pub mod networth;
 pub mod report;
 pub mod retirement;
@@ -26,6 +27,7 @@ pub mod salary_at;
 pub mod savings;
 pub mod student_loan_us;
 pub mod tax_us;
+pub mod workbook;
 
 pub use rules::{bracket_tax, marginal_rate, Bracket, Source};
 pub use rules_at::{at_rules, AtRules, AT_YEARS};
@@ -46,7 +48,7 @@ pub use emergency::{emergency_fund, EmergencyInput, EmergencyReport};
 pub use goals::{goal, GoalInput, GoalReport};
 pub use health_us::{us_health, Coverage, UsHealthInput, UsHealthReport};
 pub use networth::{net_worth, Item, NetWorthInput, NetWorthReport};
-pub use report::{Cell, PlanReport, ReportSection, ReportTable};
+pub use report::{BookLabels, Cell, Flow, PlanReport, ReportSection, ReportTable};
 pub use student_loan_us::{
     rap_monthly, student_interest_deduction, tiered_years, us_student_loan, FederalLoanRates,
     PlanCost, RepaymentPlan, UsStudentLoanInput, UsStudentLoanReport, FEDERAL_RATES,

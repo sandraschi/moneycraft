@@ -1,4 +1,4 @@
-//! The Planner's first-run guide: three steps that turn the worked example
+//! The Planner's first-run guide: four steps that turn the worked example
 //! into the user's own plan. A step is ticked when its numbers differ from
 //! the example, so the ticks report what was entered, not what was clicked.
 
@@ -10,9 +10,9 @@ use crate::{tl, tlf};
 use egui::{RichText, Ui};
 use moneycraft_core::planner::Country;
 
-/// Which of the three steps are done for the selected country: pay, monthly
-/// budget, savings and debts.
-pub(crate) fn steps_done(state: &PlannerState) -> [bool; 3] {
+/// Which of the four steps are done for the selected country: pay, monthly
+/// budget, savings and debts, housing.
+pub(crate) fn steps_done(state: &PlannerState) -> [bool; 4] {
     let start = PlannerState::default();
     let example = CountryPlan::example(state.country);
     let (plan, pay_changed) = match state.country {
@@ -36,6 +36,7 @@ pub(crate) fn steps_done(state: &PlannerState) -> [bool; 3] {
         plan.emergency != example.emergency
             || balances(plan) != balances(&example)
             || amounts(plan) != amounts(&example),
+        crate::housing_state::is_own(state),
     ]
 }
 
@@ -62,6 +63,11 @@ pub(crate) fn guide(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
             tl!("ui.plan.guide.safety.text"),
             PlanTab::Safety,
         ),
+        (
+            tl!("ui.plan.guide.home.title"),
+            tl!("ui.plan.guide.home.text"),
+            PlanTab::Housing,
+        ),
     ];
     // The first step that is still open gets the filled button.
     let next = done.iter().position(|d| !*d);
@@ -80,10 +86,15 @@ pub(crate) fn guide(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                         .size(17.0),
                 );
                 ui.label(
-                    RichText::new(tlf!("ui.plan.guide.progress", done = count, total = 3)).weak(),
+                    RichText::new(tlf!(
+                        "ui.plan.guide.progress",
+                        done = count,
+                        total = done.len()
+                    ))
+                    .weak(),
                 );
             });
-            ui.label(if count == 3 {
+            ui.label(if count == done.len() {
                 tl!("ui.plan.guide.finished")
             } else {
                 tl!("ui.plan.guide.intro")
@@ -111,14 +122,14 @@ pub(crate) fn guide(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
                     });
                 });
             };
-            if ui.available_width() > 760.0 {
-                ui.columns(3, |cols| {
+            if ui.available_width() > 980.0 {
+                ui.columns(4, |cols| {
                     for (index, col) in cols.iter_mut().enumerate() {
                         draw_step(col, index);
                     }
                 });
             } else {
-                for index in 0..3 {
+                for index in 0..done.len() {
                     draw_step(ui, index);
                     ui.add_space(6.0);
                 }
@@ -148,7 +159,7 @@ mod tests {
                 country,
                 ..Default::default()
             };
-            assert_eq!(steps_done(&state), [false, false, false]);
+            assert_eq!(steps_done(&state), [false, false, false, false]);
         }
     }
 
@@ -159,25 +170,25 @@ mod tests {
             ..Default::default()
         };
         state.us_salary.gross_annual = 61_000.0;
-        assert_eq!(steps_done(&state), [true, false, false]);
+        assert_eq!(steps_done(&state), [true, false, false, false]);
         state.us.budget.needs = 2_000.0;
-        assert_eq!(steps_done(&state), [true, true, false]);
+        assert_eq!(steps_done(&state), [true, true, false, false]);
         state.us.emergency.cash_now = 500.0;
-        assert_eq!(steps_done(&state), [true, true, true]);
+        assert_eq!(steps_done(&state), [true, true, true, false]);
         // The other country's plan is still the example.
         state.country = Country::At;
-        assert_eq!(steps_done(&state), [false, false, false]);
+        assert_eq!(steps_done(&state), [false, false, false, false]);
     }
 
     #[test]
     fn a_changed_debt_or_asset_ticks_the_third_step() {
         let mut state = PlannerState::default();
         state.at.debt.debts.clear();
-        assert_eq!(steps_done(&state), [false, false, true]);
+        assert_eq!(steps_done(&state), [false, false, true, false]);
         let mut state = PlannerState::default();
         if let Some(asset) = state.at.net_worth.assets.first_mut() {
             asset.amount += 1.0;
         }
-        assert_eq!(steps_done(&state), [false, false, true]);
+        assert_eq!(steps_done(&state), [false, false, true, false]);
     }
 }

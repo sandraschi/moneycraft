@@ -17,6 +17,8 @@ pub enum PlanTab {
     Income,
     Budget,
     Safety,
+    /// Where the person lives and what the home costs.
+    Housing,
     /// Health insurance costs. USA only: see [`PlanTab::shown_for`].
     Health,
     /// Federal student loans. USA only.
@@ -28,11 +30,12 @@ pub enum PlanTab {
 }
 
 impl PlanTab {
-    pub const ALL: [Self; 10] = [
+    pub const ALL: [Self; 11] = [
         Self::Overview,
         Self::Income,
         Self::Budget,
         Self::Safety,
+        Self::Housing,
         Self::Health,
         Self::Loans,
         Self::NetWorth,
@@ -42,11 +45,12 @@ impl PlanTab {
     ];
 
     /// Command-line names, in the order of [`PlanTab::ALL`].
-    pub const KEYS: [&'static str; 10] = [
+    pub const KEYS: [&'static str; 11] = [
         "overview",
         "income",
         "budget",
         "safety",
+        "housing",
         "health",
         "loans",
         "networth",
@@ -76,6 +80,7 @@ impl PlanTab {
             Self::Income => "ui.plan.tab.income",
             Self::Budget => "ui.plan.tab.budget",
             Self::Safety => "ui.plan.tab.safety",
+            Self::Housing => "ui.plan.tab.housing",
             Self::NetWorth => "ui.plan.tab.net_worth",
             Self::Goals => "ui.plan.tab.goals",
             Self::Savings => "ui.plan.tab.savings",
@@ -192,6 +197,8 @@ pub struct PlannerState {
     pub us_loan: UsStudentLoanInput,
     /// The first-run guide on the Overview was hidden by the user.
     pub guide_hidden: bool,
+    /// The Housing tab: living situation, plans and monthly cost.
+    pub housing: crate::housing_state::HousingState,
 }
 
 impl Default for PlannerState {
@@ -248,6 +255,7 @@ impl Default for PlannerState {
             },
             us_health_in_pay: true,
             guide_hidden: false,
+            housing: crate::housing_state::HousingState::default(),
             us_loan: UsStudentLoanInput {
                 balance: 30_000.0,
                 rate: 0.0652,
