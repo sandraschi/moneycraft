@@ -529,6 +529,11 @@ pub fn build(state: &PlannerState) -> PlanReport {
         sections.push(s);
     }
 
+    // Losing a job: only once the person has changed the answers of the card.
+    if let Some(section) = crate::planner_job_loss::report_section(state, sym) {
+        sections.push(section);
+    }
+
     // Support: only once the person has answered the questions of the tab.
     {
         if let Some(section) = crate::planner_support::report_section(state, sym) {

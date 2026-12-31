@@ -295,6 +295,8 @@ pub struct PlannerState {
     pub housing: crate::housing_state::HousingState,
     /// Answers of the Support tab.
     pub support: moneycraft_core::planner::support::SupportInput,
+    /// Answers of "If you lose your job" on the Safety tab.
+    pub job_loss: moneycraft_core::planner::job_loss::JobLossInput,
     /// Answers of the Support tab for the USA.
     pub us_support: moneycraft_core::planner::support::SupportInput,
     /// Answers of the Support tab for the United Kingdom.
@@ -375,6 +377,7 @@ impl Default for PlannerState {
                 net_income: CountryPlan::example(Country::At).budget.net_income,
                 ..Default::default()
             },
+            job_loss: moneycraft_core::planner::job_loss::JobLossInput::default(),
             us_support: moneycraft_core::planner::support::SupportInput {
                 net_income: CountryPlan::example(Country::Us).budget.net_income,
                 ..Default::default()

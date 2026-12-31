@@ -17,6 +17,7 @@ pub mod export;
 pub mod goals;
 pub mod health_us;
 pub mod housing;
+pub mod job_loss;
 pub mod networth;
 pub mod report;
 pub mod retirement;

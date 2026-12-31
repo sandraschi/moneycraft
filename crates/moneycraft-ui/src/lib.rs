@@ -41,6 +41,7 @@ mod planner_flows;
 mod planner_guide;
 mod planner_health;
 mod planner_housing;
+mod planner_job_loss;
 mod planner_loans;
 pub mod planner_report;
 pub mod planner_state;

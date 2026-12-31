@@ -12,7 +12,7 @@ use super::{
 };
 
 /// Every topic [`run`] accepts. `health` and `student_loan` are for the USA only.
-pub const TOPICS: [&str; 13] = [
+pub const TOPICS: [&str; 14] = [
     "budget",
     "housing_cost",
     "emergency",
@@ -25,6 +25,7 @@ pub const TOPICS: [&str; 13] = [
     "health",
     "student_loan",
     "support",
+    "job_loss",
     "rules",
 ];
 
@@ -306,6 +307,42 @@ fn run_inner(
                 with_rules(topic, Country::Us, year, report, sources)
             }
         },
+        "job_loss" => {
+            let country = parse_country(country)?;
+            let example = match country {
+                Country::At => {
+                    r#"{"gross_monthly": 3500, "age": 45, "years_worked": 12, "children": 1, "monthly_costs": 2400, "cash": 6000}"#
+                }
+                Country::Uk => {
+                    r#"{"gross_monthly": 3500, "net_monthly": 2700, "age": 45, "years_worked": 10, "monthly_costs": 2200, "cash": 5000}"#
+                }
+                Country::Us => {
+                    r#"{"gross_monthly": 5000, "net_monthly": 4000, "us_state": "TX", "monthly_costs": 3600, "cash": 6000}"#
+                }
+            };
+            let input = read(input, example)?;
+            use super::job_loss::{
+                at_job_loss, uk_job_loss, us_job_loss, AT_JOB_LOSS_YEARS, UK_JOB_LOSS_YEARS,
+                US_JOB_LOSS_YEARS,
+            };
+            let (year, report) = match country {
+                Country::At => {
+                    let year = pick_year(year, &AT_JOB_LOSS_YEARS)?;
+                    (year, at_job_loss(&input, year))
+                }
+                Country::Uk => {
+                    let year = pick_year(year, &UK_JOB_LOSS_YEARS)?;
+                    (year, uk_job_loss(&input, year))
+                }
+                Country::Us => {
+                    let year = pick_year(year, &US_JOB_LOSS_YEARS)?;
+                    (year, us_job_loss(&input, year))
+                }
+            };
+            let report = report.ok_or_else(|| missing(year))?;
+            let sources = report.sources.clone();
+            with_rules(topic, country, year, report, sources)
+        }
         "rules" => match parse_country(country)? {
             Country::At => {
                 let year = pick_year(year, &AT_YEARS)?;

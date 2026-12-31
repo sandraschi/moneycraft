@@ -316,6 +316,7 @@ pub(crate) fn safety_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) {
             });
         },
     );
+    crate::planner_job_loss::job_loss_card(ui, state, pal);
 }
 
 fn items_editor(ui: &mut Ui, id: &str, items: &mut Vec<Item>, sym: &str, new_name: &str) {
