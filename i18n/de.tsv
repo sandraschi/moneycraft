@@ -1139,7 +1139,7 @@
 @id	ui.plan.house.plan.house	Haus bauen oder kaufen
 @id	ui.plan.house.plan.inherited	Über ein geerbtes Zuhause entscheiden
 @id	ui.plan.house.topics.title	Was für Sie wichtig ist
-@id	ui.plan.house.topics.hint	Teile mit "geplant" sind noch nicht gebaut. Ihre Antworten bleiben dafür gespeichert.
+@id	ui.plan.house.topics.hint	Jeder Teil hat seinen eigenen Abschnitt. Wählen Sie ihn in der Leiste oben in diesem Tab.
 @id	ui.plan.house.topic.ready	in diesem Tab
 @id	ui.plan.house.topic.planned	geplant
 @id	ui.plan.house.topic.monthly_cost	Monatliche Kosten
@@ -1713,3 +1713,196 @@
 @id	ui.buy.inside	Innerhalb
 @id	ui.buy.outside	Außerhalb
 @id	ui.buy.note	Eine Schätzung mit festem Zinssatz über die gesamte Laufzeit. Eine Bank entscheidet nach eigenen Maßstäben. Das ist kein Angebot und keine Beratung.
+@id	ui.rb.step.method	Beide beginnen mit demselben Geld. Jeden Monat legt, wer weniger zahlt, die Differenz zur eingetragenen Rendite zurück. Das Vermögen wird in heutigem Geld gezeigt. Eine Rendite und eine Wachstumsrate für jedes Jahr: Das ist keine Prognose.
+@id	ui.rb.step.at_rent_rise	Mieten im Anwendungsbereich des Mietrechtsgesetzes dürfen nur am 1. April steigen, um die Inflation des Vorjahres. Der Teil über 3 % zählt nur zur Hälfte. Für Wohnungen, die den Mietzinsobergrenzen unterliegen, ist die Erhöhung vom 1. April 2027 auf 2 % begrenzt. Für gemeinnützige Wohnungen gilt ein eigenes Gesetz.
+@id	ui.rb.step.at_sale_tax	Der Gewinn aus dem Verkauf einer Wohnimmobilie wird mit 30 % besteuert (Immobilienertragsteuer). Keine Steuer fällt an, wenn sie von der Anschaffung bis zum Verkauf mindestens zwei Jahre durchgehend Ihr Hauptwohnsitz war oder fünf der letzten zehn Jahre. Hier wird keine Steuer auf einen Verkauf gerechnet.
+@id	ui.inh.step.plain	Die drei Wege verwenden Ihre Zahlen. Einkommensteuer auf die Miete, Steuer auf einen späteren Verkauf und die Kosten eines Gutachtens werden nicht berechnet. Geld aus dem Verkauf zählt als Bargeld ohne Rendite. Keine Aufteilung unter Erben.
+@id	ui.inh.step.at_transfer	Eine Erbschaft oder eine Übertragung in der Familie wird nach einem Stufentarif vom Grundstückswert besteuert, nicht vom Verkehrswert: 0,5 % für die ersten 250.000, 2 % für die nächsten 150.000, 3,5 % darüber. Erwerbe von derselben Person in den letzten fünf Jahren werden zusammengerechnet. Ohne eingetragenen Grundstückswert wird der Verkehrswert verwendet, der zu hoch ist.
+@id	ui.inh.step.at_rent_tax	Miete ist Einkommen im Sinn der Einkommensteuer. Bei einem vermieteten Gebäude setzt der Erbe die Absetzung für Abnutzung der Person davor fort (in der Regel 1,5 % pro Jahr). Die Steuer hängt von Ihrem übrigen Einkommen ab und wird hier nicht berechnet.
+@id	ui.inh.step.at_sale	Ein Verkauf wird mit 30 % des Gewinns besteuert. Die Hauptwohnsitzbefreiung der verstorbenen Person geht nicht auf den Erben über. Der Erbe kann die Regel von fünf Jahren Hauptwohnsitz innerhalb der letzten zehn nutzen.
+@id	ui.rb.step.us_sale	Bis zu 250.000 USD Gewinn aus einem Hauptwohnsitz sind steuerfrei (500.000 USD bei gemeinsamer Steuererklärung), wenn Sie ihn in mindestens 24 Monaten der letzten 5 Jahre besessen und bewohnt haben. Hier wird keine Steuer auf einen Verkauf und kein Abzug von Hypothekarzinsen gerechnet.
+@id	ui.inh.step.us_basis	Die steuerliche Basis (basis) einer geerbten Immobilie ist in der Regel ihr fair market value (Marktwert) am Todestag, sodass ein baldiger Verkauf wenig Gewinn zeigt. Eine vermietete Wohnimmobilie wird linear über 27,5 Jahre abgeschrieben. Grund und Boden wird nicht abgeschrieben.
+@id	ui.inh.step.us_estate	Nachlass- und Erbschaftssteuern sind teils Recht der Bundesstaaten und werden nicht berechnet. Kosten der Übertragung werden für die USA nicht berechnet.
+@id	ui.rb.step.uk_sale	Keine Capital Gains Tax (Steuer auf Veräußerungsgewinne) fällt für ein Zuhause an, das während der gesamten Zeit Ihres Eigentums Ihr einziger und Ihr Hauptwohnsitz war (Private Residence Relief). Hier wird keine Steuer auf einen Verkauf gerechnet.
+@id	ui.inh.step.uk_unread	Die Inheritance Tax (Erbschaftssteuer) und die Steuerregeln für eine geerbte Wohnimmobilie im Vereinigten Königreich wurden für diese App nicht gelesen. Es werden nur Ihre eingetragenen Zahlen verwendet.
+@id	ui.proj.step.house	Aufschließungs- und Anschlussgebühren legt die Gemeinde fest: Fragen Sie danach, bevor Sie das Grundstück kaufen, und tragen Sie sie bei den Kaufnebenkosten ein. Wohnbauförderungen der Bundesländer sind hier nicht eingebaut.
+@id	ui.proj.step.typed	Budget, Reserve, Kaufnebenkosten und Gebühren sind Ihre Zahlen. Es werden keine Baukosten pro Quadratmeter und keine Förderung berechnet. Die Zinsen während der Bauzeit nehmen an, dass der Kredit gleichmäßig über die Monate bis zum Einzug abgerufen wird.
+@id	ui.vie.cond.age	Mindestens 18 Jahre alt
+@id	ui.vie.cond.residence	Seit mindestens 2 Jahren Hauptwohnsitz in Wien
+@id	ui.vie.cond.status	Staatsbürgerschaft von Österreich, EU, EWR oder Schweiz, anerkannter Flüchtling oder Aufenthaltstitel Daueraufenthalt EU
+@id	ui.vie.cond.income	Haushaltseinkommen nicht über der Grenze
+@id	ui.vie.cond.tenancy	Kein gerichtlich wegen Fehlverhaltens beendetes Mietverhältnis, kein erheblicher Mietrückstand
+@id	ui.vie.step.no_promise	Diese Liste stellt Ihre Antworten den veröffentlichten Voraussetzungen gegenüber. Sie ist keine Entscheidung: Die Wohnberatung Wien prüft jeden Antrag mit Nachweisen.
+@id	ui.vie.step.points	Seit 22. September 2026 entscheiden Bonuspunkte über die Reihung: zum Beispiel für langen Wohnsitz in Wien, Überbelag, Personen unter 25 ohne eigenes Mietverhältnis, Alleinerziehende oder ein Mietverhältnis, das bald endet. Jeder Punkt braucht einen Nachweis. Die Punkte werden hier nicht berechnet.
+@id	ui.vie.step.together	Ehepaare und eingetragene Partner müssen gemeinsam ansuchen. Die Miete einer Wohnung, um die Sie ansuchen, darf höchstens 50 % des Haushaltseinkommens betragen.
+@id	ui.vie.step.confirm	Sie müssen Ihre Daten alle 12 Monate bestätigen. Nachdem Sie eine Wohnung bekommen haben, können Sie 3 Jahre lang kein neues Ticket bekommen.
+@id	ui.vie.step.vienna_only	Das sind die Regeln der Stadt Wien. Die anderen österreichischen Bundesländer haben eigene Regeln, die hier nicht eingebaut sind.
+@id	ui.coop.step.refund	Bei Ende des Mietverhältnisses wird der Finanzierungsbeitrag binnen acht Wochen zurückgezahlt, abzüglich 1 % für jedes Jahr seit dem Erstbezug des Gebäudes. Er ist eine Mietvorauszahlung und wird nicht verzinst.
+@id	ui.coop.step.buy_option	Bei vielen geförderten Wohnungen über 40 m2 kann der Mieter nach 5 und bis zu 20 Jahren Mietdauer den Kauf beantragen. Die Bauvereinigung muss dann binnen drei Monaten einen Fixpreis anbieten. Ob Ihre Wohnung dieses Recht hat, steht im Vertrag.
+@id	ui.coop.step.city_loan	Die Stadt Wien verleiht Geld für den Finanzierungsbeitrag zu 1 % Zinsen (Eigenmittelersatzdarlehen), halbjährlich zurückzuzahlen über 10, 15, 20 oder 25 Jahre. Es gelten Einkommensgrenzen, das Haus darf höchstens 25 Jahre alt sein, und Sie müssen binnen 3 Monaten nach der Unterzeichnung ansuchen. Was noch offen ist, wird beim Auszug fällig.
+@id	ui.coop.step.plain_sums	Summen im Geld des jeweiligen Jahres, ohne Inflation und ohne Rendite auf das gebundene Geld. Nur Wien: Die anderen Bundesländer haben eigene Förderungen.
+@id	ui.ukh.step.council_tax	Die Council Tax (Gemeindesteuer) wird von jeder Gemeinde (council) für jede Stufe (band) festgelegt. Die Stufe ergibt sich aus dem Wert der Immobilie am 1. April 1991. Tragen Sie den Jahresbetrag von der Seite Ihrer Gemeinde ein. Ohne Betrag wird als Rechenbeispiel der Betrag 2026/27 von Wandsworth für die Stufe verwendet. Er ist der niedrigste in England, daher sind die meisten Rechnungen höher. Ein einzelner Erwachsener in der Wohnung bekommt 25 % Nachlass.
+@id	ui.ukh.step.cap	Energie wird zur Preisobergrenze (price cap) von Ofgem für Direct Debit (Lastschrift) berechnet, dem Durchschnitt für England, Schottland und Wales: Arbeitspreis mal Ihr Verbrauch plus die tägliche Grundgebühr. Ofgem legt die Obergrenze alle 3 Monate fest, daher ist ein Jahr zu den Preisen eines Zeitraums eine Schätzung. Ein Fixtarif kann billiger sein.
+@id	ui.ukh.step.leasehold	Eine leasehold-Wohnung (Eigentum auf Zeit) trägt eine service charge (Kosten des Hauses) und oft eine ground rent (Bodenzins). Beide stehen im Vertrag (lease) und im Jahresbudget des Gebäudes: Tragen Sie sie ein. Verlangen Sie vor dem Kauf die Abrechnungen der service charge der letzten drei Jahre.
+@id	ui.ukh.step.lisa	Ein Lifetime ISA (staatlich gefördertes Sparkonto) nimmt bis zu 4.000 GBP pro Jahr auf, bis Sie 50 sind, und legt 25 % dazu, höchstens 1.000 GBP pro Jahr. Sie müssen es eröffnen, bevor Sie 40 sind. Für ein erstes Eigenheim kann es ab 12 Monaten nach der ersten Einzahlung verwendet werden und nur bis zu einem Preis von 450.000 GBP. Andere Entnahmen kosten 25 %.
+@id	ui.ukh.step.shared	Bei shared ownership (Teileigentum mit Miete) kaufen Sie einen Anteil, meist zwischen 25 % und 75 %, und zahlen Miete für den Rest. Die Anzahlung beträgt meist 5 % bis 10 % des Anteils. Wer später weitere Anteile kauft, senkt die Miete.
+@id	ui.ukh.step.social	Council housing (Gemeindewohnungen): Sie bewerben sich bei Ihrer Gemeinde (council), jede Gemeinde hat eigene Regeln und ein Punkte- oder Stufensystem, und eine Warteliste ist üblich, ohne Garantie auf eine Wohnung. Hier ist keine Checkliste eingebaut. Schottland, Wales und Nordirland sind nicht eingebaut.
+@id	ui.proj.step.at_plan	Für eine vor Fertigstellung gekaufte Wohnung nennt das Bauträgervertragsgesetz den Höchstbetrag, der bei jedem Bauabschnitt fällig werden darf (Ratenplan A oder B, im Vertrag festgelegt). Mindestens 2 % werden drei Jahre nach der Übergabe zurückbehalten (Haftrücklass), außer der Bauträger gibt eine Garantie. Zahlungen sind erst fällig, wenn der Bauabschnitt erreicht ist.
+@id	ui.proj.stage.start	Baubeginn
+@id	ui.proj.stage.shell	Rohbau und Dach fertig
+@id	ui.proj.stage.installations	Rohinstallationen fertig
+@id	ui.proj.stage.facade	Fassade und Fenster fertig
+@id	ui.proj.stage.ready	Bezugsfertigstellung
+@id	ui.proj.stage.complete	Gesamtanlage fertig
+@id	ui.proj.stage.rest	Drei Jahre nach Übergabe
+@id	ui.plan.house.sec.home	Ihr Zuhause
+@id	ui.plan.house.sec.moving	Umzug und Energie
+@id	ui.plan.house.sec.buying	Kaufen
+@id	ui.plan.house.sec.rent_or_buy	Mieten oder kaufen
+@id	ui.plan.house.sec.local_at	Wien: Gemeinde und Genossenschaft
+@id	ui.plan.house.sec.local_uk	London und England
+@id	ui.plan.house.sec.building	Neubau und Haus
+@id	ui.plan.house.sec.inherited	Geerbte Immobilie
+@id	ui.rb.title	Mieten oder kaufen im Zeitverlauf
+@id	ui.rb.intro	Das Vermögen eines Mieters und eines Käufers, Jahr für Jahr, in heutigem Geld. Sie legen jeden Satz fest. Nichts wird prognostiziert.
+@id	ui.rb.rent	Miete heute, pro Monat
+@id	ui.rb.rent_rise	Mietanstieg pro Jahr
+@id	ui.rb.owner_costs	Laufende Kosten und Reparaturrücklage des Eigentümers, pro Monat
+@id	ui.rb.value_growth	Wertzuwachs der Immobilie pro Jahr
+@id	ui.rb.return	Rendite auf zurückgelegtes Geld, pro Jahr
+@id	ui.rb.tax	Steuer auf diese Rendite
+@id	ui.rb.inflation	Inflation pro Jahr
+@id	ui.rb.years	Jahre Vorausschau
+@id	ui.rb.selling	Verkaufskosten, Anteil am Wert
+@id	ui.rb.from_buy	Kaufpreis, Eigenmittel, Zinssatz, Laufzeit und Kaufnebenkosten kommen aus dem Abschnitt "Kaufen".
+@id	ui.rb.need_price	Tragen Sie zuerst im Abschnitt "Kaufen" einen Kaufpreis ein.
+@id	ui.rb.result_title	Mieter und Käufer nebeneinander
+@id	ui.rb.overtake	Kaufen überholt Mieten
+@id	ui.rb.overtake_year	im Jahr {year}
+@id	ui.rb.overtake_never	nicht in diesem Zeitraum
+@id	ui.rb.buyer_ahead	Käufer am Ende voraus um
+@id	ui.rb.renter_ahead	Mieter am Ende voraus um
+@id	ui.rb.after	Nach {years} Jahren
+@id	ui.rb.pair	Mieter {renter}, Käufer {buyer}
+@id	ui.rb.cases	Drei Fälle des Wertzuwachses: Käufer minus Mieter am Ende
+@id	ui.rb.case.lower	Ein Punkt weniger
+@id	ui.rb.case.typed	Wie eingetragen
+@id	ui.rb.case.higher	Ein Punkt mehr
+@id	ui.rb.strongest	Ein Punkt mehr verändert das Ergebnis am stärksten bei: {input}.
+@id	ui.proj.title	Neubauwohnung oder Hausprojekt
+@id	ui.proj.intro	Für eine vor Fertigstellung gekaufte Wohnung tragen Sie deren Preis ein. Für ein Haus lassen Sie den Wohnungspreis auf null und tragen Grundstück und Baubudget ein.
+@id	ui.proj.flat_price	Preis der Neubauwohnung
+@id	ui.proj.land	Preis des Grundstücks
+@id	ui.proj.budget	Baubudget
+@id	ui.proj.reserve	Reserve für Mehrkosten, Anteil am Budget
+@id	ui.proj.side	Kaufnebenkosten und Anschlussgebühren
+@id	ui.proj.months	Monate bis zum Einzug
+@id	ui.proj.rent	Miete bis dahin, pro Monat
+@id	ui.proj.running	Laufende Kosten nach dem Einzug, pro Monat
+@id	ui.proj.commute	Zusätzliches Pendeln nach dem Einzug, pro Monat
+@id	ui.proj.plan	Ratenplan im Vertrag
+@id	ui.proj.result_title	Geldbedarf, zwei Wohnkosten und der Monat danach
+@id	ui.proj.need	Tragen Sie einen Wohnungspreis ein oder einen Grundstückspreis und ein Baubudget.
+@id	ui.proj.reserve_sum	Reserve für Mehrkosten
+@id	ui.proj.total	Gesamt mit Reserve und Kaufnebenkosten
+@id	ui.proj.rent_until	Miete bis zum Einzug
+@id	ui.proj.interest_building	Kreditzinsen während der Bauzeit
+@id	ui.proj.double	Zwei Wohnkosten bis zum Einzug
+@id	ui.proj.monthly_after	Pro Monat nach dem Einzug, mit Pendeln
+@id	ui.proj.stages	Höchstbetrag, der je Bauabschnitt fällig werden darf
+@id	ui.inh.title	Geerbte Immobilie
+@id	ui.inh.intro	Selbst bewohnen, vermieten oder verkaufen: drei Wege mit Ihren Zahlen, nebeneinander.
+@id	ui.inh.value	Verkehrswert der ganzen Immobilie
+@id	ui.inh.tax_value	Grundstückswert der ganzen Immobilie
+@id	ui.inh.share	Ihr Anteil
+@id	ui.inh.loan	Offener Kredit auf Ihrem Anteil
+@id	ui.inh.keeping	Kosten für das Behalten, pro Monat, samt Kreditraten
+@id	ui.inh.renovation	Sanierungsbudget
+@id	ui.inh.rent	Mögliche Miete, pro Monat
+@id	ui.inh.current	Was Sie heute fürs Wohnen zahlen, pro Monat
+@id	ui.inh.family	Ich gehöre zum Familienverband (Ehepartner, Partner, Kinder, Enkel, Geschwister, Nichten, Neffen)
+@id	ui.inh.result_title	Drei Wege
+@id	ui.inh.need	Tragen Sie zuerst den Verkehrswert ein.
+@id	ui.inh.transfer_tax	Grunderwerbsteuer auf Ihren Anteil
+@id	ui.inh.not_calculated	nicht berechnet
+@id	ui.inh.register	Eintragungsgebühr Grundbuch
+@id	ui.inh.register_at_most	Eintragungsgebühr Grundbuch, höchstens
+@id	ui.inh.path.live	Selbst bewohnen
+@id	ui.inh.path.let	Vermieten
+@id	ui.inh.path.sell	Verkaufen
+@id	ui.inh.cash_first	Zuerst nötiges Geld
+@id	ui.inh.monthly	Geld pro Monat gegenüber heute
+@id	ui.inh.wealth	Vermögen nach den Jahren
+@id	ui.vie.title	Wien: Wiener Wohn-Ticket
+@id	ui.vie.intro	Ihre Antworten gegenüber den veröffentlichten Voraussetzungen für eine Gemeindewohnung oder geförderte Wohnung in Wien. Nichts wird irgendwohin gesendet.
+@id	ui.vie.age	Ihr Alter
+@id	ui.vie.years	Jahre Hauptwohnsitz in Wien ohne Unterbrechung
+@id	ui.vie.household	Personen, die in der Wohnung leben werden
+@id	ui.vie.income	Haushaltseinkommen netto pro Jahr
+@id	ui.vie.income_hint	Rechnen Sie das 13. und 14. Gehalt aller Personen im Haushalt ein.
+@id	ui.vie.status	Staatsbürgerschaft von Österreich, EU, EWR oder Schweiz, anerkannter Flüchtling oder Daueraufenthalt EU
+@id	ui.vie.trouble	In den letzten fünf Jahren ein gerichtlich wegen Fehlverhaltens beendetes Mietverhältnis oder erheblicher Mietrückstand
+@id	ui.vie.not_said	keine Angabe
+@id	ui.vie.yes	ja
+@id	ui.vie.no	nein
+@id	ui.vie.result_title	Die Voraussetzungen einzeln
+@id	ui.vie.met	Erfüllt
+@id	ui.vie.not_met	Nicht erfüllt
+@id	ui.vie.cannot_tell	Nicht feststellbar
+@id	ui.vie.limit	Einkommensgrenze für diesen Haushalt im Jahr {year}: {limit} netto pro Jahr.
+@id	ui.vie.no_table	Keine Zahlen für {year}.
+@id	ui.vie.summary	{met} erfüllt, {not_met} nicht erfüllt, {open} offen
+@id	ui.coop.title	Genossenschaftswohnung
+@id	ui.coop.intro	Was eine Wohnung einer gemeinnützigen Bauvereinigung über die Jahre kostet, mit dem Teil des Finanzierungsbeitrags, der zurückkommt.
+@id	ui.coop.contribution	Finanzierungsbeitrag
+@id	ui.coop.charge	Monatliches Entgelt samt Betriebskosten
+@id	ui.coop.charge_rise	Anstieg des Entgelts pro Jahr
+@id	ui.coop.years	Geplante Wohndauer in Jahren
+@id	ui.coop.building_age	Alter des Gebäudes beim Einzug, in Jahren
+@id	ui.coop.city_loan	Darlehen der Stadt für den Finanzierungsbeitrag
+@id	ui.coop.city_loan_years	Laufzeit des Darlehens der Stadt in Jahren
+@id	ui.coop.private_rent	Vergleichbare private Miete samt Betriebskosten, pro Monat
+@id	ui.coop.result_title	Kosten über die Jahre
+@id	ui.coop.cash_first	Eigenes Geld am ersten Tag
+@id	ui.coop.charges_total	Entgelte über die Jahre
+@id	ui.coop.refund	Rückzahlung beim Auszug
+@id	ui.coop.written_down	Abgeschrieben, nicht zurückgezahlt
+@id	ui.coop.loan_payment	Darlehen der Stadt, Rate pro Halbjahr
+@id	ui.coop.loan_interest	Darlehen der Stadt, Zinsen über die Jahre
+@id	ui.coop.loan_open	Darlehen der Stadt, beim Auszug noch offen
+@id	ui.coop.cost_total	Kosten gesamt
+@id	ui.coop.cost_monthly	Kosten pro Monat im Durchschnitt
+@id	ui.coop.private_total	Private Miete über dieselben Jahre
+@id	ui.coop.saved	Billiger als die private Miete um
+@id	ui.coop.dearer	Teurer als die private Miete um
+@id	ui.ukh.title	Ein Zuhause in England: die Zusatzkosten
+@id	ui.ukh.intro	Council Tax, leasehold-Kosten und Energie zur Preisobergrenze, dazu der Bonus des Lifetime ISA und eine Wohnung in shared ownership. Die Stamp Duty Land Tax steht im Abschnitt "Kaufen".
+@id	ui.ukh.council_tax	Council Tax pro Jahr, laut Ihrer Gemeinde
+@id	ui.ukh.band	Stufe (band), falls Sie noch keinen Betrag haben
+@id	ui.ukh.single	Nur ein Erwachsener lebt in der Wohnung
+@id	ui.ukh.service	Service charge pro Jahr
+@id	ui.ukh.ground_rent	Ground rent pro Jahr
+@id	ui.ukh.electricity	Stromverbrauch pro Jahr
+@id	ui.ukh.gas	Gasverbrauch pro Jahr
+@id	ui.ukh.lisa	Einzahlung in ein Lifetime ISA pro Jahr
+@id	ui.ukh.shared_title	Shared ownership (Teileigentum)
+@id	ui.ukh.full_price	Voller Preis der Immobilie
+@id	ui.ukh.share	Anteil, den Sie kaufen
+@id	ui.ukh.deposit_share	Anzahlung, Anteil an Ihrem Teil
+@id	ui.ukh.shared_rent	Miete für den Rest, pro Monat
+@id	ui.ukh.result_title	Pro Jahr und pro Monat
+@id	ui.ukh.council_year	Council Tax pro Jahr
+@id	ui.ukh.council_wandsworth	Council Tax pro Jahr (Wandsworth 2026/27, Rechenbeispiel)
+@id	ui.ukh.leasehold_year	Service charge und ground rent pro Jahr
+@id	ui.ukh.electricity_year	Strom pro Jahr zur Preisobergrenze
+@id	ui.ukh.gas_year	Gas pro Jahr zur Preisobergrenze
+@id	ui.ukh.monthly	Diese Kosten pro Monat
+@id	ui.ukh.lisa_bonus	Bonus des Lifetime ISA pro Jahr
+@id	ui.ukh.cap_period	Verwendeter Zeitraum der Preisobergrenze: {period}.
+@id	ui.ukh.lisa_too_high	Ein Lifetime ISA kann nicht für eine Immobilie über 450.000 GBP verwendet werden.
+@id	ui.ukh.share_price	Preis Ihres Anteils
+@id	ui.ukh.deposit	Anzahlung
+@id	ui.ukh.shared_monthly	Kredit, Miete und service charge pro Monat
+@id	ui.ukh.unusual_share	Der Anteil liegt außerhalb der üblichen 25 % bis 75 %.
+@id	ui.ukh.period.2026	1. Oktober bis 31. Dezember 2026
+@id	ui.ukh.period.2027	1. Jänner bis 31. März 2027

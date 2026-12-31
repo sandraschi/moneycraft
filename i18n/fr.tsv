@@ -1139,7 +1139,7 @@
 @id	ui.plan.house.plan.house	Construire ou acheter une maison
 @id	ui.plan.house.plan.inherited	Décider pour un logement hérité
 @id	ui.plan.house.topics.title	Ce qui compte pour vous
-@id	ui.plan.house.topics.hint	Les parties marquées « prévu » ne sont pas encore construites. Vos réponses sont conservées pour elles.
+@id	ui.plan.house.topics.hint	Chaque partie a sa propre section. Choisissez-la dans la barre en haut de cet onglet.
 @id	ui.plan.house.topic.ready	dans cet onglet
 @id	ui.plan.house.topic.planned	prévu
 @id	ui.plan.house.topic.monthly_cost	Coût mensuel
@@ -1713,3 +1713,196 @@
 @id	ui.buy.inside	Dans le repère
 @id	ui.buy.outside	Hors repère
 @id	ui.buy.note	Une estimation à taux fixe sur toute la durée. Une banque décide selon ses propres critères. Ceci n'est ni une offre ni un conseil.
+@id	ui.rb.step.method	Les deux partent avec le même argent. Chaque mois, celui qui paie moins met la différence de côté au rendement saisi. Le patrimoine est indiqué en monnaie d'aujourd'hui. Un seul rendement et un seul taux de croissance pour chaque année : ce n'est pas une prévision.
+@id	ui.rb.step.at_rent_rise	Les loyers relevant du Mietrechtsgesetz (loi sur les baux d'habitation) ne peuvent augmenter que le 1er avril, de l'inflation de l'année précédente. La part au-dessus de 3 % ne compte que pour moitié. Pour les logements soumis aux plafonds de loyer, la hausse du 1er avril 2027 est plafonnée à 2 %. Le logement à but non lucratif suit sa propre loi.
+@id	ui.rb.step.at_sale_tax	La plus-value de la vente d'un logement est imposée à 30 % (Immobilienertragsteuer, impôt sur les plus-values immobilières). Aucun impôt n'est dû s'il a été votre résidence principale sans interruption pendant au moins deux ans de l'achat à la vente, ou pendant cinq des dix dernières années. Aucun impôt sur une vente n'est compté ici.
+@id	ui.inh.step.plain	Les trois voies utilisent vos chiffres. L'impôt sur le revenu des loyers, l'impôt sur une vente ultérieure et le coût d'une expertise ne sont pas calculés. L'argent de la vente est compté comme des liquidités sans rendement. Pas de partage entre héritiers.
+@id	ui.inh.step.at_transfer	Une succession ou une transmission dans la famille est imposée par tranches sur le Grundstueckswert (valeur du bien fixée par la loi), et non sur la valeur de marché : 0,5 % sur les premiers 250 000, 2 % sur les 150 000 suivants, 3,5 % au-delà. Les acquisitions auprès de la même personne au cours des cinq dernières années sont additionnées. Sans Grundstueckswert saisi, la valeur de marché est utilisée, ce qui est trop élevé.
+@id	ui.inh.step.at_rent_tax	Le loyer est un revenu soumis à l'impôt sur le revenu. Pour un immeuble loué, l'héritier poursuit l'amortissement de la personne précédente (1,5 % par an en règle générale). L'impôt dépend de vos autres revenus et n'est pas calculé ici.
+@id	ui.inh.step.at_sale	Une vente est imposée à 30 % de la plus-value. L'exonération pour résidence principale de la personne décédée ne passe pas à l'héritier. L'héritier peut utiliser la règle des cinq ans de résidence principale au cours des dix dernières années.
+@id	ui.rb.step.us_sale	Jusqu'à 250 000 USD de plus-value sur une résidence principale sont exonérés d'impôt (500 000 USD en déclaration commune) si vous en avez été propriétaire et y avez vécu pendant au moins 24 mois des 5 dernières années. Aucun impôt sur une vente ni aucune déduction des intérêts d'emprunt immobilier n'est compté ici.
+@id	ui.inh.step.us_basis	La base fiscale (basis) d'un bien hérité est en règle générale sa fair market value (valeur de marché) à la date du décès, si bien qu'une vente peu après fait apparaître peu de plus-value. Un logement loué est amorti linéairement sur 27,5 ans. Le terrain n'est pas amorti.
+@id	ui.inh.step.us_estate	Les impôts sur la succession et sur l'héritage relèvent en partie du droit des États et ne sont pas calculés. Les frais de transmission ne sont pas calculés pour les États-Unis.
+@id	ui.rb.step.uk_sale	Aucune Capital Gains Tax (impôt sur les plus-values) n'est due sur un logement qui a été votre seule résidence et votre résidence principale pendant toute la durée où vous en étiez propriétaire (Private Residence Relief). Aucun impôt sur une vente n'est compté ici.
+@id	ui.inh.step.uk_unread	L'Inheritance Tax (impôt sur les successions) et les règles fiscales applicables à un logement hérité au Royaume-Uni n'ont pas été lues pour cette application. Seuls vos chiffres saisis sont utilisés.
+@id	ui.proj.step.house	Les taxes de raccordement et de viabilisation sont fixées par la commune : demandez-les avant d'acheter le terrain et saisissez-les dans les frais annexes. Les aides au logement des Länder ne sont pas intégrées ici.
+@id	ui.proj.step.typed	Le budget, la réserve, les frais annexes et les taxes sont vos chiffres. Aucun coût de construction par mètre carré ni aucune aide n'est calculé. Les intérêts pendant la construction supposent que le prêt est tiré de façon régulière sur les mois jusqu'à votre emménagement.
+@id	ui.vie.cond.age	Au moins 18 ans
+@id	ui.vie.cond.residence	Résidence principale à Vienne depuis au moins 2 ans
+@id	ui.vie.cond.status	Citoyen autrichien, de l'UE, de l'EEE ou suisse, réfugié reconnu, ou titre de séjour Daueraufenthalt EU (résident de longue durée UE)
+@id	ui.vie.cond.income	Revenu du ménage ne dépassant pas le plafond
+@id	ui.vie.cond.tenancy	Aucun bail résilié par un tribunal pour faute, aucun arriéré de loyer important
+@id	ui.vie.step.no_promise	Cette liste compare vos réponses aux conditions publiées. Ce n'est pas une décision : Wohnberatung Wien (service de conseil en logement de Vienne) vérifie chaque demande avec des justificatifs.
+@id	ui.vie.step.points	Depuis le 22 septembre 2026, des points bonus décident du classement : par exemple pour une longue résidence à Vienne, le surpeuplement, les moins de 25 ans sans bail à leur nom, les parents isolés ou un bail sur le point de prendre fin. Chaque point exige un justificatif. Les points ne sont pas calculés ici.
+@id	ui.vie.step.together	Les couples mariés et les partenaires enregistrés doivent faire la demande ensemble. Le loyer d'un logement que vous demandez peut être d'au plus 50 % du revenu du ménage.
+@id	ui.vie.step.confirm	Vous devez confirmer vos données tous les 12 mois. Après avoir obtenu un logement, vous ne pouvez pas obtenir de nouveau ticket pendant 3 ans.
+@id	ui.vie.step.vienna_only	Ce sont les règles de la ville de Vienne. Les autres Länder autrichiens ont leurs propres règles, qui ne sont pas intégrées ici.
+@id	ui.coop.step.refund	À la fin du bail, le Finanzierungsbeitrag (apport d'entrée) est remboursé dans les huit semaines, moins 1 % par année depuis la première occupation de l'immeuble. C'est un loyer payé d'avance et il ne rapporte pas d'intérêts.
+@id	ui.coop.step.buy_option	Pour beaucoup de logements subventionnés de plus de 40 m2, le locataire peut demander à acheter après 5 ans et jusqu'à 20 ans de bail. L'organisme doit alors proposer un prix fixe dans les trois mois. Le contrat indique si votre logement a ce droit.
+@id	ui.coop.step.city_loan	La ville de Vienne prête de l'argent pour le Finanzierungsbeitrag (apport d'entrée) à 1 % d'intérêt, remboursé par semestre sur 10, 15, 20 ou 25 ans. Des plafonds de revenu s'appliquent, l'immeuble peut avoir au plus 25 ans, et vous devez faire la demande dans les 3 mois suivant la signature. Ce qui reste dû est exigible quand vous quittez le logement.
+@id	ui.coop.step.plain_sums	Les sommes sont dans la monnaie de chaque année, sans inflation et sans rendement sur l'argent immobilisé. Vienne uniquement : les autres Länder ont leurs propres aides.
+@id	ui.ukh.step.council_tax	La Council Tax (impôt local) est fixée par chaque council (commune) pour chaque tranche (band). La tranche découle de la valeur du logement au 1er avril 1991. Saisissez le montant annuel indiqué sur la page de votre council. Sans montant, la taxe 2026/27 de Wandsworth pour la tranche sert d'exemple chiffré. C'est la plus basse d'Angleterre, la plupart des factures sont donc plus élevées. Un seul adulte dans le logement obtient 25 % de réduction.
+@id	ui.ukh.step.cap	L'énergie est calculée au plafond de prix (price cap) d'Ofgem pour le paiement par Direct Debit (prélèvement), moyenne pour l'Angleterre, l'Écosse et le pays de Galles : prix unitaire multiplié par votre consommation, plus l'abonnement journalier. Ofgem fixe le plafond tous les 3 mois, une année aux prix d'une seule période est donc une estimation. Un tarif fixe peut être moins cher.
+@id	ui.ukh.step.leasehold	Un appartement en leasehold (propriété à durée limitée) comporte une service charge (charges de l'immeuble) et souvent un ground rent (loyer du sol). Les deux figurent dans le bail (lease) et dans le budget annuel de l'immeuble : saisissez-les. Demandez les comptes de service charge des trois dernières années avant d'acheter.
+@id	ui.ukh.step.lisa	Un Lifetime ISA (compte d'épargne aidé par l'État) reçoit jusqu'à 4 000 GBP par an jusqu'à vos 50 ans et ajoute 25 %, au plus 1 000 GBP par an. Vous devez l'ouvrir avant vos 40 ans. Pour un premier logement, il peut être utilisé à partir de 12 mois après le premier versement et seulement jusqu'à un prix de 450 000 GBP. Les autres retraits coûtent 25 %.
+@id	ui.ukh.step.shared	Avec la shared ownership (propriété partagée), vous achetez une part, en général entre 25 % et 75 %, et payez un loyer sur le reste. L'apport est en général de 5 % à 10 % de la part. Acheter d'autres parts plus tard fait baisser le loyer.
+@id	ui.ukh.step.social	Council housing (logement social communal) : vous faites la demande auprès de votre council (commune), chaque council a ses propres règles et un système de points ou de tranches, et une liste d'attente est habituelle, sans garantie d'obtenir un logement. Aucune liste de contrôle n'est intégrée ici. L'Écosse, le pays de Galles et l'Irlande du Nord ne sont pas intégrés.
+@id	ui.proj.step.at_plan	Pour un appartement acheté avant l'achèvement, la loi fixe le maximum qui peut devenir exigible à chaque étape de la construction (Ratenplan A ou B, échéancier fixé dans le contrat). Au moins 2 % sont retenus pendant trois ans après la remise, sauf si le promoteur fournit une garantie. Les paiements ne sont dus que lorsque l'étape est atteinte.
+@id	ui.proj.stage.start	Début des travaux
+@id	ui.proj.stage.shell	Gros œuvre et toiture terminés
+@id	ui.proj.stage.installations	Installations brutes terminées
+@id	ui.proj.stage.facade	Façade et fenêtres terminées
+@id	ui.proj.stage.ready	Prêt à l'emménagement
+@id	ui.proj.stage.complete	Ensemble immobilier terminé
+@id	ui.proj.stage.rest	Trois ans après la remise
+@id	ui.plan.house.sec.home	Votre logement
+@id	ui.plan.house.sec.moving	Déménagement et énergie
+@id	ui.plan.house.sec.buying	Achat
+@id	ui.plan.house.sec.rent_or_buy	Louer ou acheter
+@id	ui.plan.house.sec.local_at	Vienne : public et coopératif
+@id	ui.plan.house.sec.local_uk	Londres et Angleterre
+@id	ui.plan.house.sec.building	Neuf et maison
+@id	ui.plan.house.sec.inherited	Logement hérité
+@id	ui.rb.title	Louer ou acheter dans la durée
+@id	ui.rb.intro	Le patrimoine d'un locataire et celui d'un acheteur, année par année, en monnaie d'aujourd'hui. Vous fixez chaque taux. Aucune prévision n'est faite.
+@id	ui.rb.rent	Loyer aujourd'hui, par mois
+@id	ui.rb.rent_rise	Hausse du loyer par an
+@id	ui.rb.owner_costs	Charges courantes et réserve pour réparations du propriétaire, par mois
+@id	ui.rb.value_growth	Hausse de la valeur du logement par an
+@id	ui.rb.return	Rendement de l'argent mis de côté, par an
+@id	ui.rb.tax	Impôt sur ce rendement
+@id	ui.rb.inflation	Inflation par an
+@id	ui.rb.years	Années à projeter
+@id	ui.rb.selling	Frais de vente, part de la valeur
+@id	ui.rb.from_buy	Le prix, les fonds propres, le taux d'intérêt, la durée et les frais annexes viennent de la section "Achat".
+@id	ui.rb.need_price	Saisissez d'abord un prix dans la section "Achat".
+@id	ui.rb.result_title	Locataire et acheteur côte à côte
+@id	ui.rb.overtake	Acheter dépasse louer
+@id	ui.rb.overtake_year	à l'année {year}
+@id	ui.rb.overtake_never	pas sur cette période
+@id	ui.rb.buyer_ahead	Avance de l'acheteur à la fin
+@id	ui.rb.renter_ahead	Avance du locataire à la fin
+@id	ui.rb.after	Après {years} ans
+@id	ui.rb.pair	locataire {renter}, acheteur {buyer}
+@id	ui.rb.cases	Trois cas de hausse de la valeur : acheteur moins locataire à la fin
+@id	ui.rb.case.lower	Un point de moins
+@id	ui.rb.case.typed	Tel que saisi
+@id	ui.rb.case.higher	Un point de plus
+@id	ui.rb.strongest	Un point de plus change le plus le résultat pour : {input}.
+@id	ui.proj.title	Appartement neuf ou projet de maison
+@id	ui.proj.intro	Pour un appartement acheté avant l'achèvement, saisissez son prix. Pour une maison, laissez le prix de l'appartement à zéro et saisissez le terrain et le budget de construction.
+@id	ui.proj.flat_price	Prix de l'appartement neuf
+@id	ui.proj.land	Prix du terrain
+@id	ui.proj.budget	Budget de construction
+@id	ui.proj.reserve	Réserve pour dépassement, part du budget
+@id	ui.proj.side	Frais annexes et taxes de raccordement
+@id	ui.proj.months	Mois jusqu'à l'emménagement
+@id	ui.proj.rent	Loyer jusque-là, par mois
+@id	ui.proj.running	Charges courantes après l'emménagement, par mois
+@id	ui.proj.commute	Trajets en plus après l'emménagement, par mois
+@id	ui.proj.plan	Échéancier prévu au contrat
+@id	ui.proj.result_title	Liquidités, deux coûts de logement et le mois d'après
+@id	ui.proj.need	Saisissez un prix d'appartement, ou un prix de terrain et un budget de construction.
+@id	ui.proj.reserve_sum	Réserve pour dépassement
+@id	ui.proj.total	Total avec réserve et frais annexes
+@id	ui.proj.rent_until	Loyer jusqu'à l'emménagement
+@id	ui.proj.interest_building	Intérêts du prêt pendant la construction
+@id	ui.proj.double	Deux coûts de logement jusqu'à l'emménagement
+@id	ui.proj.monthly_after	Par mois après l'emménagement, trajets compris
+@id	ui.proj.stages	Maximum exigible à chaque étape
+@id	ui.inh.title	Logement hérité
+@id	ui.inh.intro	L'habiter, le louer ou le vendre : trois voies avec vos chiffres, côte à côte.
+@id	ui.inh.value	Valeur de marché du logement entier
+@id	ui.inh.tax_value	Grundstueckswert du logement entier
+@id	ui.inh.share	Votre part
+@id	ui.inh.loan	Prêt restant sur votre part
+@id	ui.inh.keeping	Coût pour le garder, par mois, mensualités de prêt comprises
+@id	ui.inh.renovation	Budget de rénovation
+@id	ui.inh.rent	Loyer qu'il pourrait rapporter, par mois
+@id	ui.inh.current	Ce que vous payez pour vous loger aujourd'hui, par mois
+@id	ui.inh.family	Je fais partie du cercle familial (conjoint, partenaire, enfants, petits-enfants, frères et sœurs, nièces, neveux)
+@id	ui.inh.result_title	Trois voies
+@id	ui.inh.need	Saisissez d'abord la valeur de marché.
+@id	ui.inh.transfer_tax	Grunderwerbsteuer sur votre part
+@id	ui.inh.not_calculated	non calculé
+@id	ui.inh.register	Frais de registre foncier
+@id	ui.inh.register_at_most	Frais de registre foncier, au plus
+@id	ui.inh.path.live	L'habiter
+@id	ui.inh.path.let	Le louer
+@id	ui.inh.path.sell	Le vendre
+@id	ui.inh.cash_first	Liquidités nécessaires d'abord
+@id	ui.inh.monthly	Argent par mois par rapport à aujourd'hui
+@id	ui.inh.wealth	Patrimoine après ces années
+@id	ui.vie.title	Vienne : Wiener Wohn-Ticket
+@id	ui.vie.intro	Vos réponses comparées aux conditions publiées pour un logement municipal ou subventionné à Vienne. Rien n'est envoyé nulle part.
+@id	ui.vie.age	Votre âge
+@id	ui.vie.years	Années de résidence principale à Vienne sans interruption
+@id	ui.vie.household	Personnes qui vivront dans le logement
+@id	ui.vie.income	Revenu net du ménage par an
+@id	ui.vie.income_hint	Comptez les 13e et 14e salaires de chaque personne du ménage.
+@id	ui.vie.status	Citoyen autrichien, de l'UE, de l'EEE ou suisse, réfugié reconnu, ou Daueraufenthalt EU
+@id	ui.vie.trouble	Un bail résilié par un tribunal pour faute au cours des cinq dernières années, ou un arriéré de loyer important
+@id	ui.vie.not_said	non indiqué
+@id	ui.vie.yes	oui
+@id	ui.vie.no	non
+@id	ui.vie.result_title	Les conditions une par une
+@id	ui.vie.met	Remplie
+@id	ui.vie.not_met	Non remplie
+@id	ui.vie.cannot_tell	Impossible à dire
+@id	ui.vie.limit	Plafond de revenu pour ce ménage en {year} : {limit} net par an.
+@id	ui.vie.no_table	Pas de chiffres pour {year}.
+@id	ui.vie.summary	{met} remplies, {not_met} non remplies, {open} en suspens
+@id	ui.coop.title	Logement coopératif (Genossenschaftswohnung)
+@id	ui.coop.intro	Ce que coûte au fil des années un logement d'un organisme de logement à but non lucratif, avec la part de l'apport d'entrée qui revient.
+@id	ui.coop.contribution	Apport d'entrée (Finanzierungsbeitrag)
+@id	ui.coop.charge	Redevance mensuelle avec charges
+@id	ui.coop.charge_rise	Hausse de la redevance par an
+@id	ui.coop.years	Années où vous comptez rester
+@id	ui.coop.building_age	Âge de l'immeuble à l'emménagement, en années
+@id	ui.coop.city_loan	Prêt de la ville pour l'apport d'entrée
+@id	ui.coop.city_loan_years	Durée du prêt de la ville en années
+@id	ui.coop.private_rent	Loyer privé comparable avec charges, par mois
+@id	ui.coop.result_title	Coût au fil des années
+@id	ui.coop.cash_first	Argent propre le premier jour
+@id	ui.coop.charges_total	Redevances au fil des années
+@id	ui.coop.refund	Remboursé à votre départ
+@id	ui.coop.written_down	Amorti, non remboursé
+@id	ui.coop.loan_payment	Prêt de la ville, versement par semestre
+@id	ui.coop.loan_interest	Prêt de la ville, intérêts au fil des années
+@id	ui.coop.loan_open	Prêt de la ville restant dû à votre départ
+@id	ui.coop.cost_total	Coût total
+@id	ui.coop.cost_monthly	Coût par mois en moyenne
+@id	ui.coop.private_total	Loyer privé sur les mêmes années
+@id	ui.coop.saved	Moins cher que le loyer privé de
+@id	ui.coop.dearer	Plus cher que le loyer privé de
+@id	ui.ukh.title	Un logement en Angleterre : les coûts en plus
+@id	ui.ukh.intro	Council Tax, charges de leasehold et énergie au plafond de prix, plus la prime du Lifetime ISA et un logement en shared ownership. La Stamp Duty Land Tax se trouve dans la section "Achat".
+@id	ui.ukh.council_tax	Council Tax par an, d'après votre council
+@id	ui.ukh.band	Tranche (band), si vous n'avez pas encore de montant
+@id	ui.ukh.single	Un seul adulte vit dans le logement
+@id	ui.ukh.service	Service charge par an
+@id	ui.ukh.ground_rent	Ground rent par an
+@id	ui.ukh.electricity	Consommation d'électricité par an
+@id	ui.ukh.gas	Consommation de gaz par an
+@id	ui.ukh.lisa	Versé sur un Lifetime ISA par an
+@id	ui.ukh.shared_title	Shared ownership (propriété partagée)
+@id	ui.ukh.full_price	Prix total du logement
+@id	ui.ukh.share	Part que vous achetez
+@id	ui.ukh.deposit_share	Apport, en part de votre part
+@id	ui.ukh.shared_rent	Loyer sur le reste, par mois
+@id	ui.ukh.result_title	Par an et par mois
+@id	ui.ukh.council_year	Council Tax par an
+@id	ui.ukh.council_wandsworth	Council Tax par an (Wandsworth 2026/27, exemple chiffré)
+@id	ui.ukh.leasehold_year	Service charge et ground rent par an
+@id	ui.ukh.electricity_year	Électricité par an au plafond de prix
+@id	ui.ukh.gas_year	Gaz par an au plafond de prix
+@id	ui.ukh.monthly	Ces coûts par mois
+@id	ui.ukh.lisa_bonus	Prime du Lifetime ISA par an
+@id	ui.ukh.cap_period	Période de plafond de prix utilisée : {period}.
+@id	ui.ukh.lisa_too_high	Un Lifetime ISA ne peut pas servir pour un logement de plus de 450 000 GBP.
+@id	ui.ukh.share_price	Prix de votre part
+@id	ui.ukh.deposit	Apport
+@id	ui.ukh.shared_monthly	Prêt, loyer et service charge par mois
+@id	ui.ukh.unusual_share	La part est en dehors des 25 % à 75 % habituels.
+@id	ui.ukh.period.2026	1er octobre au 31 décembre 2026
+@id	ui.ukh.period.2027	1er janvier au 31 mars 2027

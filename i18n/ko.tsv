@@ -1140,7 +1140,7 @@
 @id	ui.plan.house.plan.house	주택 신축 또는 구입
 @id	ui.plan.house.plan.inherited	상속받은 집 결정하기
 @id	ui.plan.house.topics.title	나에게 중요한 항목
-@id	ui.plan.house.topics.hint	"예정"으로 표시된 항목은 아직 만들어지지 않았습니다. 응답은 그때를 위해 저장됩니다.
+@id	ui.plan.house.topics.hint	각 항목에는 자체 섹션이 있습니다. 이 탭 위쪽의 바에서 고르세요.
 @id	ui.plan.house.topic.ready	이 탭
 @id	ui.plan.house.topic.planned	예정
 @id	ui.plan.house.topic.monthly_cost	월 비용
@@ -1714,3 +1714,196 @@
 @id	ui.buy.inside	범위 안
 @id	ui.buy.outside	범위 밖
 @id	ui.buy.note	전체 기간 고정 금리를 가정한 추정치입니다. 은행은 자체 기준으로 결정합니다. 이것은 제안도 조언도 아닙니다.
+@id	ui.rb.step.method	두 사람 모두 같은 금액으로 시작합니다. 매달 더 적게 내는 쪽이 그 차액을 입력한 수익률로 모아 둡니다. 자산은 현재 화폐 가치로 표시합니다. 모든 해에 하나의 수익률과 하나의 상승률을 씁니다. 이것은 예측이 아닙니다.
+@id	ui.rb.step.at_rent_rise	Mietrechtsgesetz(임대차법)의 적용 범위에 있는 집세는 4월 1일에만, 전년도 물가 상승률만큼 올릴 수 있습니다. 3 %를 넘는 부분은 절반만 반영됩니다. 집세 상한이 적용되는 주택은 2027년 4월 1일의 인상이 2 %로 제한됩니다. 비영리 주택은 자체 법을 따릅니다.
+@id	ui.rb.step.at_sale_tax	주택을 팔아 얻은 차익에는 30 %의 세금이 붙습니다(Immobilienertragsteuer, 부동산 수익세). 구매부터 매각까지 최소 2년 동안 끊김 없이 주 거주지였거나, 최근 10년 중 5년 동안 주 거주지였다면 세금이 없습니다. 여기서는 매각에 대한 세금을 계산에 넣지 않습니다.
+@id	ui.inh.step.plain	세 가지 길에는 귀하의 수치를 사용합니다. 집세에 대한 소득세, 나중의 매각에 대한 세금, 감정 비용은 계산하지 않습니다. 매각으로 받은 돈은 수익이 없는 현금으로 셉니다. 상속인 사이의 분할은 다루지 않습니다.
+@id	ui.inh.step.at_transfer	상속이나 가족 간 이전은 시장 가치가 아니라 Grundstueckswert(토지 가치)에 단계별로 과세됩니다. 처음 250,000에 0.5 %, 다음 150,000에 2 %, 그 위는 3.5 %입니다. 같은 사람에게서 최근 5년 동안 취득한 것은 합산됩니다. Grundstueckswert를 입력하지 않으면 시장 가치를 사용하는데, 그러면 너무 높게 나옵니다.
+@id	ui.inh.step.at_rent_tax	집세는 소득세가 적용되는 소득입니다. 임대 중인 건물은 상속인이 이전 소유자의 감가상각을 이어 갑니다(원칙적으로 연 1.5 %). 세금은 귀하의 다른 소득에 따라 달라지며 여기서 계산하지 않습니다.
+@id	ui.inh.step.at_sale	매각에는 차익의 30 %가 과세됩니다. 사망한 사람의 주 거주지 면제는 상속인에게 넘어가지 않습니다. 상속인은 최근 10년 중 5년 동안 주 거주지였다는 규정을 이용할 수 있습니다.
+@id	ui.rb.step.us_sale	주 거주 주택의 차익은 최근 5년 중 최소 24개월 동안 소유하고 거주했다면 250,000 USD까지 세금이 없습니다(부부 합산 신고는 500,000 USD). 여기서는 매각에 대한 세금도 주택 담보 대출 이자 공제도 계산에 넣지 않습니다.
+@id	ui.inh.step.us_basis	상속받은 부동산의 취득가액(basis)은 원칙적으로 사망일의 공정 시장 가치입니다. 그래서 곧바로 팔면 차익이 거의 없습니다. 임대 중인 주택은 27.5년에 걸쳐 정액법으로 감가상각합니다. 토지는 감가상각하지 않습니다.
+@id	ui.inh.step.us_estate	유산세와 상속세는 일부가 주법이며 계산하지 않습니다. 미국에 대해서는 이전 비용을 계산하지 않습니다.
+@id	ui.rb.step.uk_sale	소유한 기간 내내 유일한 주 거주 주택이었던 집에는 Capital Gains Tax(양도 소득세)가 없습니다(Private Residence Relief). 여기서는 매각에 대한 세금을 계산에 넣지 않습니다.
+@id	ui.inh.step.uk_unread	영국의 Inheritance Tax(상속세)와 상속받은 주택에 대한 세금 규칙은 이 앱에서 살펴보지 않았습니다. 입력한 수치만 사용합니다.
+@id	ui.proj.step.house	연결 부담금과 개발 부담금은 지방 자치 단체가 정합니다. 대지를 사기 전에 문의해서 부대 비용에 입력하세요. 주 정부의 주택 보조금은 여기에 들어 있지 않습니다.
+@id	ui.proj.step.typed	예산, 예비비, 부대 비용, 부담금은 귀하의 수치입니다. 제곱미터당 건축비와 보조금은 계산하지 않습니다. 건축 중 이자는 입주할 때까지의 개월 수에 걸쳐 대출을 고르게 인출한다고 가정합니다.
+@id	ui.vie.cond.age	18세 이상
+@id	ui.vie.cond.residence	빈에서 주 거주지 2년 이상
+@id	ui.vie.cond.status	오스트리아, EU, EEA 또는 스위스 국적, 인정 난민, 또는 체류 자격 Daueraufenthalt EU(EU 장기 체류)
+@id	ui.vie.cond.income	가구 소득이 한도 이하
+@id	ui.vie.cond.tenancy	부당한 행위로 법원이 끝낸 임대차가 없고, 심각한 집세 체납도 없음
+@id	ui.vie.step.no_promise	이 목록은 공개된 조건에 귀하의 답을 비추어 본 것입니다. 결정이 아닙니다. Wohnberatung Wien(빈 주택 상담소)이 모든 신청을 증빙 서류로 심사합니다.
+@id	ui.vie.step.points	2026년 9월 22일부터 가산점이 순위를 정합니다. 예를 들어 빈에서의 오랜 거주, 과밀 거주, 25세 미만이면서 본인 명의의 임대차가 없는 경우, 한부모, 곧 끝나는 임대차 등입니다. 모든 점수에는 증빙이 필요합니다. 점수는 여기서 계산하지 않습니다.
+@id	ui.vie.step.together	부부와 등록 파트너는 함께 신청해야 합니다. 신청하는 주택의 집세는 가구 소득의 50 % 이하여야 합니다.
+@id	ui.vie.step.confirm	12개월마다 자료를 확인해야 합니다. 주택을 받은 뒤에는 3년 동안 새 티켓을 받을 수 없습니다.
+@id	ui.vie.step.vienna_only	이것은 빈 시의 규칙입니다. 오스트리아의 다른 주에는 각자의 규칙이 있으며, 여기에 들어 있지 않습니다.
+@id	ui.coop.step.refund	임대차가 끝나면 입주 분담금은 8주 안에 돌려받습니다. 다만 건물을 처음 사용한 때부터 1년마다 1 %가 빠집니다. 이것은 집세의 선납이며 이자가 붙지 않습니다.
+@id	ui.coop.step.buy_option	40 m2를 넘는 보조금 지원 주택의 상당수에서는 세입자가 임대차 5년 후부터 20년까지 구매를 요청할 수 있습니다. 그러면 주택 협회는 3개월 안에 고정 가격을 제시해야 합니다. 귀하의 주택에 이 권리가 있는지는 계약서에 나와 있습니다.
+@id	ui.coop.step.city_loan	빈 시는 입주 분담금을 위한 돈을 1 % 이자로 빌려주며, 10년, 15년, 20년 또는 25년에 걸쳐 반년마다 갚습니다. 소득 한도가 적용되고, 건물은 지은 지 25년 이하여야 하며, 계약 서명 후 3개월 안에 신청해야 합니다. 아직 남은 금액은 이사 나갈 때 갚아야 합니다.
+@id	ui.coop.step.plain_sums	금액은 각 해의 화폐 기준이며, 물가 상승과 묶여 있는 돈의 수익은 반영하지 않습니다. 빈만 해당합니다. 다른 주에는 각자의 보조금이 있습니다.
+@id	ui.ukh.step.council_tax	Council Tax는 각 council(지방 자치 단체)이 등급(band)별로 정합니다. 등급은 1991년 4월 1일 기준 주택 가치로 정해집니다. council 페이지에 있는 연간 금액을 입력하세요. 입력이 없으면 계산 예로 해당 등급의 Wandsworth 2026/27 금액을 사용합니다. 이는 잉글랜드에서 가장 낮은 금액이므로 대부분의 청구액은 더 높습니다. 집에 성인이 한 명이면 25 %가 할인됩니다.
+@id	ui.ukh.step.cap	에너지는 Direct Debit 납부 기준 Ofgem 가격 상한(price cap)으로 계산합니다. 잉글랜드, 스코틀랜드, 웨일스의 평균입니다. 단가에 사용량을 곱하고 일일 기본 요금(standing charge)을 더합니다. Ofgem은 3개월마다 상한을 정하므로, 한 기간의 가격으로 계산한 1년은 추정치입니다. 고정 요금제가 더 쌀 수 있습니다.
+@id	ui.ukh.step.leasehold	임차권 소유 아파트(leasehold)에는 관리비(service charge)가 붙고 지대(ground rent)가 붙는 경우도 많습니다. 둘 다 임차 계약서(lease)와 건물의 연간 예산에 나와 있습니다. 그 금액을 입력하세요. 구매하기 전에 최근 3년의 관리비 결산서를 요청하세요.
+@id	ui.ukh.step.lisa	Lifetime ISA에는 50세가 될 때까지 연 4,000 GBP까지 넣을 수 있고 25 %가 더해지며, 이는 연 최대 1,000 GBP입니다. 40세가 되기 전에 개설해야 합니다. 첫 주택에는 첫 납입 후 12개월이 지난 뒤부터, 그리고 가격 450,000 GBP까지만 쓸 수 있습니다. 그 밖의 인출에는 25 %의 비용이 듭니다.
+@id	ui.ukh.step.shared	지분 공유 구매(shared ownership)에서는 보통 25 %에서 75 % 사이의 지분을 사고 나머지에 대해 집세를 냅니다. 선납금은 보통 지분의 5 %에서 10 %입니다. 나중에 지분을 더 사면 집세가 내려갑니다.
+@id	ui.ukh.step.social	공공 임대 주택(council housing): 지역 council을 통해 신청합니다. council마다 자체 규칙과 점수제 또는 등급제(banding)가 있습니다. 대기 명단이 있는 것이 보통이며 주택을 받는다는 보장은 없습니다. 여기에는 체크리스트가 들어 있지 않습니다. 스코틀랜드, 웨일스, 북아일랜드는 들어 있지 않습니다.
+@id	ui.proj.step.at_plan	완공 전에 구매하는 아파트는 각 건축 단계에서 지급 기일이 될 수 있는 최대 금액을 법이 정합니다(Ratenplan A 또는 B, 분할 납부 계획으로 계약에서 정함). 개발업자가 보증을 제공하지 않으면 최소 2 %가 인도 후 3년 동안 유보됩니다. 대금은 해당 단계에 이르렀을 때에만 지급 기일이 됩니다.
+@id	ui.proj.stage.start	착공
+@id	ui.proj.stage.shell	골조와 지붕 완성
+@id	ui.proj.stage.installations	설비 기초 공사 완성
+@id	ui.proj.stage.facade	외벽과 창호 완성
+@id	ui.proj.stage.ready	입주 가능
+@id	ui.proj.stage.complete	단지 전체 완성
+@id	ui.proj.stage.rest	인도 후 3년
+@id	ui.plan.house.sec.home	내 집
+@id	ui.plan.house.sec.moving	이사와 에너지
+@id	ui.plan.house.sec.buying	구매
+@id	ui.plan.house.sec.rent_or_buy	임대 또는 구매
+@id	ui.plan.house.sec.local_at	빈: 공공 및 협동조합
+@id	ui.plan.house.sec.local_uk	런던과 잉글랜드
+@id	ui.plan.house.sec.building	신축과 단독 주택
+@id	ui.plan.house.sec.inherited	상속받은 주택
+@id	ui.rb.title	임대 또는 구매, 기간별 비교
+@id	ui.rb.intro	세입자와 구매자의 자산을 해마다 현재 화폐 가치로 보여 줍니다. 모든 비율은 귀하가 정하며, 예측은 하지 않습니다.
+@id	ui.rb.rent	현재 월 집세
+@id	ui.rb.rent_rise	연 집세 상승률
+@id	ui.rb.owner_costs	소유자의 유지비와 수선 적립금, 월
+@id	ui.rb.value_growth	연 주택 가치 상승률
+@id	ui.rb.return	모아 둔 돈의 연 수익률
+@id	ui.rb.tax	그 수익에 대한 세금
+@id	ui.rb.inflation	연 물가 상승률
+@id	ui.rb.years	내다볼 연수
+@id	ui.rb.selling	매각 비용, 가치 대비 비율
+@id	ui.rb.from_buy	가격, 자기 자금, 이자율, 기간, 부대 비용은 "구매" 섹션에서 가져옵니다.
+@id	ui.rb.need_price	먼저 "구매" 섹션에 가격을 입력하세요.
+@id	ui.rb.result_title	세입자와 구매자 나란히 비교
+@id	ui.rb.overtake	구매가 임대를 앞서는 시점
+@id	ui.rb.overtake_year	{year}년 차
+@id	ui.rb.overtake_never	이 기간 안에는 없음
+@id	ui.rb.buyer_ahead	기간 말에 구매자가 앞서는 금액
+@id	ui.rb.renter_ahead	기간 말에 세입자가 앞서는 금액
+@id	ui.rb.after	{years}년 후
+@id	ui.rb.pair	세입자 {renter}, 구매자 {buyer}
+@id	ui.rb.cases	가치 상승의 세 가지 경우: 기간 말의 구매자에서 세입자를 뺀 금액
+@id	ui.rb.case.lower	1포인트 낮게
+@id	ui.rb.case.typed	입력한 대로
+@id	ui.rb.case.higher	1포인트 높게
+@id	ui.rb.strongest	1포인트를 더했을 때 결과가 가장 크게 움직이는 항목: {input}.
+@id	ui.proj.title	신축 아파트 또는 주택 건축 프로젝트
+@id	ui.proj.intro	완공 전에 구매하는 아파트라면 그 가격을 입력하세요. 단독 주택이라면 아파트 가격을 0으로 두고 대지와 건축 예산을 입력하세요.
+@id	ui.proj.flat_price	신축 아파트 가격
+@id	ui.proj.land	대지 가격
+@id	ui.proj.budget	건축 예산
+@id	ui.proj.reserve	초과에 대비한 예비비, 예산 대비 비율
+@id	ui.proj.side	부대 비용과 연결 부담금
+@id	ui.proj.months	입주까지의 개월 수
+@id	ui.proj.rent	그때까지의 월 집세
+@id	ui.proj.running	입주 후 월 유지비
+@id	ui.proj.commute	입주 후 월 추가 통근비
+@id	ui.proj.plan	계약의 납부 계획
+@id	ui.proj.result_title	현금, 이중 주거비, 그 뒤의 월 비용
+@id	ui.proj.need	아파트 가격을 입력하거나, 대지 가격과 건축 예산을 입력하세요.
+@id	ui.proj.reserve_sum	초과에 대비한 예비비
+@id	ui.proj.total	예비비와 부대 비용을 포함한 합계
+@id	ui.proj.rent_until	입주까지의 집세
+@id	ui.proj.interest_building	건축 중 대출 이자
+@id	ui.proj.double	입주까지의 이중 주거비
+@id	ui.proj.monthly_after	입주 후 월 비용, 통근비 포함
+@id	ui.proj.stages	각 단계에서 지급 기일이 될 수 있는 최대 금액
+@id	ui.inh.title	상속받은 주택
+@id	ui.inh.intro	직접 살기, 임대하기, 팔기: 귀하의 수치로 세 가지 길을 나란히 보여 줍니다.
+@id	ui.inh.value	주택 전체의 시장 가치
+@id	ui.inh.tax_value	주택 전체의 Grundstueckswert(토지 가치)
+@id	ui.inh.share	귀하의 지분
+@id	ui.inh.loan	귀하의 지분에 남은 대출
+@id	ui.inh.keeping	보유 비용, 월, 대출 상환액 포함
+@id	ui.inh.renovation	수리 예산
+@id	ui.inh.rent	받을 수 있는 월 집세
+@id	ui.inh.current	현재 내는 월 주거비
+@id	ui.inh.family	나는 가족 범위에 속합니다(배우자, 파트너, 자녀, 손자녀, 형제자매, 조카)
+@id	ui.inh.result_title	세 가지 길
+@id	ui.inh.need	먼저 시장 가치를 입력하세요.
+@id	ui.inh.transfer_tax	귀하의 지분에 대한 Grunderwerbsteuer(부동산 취득세)
+@id	ui.inh.not_calculated	계산하지 않음
+@id	ui.inh.register	토지 등기부 수수료
+@id	ui.inh.register_at_most	토지 등기부 수수료, 최대
+@id	ui.inh.path.live	직접 살기
+@id	ui.inh.path.let	임대하기
+@id	ui.inh.path.sell	팔기
+@id	ui.inh.cash_first	먼저 필요한 현금
+@id	ui.inh.monthly	지금과 비교한 월 금액
+@id	ui.inh.wealth	기간이 지난 뒤의 자산
+@id	ui.vie.title	빈: Wiener Wohn-Ticket
+@id	ui.vie.intro	빈의 시영 주택 또는 보조금 지원 주택에 대해 공개된 조건에 귀하의 답을 비추어 봅니다. 어디로도 전송되지 않습니다.
+@id	ui.vie.age	귀하의 나이
+@id	ui.vie.years	빈에서 끊김 없이 주 거주지를 둔 연수
+@id	ui.vie.household	그 주택에 살 사람 수
+@id	ui.vie.income	가구의 연간 순소득
+@id	ui.vie.income_hint	가구원 모두의 13번째와 14번째 급여를 포함하세요.
+@id	ui.vie.status	오스트리아, EU, EEA 또는 스위스 국적, 인정 난민, 또는 Daueraufenthalt EU
+@id	ui.vie.trouble	최근 5년 안에 부당한 행위로 법원이 끝낸 임대차, 또는 심각한 집세 체납
+@id	ui.vie.not_said	답하지 않음
+@id	ui.vie.yes	예
+@id	ui.vie.no	아니요
+@id	ui.vie.result_title	조건 하나씩
+@id	ui.vie.met	충족
+@id	ui.vie.not_met	미충족
+@id	ui.vie.cannot_tell	알 수 없음
+@id	ui.vie.limit	{year}년 이 가구의 소득 한도: 연 순소득 {limit}.
+@id	ui.vie.no_table	{year}년의 수치가 없습니다.
+@id	ui.vie.summary	충족 {met}, 미충족 {not_met}, 미정 {open}
+@id	ui.coop.title	협동조합 주택(Genossenschaftswohnung)
+@id	ui.coop.intro	비영리 주택 협회의 주택에 여러 해 동안 드는 비용과, 입주 분담금 중 돌려받는 부분입니다.
+@id	ui.coop.contribution	입주 분담금(Finanzierungsbeitrag)
+@id	ui.coop.charge	유지비를 포함한 월 이용료
+@id	ui.coop.charge_rise	연 이용료 상승률
+@id	ui.coop.years	살 계획인 연수
+@id	ui.coop.building_age	입주 시 건물의 연식(년)
+@id	ui.coop.city_loan	입주 분담금을 위한 시 대출
+@id	ui.coop.city_loan_years	시 대출의 기간(년)
+@id	ui.coop.private_rent	유지비를 포함한 비슷한 민간 집세, 월
+@id	ui.coop.result_title	여러 해에 걸친 비용
+@id	ui.coop.cash_first	첫날에 드는 자기 돈
+@id	ui.coop.charges_total	여러 해에 걸친 이용료
+@id	ui.coop.refund	이사 나갈 때 돌려받는 금액
+@id	ui.coop.written_down	감액되어 돌려받지 못하는 금액
+@id	ui.coop.loan_payment	시 대출, 반년마다의 상환액
+@id	ui.coop.loan_interest	시 대출, 여러 해에 걸친 이자
+@id	ui.coop.loan_open	시 대출, 이사 나갈 때 남은 금액
+@id	ui.coop.cost_total	비용 합계
+@id	ui.coop.cost_monthly	월 평균 비용
+@id	ui.coop.private_total	같은 기간의 민간 집세
+@id	ui.coop.saved	민간 집세보다 싼 금액
+@id	ui.coop.dearer	민간 집세보다 비싼 금액
+@id	ui.ukh.title	잉글랜드의 주택: 추가 비용
+@id	ui.ukh.intro	Council Tax, 임차권 소유 주택(leasehold)의 비용, 가격 상한 기준 에너지 비용, 그리고 Lifetime ISA 보너스와 지분 공유 구매(shared ownership) 주택입니다. Stamp Duty Land Tax는 "구매" 섹션에 있습니다.
+@id	ui.ukh.council_tax	연간 Council Tax, council의 금액
+@id	ui.ukh.band	등급(band), 아직 금액이 없을 때
+@id	ui.ukh.single	집에 성인이 한 명만 삽니다
+@id	ui.ukh.service	연간 관리비(service charge)
+@id	ui.ukh.ground_rent	연간 지대(ground rent)
+@id	ui.ukh.electricity	연간 전기 사용량
+@id	ui.ukh.gas	연간 가스 사용량
+@id	ui.ukh.lisa	Lifetime ISA 연간 납입액
+@id	ui.ukh.shared_title	지분 공유 구매(shared ownership)
+@id	ui.ukh.full_price	주택의 전체 가격
+@id	ui.ukh.share	구매하는 지분
+@id	ui.ukh.deposit_share	선납금, 지분 대비 비율
+@id	ui.ukh.shared_rent	나머지에 대한 월 집세
+@id	ui.ukh.result_title	연간 및 월간
+@id	ui.ukh.council_year	연간 Council Tax
+@id	ui.ukh.council_wandsworth	연간 Council Tax(Wandsworth 2026/27, 계산 예)
+@id	ui.ukh.leasehold_year	연간 관리비와 지대
+@id	ui.ukh.electricity_year	가격 상한 기준 연간 전기 요금
+@id	ui.ukh.gas_year	가격 상한 기준 연간 가스 요금
+@id	ui.ukh.monthly	이 비용의 월 금액
+@id	ui.ukh.lisa_bonus	Lifetime ISA 연간 보너스
+@id	ui.ukh.cap_period	사용한 가격 상한 기간: {period}.
+@id	ui.ukh.lisa_too_high	Lifetime ISA는 450,000 GBP를 넘는 주택에는 쓸 수 없습니다.
+@id	ui.ukh.share_price	귀하의 지분 가격
+@id	ui.ukh.deposit	선납금
+@id	ui.ukh.shared_monthly	월 대출 상환액, 집세, 관리비
+@id	ui.ukh.unusual_share	지분이 통상적인 25 %에서 75 % 범위를 벗어납니다.
+@id	ui.ukh.period.2026	2026년 10월 1일부터 12월 31일까지
+@id	ui.ukh.period.2027	2027년 1월 1일부터 3월 31일까지

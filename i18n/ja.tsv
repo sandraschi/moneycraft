@@ -1139,7 +1139,7 @@
 @id	ui.plan.house.plan.house	家を建てる、または買う
 @id	ui.plan.house.plan.inherited	相続した家をどうするか決める
 @id	ui.plan.house.topics.title	あなたに関係する項目
-@id	ui.plan.house.topics.hint	「予定」と表示された項目はまだ作られていません。回答はそのために保存されます。
+@id	ui.plan.house.topics.hint	各項目にはそれぞれのセクションがあります。このタブの上部にあるバーで選んでください。
 @id	ui.plan.house.topic.ready	このタブ
 @id	ui.plan.house.topic.planned	予定
 @id	ui.plan.house.topic.monthly_cost	毎月の費用
@@ -1713,3 +1713,196 @@
 @id	ui.buy.inside	範囲内
 @id	ui.buy.outside	範囲外
 @id	ui.buy.note	全期間を固定金利とした概算です。銀行は独自の基準で判断します。これはオファーでも助言でもありません。
+@id	ui.rb.step.method	両者は同じ金額から始めます。毎月、支払いが少ないほうが、その差額を入力した利回りで積み立てます。資産は現在の貨幣価値で示します。すべての年に同じ利回りと同じ上昇率を使います。これは予測ではありません。
+@id	ui.rb.step.at_rent_rise	Mietrechtsgesetz(賃貸借法)の適用範囲にある家賃は、4月1日にのみ、前年のインフレ率の分だけ引き上げることができます。3 %を超える部分は半分だけ算入されます。家賃上限の対象となる住まいでは、2027年4月1日の引き上げは2 %が上限です。非営利住宅は独自の法律に従います。
+@id	ui.rb.step.at_sale_tax	住まいの売却益には30 %の税がかかります(Immobilienertragsteuer、不動産収益税)。購入から売却まで少なくとも2年間途切れずに主たる住居であった場合、または直近10年のうち5年間主たる住居であった場合は、税はかかりません。ここでは売却にかかる税を算入していません。
+@id	ui.inh.step.plain	3つの道筋にはあなたの数字を使います。家賃にかかる所得税、後の売却にかかる税、評価の費用は計算しません。売却で得たお金は、利回りのない現金として数えます。相続人の間の分割は扱いません。
+@id	ui.inh.step.at_transfer	相続または家族内の譲渡は、市場価値ではなくGrundstueckswert(土地価値)に対して段階的に課税されます。最初の250,000に0.5 %、次の150,000に2 %、それを超える部分に3.5 %です。同じ人からの直近5年間の取得は合算されます。Grundstueckswertの入力がない場合は市場価値を使いますが、それでは高すぎます。
+@id	ui.inh.step.at_rent_tax	家賃は所得税の対象となる所得です。賃貸している建物については、相続人が前の所有者の減価償却を引き継ぎます(原則として年1.5 %)。税額はあなたのほかの所得によって変わり、ここでは計算しません。
+@id	ui.inh.step.at_sale	売却には利益の30 %の税がかかります。亡くなった人の主たる住居の免除は相続人に引き継がれません。相続人は、直近10年のうち5年間主たる住居であったという規定を使うことができます。
+@id	ui.rb.step.us_sale	主たる住まいの売却益は、直近5年のうち少なくとも24か月所有し、かつ住んでいた場合、250,000 USDまで非課税です(夫婦合算申告では500,000 USD)。ここでは売却にかかる税も住宅ローン利息の控除も算入していません。
+@id	ui.inh.step.us_basis	相続した不動産の取得価額(basis)は、原則として死亡日の公正な市場価値です。そのため、直後に売却しても利益はわずかです。賃貸している住まいは27.5年の定額法で減価償却します。土地は減価償却しません。
+@id	ui.inh.step.us_estate	遺産税と相続税は一部が州法で、計算しません。米国については譲渡にかかる費用を計算しません。
+@id	ui.rb.step.uk_sale	所有していた全期間にわたって唯一の主たる住まいであった住まいには、Capital Gains Tax(キャピタルゲイン税)はかかりません(Private Residence Relief)。ここでは売却にかかる税を算入していません。
+@id	ui.inh.step.uk_unread	英国のInheritance Tax(相続税)と、相続した住まいについての税の規則は、このアプリでは調べていません。入力した数字だけを使います。
+@id	ui.proj.step.house	接続負担金と開発負担金は市町村が定めます。土地を買う前に問い合わせて、諸費用に入力してください。州の住宅補助はここには組み込まれていません。
+@id	ui.proj.step.typed	予算、予備費、諸費用、負担金はあなたの数字です。1平方メートルあたりの建築費も補助も計算しません。建築中の利息は、入居までの月数にわたってローンを均等に引き出すと仮定しています。
+@id	ui.vie.cond.age	18歳以上
+@id	ui.vie.cond.residence	ウィーンに主たる住居を2年以上
+@id	ui.vie.cond.status	オーストリア、EU、EEAまたはスイスの国籍、認定難民、または在留資格Daueraufenthalt EU(EU長期在留)
+@id	ui.vie.cond.income	世帯収入が上限以下
+@id	ui.vie.cond.tenancy	不適切な行為を理由に裁判所が終了させた賃貸借がなく、重大な家賃滞納もない
+@id	ui.vie.step.no_promise	この一覧は、公表されている条件にあなたの回答を照らしたものです。決定ではありません。Wohnberatung Wien(ウィーン住宅相談所)が、すべての申請を証明書類で審査します。
+@id	ui.vie.step.points	2026年9月22日から、加点によって順位が決まります。たとえば、ウィーンでの長い居住、過密な住まい、25歳未満で自分名義の賃貸借がないこと、ひとり親、まもなく終了する賃貸借などです。どの点にも証明が必要です。点数はここでは計算しません。
+@id	ui.vie.step.together	夫婦と登録パートナーは一緒に申請しなければなりません。申請する住まいの家賃は、世帯収入の50 %までです。
+@id	ui.vie.step.confirm	12か月ごとにデータを確認しなければなりません。住まいを得た後、3年間は新しいチケットを取得できません。
+@id	ui.vie.step.vienna_only	これはウィーン市の規則です。オーストリアのほかの州には独自の規則があり、ここには組み込まれていません。
+@id	ui.coop.step.refund	賃貸借が終わると、入居時負担金は8週間以内に返されます。ただし、建物が最初に使用されてからの1年ごとに1 %が差し引かれます。これは家賃の前払いであり、利息は付きません。
+@id	ui.coop.step.buy_option	40 m2を超える補助付きの住まいの多くでは、借主は賃貸借の5年後から20年後までの間に購入を申し出ることができます。その場合、住宅協会は3か月以内に固定価格を提示しなければなりません。あなたの住まいにこの権利があるかどうかは、契約書に書かれています。
+@id	ui.coop.step.city_loan	ウィーン市は、入居時負担金のためのお金を1 %の利息で貸し付けます。返済は半年ごとで、期間は10年、15年、20年または25年です。収入の上限があり、建物は築25年以内でなければならず、契約の署名から3か月以内に申請しなければなりません。まだ残っている額は、退去時に支払期限となります。
+@id	ui.coop.step.plain_sums	金額は各年の貨幣価値によるもので、インフレも、拘束されているお金の利回りも含みません。ウィーンのみです。ほかの州には独自の補助があります。
+@id	ui.ukh.step.council_tax	Council Taxは、各council(地方自治体)が区分(band)ごとに定めます。区分は1991年4月1日時点の住まいの価値で決まります。councilのページにある年額を入力してください。入力がない場合は、計算例として、その区分のWandsworthの2026/27年度の額を使います。これはイングランドで最も低い額なので、ほとんどの請求額はこれより高くなります。住まいに成人が1人だけの場合は25 %引きです。
+@id	ui.ukh.step.cap	エネルギーは、Direct Debit払いのOfgemの価格上限(price cap)で計算します。イングランド、スコットランド、ウェールズの平均です。単価に使用量を掛け、1日あたりの基本料金(standing charge)を加えます。Ofgemは3か月ごとに上限を定めるので、ある期間の価格による1年分は概算です。固定料金プランのほうが安いことがあります。
+@id	ui.ukh.step.leasehold	借地権付きの住戸(leasehold)には管理費(service charge)がかかり、多くの場合、地代(ground rent)もかかります。どちらも賃借契約書(lease)と建物の年間予算に記載されています。それらを入力してください。購入する前に、直近3年分の管理費の決算書を求めてください。
+@id	ui.ukh.step.lisa	Lifetime ISAには、50歳になるまで年に4,000 GBPまで入金でき、25 %が上乗せされます。上乗せは年に最大1,000 GBPです。40歳になる前に開設しなければなりません。初めての住まいには、最初の入金から12か月後以降に、価格450,000 GBPまでの住まいにのみ使えます。それ以外の引き出しには25 %の費用がかかります。
+@id	ui.ukh.step.shared	共有持分購入(shared ownership)では、通常25 %から75 %の持分を購入し、残りの部分に家賃を支払います。頭金は通常、持分の5 %から10 %です。後で持分を買い増すと、家賃が下がります。
+@id	ui.ukh.step.social	公営住宅(council housing):地元のcouncilを通じて申請します。councilごとに独自の規則と、点数制または区分制(banding)があります。待機リストがあるのが普通で、住まいが得られる保証はありません。ここにはチェックリストを組み込んでいません。スコットランド、ウェールズ、北アイルランドは組み込まれていません。
+@id	ui.proj.step.at_plan	完成前に購入する住戸については、各建築段階で支払期限となる上限額が法律で定められています(Ratenplan AまたはB、分割払い計画。契約で定めます)。開発業者が保証を出さない限り、少なくとも2 %が引き渡し後3年間留保されます。支払いは、その段階に達したときにのみ期限となります。
+@id	ui.proj.stage.start	着工
+@id	ui.proj.stage.shell	躯体と屋根の完成
+@id	ui.proj.stage.installations	設備の粗工事の完成
+@id	ui.proj.stage.facade	外壁と窓の完成
+@id	ui.proj.stage.ready	入居可能
+@id	ui.proj.stage.complete	施設全体の完成
+@id	ui.proj.stage.rest	引き渡しから3年後
+@id	ui.plan.house.sec.home	あなたの住まい
+@id	ui.plan.house.sec.moving	引っ越しとエネルギー
+@id	ui.plan.house.sec.buying	購入
+@id	ui.plan.house.sec.rent_or_buy	賃貸か購入か
+@id	ui.plan.house.sec.local_at	ウィーン:公営と協同組合
+@id	ui.plan.house.sec.local_uk	ロンドンとイングランド
+@id	ui.plan.house.sec.building	新築と一戸建て
+@id	ui.plan.house.sec.inherited	相続した住まい
+@id	ui.rb.title	賃貸か購入かの長期比較
+@id	ui.rb.intro	借りる人と買う人の資産を、年ごとに、現在の貨幣価値で示します。率はすべてあなたが設定します。予測は一切しません。
+@id	ui.rb.rent	現在の1か月あたりの家賃
+@id	ui.rb.rent_rise	家賃の年間上昇率
+@id	ui.rb.owner_costs	所有者の維持費と修繕積立、1か月あたり
+@id	ui.rb.value_growth	住まいの価値の年間上昇率
+@id	ui.rb.return	積み立てたお金の年間利回り
+@id	ui.rb.tax	その利回りにかかる税
+@id	ui.rb.inflation	年間インフレ率
+@id	ui.rb.years	見通す年数
+@id	ui.rb.selling	売却費用、価値に対する割合
+@id	ui.rb.from_buy	価格、自己資金、金利、期間、諸費用は「購入」セクションから取得します。
+@id	ui.rb.need_price	先に「購入」セクションで価格を入力してください。
+@id	ui.rb.result_title	借りる人と買う人の比較
+@id	ui.rb.overtake	購入が賃貸を上回る時期
+@id	ui.rb.overtake_year	{year}年目
+@id	ui.rb.overtake_never	この期間内にはなし
+@id	ui.rb.buyer_ahead	期末に買う人が上回る額
+@id	ui.rb.renter_ahead	期末に借りる人が上回る額
+@id	ui.rb.after	{years}年後
+@id	ui.rb.pair	借りる人{renter}、買う人{buyer}
+@id	ui.rb.cases	価値上昇の3つのケース:期末の買う人から借りる人を引いた額
+@id	ui.rb.case.lower	1ポイント低い
+@id	ui.rb.case.typed	入力どおり
+@id	ui.rb.case.higher	1ポイント高い
+@id	ui.rb.strongest	1ポイント増やしたときに結果が最も大きく動くのは{input}です。
+@id	ui.proj.title	新築住戸または住宅建築プロジェクト
+@id	ui.proj.intro	完成前に購入する住戸の場合は、その価格を入力してください。一戸建ての場合は、住戸の価格を0のままにして、土地と建築予算を入力してください。
+@id	ui.proj.flat_price	新築住戸の価格
+@id	ui.proj.land	土地の価格
+@id	ui.proj.budget	建築予算
+@id	ui.proj.reserve	超過に備える予備費、予算に対する割合
+@id	ui.proj.side	諸費用と接続負担金
+@id	ui.proj.months	入居までの月数
+@id	ui.proj.rent	それまでの1か月あたりの家賃
+@id	ui.proj.running	入居後の1か月あたりの維持費
+@id	ui.proj.commute	入居後の1か月あたりの追加の通勤費
+@id	ui.proj.plan	契約の支払い計画
+@id	ui.proj.result_title	現金、二重の住居費、その後の月額
+@id	ui.proj.need	住戸の価格、または土地の価格と建築予算を入力してください。
+@id	ui.proj.reserve_sum	超過に備える予備費
+@id	ui.proj.total	予備費と諸費用を含む合計
+@id	ui.proj.rent_until	入居までの家賃
+@id	ui.proj.interest_building	建築中のローン利息
+@id	ui.proj.double	入居までの二重の住居費
+@id	ui.proj.monthly_after	入居後の月額、通勤費込み
+@id	ui.proj.stages	各段階で支払期限となる上限額
+@id	ui.inh.title	相続した住まい
+@id	ui.inh.intro	住む、貸す、売る。あなたの数字による3つの道筋を並べて示します。
+@id	ui.inh.value	住まい全体の市場価値
+@id	ui.inh.tax_value	住まい全体のGrundstueckswert(土地価値)
+@id	ui.inh.share	あなたの持分
+@id	ui.inh.loan	あなたの持分に残るローン
+@id	ui.inh.keeping	保有にかかる1か月あたりの費用、ローン返済を含む
+@id	ui.inh.renovation	改修予算
+@id	ui.inh.rent	得られる見込みの1か月あたりの家賃
+@id	ui.inh.current	現在の1か月あたりの住居費
+@id	ui.inh.family	私は家族の範囲に入る(配偶者、パートナー、子、孫、兄弟姉妹、姪、甥)
+@id	ui.inh.result_title	3つの道筋
+@id	ui.inh.need	先に市場価値を入力してください。
+@id	ui.inh.transfer_tax	あなたの持分にかかるGrunderwerbsteuer(不動産取得税)
+@id	ui.inh.not_calculated	計算していません
+@id	ui.inh.register	土地登記簿の手数料
+@id	ui.inh.register_at_most	土地登記簿の手数料、上限
+@id	ui.inh.path.live	住む
+@id	ui.inh.path.let	貸す
+@id	ui.inh.path.sell	売る
+@id	ui.inh.cash_first	最初に必要な現金
+@id	ui.inh.monthly	現在と比べた1か月あたりのお金
+@id	ui.inh.wealth	年数経過後の資産
+@id	ui.vie.title	ウィーン:Wiener Wohn-Ticket
+@id	ui.vie.intro	ウィーンの市営住宅または補助付き住宅について公表されている条件に、あなたの回答を照らします。どこにも送信されません。
+@id	ui.vie.age	あなたの年齢
+@id	ui.vie.years	ウィーンに途切れず主たる住居を置いている年数
+@id	ui.vie.household	その住まいに住む人数
+@id	ui.vie.income	世帯の年間手取り収入
+@id	ui.vie.income_hint	世帯全員の13か月目と14か月目の給与を含めてください。
+@id	ui.vie.status	オーストリア、EU、EEAまたはスイスの国籍、認定難民、またはDaueraufenthalt EU
+@id	ui.vie.trouble	直近5年間に不適切な行為を理由に裁判所が終了させた賃貸借、または重大な家賃滞納
+@id	ui.vie.not_said	未回答
+@id	ui.vie.yes	はい
+@id	ui.vie.no	いいえ
+@id	ui.vie.result_title	条件を1つずつ
+@id	ui.vie.met	満たしている
+@id	ui.vie.not_met	満たしていない
+@id	ui.vie.cannot_tell	判断できない
+@id	ui.vie.limit	{year}年のこの世帯の収入上限:手取りで年{limit}。
+@id	ui.vie.no_table	{year}年の数字はありません。
+@id	ui.vie.summary	満たしている{met}、満たしていない{not_met}、未確定{open}
+@id	ui.coop.title	協同組合住宅(Genossenschaftswohnung)
+@id	ui.coop.intro	非営利の住宅協会の住まいに年数を通じてかかる費用と、入居時負担金のうち戻ってくる部分です。
+@id	ui.coop.contribution	入居時負担金(Finanzierungsbeitrag)
+@id	ui.coop.charge	維持費込みの月額料金
+@id	ui.coop.charge_rise	月額料金の年間上昇率
+@id	ui.coop.years	住む予定の年数
+@id	ui.coop.building_age	入居時の建物の築年数
+@id	ui.coop.city_loan	入居時負担金のための市の貸付
+@id	ui.coop.city_loan_years	市の貸付の期間(年)
+@id	ui.coop.private_rent	維持費込みの同等の民間家賃、1か月あたり
+@id	ui.coop.result_title	年数を通じた費用
+@id	ui.coop.cash_first	初日に必要な自分のお金
+@id	ui.coop.charges_total	年数を通じた月額料金の合計
+@id	ui.coop.refund	退去時に返される額
+@id	ui.coop.written_down	償却され、返されない額
+@id	ui.coop.loan_payment	市の貸付、半年ごとの返済
+@id	ui.coop.loan_interest	市の貸付、年数を通じた利息
+@id	ui.coop.loan_open	市の貸付、退去時の残高
+@id	ui.coop.cost_total	費用の合計
+@id	ui.coop.cost_monthly	1か月あたりの平均費用
+@id	ui.coop.private_total	同じ年数の民間家賃
+@id	ui.coop.saved	民間家賃より安い額
+@id	ui.coop.dearer	民間家賃より高い額
+@id	ui.ukh.title	イングランドの住まい:追加の費用
+@id	ui.ukh.intro	Council Tax、借地権付き住戸(leasehold)の費用、価格上限でのエネルギー費用に加え、Lifetime ISAのボーナスと共有持分購入(shared ownership)の住まいです。Stamp Duty Land Taxは「購入」セクションにあります。
+@id	ui.ukh.council_tax	年間のCouncil Tax、councilの額
+@id	ui.ukh.band	区分(band)、まだ額がない場合
+@id	ui.ukh.single	住まいに住む成人は1人だけ
+@id	ui.ukh.service	年間の管理費(service charge)
+@id	ui.ukh.ground_rent	年間の地代(ground rent)
+@id	ui.ukh.electricity	年間の電気使用量
+@id	ui.ukh.gas	年間のガス使用量
+@id	ui.ukh.lisa	Lifetime ISAへの年間入金額
+@id	ui.ukh.shared_title	共有持分購入(shared ownership)
+@id	ui.ukh.full_price	住まいの全体価格
+@id	ui.ukh.share	購入する持分
+@id	ui.ukh.deposit_share	頭金、持分に対する割合
+@id	ui.ukh.shared_rent	残りの部分の1か月あたりの家賃
+@id	ui.ukh.result_title	年額と月額
+@id	ui.ukh.council_year	年間のCouncil Tax
+@id	ui.ukh.council_wandsworth	年間のCouncil Tax(Wandsworth 2026/27、計算例)
+@id	ui.ukh.leasehold_year	年間の管理費と地代
+@id	ui.ukh.electricity_year	価格上限での年間の電気料金
+@id	ui.ukh.gas_year	価格上限での年間のガス料金
+@id	ui.ukh.monthly	これらの費用の月額
+@id	ui.ukh.lisa_bonus	Lifetime ISAの年間ボーナス
+@id	ui.ukh.cap_period	使用した価格上限の期間:{period}。
+@id	ui.ukh.lisa_too_high	Lifetime ISAは、450,000 GBPを超える住まいには使えません。
+@id	ui.ukh.share_price	あなたの持分の価格
+@id	ui.ukh.deposit	頭金
+@id	ui.ukh.shared_monthly	1か月あたりのローン、家賃、管理費
+@id	ui.ukh.unusual_share	持分が通常の25 %から75 %の範囲外です。
+@id	ui.ukh.period.2026	2026年10月1日から12月31日
+@id	ui.ukh.period.2027	2027年1月1日から3月31日

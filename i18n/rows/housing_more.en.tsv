@@ -1,0 +1,194 @@
+ui.rb.step.method	Both start with the same money. Each month the one who pays less puts the difference aside at the typed return. Wealth is shown in today's money. One return and one growth rate for every year: this is no forecast.
+ui.rb.step.at_rent_rise	Rents in the scope of the Mietrechtsgesetz may rise only on 1 April, by the inflation of the year before; the part above 3 % counts only half. For flats under the rent limits the rise of 1 April 2027 is capped at 2 %. Non-profit housing follows its own law.
+ui.rb.step.at_sale_tax	The gain from selling a home is taxed at 30 % (Immobilienertragsteuer). No tax is due if it was your main residence without a break for at least two years from purchase to sale, or for five of the last ten years. No tax on a sale is counted here.
+ui.inh.step.plain	The three paths use your figures. Income tax on the rent, tax on a later sale and the cost of a valuation are not worked out. Sold money is counted as cash without a return. No division among heirs.
+ui.inh.step.at_transfer	An inheritance or a transfer within the family is taxed in steps on the Grundstueckswert, not on the market value: 0.5 % on the first 250,000, 2 % on the next 150,000, 3.5 % above. Acquisitions from the same person in the last five years are added up. Without a typed Grundstueckswert the market value is used, which is too high.
+ui.inh.step.at_rent_tax	Rent is income under income tax. For a let building the heir carries on the depreciation of the person before (1.5 % a year as a rule). The tax depends on your other income and is not worked out here.
+ui.inh.step.at_sale	A sale is taxed at 30 % of the gain. The main-residence exemption of the person who died does not pass to the heir; the heir can use the rule of five years of main residence within the last ten.
+ui.rb.step.us_sale	Up to 250,000 USD of gain on a main home is free of tax (500,000 USD on a joint return) if you owned it and lived in it for at least 24 months of the last 5 years. No tax on a sale and no mortgage interest deduction is counted here.
+ui.inh.step.us_basis	The basis of inherited property is as a rule its fair market value on the date of death, so a sale soon after shows little gain. A let home is depreciated straight-line over 27.5 years; land is not depreciated.
+ui.inh.step.us_estate	Estate and inheritance taxes are partly state law and are not worked out. Transfer costs are not worked out for the USA.
+ui.rb.step.uk_sale	No Capital Gains Tax is due on a home that was your only and main home for all the time you owned it (Private Residence Relief). No tax on a sale is counted here.
+ui.inh.step.uk_unread	Inheritance Tax and the tax rules for an inherited home in the United Kingdom have not been read for this app. Only your typed figures are used.
+ui.proj.step.house	Connection and development charges are set by the municipality: ask for them before you buy the plot and type them into the side costs. Housing subsidies of the provinces are not built here.
+ui.proj.step.typed	Budget, reserve, side costs and charges are your figures; no building cost per square metre and no subsidy is worked out. Interest while building assumes the loan is drawn evenly over the months until you move in.
+ui.vie.cond.age	At least 18 years old
+ui.vie.cond.residence	Main residence in Vienna for at least 2 years
+ui.vie.cond.status	Austrian, EU, EEA or Swiss citizen, recognised refugee, or residence title Daueraufenthalt EU
+ui.vie.cond.income	Household income not above the limit
+ui.vie.cond.tenancy	No tenancy ended by a court for misconduct, no serious rent arrears
+ui.vie.step.no_promise	This list holds your answers against the published conditions. It is no decision: Wohnberatung Wien checks every application with proof.
+ui.vie.step.points	Since 22 September 2026 bonus points decide the ranking: for example for long residence in Vienna, overcrowding, being under 25 without a tenancy of your own, single parents, or a tenancy that is about to end. Every point needs proof. The points are not worked out here.
+ui.vie.step.together	Married couples and registered partners must apply together. The rent of a flat you apply for may be at most 50 % of the household income.
+ui.vie.step.confirm	You must confirm your data every 12 months. After you get a flat you cannot get a new ticket for 3 years.
+ui.vie.step.vienna_only	These are the rules of the city of Vienna. The other Austrian provinces have their own rules, which are not built here.
+ui.coop.step.refund	When the tenancy ends the entry contribution is paid back within eight weeks, less 1 % for each year since the building was first used. It is a prepayment of rent and earns no interest.
+ui.coop.step.buy_option	For many subsidised flats over 40 m2 the tenant may ask to buy after 5 and up to 20 years of the tenancy; the association must then offer a fixed price within three months. Whether your flat has this right is in the contract.
+ui.coop.step.city_loan	The city of Vienna lends money for the entry contribution at 1 % interest, repaid half-yearly over 10, 15, 20 or 25 years. Income limits apply, the house may be at most 25 years old, and you must apply within 3 months of signing. What is still owed is due when you move out.
+ui.coop.step.plain_sums	Sums are in the money of each year, without inflation and without a return on the money tied up. Vienna only: the other provinces have their own subsidies.
+ui.ukh.step.council_tax	Council Tax is set by each council for each band; the band comes from the home's value on 1 April 1991. Type the yearly figure from your council's page. Without one, the 2026/27 charge of Wandsworth for the band is used as a worked case; it is the lowest in England, so most bills are higher. One adult in the home gets 25 % off.
+ui.ukh.step.cap	Energy is worked out at the Ofgem price cap for Direct Debit, the average for England, Scotland and Wales: unit rate times your use plus the daily standing charge. Ofgem sets the cap every 3 months, so a year at one period's prices is an estimate. A fixed tariff can be cheaper.
+ui.ukh.step.leasehold	A leasehold flat carries a service charge and often a ground rent. Both are in the lease and the yearly budget of the building; type them. Ask for the last three years of service charge accounts before you buy.
+ui.ukh.step.lisa	A Lifetime ISA takes up to 4,000 GBP a year until you are 50 and adds 25 %, at most 1,000 GBP a year. You must open it before you are 40. For a first home it can be used from 12 months after the first payment and only up to a price of 450,000 GBP; other withdrawals cost 25 %.
+ui.ukh.step.shared	With shared ownership you buy a share, usually between 25 % and 75 %, and pay rent on the rest. The deposit is usually 5 % to 10 % of the share. Buying more shares later lowers the rent.
+ui.ukh.step.social	Council housing: you apply through your local council, each council has its own rules and a points or banding system, and a waiting list is usual with no guarantee of a home. No checklist is built here. Scotland, Wales and Northern Ireland are not built.
+ui.proj.step.at_plan	For a flat bought before completion the law names the most that may fall due at each building stage (Ratenplan A or B, set in the contract). At least 2 % is kept back for three years after handover unless the developer gives a guarantee. Payments are due only when the stage is reached.
+ui.proj.stage.start	Start of building
+ui.proj.stage.shell	Shell and roof finished
+ui.proj.stage.installations	Rough installations finished
+ui.proj.stage.facade	Facade and windows finished
+ui.proj.stage.ready	Ready to move in
+ui.proj.stage.complete	Whole complex finished
+ui.proj.stage.rest	Three years after handover
+ui.plan.house.topics.hint	Each part has its own section. Pick it in the bar at the top of this tab.
+ui.plan.house.sec.home	Your home
+ui.plan.house.sec.moving	Moving and energy
+ui.plan.house.sec.buying	Buying
+ui.plan.house.sec.rent_or_buy	Rent or buy
+ui.plan.house.sec.local_at	Vienna: public and cooperative
+ui.plan.house.sec.local_uk	London and England
+ui.plan.house.sec.building	New build and house
+ui.plan.house.sec.inherited	Inherited home
+ui.rb.title	Rent or buy over time
+ui.rb.intro	The wealth of a renter and of a buyer, year by year, in today's money. You set every rate; nothing is forecast.
+ui.rb.rent	Rent today, per month
+ui.rb.rent_rise	Rent rise per year
+ui.rb.owner_costs	Owner's running costs and repair reserve, per month
+ui.rb.value_growth	Growth of the home's value per year
+ui.rb.return	Return on money put aside, per year
+ui.rb.tax	Tax on that return
+ui.rb.inflation	Inflation per year
+ui.rb.years	Years to look ahead
+ui.rb.selling	Selling costs, share of the value
+ui.rb.from_buy	Price, own funds, interest rate, term and side costs come from the section "Buying".
+ui.rb.need_price	Type a price in the section "Buying" first.
+ui.rb.result_title	Renter and buyer side by side
+ui.rb.overtake	Buying overtakes renting
+ui.rb.overtake_year	in year {year}
+ui.rb.overtake_never	not in this period
+ui.rb.buyer_ahead	Buyer ahead at the end by
+ui.rb.renter_ahead	Renter ahead at the end by
+ui.rb.after	After {years} years
+ui.rb.pair	renter {renter}, buyer {buyer}
+ui.rb.cases	Three cases of value growth: buyer minus renter at the end
+ui.rb.case.lower	One point less
+ui.rb.case.typed	As typed
+ui.rb.case.higher	One point more
+ui.rb.strongest	One more point moves the result most for: {input}.
+ui.proj.title	New-build flat or house project
+ui.proj.intro	For a flat bought before completion type its price. For a house leave the flat price at zero and type land and building budget.
+ui.proj.flat_price	Price of the new-build flat
+ui.proj.land	Price of the plot
+ui.proj.budget	Building budget
+ui.proj.reserve	Reserve for overrun, share of the budget
+ui.proj.side	Side costs and connection charges
+ui.proj.months	Months until you move in
+ui.proj.rent	Rent until then, per month
+ui.proj.running	Running costs after moving in, per month
+ui.proj.commute	Extra commute after moving in, per month
+ui.proj.plan	Payment plan in the contract
+ui.proj.result_title	Cash, two housing costs and the month after
+ui.proj.need	Type a flat price, or a plot price and a building budget.
+ui.proj.reserve_sum	Reserve for overrun
+ui.proj.total	Total with reserve and side costs
+ui.proj.rent_until	Rent until you move in
+ui.proj.interest_building	Loan interest while building
+ui.proj.double	Two housing costs until you move in
+ui.proj.monthly_after	Per month after moving in, with commute
+ui.proj.stages	The most that may fall due at each stage
+ui.inh.title	Inherited home
+ui.inh.intro	Live in it, let it or sell it: three paths with your figures, side by side.
+ui.inh.value	Market value of the whole home
+ui.inh.tax_value	Grundstueckswert of the whole home
+ui.inh.share	Your share
+ui.inh.loan	Loan left on your share
+ui.inh.keeping	Costs of keeping it, per month, loan payments included
+ui.inh.renovation	Renovation budget
+ui.inh.rent	Rent it could earn, per month
+ui.inh.current	What you pay for housing today, per month
+ui.inh.family	I am in the family group (spouse, partner, children, grandchildren, siblings, nieces, nephews)
+ui.inh.result_title	Three paths
+ui.inh.need	Type the market value first.
+ui.inh.transfer_tax	Grunderwerbsteuer on your share
+ui.inh.not_calculated	not calculated
+ui.inh.register	Land register fee
+ui.inh.register_at_most	Land register fee, at most
+ui.inh.path.live	Live in it
+ui.inh.path.let	Let it
+ui.inh.path.sell	Sell it
+ui.inh.cash_first	Cash needed first
+ui.inh.monthly	Money per month against today
+ui.inh.wealth	Wealth after the years
+ui.vie.title	Vienna: Wiener Wohn-Ticket
+ui.vie.intro	Your answers against the published conditions for a municipal or subsidised flat in Vienna. Nothing is sent anywhere.
+ui.vie.age	Your age
+ui.vie.years	Years of main residence in Vienna without a break
+ui.vie.household	Persons who will live in the flat
+ui.vie.income	Net household income per year
+ui.vie.income_hint	Count the 13th and 14th salary of everyone in the household.
+ui.vie.status	Austrian, EU, EEA or Swiss citizen, recognised refugee, or Daueraufenthalt EU
+ui.vie.trouble	A tenancy ended by a court for misconduct in the last five years, or serious rent arrears
+ui.vie.not_said	not said
+ui.vie.yes	yes
+ui.vie.no	no
+ui.vie.result_title	The conditions one by one
+ui.vie.met	Met
+ui.vie.not_met	Not met
+ui.vie.cannot_tell	Cannot tell
+ui.vie.limit	Income limit for this household in {year}: {limit} net per year.
+ui.vie.no_table	No figures for {year}.
+ui.vie.summary	{met} met, {not_met} not met, {open} open
+ui.coop.title	Cooperative flat (Genossenschaftswohnung)
+ui.coop.intro	What a flat of a non-profit housing association costs over the years, with the part of the entry contribution that comes back.
+ui.coop.contribution	Entry contribution (Finanzierungsbeitrag)
+ui.coop.charge	Monthly charge with running costs
+ui.coop.charge_rise	Rise of the charge per year
+ui.coop.years	Years you plan to stay
+ui.coop.building_age	Age of the building when you move in, in years
+ui.coop.city_loan	City loan for the entry contribution
+ui.coop.city_loan_years	Term of the city loan in years
+ui.coop.private_rent	Comparable private rent with running costs, per month
+ui.coop.result_title	Cost over the years
+ui.coop.cash_first	Own money on day one
+ui.coop.charges_total	Charges over the years
+ui.coop.refund	Paid back when you move out
+ui.coop.written_down	Written down, not paid back
+ui.coop.loan_payment	City loan, payment every half year
+ui.coop.loan_interest	City loan, interest over the years
+ui.coop.loan_open	City loan still owed when you move out
+ui.coop.cost_total	Cost in all
+ui.coop.cost_monthly	Cost per month on average
+ui.coop.private_total	Private rent over the same years
+ui.coop.saved	Cheaper than the private rent by
+ui.coop.dearer	Dearer than the private rent by
+ui.ukh.title	A home in England: the extra costs
+ui.ukh.intro	Council Tax, leasehold charges and energy at the price cap, plus the Lifetime ISA bonus and a shared ownership home. Stamp Duty Land Tax is in the section "Buying".
+ui.ukh.council_tax	Council Tax per year, from your council
+ui.ukh.band	Band, if you have no figure yet
+ui.ukh.single	Only one adult lives in the home
+ui.ukh.service	Service charge per year
+ui.ukh.ground_rent	Ground rent per year
+ui.ukh.electricity	Electricity use per year
+ui.ukh.gas	Gas use per year
+ui.ukh.lisa	Paid into a Lifetime ISA per year
+ui.ukh.shared_title	Shared ownership
+ui.ukh.full_price	Full price of the home
+ui.ukh.share	Share you buy
+ui.ukh.deposit_share	Deposit, share of your part
+ui.ukh.shared_rent	Rent on the rest, per month
+ui.ukh.result_title	Per year and per month
+ui.ukh.council_year	Council Tax per year
+ui.ukh.council_wandsworth	Council Tax per year (Wandsworth 2026/27, worked case)
+ui.ukh.leasehold_year	Service charge and ground rent per year
+ui.ukh.electricity_year	Electricity per year at the cap
+ui.ukh.gas_year	Gas per year at the cap
+ui.ukh.monthly	These costs per month
+ui.ukh.lisa_bonus	Lifetime ISA bonus per year
+ui.ukh.cap_period	Price cap period used: {period}.
+ui.ukh.lisa_too_high	A Lifetime ISA cannot be used for a home above 450,000 GBP.
+ui.ukh.share_price	Price of your share
+ui.ukh.deposit	Deposit
+ui.ukh.shared_monthly	Loan, rent and service charge per month
+ui.ukh.unusual_share	The share is outside the usual 25 % to 75 %.
+ui.ukh.period.2026	1 October to 31 December 2026
+ui.ukh.period.2027	1 January to 31 March 2027

@@ -1140,7 +1140,7 @@
 @id	ui.plan.house.plan.house	Construir o comprar una casa
 @id	ui.plan.house.plan.inherited	Decidir sobre una vivienda heredada
 @id	ui.plan.house.topics.title	Lo que importa en su caso
-@id	ui.plan.house.topics.hint	Las partes marcadas «previsto» aún no están hechas. Sus respuestas se guardan para ellas.
+@id	ui.plan.house.topics.hint	Cada parte tiene su propia sección. Elíjala en la barra de la parte superior de esta pestaña.
 @id	ui.plan.house.topic.ready	en esta pestaña
 @id	ui.plan.house.topic.planned	previsto
 @id	ui.plan.house.topic.monthly_cost	Coste mensual
@@ -1714,3 +1714,196 @@
 @id	ui.buy.inside	Dentro
 @id	ui.buy.outside	Fuera
 @id	ui.buy.note	Una estimación con un tipo fijo durante todo el plazo. Un banco decide según sus propios criterios; esto no es una oferta ni un asesoramiento.
+@id	ui.rb.step.method	Ambos empiezan con el mismo dinero. Cada mes, quien paga menos aparta la diferencia con la rentabilidad escrita. El patrimonio se muestra en dinero de hoy. Una sola rentabilidad y una sola tasa de crecimiento para todos los años: esto no es una previsión.
+@id	ui.rb.step.at_rent_rise	Los alquileres sujetos a la Mietrechtsgesetz (ley de arrendamientos) solo pueden subir el 1 de abril, según la inflación del año anterior; la parte que supera el 3 % cuenta solo la mitad. Para los pisos sujetos a los límites de alquiler, la subida del 1 de abril de 2027 está limitada al 2 %. La vivienda sin ánimo de lucro sigue su propia ley.
+@id	ui.rb.step.at_sale_tax	La ganancia por la venta de una vivienda tributa al 30 % (Immobilienertragsteuer, impuesto sobre la ganancia inmobiliaria). No se debe impuesto si fue su residencia principal sin interrupción durante al menos dos años desde la compra hasta la venta, o durante cinco de los últimos diez años. Aquí no se cuenta ningún impuesto sobre una venta.
+@id	ui.inh.step.plain	Los tres caminos usan sus cifras. El impuesto sobre la renta por el alquiler, el impuesto sobre una venta posterior y el coste de una tasación no se calculan. El dinero de la venta se cuenta como efectivo sin rentabilidad. Sin reparto entre herederos.
+@id	ui.inh.step.at_transfer	Una herencia o una transmisión dentro de la familia tributa por tramos sobre el Grundstueckswert (valor fiscal del inmueble), no sobre el valor de mercado: 0.5 % sobre los primeros 250,000, 2 % sobre los siguientes 150,000, 3.5 % por encima. Las adquisiciones de la misma persona en los últimos cinco años se suman. Si no se escribe un Grundstueckswert se usa el valor de mercado, que es demasiado alto.
+@id	ui.inh.step.at_rent_tax	El alquiler es un ingreso sujeto al impuesto sobre la renta. En un edificio alquilado, el heredero continúa la amortización de la persona anterior (1.5 % al año por regla general). El impuesto depende de sus demás ingresos y no se calcula aquí.
+@id	ui.inh.step.at_sale	Una venta tributa al 30 % de la ganancia. La exención por residencia principal de la persona fallecida no pasa al heredero; el heredero puede usar la regla de cinco años de residencia principal dentro de los últimos diez.
+@id	ui.rb.step.us_sale	Hasta 250,000 USD de ganancia por una vivienda principal están libres de impuestos (500,000 USD en una declaración conjunta) si fue su propietario y vivió en ella durante al menos 24 meses de los últimos 5 años. Aquí no se cuenta ningún impuesto sobre una venta ni ninguna deducción de intereses hipotecarios.
+@id	ui.inh.step.us_basis	La base fiscal (basis) de un bien heredado es por regla general su valor justo de mercado en la fecha del fallecimiento, por lo que una venta poco después muestra poca ganancia. Una vivienda alquilada se amortiza linealmente en 27.5 años; el suelo no se amortiza.
+@id	ui.inh.step.us_estate	Los impuestos sobre el caudal hereditario y sobre las herencias son en parte derecho de cada estado y no se calculan. Los gastos de transmisión no se calculan para EE. UU.
+@id	ui.rb.step.uk_sale	No se debe Capital Gains Tax (impuesto sobre las ganancias de capital) por una vivienda que fue su única vivienda y su vivienda principal durante todo el tiempo en que fue su propietario (Private Residence Relief). Aquí no se cuenta ningún impuesto sobre una venta.
+@id	ui.inh.step.uk_unread	El Inheritance Tax (impuesto de sucesiones) y las normas fiscales para una vivienda heredada en el Reino Unido no se han consultado para esta aplicación. Solo se usan las cifras que ha escrito.
+@id	ui.proj.step.house	Las tasas de conexión y de urbanización las fija el municipio: pregunte por ellas antes de comprar la parcela y escríbalas en los gastos adicionales. Las ayudas a la vivienda de los estados federados no están incluidas aquí.
+@id	ui.proj.step.typed	El presupuesto, la reserva, los gastos adicionales y las tasas son sus cifras; no se calcula ningún coste de construcción por metro cuadrado ni ninguna ayuda. Los intereses durante la obra suponen que el préstamo se dispone de forma uniforme a lo largo de los meses hasta que usted se muda.
+@id	ui.vie.cond.age	Tener al menos 18 años
+@id	ui.vie.cond.residence	Residencia principal en Viena desde hace al menos 2 años
+@id	ui.vie.cond.status	Nacionalidad austriaca, de la UE, del EEE o suiza, refugiado reconocido o permiso de residencia Daueraufenthalt EU (residencia de larga duración UE)
+@id	ui.vie.cond.income	Ingresos del hogar no superiores al límite
+@id	ui.vie.cond.tenancy	Ningún arrendamiento terminado por un tribunal por mala conducta, ninguna deuda grave de alquiler
+@id	ui.vie.step.no_promise	Esta lista compara sus respuestas con las condiciones publicadas. No es una decisión: Wohnberatung Wien (servicio de asesoramiento de vivienda de Viena) comprueba cada solicitud con justificantes.
+@id	ui.vie.step.points	Desde el 22 de septiembre de 2026 los puntos de bonificación deciden el orden: por ejemplo por una larga residencia en Viena, por hacinamiento, por tener menos de 25 años sin un arrendamiento propio, para familias monoparentales o por un arrendamiento que está a punto de terminar. Cada punto requiere un justificante. Los puntos no se calculan aquí.
+@id	ui.vie.step.together	Los matrimonios y las parejas registradas deben presentar la solicitud juntos. El alquiler de un piso que solicite puede ser como máximo el 50 % de los ingresos del hogar.
+@id	ui.vie.step.confirm	Debe confirmar sus datos cada 12 meses. Después de obtener un piso no puede obtener un nuevo ticket durante 3 años.
+@id	ui.vie.step.vienna_only	Estas son las normas de la ciudad de Viena. Los demás estados federados de Austria tienen sus propias normas, que no están incluidas aquí.
+@id	ui.coop.step.refund	Cuando termina el arrendamiento, la aportación inicial se devuelve en un plazo de ocho semanas, menos el 1 % por cada año desde el primer uso del edificio. Es un pago anticipado de alquiler y no genera intereses.
+@id	ui.coop.step.buy_option	En muchos pisos subvencionados de más de 40 m2 el inquilino puede pedir la compra después de 5 y hasta 20 años de arrendamiento; la asociación debe entonces ofrecer un precio fijo en un plazo de tres meses. Si su piso tiene este derecho figura en el contrato.
+@id	ui.coop.step.city_loan	La ciudad de Viena presta dinero para la aportación inicial al 1 % de interés, que se devuelve semestralmente en 10, 15, 20 o 25 años. Se aplican límites de ingresos, el edificio puede tener como máximo 25 años y debe solicitarlo en un plazo de 3 meses desde la firma. Lo que aún se debe vence cuando usted deja el piso.
+@id	ui.coop.step.plain_sums	Las sumas están en dinero de cada año, sin inflación y sin rentabilidad del dinero inmovilizado. Solo Viena: los demás estados federados tienen sus propias ayudas.
+@id	ui.ukh.step.council_tax	El Council Tax lo fija cada municipio (council) para cada banda; la banda procede del valor de la vivienda el 1 de abril de 1991. Escriba la cifra anual de la página de su municipio. Si no hay ninguna, se usa como caso de ejemplo el importe de Wandsworth para la banda en 2026/27; es el más bajo de Inglaterra, por lo que la mayoría de las facturas son más altas. Un solo adulto en la vivienda obtiene un 25 % de descuento.
+@id	ui.ukh.step.cap	La energía se calcula con el tope de precios de Ofgem para Direct Debit, la media de Inglaterra, Escocia y Gales: precio por unidad por su consumo más el cargo fijo diario. Ofgem fija el tope cada 3 meses, por lo que un año a los precios de un solo periodo es una estimación. Una tarifa fija puede ser más barata.
+@id	ui.ukh.step.leasehold	Un piso en propiedad arrendada (leasehold) conlleva gastos de comunidad (service charge) y a menudo una renta del suelo (ground rent). Ambos figuran en el contrato de arrendamiento (lease) y en el presupuesto anual del edificio; escríbalos. Pida las cuentas de los gastos de comunidad de los últimos tres años antes de comprar.
+@id	ui.ukh.step.lisa	Una Lifetime ISA admite hasta 4,000 GBP al año hasta que usted cumpla 50 años y añade el 25 %, como máximo 1,000 GBP al año. Debe abrirla antes de cumplir 40 años. Para una primera vivienda puede usarse a partir de 12 meses después del primer pago y solo hasta un precio de 450,000 GBP; las demás retiradas cuestan el 25 %.
+@id	ui.ukh.step.shared	Con la propiedad compartida (shared ownership) usted compra una parte, normalmente entre el 25 % y el 75 %, y paga alquiler por el resto. La entrada suele ser del 5 % al 10 % de la parte. Comprar más partes después reduce el alquiler.
+@id	ui.ukh.step.social	Vivienda municipal (council housing): se solicita a través de su municipio, cada municipio tiene sus propias normas y un sistema de puntos o de bandas, y lo habitual es una lista de espera sin garantía de vivienda. Aquí no hay ninguna lista de comprobación. Escocia, Gales e Irlanda del Norte no están incluidos.
+@id	ui.proj.step.at_plan	Para un piso comprado antes de su terminación, la ley fija el máximo que puede vencer en cada fase de la obra (Ratenplan A o B, plan de pagos fijado en el contrato). Se retiene al menos el 2 % durante tres años después de la entrega, salvo que el promotor dé una garantía. Los pagos vencen solo cuando se alcanza la fase.
+@id	ui.proj.stage.start	Inicio de la obra
+@id	ui.proj.stage.shell	Estructura y tejado terminados
+@id	ui.proj.stage.installations	Instalaciones en bruto terminadas
+@id	ui.proj.stage.facade	Fachada y ventanas terminadas
+@id	ui.proj.stage.ready	Listo para entrar a vivir
+@id	ui.proj.stage.complete	Todo el conjunto terminado
+@id	ui.proj.stage.rest	Tres años después de la entrega
+@id	ui.plan.house.sec.home	Su vivienda
+@id	ui.plan.house.sec.moving	Mudanza y energía
+@id	ui.plan.house.sec.buying	Compra
+@id	ui.plan.house.sec.rent_or_buy	Alquilar o comprar
+@id	ui.plan.house.sec.local_at	Viena: pública y cooperativa
+@id	ui.plan.house.sec.local_uk	Londres e Inglaterra
+@id	ui.plan.house.sec.building	Obra nueva y casa
+@id	ui.plan.house.sec.inherited	Vivienda heredada
+@id	ui.rb.title	Alquilar o comprar a lo largo del tiempo
+@id	ui.rb.intro	El patrimonio de un inquilino y de un comprador, año a año, en dinero de hoy. Usted fija cada tasa; no se prevé nada.
+@id	ui.rb.rent	Alquiler hoy, al mes
+@id	ui.rb.rent_rise	Subida del alquiler al año
+@id	ui.rb.owner_costs	Gastos corrientes y reserva para reparaciones del propietario, al mes
+@id	ui.rb.value_growth	Crecimiento del valor de la vivienda al año
+@id	ui.rb.return	Rentabilidad del dinero apartado, al año
+@id	ui.rb.tax	Impuesto sobre esa rentabilidad
+@id	ui.rb.inflation	Inflación al año
+@id	ui.rb.years	Años que se miran hacia delante
+@id	ui.rb.selling	Gastos de venta, proporción del valor
+@id	ui.rb.from_buy	El precio, los fondos propios, el tipo de interés, el plazo y los gastos adicionales proceden de la sección "Compra".
+@id	ui.rb.need_price	Escriba primero un precio en la sección "Compra".
+@id	ui.rb.result_title	Inquilino y comprador lado a lado
+@id	ui.rb.overtake	Comprar supera a alquilar
+@id	ui.rb.overtake_year	en el año {year}
+@id	ui.rb.overtake_never	no en este periodo
+@id	ui.rb.buyer_ahead	El comprador va por delante al final en
+@id	ui.rb.renter_ahead	El inquilino va por delante al final en
+@id	ui.rb.after	Al cabo de {years} años
+@id	ui.rb.pair	inquilino {renter}, comprador {buyer}
+@id	ui.rb.cases	Tres casos de crecimiento del valor: comprador menos inquilino al final
+@id	ui.rb.case.lower	Un punto menos
+@id	ui.rb.case.typed	Como se ha escrito
+@id	ui.rb.case.higher	Un punto más
+@id	ui.rb.strongest	Un punto más mueve más el resultado en: {input}.
+@id	ui.proj.title	Piso de obra nueva o proyecto de casa
+@id	ui.proj.intro	Para un piso comprado antes de su terminación, escriba su precio. Para una casa, deje el precio del piso en cero y escriba la parcela y el presupuesto de obra.
+@id	ui.proj.flat_price	Precio del piso de obra nueva
+@id	ui.proj.land	Precio de la parcela
+@id	ui.proj.budget	Presupuesto de obra
+@id	ui.proj.reserve	Reserva para sobrecostes, proporción del presupuesto
+@id	ui.proj.side	Gastos adicionales y tasas de conexión
+@id	ui.proj.months	Meses hasta que se muda
+@id	ui.proj.rent	Alquiler hasta entonces, al mes
+@id	ui.proj.running	Gastos corrientes tras la mudanza, al mes
+@id	ui.proj.commute	Desplazamiento adicional tras la mudanza, al mes
+@id	ui.proj.plan	Plan de pagos del contrato
+@id	ui.proj.result_title	Efectivo, dos gastos de vivienda y el mes siguiente
+@id	ui.proj.need	Escriba un precio del piso, o un precio de la parcela y un presupuesto de obra.
+@id	ui.proj.reserve_sum	Reserva para sobrecostes
+@id	ui.proj.total	Total con reserva y gastos adicionales
+@id	ui.proj.rent_until	Alquiler hasta que se muda
+@id	ui.proj.interest_building	Intereses del préstamo durante la obra
+@id	ui.proj.double	Dos gastos de vivienda hasta que se muda
+@id	ui.proj.monthly_after	Al mes tras la mudanza, con desplazamiento
+@id	ui.proj.stages	El máximo que puede vencer en cada fase
+@id	ui.inh.title	Vivienda heredada
+@id	ui.inh.intro	Vivir en ella, alquilarla o venderla: tres caminos con sus cifras, lado a lado.
+@id	ui.inh.value	Valor de mercado de toda la vivienda
+@id	ui.inh.tax_value	Grundstueckswert (valor fiscal) de toda la vivienda
+@id	ui.inh.share	Su parte
+@id	ui.inh.loan	Préstamo pendiente sobre su parte
+@id	ui.inh.keeping	Gastos de mantenerla, al mes, cuotas del préstamo incluidas
+@id	ui.inh.renovation	Presupuesto de reforma
+@id	ui.inh.rent	Alquiler que podría generar, al mes
+@id	ui.inh.current	Lo que paga hoy por la vivienda, al mes
+@id	ui.inh.family	Pertenezco al grupo familiar (cónyuge, pareja, hijos, nietos, hermanos, sobrinas, sobrinos)
+@id	ui.inh.result_title	Tres caminos
+@id	ui.inh.need	Escriba primero el valor de mercado.
+@id	ui.inh.transfer_tax	Grunderwerbsteuer (impuesto de compra) sobre su parte
+@id	ui.inh.not_calculated	no calculado
+@id	ui.inh.register	Tasa del registro de la propiedad
+@id	ui.inh.register_at_most	Tasa del registro de la propiedad, como máximo
+@id	ui.inh.path.live	Vivir en ella
+@id	ui.inh.path.let	Alquilarla
+@id	ui.inh.path.sell	Venderla
+@id	ui.inh.cash_first	Efectivo necesario al principio
+@id	ui.inh.monthly	Dinero al mes respecto a hoy
+@id	ui.inh.wealth	Patrimonio al cabo de los años
+@id	ui.vie.title	Viena: Wiener Wohn-Ticket
+@id	ui.vie.intro	Sus respuestas frente a las condiciones publicadas para una vivienda municipal o subvencionada en Viena. No se envía nada a ninguna parte.
+@id	ui.vie.age	Su edad
+@id	ui.vie.years	Años de residencia principal en Viena sin interrupción
+@id	ui.vie.household	Personas que vivirán en el piso
+@id	ui.vie.income	Ingresos netos del hogar al año
+@id	ui.vie.income_hint	Cuente las pagas 13.ª y 14.ª de todos los miembros del hogar.
+@id	ui.vie.status	Nacionalidad austriaca, de la UE, del EEE o suiza, refugiado reconocido o Daueraufenthalt EU
+@id	ui.vie.trouble	Un arrendamiento terminado por un tribunal por mala conducta en los últimos cinco años, o una deuda grave de alquiler
+@id	ui.vie.not_said	no indicado
+@id	ui.vie.yes	sí
+@id	ui.vie.no	no
+@id	ui.vie.result_title	Las condiciones una por una
+@id	ui.vie.met	Cumplida
+@id	ui.vie.not_met	No cumplida
+@id	ui.vie.cannot_tell	No se puede saber
+@id	ui.vie.limit	Límite de ingresos para este hogar en {year}: {limit} netos al año.
+@id	ui.vie.no_table	No hay cifras para {year}.
+@id	ui.vie.summary	{met} cumplidas, {not_met} no cumplidas, {open} abiertas
+@id	ui.coop.title	Piso de cooperativa (Genossenschaftswohnung)
+@id	ui.coop.intro	Lo que cuesta a lo largo de los años un piso de una asociación de vivienda sin ánimo de lucro, con la parte de la aportación inicial que se devuelve.
+@id	ui.coop.contribution	Aportación inicial (Finanzierungsbeitrag)
+@id	ui.coop.charge	Mensualidad con gastos corrientes
+@id	ui.coop.charge_rise	Subida de la mensualidad al año
+@id	ui.coop.years	Años que piensa quedarse
+@id	ui.coop.building_age	Antigüedad del edificio cuando se muda, en años
+@id	ui.coop.city_loan	Préstamo de la ciudad para la aportación inicial
+@id	ui.coop.city_loan_years	Plazo del préstamo de la ciudad en años
+@id	ui.coop.private_rent	Alquiler privado comparable con gastos corrientes, al mes
+@id	ui.coop.result_title	Coste a lo largo de los años
+@id	ui.coop.cash_first	Dinero propio el primer día
+@id	ui.coop.charges_total	Mensualidades a lo largo de los años
+@id	ui.coop.refund	Devuelto cuando deja el piso
+@id	ui.coop.written_down	Descontado, no devuelto
+@id	ui.coop.loan_payment	Préstamo de la ciudad, cuota semestral
+@id	ui.coop.loan_interest	Préstamo de la ciudad, intereses a lo largo de los años
+@id	ui.coop.loan_open	Préstamo de la ciudad aún debido cuando deja el piso
+@id	ui.coop.cost_total	Coste en total
+@id	ui.coop.cost_monthly	Coste al mes de media
+@id	ui.coop.private_total	Alquiler privado durante los mismos años
+@id	ui.coop.saved	Más barato que el alquiler privado en
+@id	ui.coop.dearer	Más caro que el alquiler privado en
+@id	ui.ukh.title	Una vivienda en Inglaterra: los costes extra
+@id	ui.ukh.intro	Council Tax, gastos de la propiedad arrendada (leasehold) y energía al tope de precios, además de la bonificación de la Lifetime ISA y una vivienda en propiedad compartida (shared ownership). El Stamp Duty Land Tax está en la sección "Compra".
+@id	ui.ukh.council_tax	Council Tax al año, según su municipio
+@id	ui.ukh.band	Banda, si aún no tiene una cifra
+@id	ui.ukh.single	Solo vive un adulto en la vivienda
+@id	ui.ukh.service	Gastos de comunidad (service charge) al año
+@id	ui.ukh.ground_rent	Renta del suelo (ground rent) al año
+@id	ui.ukh.electricity	Consumo de electricidad al año
+@id	ui.ukh.gas	Consumo de gas al año
+@id	ui.ukh.lisa	Aportado a una Lifetime ISA al año
+@id	ui.ukh.shared_title	Propiedad compartida (shared ownership)
+@id	ui.ukh.full_price	Precio completo de la vivienda
+@id	ui.ukh.share	Parte que compra
+@id	ui.ukh.deposit_share	Entrada, proporción de su parte
+@id	ui.ukh.shared_rent	Alquiler por el resto, al mes
+@id	ui.ukh.result_title	Al año y al mes
+@id	ui.ukh.council_year	Council Tax al año
+@id	ui.ukh.council_wandsworth	Council Tax al año (Wandsworth 2026/27, caso de ejemplo)
+@id	ui.ukh.leasehold_year	Gastos de comunidad (service charge) y renta del suelo (ground rent) al año
+@id	ui.ukh.electricity_year	Electricidad al año al tope de precios
+@id	ui.ukh.gas_year	Gas al año al tope de precios
+@id	ui.ukh.monthly	Estos gastos al mes
+@id	ui.ukh.lisa_bonus	Bonificación de la Lifetime ISA al año
+@id	ui.ukh.cap_period	Periodo del tope de precios utilizado: {period}.
+@id	ui.ukh.lisa_too_high	Una Lifetime ISA no puede usarse para una vivienda de más de 450,000 GBP.
+@id	ui.ukh.share_price	Precio de su parte
+@id	ui.ukh.deposit	Entrada
+@id	ui.ukh.shared_monthly	Préstamo, alquiler y gastos de comunidad (service charge) al mes
+@id	ui.ukh.unusual_share	La parte está fuera del 25 % al 75 % habitual.
+@id	ui.ukh.period.2026	1 de octubre a 31 de diciembre de 2026
+@id	ui.ukh.period.2027	1 de enero a 31 de marzo de 2027

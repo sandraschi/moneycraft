@@ -1139,7 +1139,7 @@
 @id	ui.plan.house.plan.house	建房或买房
 @id	ui.plan.house.plan.inherited	决定如何处理继承的住房
 @id	ui.plan.house.topics.title	与您有关的部分
-@id	ui.plan.house.topics.hint	标为"计划中"的部分尚未建成。您的回答会为它们保留。
+@id	ui.plan.house.topics.hint	每个部分有自己的板块。请在本选项卡顶部的栏中选择。
 @id	ui.plan.house.topic.ready	在本标签页
 @id	ui.plan.house.topic.planned	计划中
 @id	ui.plan.house.topic.monthly_cost	每月费用
@@ -1713,3 +1713,196 @@
 @id	ui.buy.inside	在范围内
 @id	ui.buy.outside	超出范围
 @id	ui.buy.note	按整个期限内利率固定作出的估算。银行按自己的标准决定;这不是报价,也不是建议。
+@id	ui.rb.step.method	双方起始资金相同。每个月支出较少的一方把差额存起来,按输入的收益率计算。资产按今天的币值显示。每一年都用同一个收益率和同一个增长率:这不是预测。
+@id	ui.rb.step.at_rent_rise	属于 Mietrechtsgesetz(租赁法)适用范围的租金只能在 4 月 1 日上调,幅度为上一年的通胀率;超过 3 % 的部分只按一半计算。对受租金上限约束的住房,2027 年 4 月 1 日的涨幅以 2 % 为限。非营利住房适用自己的法律。
+@id	ui.rb.step.at_sale_tax	出售住房的收益按 30 % 征税(Immobilienertragsteuer,不动产收益税)。如果从购买到出售期间它连续至少两年是您的主要住所,或者在最近十年中有五年是您的主要住所,则无须缴税。这里不计算任何出售税。
+@id	ui.inh.step.plain	三条路径都使用您的数字。租金的所得税、日后出售的税款和估价费用不作计算。出售所得按没有收益的现金计算。不涉及继承人之间的分割。
+@id	ui.inh.step.at_transfer	继承或家庭内部的转让按 Grundstueckswert(不动产计税价值)分级征税,而不是按市场价值:最初的 250,000 为 0.5 %,接下来的 150,000 为 2 %,超出部分为 3.5 %。最近五年内从同一人取得的财产合并计算。如果没有输入 Grundstueckswert,就使用市场价值,这个数值偏高。
+@id	ui.inh.step.at_rent_tax	租金属于所得税意义上的收入。对于出租的建筑,继承人沿用前一位所有人的折旧(通常每年 1.5 %)。税额取决于您的其他收入,这里不作计算。
+@id	ui.inh.step.at_sale	出售按收益的 30 % 征税。逝者的主要住所免税待遇不转给继承人;继承人可以使用最近十年中有五年为主要住所的规则。
+@id	ui.rb.step.us_sale	主要住房的收益在 250,000 USD 以内免税(联合申报为 500,000 USD),条件是在最近 5 年中您拥有并居住在其中至少 24 个月。这里不计算任何出售税,也不计算按揭利息扣除。
+@id	ui.inh.step.us_basis	继承财产的计税基础(basis)通常是它在死亡之日的公允市场价值,因此不久之后出售显示的收益很少。出租住房按直线法在 27.5 年内折旧;土地不折旧。
+@id	ui.inh.step.us_estate	遗产税和继承税部分属于各州法律,不作计算。美国的转让费用不作计算。
+@id	ui.rb.step.uk_sale	如果一套住房在您拥有它的全部时间里都是您唯一的主要住所,则无须缴纳 Capital Gains Tax(资本利得税)(Private Residence Relief)。这里不计算任何出售税。
+@id	ui.inh.step.uk_unread	本应用没有查阅 Inheritance Tax(遗产税)以及英国关于继承住房的税务规则。只使用您输入的数字。
+@id	ui.proj.step.house	接驳费和开发配套费由市镇确定:请在购买地块之前询问,并把它们输入附带费用。各联邦州的住房补贴这里没有纳入。
+@id	ui.proj.step.typed	预算、预备金、附带费用和各项收费都是您的数字;不计算每平方米的建造成本,也不计算补贴。建造期间的利息假定贷款在入住之前的各个月里均匀提取。
+@id	ui.vie.cond.age	年满 18 岁
+@id	ui.vie.cond.residence	主要住所在维也纳至少 2 年
+@id	ui.vie.cond.status	奥地利、欧盟、欧洲经济区或瑞士公民,获承认的难民,或持有 Daueraufenthalt EU(欧盟长期居留)居留许可
+@id	ui.vie.cond.income	家庭收入不超过上限
+@id	ui.vie.cond.tenancy	没有因过错被法院终止的租约,没有严重拖欠租金
+@id	ui.vie.step.no_promise	这份清单把您的回答与公布的条件逐项对照。这不是决定:Wohnberatung Wien(维也纳住房咨询处)会凭证明材料审核每一份申请。
+@id	ui.vie.step.points	自 2026 年 9 月 22 日起,由加分决定排序:例如在维也纳长期居住、居住过于拥挤、未满 25 岁且没有自己的租约、单亲家庭,或者租约即将结束。每一分都需要证明。这里不计算分数。
+@id	ui.vie.step.together	已婚夫妇和登记伴侣必须共同申请。您申请的住房的租金最多可以是家庭收入的 50 %。
+@id	ui.vie.step.confirm	您必须每 12 个月确认一次自己的资料。获得住房后,3 年内不能再取得新的 ticket。
+@id	ui.vie.step.vienna_only	这些是维也纳市的规则。奥地利其他联邦州有各自的规则,这里没有纳入。
+@id	ui.coop.step.refund	租约结束时,入住出资款在八周内退还,自建筑首次使用起每过一年扣减 1 %。它是预付的租金,不产生利息。
+@id	ui.coop.step.buy_option	对许多超过 40 m2 的受资助住房,租客可以在租约满 5 年后、最迟 20 年内要求购买;协会随后必须在三个月内给出固定价格。您的住房是否有这项权利,写在合同里。
+@id	ui.coop.step.city_loan	维也纳市为入住出资款提供利率 1 % 的贷款,每半年偿还一次,期限为 10、15、20 或 25 年。有收入上限,房屋楼龄最多 25 年,并且必须在签约后 3 个月内申请。搬出时,尚欠的部分即到期。
+@id	ui.coop.step.plain_sums	金额按各年的币值计算,不计通胀,也不计被占用资金的收益。仅限维也纳:其他联邦州有各自的补贴。
+@id	ui.ukh.step.council_tax	Council Tax(市政税)由各地方议会按每个等级确定;等级取决于住房在 1991 年 4 月 1 日的价值。请输入您所在地方议会网页上的年度数字。如果没有,就以 Wandsworth 该等级 2026/27 年度的税额作为示例;它是英格兰最低的,因此大多数账单会更高。住房里只有一名成年人时减免 25 %。
+@id	ui.ukh.step.cap	能源按 Ofgem 针对 Direct Debit 的价格上限计算,即英格兰、苏格兰和威尔士的平均值:单位价格乘以您的用量,再加上每日固定费。Ofgem 每 3 个月确定一次上限,因此按某一个时期的价格算一整年只是估算。固定资费可能更便宜。
+@id	ui.ukh.step.leasehold	租赁产权(leasehold)公寓要缴纳物业服务费(service charge),往往还有地租(ground rent)。两者都写在租赁契约(lease)和建筑的年度预算里;请输入这些数字。购买之前,请索取最近三年的物业服务费账目。
+@id	ui.ukh.step.lisa	Lifetime ISA 每年最多可存入 4,000 GBP,直到您年满 50 岁,并额外补贴 25 %,每年最多 1,000 GBP。您必须在 40 岁之前开户。用于购买首套住房时,要在首次存入满 12 个月之后才能使用,而且房价不得超过 450,000 GBP;其他取款要扣 25 %。
+@id	ui.ukh.step.shared	采用共有产权(shared ownership)时,您购买一个份额,通常在 25 % 到 75 % 之间,并为其余部分支付租金。首付通常为该份额的 5 % 到 10 %。日后购买更多份额会降低租金。
+@id	ui.ukh.step.social	地方议会公屋(council housing):通过您当地的地方议会申请,每个地方议会有自己的规则和积分或分级制度,通常要排队等候,而且不保证能获得住房。这里没有提供核对清单。苏格兰、威尔士和北爱尔兰没有纳入。
+@id	ui.proj.step.at_plan	对于竣工前购买的公寓,法律规定了每个建造阶段最多可以到期的款项(Ratenplan A 或 B,即付款计划,在合同中确定)。除非开发商提供担保,否则至少 2 % 要在交房后保留三年。只有达到相应阶段,款项才到期。
+@id	ui.proj.stage.start	开工
+@id	ui.proj.stage.shell	主体结构和屋顶完成
+@id	ui.proj.stage.installations	管线粗装完成
+@id	ui.proj.stage.facade	外墙和窗户完成
+@id	ui.proj.stage.ready	可以入住
+@id	ui.proj.stage.complete	整个项目完工
+@id	ui.proj.stage.rest	交房三年后
+@id	ui.plan.house.sec.home	您的住房
+@id	ui.plan.house.sec.moving	搬家与能源
+@id	ui.plan.house.sec.buying	购买
+@id	ui.plan.house.sec.rent_or_buy	租房还是买房
+@id	ui.plan.house.sec.local_at	维也纳:公共住房与合作社住房
+@id	ui.plan.house.sec.local_uk	伦敦与英格兰
+@id	ui.plan.house.sec.building	新建住房与自建房
+@id	ui.plan.house.sec.inherited	继承的住房
+@id	ui.rb.title	租房还是买房:长期比较
+@id	ui.rb.intro	租房者和买房者逐年的资产,按今天的币值计算。每个比率都由您设定;不作任何预测。
+@id	ui.rb.rent	现在的租金(每月)
+@id	ui.rb.rent_rise	租金每年涨幅
+@id	ui.rb.owner_costs	业主的日常费用和维修储备(每月)
+@id	ui.rb.value_growth	住房价值每年增长
+@id	ui.rb.return	存下的钱的年收益率
+@id	ui.rb.tax	对该收益征收的税
+@id	ui.rb.inflation	每年通胀率
+@id	ui.rb.years	向前看的年数
+@id	ui.rb.selling	出售费用,占价值的比例
+@id	ui.rb.from_buy	价格、自有资金、利率、期限和附带费用取自「购买」板块。
+@id	ui.rb.need_price	请先在「购买」板块输入价格。
+@id	ui.rb.result_title	租房者与买房者并列比较
+@id	ui.rb.overtake	买房超过租房
+@id	ui.rb.overtake_year	在第 {year} 年
+@id	ui.rb.overtake_never	在这段时期内没有
+@id	ui.rb.buyer_ahead	期末买房者领先
+@id	ui.rb.renter_ahead	期末租房者领先
+@id	ui.rb.after	{years} 年后
+@id	ui.rb.pair	租房者 {renter},买房者 {buyer}
+@id	ui.rb.cases	价值增长的三种情形:期末买房者减租房者
+@id	ui.rb.case.lower	低一个百分点
+@id	ui.rb.case.typed	按输入值
+@id	ui.rb.case.higher	高一个百分点
+@id	ui.rb.strongest	提高一个百分点时,对结果影响最大的是:{input}。
+@id	ui.proj.title	新建公寓或自建房项目
+@id	ui.proj.intro	对于竣工前购买的公寓,请输入它的价格。对于自建房,请把公寓价格保留为零,并输入土地和建造预算。
+@id	ui.proj.flat_price	新建公寓的价格
+@id	ui.proj.land	地块价格
+@id	ui.proj.budget	建造预算
+@id	ui.proj.reserve	超支预备金,占预算的比例
+@id	ui.proj.side	附带费用和接驳费
+@id	ui.proj.months	距入住的月数
+@id	ui.proj.rent	入住前的租金(每月)
+@id	ui.proj.running	入住后的日常费用(每月)
+@id	ui.proj.commute	入住后增加的通勤费用(每月)
+@id	ui.proj.plan	合同中的付款计划
+@id	ui.proj.result_title	现金、双重住房费用和入住后的每月费用
+@id	ui.proj.need	请输入公寓价格,或者输入地块价格和建造预算。
+@id	ui.proj.reserve_sum	超支预备金
+@id	ui.proj.total	含预备金和附带费用的总额
+@id	ui.proj.rent_until	入住前的租金
+@id	ui.proj.interest_building	建造期间的贷款利息
+@id	ui.proj.double	入住前的双重住房费用
+@id	ui.proj.monthly_after	入住后每月,含通勤
+@id	ui.proj.stages	每个阶段最多可以到期的款项
+@id	ui.inh.title	继承的住房
+@id	ui.inh.intro	自住、出租或出售:用您的数字并列比较三条路径。
+@id	ui.inh.value	整套住房的市场价值
+@id	ui.inh.tax_value	整套住房的 Grundstueckswert(计税价值)
+@id	ui.inh.share	您的份额
+@id	ui.inh.loan	您的份额上尚欠的贷款
+@id	ui.inh.keeping	保有它的费用(每月,含贷款还款)
+@id	ui.inh.renovation	翻修预算
+@id	ui.inh.rent	可以收取的租金(每月)
+@id	ui.inh.current	您现在的住房支出(每月)
+@id	ui.inh.family	我属于家庭成员范围(配偶、伴侣、子女、孙子女、兄弟姐妹、侄女和外甥女、侄子和外甥)
+@id	ui.inh.result_title	三条路径
+@id	ui.inh.need	请先输入市场价值。
+@id	ui.inh.transfer_tax	您的份额的 Grunderwerbsteuer(不动产购置税)
+@id	ui.inh.not_calculated	未计算
+@id	ui.inh.register	土地登记费
+@id	ui.inh.register_at_most	土地登记费,最多
+@id	ui.inh.path.live	自住
+@id	ui.inh.path.let	出租
+@id	ui.inh.path.sell	出售
+@id	ui.inh.cash_first	一开始需要的现金
+@id	ui.inh.monthly	与现在相比每月的钱
+@id	ui.inh.wealth	这些年之后的资产
+@id	ui.vie.title	维也纳:Wiener Wohn-Ticket
+@id	ui.vie.intro	把您的回答与维也纳市政住房或受资助住房的公布条件逐项对照。不会向任何地方发送任何内容。
+@id	ui.vie.age	您的年龄
+@id	ui.vie.years	主要住所连续在维也纳的年数
+@id	ui.vie.household	将住在这套住房里的人数
+@id	ui.vie.income	每年家庭净收入
+@id	ui.vie.income_hint	请把家庭中每个人的第 13 和第 14 个月工资计算在内。
+@id	ui.vie.status	奥地利、欧盟、欧洲经济区或瑞士公民,获承认的难民,或 Daueraufenthalt EU
+@id	ui.vie.trouble	最近五年内有因过错被法院终止的租约,或严重拖欠租金
+@id	ui.vie.not_said	未说明
+@id	ui.vie.yes	是
+@id	ui.vie.no	否
+@id	ui.vie.result_title	逐项条件
+@id	ui.vie.met	符合
+@id	ui.vie.not_met	不符合
+@id	ui.vie.cannot_tell	无法判断
+@id	ui.vie.limit	这个家庭在 {year} 年的收入上限:每年净收入 {limit}。
+@id	ui.vie.no_table	没有 {year} 年的数字。
+@id	ui.vie.summary	{met} 项符合,{not_met} 项不符合,{open} 项待定
+@id	ui.coop.title	合作社住房(Genossenschaftswohnung)
+@id	ui.coop.intro	非营利住房协会的住房多年下来要花多少钱,其中包括入住出资款中会退还的部分。
+@id	ui.coop.contribution	入住出资款(Finanzierungsbeitrag)
+@id	ui.coop.charge	含日常费用的每月费用
+@id	ui.coop.charge_rise	每月费用的年涨幅
+@id	ui.coop.years	您打算居住的年数
+@id	ui.coop.building_age	入住时的楼龄(年)
+@id	ui.coop.city_loan	用于入住出资款的市政府贷款
+@id	ui.coop.city_loan_years	市政府贷款的期限(年)
+@id	ui.coop.private_rent	可比的私人租金,含日常费用(每月)
+@id	ui.coop.result_title	多年的费用
+@id	ui.coop.cash_first	第一天的自有资金
+@id	ui.coop.charges_total	这些年的每月费用合计
+@id	ui.coop.refund	搬出时退还
+@id	ui.coop.written_down	已扣减,不退还
+@id	ui.coop.loan_payment	市政府贷款,每半年还款
+@id	ui.coop.loan_interest	市政府贷款,这些年的利息
+@id	ui.coop.loan_open	搬出时仍欠的市政府贷款
+@id	ui.coop.cost_total	费用合计
+@id	ui.coop.cost_monthly	平均每月费用
+@id	ui.coop.private_total	同样年数的私人租金
+@id	ui.coop.saved	比私人租金便宜
+@id	ui.coop.dearer	比私人租金贵
+@id	ui.ukh.title	在英格兰的住房:额外费用
+@id	ui.ukh.intro	Council Tax、租赁产权(leasehold)的各项收费和按价格上限计算的能源费用,另有 Lifetime ISA 的奖励和共有产权(shared ownership)住房。Stamp Duty Land Tax 在「购买」板块。
+@id	ui.ukh.council_tax	每年 Council Tax,来自您的地方议会
+@id	ui.ukh.band	等级,如果您还没有数字
+@id	ui.ukh.single	住房里只住一名成年人
+@id	ui.ukh.service	每年物业服务费(service charge)
+@id	ui.ukh.ground_rent	每年地租(ground rent)
+@id	ui.ukh.electricity	每年用电量
+@id	ui.ukh.gas	每年燃气用量
+@id	ui.ukh.lisa	每年存入 Lifetime ISA 的金额
+@id	ui.ukh.shared_title	共有产权(shared ownership)
+@id	ui.ukh.full_price	住房的全价
+@id	ui.ukh.share	您购买的份额
+@id	ui.ukh.deposit_share	首付,占您份额的比例
+@id	ui.ukh.shared_rent	其余部分的租金(每月)
+@id	ui.ukh.result_title	每年和每月
+@id	ui.ukh.council_year	每年 Council Tax
+@id	ui.ukh.council_wandsworth	每年 Council Tax(Wandsworth 2026/27,示例)
+@id	ui.ukh.leasehold_year	每年物业服务费(service charge)和地租(ground rent)
+@id	ui.ukh.electricity_year	按价格上限计算的每年电费
+@id	ui.ukh.gas_year	按价格上限计算的每年燃气费
+@id	ui.ukh.monthly	这些费用每月合计
+@id	ui.ukh.lisa_bonus	每年 Lifetime ISA 奖励
+@id	ui.ukh.cap_period	使用的价格上限时期:{period}。
+@id	ui.ukh.lisa_too_high	Lifetime ISA 不能用于价格超过 450,000 GBP 的住房。
+@id	ui.ukh.share_price	您的份额的价格
+@id	ui.ukh.deposit	首付
+@id	ui.ukh.shared_monthly	每月贷款、租金和物业服务费(service charge)
+@id	ui.ukh.unusual_share	该份额超出了通常的 25 % 到 75 %。
+@id	ui.ukh.period.2026	2026 年 10 月 1 日至 12 月 31 日
+@id	ui.ukh.period.2027	2027 年 1 月 1 日至 3 月 31 日
