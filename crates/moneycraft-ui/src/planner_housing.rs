@@ -86,6 +86,7 @@ pub(crate) fn housing_tab(ui: &mut Ui, state: &mut PlannerState, pal: &Palette) 
         |ui| result_card(ui, pal, &report, filled.warn_share, sym),
     );
     ui.label(RichText::new(tl!("ui.plan.house.scope")).color(pal.warn));
+    crate::planner_housing_more::more_cards(ui, state, pal);
 }
 
 /// The two questions and the parts of the planner they lead to.
@@ -244,6 +245,7 @@ pub(crate) fn report_section(state: &PlannerState) -> ReportSection {
             s.note(above_text(share, filled.warn_share));
         }
     }
+    crate::planner_housing_more::report_lines(state, &mut s, sym);
     s.note(tl!("ui.plan.house.no_rule"));
     s
 }

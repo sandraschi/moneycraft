@@ -15,6 +15,10 @@ pub struct HousingInputs {
     pub plans: Vec<HousingPlan>,
     /// `net_income` is not kept here: it is read from the Budget tab.
     pub cost: HousingCostInput,
+    /// Answers of "Moving out and sharing".
+    pub moving: moneycraft_core::planner::housing::MovingInput,
+    /// Answers of "Energy offers".
+    pub energy: moneycraft_core::planner::housing::EnergyInput,
 }
 
 impl HousingInputs {
@@ -36,6 +40,8 @@ impl HousingInputs {
                     warn_share: 0.40,
                     ..Default::default()
                 },
+                moving: Default::default(),
+                energy: Default::default(),
             };
         }
         let us = country == Country::Us;
@@ -56,6 +62,8 @@ impl HousingInputs {
                 other: 0.0,
                 warn_share: 0.40,
             },
+            moving: Default::default(),
+            energy: Default::default(),
         }
     }
 }
