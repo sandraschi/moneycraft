@@ -1310,3 +1310,127 @@
 @id	ui.plan.uk.income.scotland	我住在苏格兰
 @id	ui.plan.uk.income.scotland_note	苏格兰所得税:从 19 % 到 48 % 共六档税率。个人免税额和国民保险与英国其他地区相同。苏格兰政府的页面仍称这些档次为拟议方案;GOV.UK 将其列为现行税率。
 @id	ui.support.scope	城市类条目仅适用于维也纳。其他城市和其他联邦州有各自的补助,尚未列入。
+@id	ui.support.attendance_allowance.name	Attendance Allowance(照料津贴)
+@id	ui.support.attendance_allowance.gives	每周发放,适用于已过 State Pension 年龄、因疾病或残疾需要帮助或看护的人。收入和存款不计入。显示的金额是较低档的每月金额。
+@id	ui.support.attendance_allowance.how	需要帮助的状况必须已持续至少六个月;有没有照料者不是条件。请在网上或邮寄申请。它可以提高 Pension Credit 和 Council Tax Reduction。在苏格兰请改为申请 Pension Age Disability Payment。
+@id	ui.support.blue_badge.name	Blue Badge(残疾人停车证)
+@id	ui.support.blue_badge.gives	可以在目的地附近停车,适用于有残疾或有影响行走的健康问题的人。通常有效期三年。
+@id	ui.support.blue_badge.how	领取某些福利的人自动符合,例如 PIP 的行动能力项得 8 分或以上;其他情况由地方议会决定。请在网上申请。在英格兰最多收费 10,在苏格兰 20,在威尔士免费。
+@id	ui.support.carers_allowance.name	Carer's Allowance(照料者津贴)
+@id	ui.support.carers_allowance.gives	每周发放,适用于每周照料他人至少 35 小时的人。显示的金额是每月金额。
+@id	ui.support.carers_allowance.how	被照料的人必须领取残疾福利,例如 Attendance Allowance 或 PIP。您自己的劳动收入在扣除税款和开支后必须不超过每周 204,领取同等或更高金额的 State Pension 的人不能领取。请在网上申请;可以追溯三个月。在苏格兰请改为申请 Carer Support Payment。
+@id	ui.support.cold_weather.name	Cold Weather Payment(寒冷天气补助)
+@id	ui.support.cold_weather.gives	11 月 1 日至 3 月 31 日之间,每连续七天气温在零度或以下,发放 25。在苏格兰改为每个冬季发放一次 62 的 Winter Heating Payment,不论天气如何。
+@id	ui.support.cold_weather.how	领取 Pension Credit 的人自动获得;领取 Universal Credit、没有工作并且有健康问题或有 5 岁以下子女的人也自动获得。有新生儿或 5 岁以下子女时请告知主管机构,否则不会发放。
+@id	ui.support.crisis_fund.name	危急时由地方议会提供的帮助
+@id	ui.support.crisis_fund.gives	钱用完时,帮助支付能源和水费、食品和必需品。它不会减少任何福利。
+@id	ui.support.crisis_fund.how	在英格兰,地方议会用 Crisis and Resilience Fund 支付,该基金于 2026 年 4 月取代了 Household Support Fund;不必正在领取福利,各地方议会自定规则。在苏格兰是 Scottish Welfare Fund 及其 Crisis Grant 和 Community Care Grant,在威尔士是 Discretionary Assistance Fund。请向您当地的地方议会咨询。
+@id	ui.support.healthy_start.name	Healthy Start(健康食品卡)
+@id	ui.support.healthy_start.gives	一张用于购买牛奶、水果和蔬菜的预付卡,以及免费维生素,适用于孕妇和 4 岁以下的儿童。显示的金额是一名 1 至 4 岁儿童的每月金额;1 岁以下的婴儿为两倍。
+@id	ui.support.healthy_start.how	适用于领取 Universal Credit 且每月实得工资不超过 408 的家庭,以及领取某些其他福利的家庭。请在网上申请。在苏格兰由 Best Start Foods 取代。
+@id	ui.support.marriage_allowance.name	Marriage Allowance(夫妻免税额转让)
+@id	ui.support.marriage_allowance.gives	收入低于 Personal Allowance 的一方把其中的 1,260 转给另一方,从而减少另一方的税款。显示的金额是每年最多可节省的金额。
+@id	ui.support.marriage_allowance.how	适用于已婚夫妻和民事伴侣,且接受的一方按基本税率纳税(在苏格兰为起始、基本或中间税率)。请在网上申请;它会自动续期,并可追溯至 2022 年 4 月 6 日。
+@id	ui.support.new_style_jsa.name	New Style Jobseeker's Allowance(缴费型求职者津贴)
+@id	ui.support.new_style_jsa.gives	失业后每两周发放一次,最长 182 天。存款和伴侣的收入不计入。显示的金额是按您年龄适用的标准的每月金额。
+@id	ui.support.new_style_jsa.how	适用于曾受雇工作并缴纳 National Insurance(通常是在最近两个完整纳税年度内)、且每周工作少于 16 小时的人。请在网上申请;之后 Jobcentre Plus 会约您面谈,由您同意为找工作要做的事。它可以与 Universal Credit 一起申请。
+@id	ui.support.nhs_low_income.name	NHS Low Income Scheme(低收入者医疗费用帮助)
+@id	ui.support.nhs_low_income.gives	全部或部分帮助支付处方、牙科治疗、视力检查、眼镜和就医交通的费用。伴侣也在保障范围内。
+@id	ui.support.nhs_low_income.how	适用于收入低且存款不超过 16,000 的人;不取决于是否领取福利。请在网上申请或用 HC1 表申请。已经支付的费用可以在三个月内申请退还。
+@id	ui.support.pension_credit.name	Pension Credit(低收入养老金领取者补足金)
+@id	ui.support.pension_credit.gives	自 State Pension 年龄起,把低收入补足到每周最低标准。显示的金额是每月的补足额。领取它还可以得到其他帮助:Council Tax Reduction、NHS 费用方面的帮助、Warm Home Discount,以及 75 岁起的免费电视执照。
+@id	ui.support.pension_credit.how	适用于在英格兰、苏格兰或威尔士已过 State Pension 年龄、且每周收入低于 Guarantee Credit 标准的人。如果是伴侣,双方都必须已达到 State Pension 年龄。存款的前 10,000 不计入;超出部分每 500 算作每周 1 的收入。请在网上、电话或邮寄向 Pension Service 申请。
+@id	ui.support.pip.name	Personal Independence Payment (PIP)
+@id	ui.support.pip.gives	每四周发放一次,适用于 16 岁至 State Pension 年龄、有长期疾病或残疾的人,分为日常生活部分和行动能力部分。收入和存款不计入。显示的金额是日常生活部分较低档的每月金额。
+@id	ui.support.pip.how	困难必须预计至少持续 12 个月。请先打电话开始申请,然后在一个月内寄回表格;之后会有一次评估。在苏格兰请改为申请 Adult Disability Payment。
+@id	ui.support.uk_bus_pass.name	免费公交卡
+@id	ui.support.uk_bus_pass.gives	免费乘坐本地公交车。
+@id	ui.support.uk_bus_pass.how	在英格兰自 State Pension 年龄起;在伦敦、威尔士、苏格兰和北爱尔兰自 60 岁起。残疾人不限年龄都可以取得。请向您当地的地方议会申请;在苏格兰是 National Entitlement Card。
+@id	ui.support.uk_council_reduction.name	Council Tax Reduction(市政税减免)
+@id	ui.support.uk_council_reduction.gives	为低收入或领取福利的人减少 Council Tax 账单,最多可减免全部。
+@id	ui.support.uk_council_reduction.how	各地方议会有自己的方案,规则和收入上限各不相同。请向您当地的地方议会申请。
+@id	ui.support.uk_council_single.name	Council Tax:单人折扣
+@id	ui.support.uk_council_single.gives	独居的成年人,或住所内其他人都不计入(例如全日制学生)时,Council Tax 账单减 25 %。
+@id	ui.support.uk_council_single.how	不会自动给予:请向您当地的地方议会申请。没有任何人计入的住所减 50 %。为残疾人改造过的住所可以按低一档计费。
+@id	ui.support.uk_prepay.name	处方预付证书
+@id	ui.support.uk_prepay.gives	12 个月内的全部处方共 114.50,或 3 个月共 32.05。每年 12 项起就划算。
+@id	ui.support.uk_prepay.how	适用于在英格兰需要自付处方费且经常需要处方的人。可在网上、电话或部分药店购买。
+@id	ui.support.uk_prescriptions.name	免费 NHS 处方
+@id	ui.support.uk_prescriptions.gives	每项处方药不收费;在英格兰的收费是每项 9.90。
+@id	ui.support.uk_prescriptions.how	在英格兰,16 岁以下、60 岁起、领取 Pension Credit 的 Guarantee 部分的人免费,领取 Universal Credit 且实得工资足够低的人也免费。仅领取 New Style Jobseeker's Allowance 不能免费。在药店不确定时,请先付款并索取 FP57 表,以便申请退款。在威尔士处方免费;苏格兰的官方页面未能读取。
+@id	ui.support.uk_tv_licence.name	免费电视执照
+@id	ui.support.uk_tv_licence.gives	该地址的所有人共用一张免费电视执照。
+@id	ui.support.uk_tv_licence.how	适用于年满 75 岁且本人或同住该地址的伴侣领取 Pension Credit 的人。请在网上或电话申请;74 岁起可以提前申请。登记为盲人的人减半。
+@id	ui.support.universal_credit.name	Universal Credit(工作年龄低收入者补助)
+@id	ui.support.universal_credit.gives	每月发放,适用于处于工作年龄、收入低或没有工作的人。显示的金额是标准津贴加子女金额,再按实得工资每 1 英镑扣减 55 便士,未计入任何房租帮助。显示的上限是该金额降为零的收入水平;有房租帮助时上限更高。
+@id	ui.support.universal_credit.how	适用于年满 18 岁、未到 State Pension 年龄且存款不超过 16,000 的人。超过 6,000 的存款会减少发放金额。请在网上申请;第一笔款项大约五周后到账,可以申请预支。Jobseeker's Allowance 等其他福利会从发放金额中扣除。在苏格兰可以每月发放两次。
+@id	ui.support.warm_home_discount.name	Warm Home Discount(电费折扣)
+@id	ui.support.warm_home_discount.gives	每个冬季一次,电费账单减 150,以账单抵扣的方式给予。显示的金额是每年金额。
+@id	ui.support.warm_home_discount.how	在英格兰和威尔士,如果您领取 Universal Credit 或 Pension Credit 等需审查经济状况的福利,账单上是您的名字,并且您的供电公司参加该计划,就会自动获得;10 月下旬至 1 月上旬之间会收到一封信。在苏格兰,部分人群必须向供电公司申请,折扣名额有限。北爱尔兰没有这项折扣。
+@id	ui.support.winter_fuel.name	Winter Fuel Payment(冬季取暖补助)
+@id	ui.support.winter_fuel.gives	每个冬季一次,发放 100 至 300 用于取暖,适用于 1960 年 6 月 27 日或之前出生的人。显示的金额是独居者的金额。
+@id	ui.support.winter_fuel.how	大多数人在 11 月或 12 月自动收到;如果您没有领取所列的任何福利,而且从未领过,请在 2027 年 3 月 31 日前申请。年收入超过 35,000 的,税务机关会把它收回。在苏格兰由 Pension Age Winter Heating Payment 取代,收入门槛相同。
+@id	ui.support.uk.children	与您同住的子女人数
+@id	ui.support.uk.savings	家庭的存款和投资
+@id	ui.support.uk.pensioner	我领取 State Pension
+@id	ui.support.uk.jobless	我没有工作
+@id	ui.support.uk.care	我因疾病或残疾需要帮助或看护
+@id	ui.support.uk.disability	我有长期健康问题或残疾
+@id	ui.support.uk.carer	我每周照料他人至少 35 小时
+@id	ui.support.uk.income_hint	请计入家庭每月的实得工资、养老金和福利。
+@id	ui.support.uk.scope	规则以英格兰 2026 至 2027 纳税年度为准,各条目中注明了苏格兰的替代项目。威尔士和北爱尔兰在一些方面有所不同,这里没有逐项核算。
+@id	ui.support.cobra.name	COBRA(保留雇主的医疗保险)
+@id	ui.support.cobra.gives	失业后有权在前雇主的团体医疗保险计划中继续参保 18 个月。保费全部由您支付,最高为该计划成本的 102 %。
+@id	ui.support.cobra.how	适用于有 20 名或以上雇员的雇主的计划。您有 60 天时间选择,此后有 45 天时间缴纳第一笔保费。决定之前请与 Marketplace 的计划比较。
+@id	ui.support.eitc.name	Earned Income Tax Credit (EITC)
+@id	ui.support.eitc.gives	一项税收抵免,适用于有工作且收入较低或中等的人;即使不欠税也会发放。显示的金额是按您的子女人数每年可得的最高抵免额。显示的上限是年收入上限折算成的每月数字。
+@id	ui.support.eitc.how	需要有劳动收入,且投资收入每年不超过 12,200。上限按调整后总收入(adjusted gross income)计算,它与实得工资不同。请在联邦纳税申报表中申请。
+@id	ui.support.eldercare_locator.name	Eldercare Locator(老年人帮助查询服务)
+@id	ui.support.eldercare_locator.gives	一项免费的公共服务,为您指引当地面向老年人的帮助:餐食、交通、居家照料、对照料者的支持。
+@id	ui.support.eldercare_locator.how	请拨打电话或发短信至 1-800-677-1116,或在网站上查询。它由 Administration for Community Living 运营。
+@id	ui.support.elderly_credit.name	老年人或残疾人税收抵免
+@id	ui.support.elderly_credit.gives	一项联邦税收抵免,为基础金额的 15 %,以您应缴的税款为限。
+@id	ui.support.elderly_credit.how	适用于年满 65 岁、或因永久性完全残疾而退休的人,其调整后总收入(adjusted gross income)低于 17,500(双方都符合条件的夫妻为 25,000),且免税的 Social Security 较低。收入上限出自 IRS Publication 524 的 2023 年版。请用 Form 1040 的 Schedule R 申请。
+@id	ui.support.extra_help.name	Extra Help(Medicare 药费帮助)
+@id	ui.support.extra_help.gives	Medicare 药品计划不收保费、没有免赔额,每种药品按较低的固定价格支付。显示的上限是每月收入上限。
+@id	ui.support.extra_help.how	适用于有 Medicare 药品保障、年收入不超过 23,940(夫妻为 32,460)且资产不超过 18,090(36,100)的人。有全额 Medicaid、Medicare Savings Program 或 SSI 的人自动获得;其他人通过 Social Security 申请。State Health Insurance Assistance Program (SHIP) 免费提供帮助。
+@id	ui.support.lifeline.name	Lifeline(电话或上网费折扣)
+@id	ui.support.lifeline.gives	电话或上网服务每月最多减 9.25,在部落土地上最多减 34.25。显示的金额是每月金额。
+@id	ui.support.lifeline.how	适用于收入不超过联邦贫困线标准 135 % 的家庭(在相连的 48 个州,一人每年 21,546),或参加 Medicaid、SNAP、SSI、联邦公共住房援助或 Veterans Pension 的家庭。请在网上、邮寄或通过参加该计划的电话或网络公司申请。
+@id	ui.support.liheap.name	LIHEAP(能源账单帮助)
+@id	ui.support.liheap.gives	帮助支付取暖或制冷账单,并在能源危机时提供紧急帮助。
+@id	ui.support.liheap.how	按收入确定;各州和各领地自定规则。请通过您所在州的 LIHEAP 办公室申请,有些地方在网上办理,有些地方需本人到场。
+@id	ui.support.marketplace_job_loss.name	失业后的 Marketplace 医疗保险
+@id	ui.support.marketplace_job_loss.gives	失去工作提供的医疗保障会开启 Special Enrollment Period:您可以在每年的参保期之外购买 Marketplace 的计划。保障自工作提供的保障结束后下个月的第一天开始。
+@id	ui.support.marketplace_job_loss.how	请在失去保障后 60 天内在 HealthCare.gov 或您所在州的 Marketplace 申请。COBRA 保障期满也算;自愿退出 COBRA 则不算。
+@id	ui.support.medicaid_long_term_care.name	Medicaid 长期照护
+@id	ui.support.medicaid_long_term_care.gives	Medicaid 是全国长期照护的主要支付方:包括护理机构内的照护,以及居家或社区内的照护。Medicare 不支付长期入住的费用。
+@id	ui.support.medicaid_long_term_care.how	由各州的 Medicaid 项目决定,对收入和您拥有的财产设有上限;夫妻的部分收入和资产会为留在家中的配偶保留。各州必须向年满 55 岁者的遗产追偿,但在配偶、21 岁以下的子女或者失明或残疾的子女在世期间不追偿。请向您所在州的 Medicaid 机构申请。
+@id	ui.support.medicare_savings.name	Medicare Savings Programs(州政府对 Medicare 费用的帮助)
+@id	ui.support.medicare_savings.gives	由您所在的州支付 Medicare Part B 保费;在最低收入档(QMB)还支付免赔额、共同保险和定额自付费。显示的金额是每月的 Part B 标准保费。显示的上限是您的收入所属档次的上限。
+@id	ui.support.medicare_savings.how	适用于有 Medicare、每月收入低于上限、且资产一人不超过 9,950 或夫妻不超过 14,910 的人。获得它的人无需申请还可得到 Extra Help 的药费帮助。它由各州运营:请联系您所在的州申请。
+@id	ui.support.senior_deduction.name	65 岁及以上人士的扣除额
+@id	ui.support.senior_deduction.gives	在 2025 至 2028 纳税年度,每位年满 65 岁的人额外扣除 6,000。显示的金额是每人的扣除额,不是它节省的税款。
+@id	ui.support.senior_deduction.how	适用于在纳税年度结束时已满 65 岁的人,不论是否逐项扣除;已婚者必须联合申报。修正后的调整后总收入(modified adjusted gross income)超过 75,000(联合申报为 150,000)时,扣除额逐步减少。请在联邦纳税申报表中申请。
+@id	ui.support.senior_food.name	60 岁及以上人士的食品项目
+@id	ui.support.senior_food.gives	可在农贸市场购买新鲜水果、蔬菜、蜂蜜和香草的券(Senior Farmers Market Nutrition Program),以及每月一份食品包(Commodity Supplemental Food Program)。
+@id	ui.support.senior_food.how	适用于年满 60 岁、收入不超过联邦贫困线标准 185 % 的人,限于参加该项目的州。请通过您所在州的项目申请。
+@id	ui.support.snap.name	SNAP(食品援助)
+@id	ui.support.snap.gives	每月发放用于购买食品的钱,存入 Electronic Benefits Transfer (EBT) 卡。
+@id	ui.support.snap.how	适用于低收入家庭;各州自定条件,收入和银行存款都计入。请向您所在州或当地的 SNAP 办公室申请。
+@id	ui.support.ssdi.name	Social Security Disability Insurance (SSDI)
+@id	ui.support.ssdi.gives	每月发放,适用于因残疾不能再工作、且工作并缴纳 Social Security 税的时间足够长的人。领取满 24 个月后可获得 Medicare。
+@id	ui.support.ssdi.how	取决于您的年龄、残疾情况和工作时间的长短。款项在五个月的等待期之后开始发放。请在网上、电话或亲自向 Social Security Administration 申请。
+@id	ui.support.ssi.name	Supplemental Security Income (SSI)
+@id	ui.support.ssi.gives	联邦每月发放,适用于年满 65 岁或有残疾、收入很少或没有收入的人。不需要工作经历。显示的上限是每月的联邦全额款项;有些州会另外加发。
+@id	ui.support.ssi.how	收入和您拥有的财产都计入:资产一人不超过 2,000,夫妻不超过 3,000。请在网上、电话或亲自向 Social Security Administration 申请。
+@id	ui.support.unemployment_insurance.name	失业保险
+@id	ui.support.unemployment_insurance.gives	非因本人过错失业后每周发放,在大多数州最长 26 周。各州的金额和周数差别很大。它属于应税收入。
+@id	ui.support.unemployment_insurance.how	请在工作结束后尽快向您工作所在州的项目提出申请,可在网上或电话办理。请准备好以前各份工作的地址和日期。各州要求您找工作,并定期确认。
+@id	ui.support.weatherization.name	Weatherization Assistance Program(住宅节能改造)
+@id	ui.support.weatherization.gives	为您的住宅做节能改造,长久降低账单。
+@id	ui.support.weatherization.how	适用于低收入家庭。请联系您所在州的 Weatherization Assistance Program 办公室。
+@id	ui.support.us.medicare	我有 Medicare
+@id	ui.support.us.care	家庭中有人需要长期照护
+@id	ui.support.us.income_hint	请计入家庭每月的税后所得,包括 Social Security。
+@id	ui.support.us.scope	仅包括联邦项目和联邦框架,采用为 2026 年查得的数字。其中许多项目由各州运营,各州自定上限和金额,这里没有逐项核算。

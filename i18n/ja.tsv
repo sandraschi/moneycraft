@@ -1310,3 +1310,127 @@
 @id	ui.plan.uk.income.scotland	スコットランドに住んでいます
 @id	ui.plan.uk.income.scotland_note	スコットランドの所得税: 19%から48%までの6段階です。基礎控除と国民保険料は英国の他の地域と同じです。スコットランド政府のページではこの税率区分はまだ「案」とされていますが、GOV.UKは現行の税率として掲載しています。
 @id	ui.support.scope	都市ごとの項目はウィーンのみです。他の都市や他の州にも独自の支援がありますが、まだ掲載していません。
+@id	ui.support.attendance_allowance.name	Attendance Allowance(介護が必要な高齢の方への手当)
+@id	ui.support.attendance_allowance.gives	病気や障害のために手助けや見守りが必要な、State Pensionの受給開始年齢を超えた方への週ごとの給付です。収入と貯蓄は問われません。表示の金額は低いほうの額の1か月分です。
+@id	ui.support.attendance_allowance.how	手助けが必要な状態が6か月以上続いていることが条件です。介護者がいることは条件ではありません。オンラインまたは郵送で請求してください。Pension CreditとCouncil Tax Reductionが増えることがあります。スコットランドでは、代わりにPension Age Disability Paymentを申請してください。
+@id	ui.support.blue_badge.name	Blue Badge(障害のある方の駐車許可証)
+@id	ui.support.blue_badge.gives	障害や、歩行に影響する健康上の問題がある方が、目的地の近くに駐車できます。通常3年間有効です。
+@id	ui.support.blue_badge.how	PIPの移動の項目で8点以上の方など、一部の給付を受けている方は自動的に対象になります。それ以外は地方自治体が判断します。オンラインで申請してください。費用はイングランドで最大10、スコットランドで最大20、ウェールズでは無料です。
+@id	ui.support.carers_allowance.name	Carer's Allowance(介護者手当)
+@id	ui.support.carers_allowance.gives	週35時間以上だれかを介護している方への週ごとの給付です。表示の金額は1か月あたりです。
+@id	ui.support.carers_allowance.how	介護を受ける方が、Attendance AllowanceやPIPなどの障害給付を受けている必要があります。ご自身の稼ぎは、税と経費を引いたあとで週204以下でなければなりません。同額以上のState Pensionを受けている場合は対象外です。オンラインで請求してください。3か月前までさかのぼれます。スコットランドでは、代わりにCarer Support Paymentを申請してください。
+@id	ui.support.cold_weather.name	Cold Weather Payment(寒波のときの給付)
+@id	ui.support.cold_weather.gives	11月1日から3月31日までの間、0度以下の日が7日続くごとに25が支給されます。スコットランドでは、代わりにWinter Heating Paymentの62が、天候にかかわらず冬に1回支給されます。
+@id	ui.support.cold_weather.how	Pension Creditを受けている方、およびUniversal Creditを受けていて、働いておらず、健康上の問題があるか5歳未満の子どもがいる方には自動的に支給されます。赤ちゃんが生まれたときや5歳未満の子どもがいるときは窓口に知らせてください。知らせないと支給されません。
+@id	ui.support.crisis_fund.name	困窮したときの地方自治体からの支援
+@id	ui.support.crisis_fund.gives	お金が尽きたときに、光熱費と水道代、食料、生活必需品について支援が受けられます。ほかの給付が減ることはありません。
+@id	ui.support.crisis_fund.how	イングランドでは、自治体がCrisis and Resilience Fundから支給します。これは2026年4月にHousehold Support Fundに代わった制度です。給付を受けている必要はなく、規則は自治体ごとに決められます。スコットランドではScottish Welfare FundのCrisis GrantとCommunity Care Grant、ウェールズではDiscretionary Assistance Fundです。お住まいの地方自治体にお問い合わせください。
+@id	ui.support.healthy_start.name	Healthy Start(妊娠中の方と幼児の食料支援)
+@id	ui.support.healthy_start.gives	妊娠中の女性と4歳未満の子どものための、牛乳、果物、野菜に使えるプリペイドカードと無料のビタミン剤です。表示の金額は1歳から4歳の子ども1人の1か月分です。1歳未満の赤ちゃんはその2倍です。
+@id	ui.support.healthy_start.how	Universal Creditを受けていて手取りが月408以下の家庭、およびほかの一部の給付を受けている家庭が対象です。オンラインで申請してください。スコットランドでは、代わりにBest Start Foodsがあります。
+@id	ui.support.marriage_allowance.name	Marriage Allowance(夫婦間での控除の移転)
+@id	ui.support.marriage_allowance.gives	収入がPersonal Allowanceを下回るパートナーが、そのうち1,260を相手に移します。これにより相手の税金が下がります。表示の金額は1年あたりの節税額の上限です。
+@id	ui.support.marriage_allowance.how	結婚している夫婦とシビルパートナーで、受け取る側が基本税率(スコットランドではスターター税率、基本税率、中間税率のいずれか)で納税している場合が対象です。オンラインで申請してください。自動的に更新され、2022年4月6日までさかのぼれます。
+@id	ui.support.new_style_jsa.name	New Style Jobseeker's Allowance(求職者手当)
+@id	ui.support.new_style_jsa.gives	失業後、最長182日間、2週間ごとに支給されます。貯蓄とパートナーの収入は問われません。表示の金額は、あなたの年齢に応じた額の1か月分です。
+@id	ui.support.new_style_jsa.how	被用者として働き、通常は直近2年の課税年度を通してNational Insuranceを納めた方で、働く時間が週16時間未満の方が対象です。オンラインで請求してください。その後Jobcentre Plusから面談の案内があり、そこで仕事を見つけるために何をするかを取り決めます。Universal Creditと一緒に請求できます。
+@id	ui.support.nhs_low_income.name	NHS Low Income Scheme(低所得の方の医療費支援)
+@id	ui.support.nhs_low_income.gives	処方薬、歯科治療、視力検査、眼鏡、治療のための交通費について、全額または一部の支援が受けられます。パートナーも対象です。
+@id	ui.support.nhs_low_income.how	収入が少なく、貯蓄が16,000以下の方が対象です。給付を受けているかどうかは関係ありません。オンラインまたは用紙HC1で申請してください。すでに支払ったお金は、3か月以内であれば払い戻しを請求できます。
+@id	ui.support.pension_credit.name	Pension Credit(年金世代の低収入への上乗せ)
+@id	ui.support.pension_credit.gives	State Pensionの受給開始年齢から、少ない収入を週あたりの最低額まで補います。表示の金額は1か月あたりの上乗せ額です。受給すると、ほかの支援も受けられるようになります。Council Tax Reduction、NHSの費用の支援、Warm Home Discount、75歳からの無料のテレビ受信許可証です。
+@id	ui.support.pension_credit.how	イングランド、スコットランド、ウェールズに住み、State Pensionの受給開始年齢を超えていて、週の収入がGuarantee Creditの水準を下回る方が対象です。カップルの場合は、2人ともState Pensionの受給開始年齢に達している必要があります。貯蓄のうち最初の10,000は算入されません。それを超える500ごとに、週1の収入として数えられます。Pension Serviceにオンライン、電話、または郵送で請求してください。
+@id	ui.support.pip.name	Personal Independence Payment (PIP)
+@id	ui.support.pip.gives	長期の病気や障害がある、16歳からState Pensionの受給開始年齢までの方に、4週間ごとに支給されます。日常生活の部分と移動の部分があります。収入と貯蓄は問われません。表示の金額は、日常生活の部分の低いほうの額の1か月分です。
+@id	ui.support.pip.how	困難な状態が12か月以上続く見込みであることが条件です。電話で請求を始め、1か月以内に用紙を返送してください。その後、審査があります。スコットランドでは、代わりにAdult Disability Paymentを申請してください。
+@id	ui.support.uk_bus_pass.name	無料バスパス
+@id	ui.support.uk_bus_pass.gives	地域のバスに無料で乗れます。
+@id	ui.support.uk_bus_pass.how	イングランドではState Pensionの受給開始年齢から、ロンドン、ウェールズ、スコットランド、北アイルランドでは60歳から利用できます。障害のある方は年齢を問わずパスを受けられます。お住まいの地方自治体に申請してください。スコットランドではNational Entitlement Cardです。
+@id	ui.support.uk_council_reduction.name	Council Tax Reduction(地方税の軽減)
+@id	ui.support.uk_council_reduction.gives	収入が少ない方や給付を受けている方のCouncil Taxの請求額を下げます。最大で請求額の全額が軽減されます。
+@id	ui.support.uk_council_reduction.how	自治体ごとに独自の制度があり、規則と収入上限もそれぞれ異なります。お住まいの地方自治体に申請してください。
+@id	ui.support.uk_council_single.name	Council Tax:単身者割引
+@id	ui.support.uk_council_single.gives	大人が1人で住んでいる場合、または同居するほかの全員がフルタイムの学生など算入されない人である場合、Council Taxの請求額が25%引きになります。
+@id	ui.support.uk_council_single.how	自動的には適用されません。お住まいの地方自治体に申請してください。算入される人がだれもいない住宅は50%引きになります。障害のある方のために改修した住宅は、1つ下の区分(バンド)で請求されることがあります。
+@id	ui.support.uk_prepay.name	処方薬の前払い証明書
+@id	ui.support.uk_prepay.gives	12か月分のすべての処方薬が114.50、3か月分なら32.05になります。年に12品目以上なら得になります。
+@id	ui.support.uk_prepay.how	イングランドに住み、処方薬の料金を支払っていて、頻繁に必要な方が対象です。オンライン、電話、または一部の薬局で購入してください。
+@id	ui.support.uk_prescriptions.name	NHSの処方薬が無料
+@id	ui.support.uk_prescriptions.gives	処方薬1品目ごとの料金がかかりません。イングランドでの料金は1品目9.90です。
+@id	ui.support.uk_prescriptions.how	イングランドでは、16歳未満の方、60歳以上の方、Pension CreditのGuarantee Creditを受けている方、Universal Creditを受けていて手取りが十分に少ない方は無料です。New Style Jobseeker's Allowanceだけでは無料になりません。薬局で分からないときは、料金を支払い、払い戻しを請求するための用紙FP57を求めてください。ウェールズでは処方薬は無料です。スコットランドの公式ページは読み取れませんでした。
+@id	ui.support.uk_tv_licence.name	無料のテレビ受信許可証
+@id	ui.support.uk_tv_licence.gives	その住所に住む全員のテレビ受信許可証が無料になります。
+@id	ui.support.uk_tv_licence.how	75歳以上でPension Creditを受けている方、または同じ住所のパートナーが受けている方が対象です。オンラインまたは電話で申請してください。74歳から事前に申請できます。視覚障害者として登録されている方は半額になります。
+@id	ui.support.universal_credit.name	Universal Credit(収入が少ない方や仕事がない方への給付)
+@id	ui.support.universal_credit.gives	収入が少ない、または仕事がない就労年齢の方への月ごとの給付です。表示の金額は、基本手当と子どもの加算額から、手取り1ポンドにつき55ペンスを引いた額で、家賃の支援は含みません。表示の上限は、その額がゼロになる収入です。家賃の支援がある場合は、上限はもっと高くなります。
+@id	ui.support.universal_credit.how	18歳以上でState Pensionの受給開始年齢未満、貯蓄が16,000以下の方が対象です。貯蓄が6,000を超えると給付が減ります。オンラインで請求してください。最初の支給は約5週間後で、前払いを求めることができます。Jobseeker's Allowanceなどのほかの給付は支給額から差し引かれます。スコットランドでは月2回に分けて受け取ることができます。
+@id	ui.support.warm_home_discount.name	Warm Home Discount(冬の電気料金の割引)
+@id	ui.support.warm_home_discount.gives	冬に1回、電気料金が150安くなります。請求書への減額として適用されます。表示の金額は1年あたりです。
+@id	ui.support.warm_home_discount.how	イングランドとウェールズでは、Universal CreditやPension Creditなどの資力調査のある給付を受けていて、請求書がご本人の名義で、供給会社が制度に参加していれば、自動的に適用されます。10月下旬から1月上旬の間に手紙が届きます。スコットランドでは、一部の方は供給会社に申請する必要があり、割引の件数には限りがあります。北アイルランドでは利用できません。
+@id	ui.support.winter_fuel.name	Winter Fuel Payment(冬の暖房費の給付)
+@id	ui.support.winter_fuel.gives	1960年6月27日以前に生まれた方に、暖房費として100から300が冬に1回支給されます。表示の金額は1人暮らしの方の額です。
+@id	ui.support.winter_fuel.how	ほとんどの方には11月または12月に自動的に支払われます。対象となる給付を受けておらず、これまで一度も受け取ったことがない場合は、2027年3月31日までに請求してください。年収が35,000を超える場合は、税務当局が回収します。スコットランドでは、代わりにPension Age Winter Heating Paymentがあり、収入の基準額は同じです。
+@id	ui.support.uk.children	同居している子ども
+@id	ui.support.uk.savings	世帯の貯蓄と投資
+@id	ui.support.uk.pensioner	State Pensionを受け取っています
+@id	ui.support.uk.jobless	仕事がありません
+@id	ui.support.uk.care	病気や障害のために手助けや見守りが必要です
+@id	ui.support.uk.disability	長期の健康上の問題または障害があります
+@id	ui.support.uk.carer	週35時間以上だれかを介護しています
+@id	ui.support.uk.income_hint	世帯の1か月あたりの手取り給与、年金、給付を数えてください。
+@id	ui.support.uk.scope	規則は2026年から2027年の課税年度のイングランドのものです。スコットランドで代わりとなる制度は各項目に記載しています。ウェールズと北アイルランドは一部で異なりますが、ここでは扱っていません。
+@id	ui.support.cobra.name	COBRA(勤務先の医療保険の継続)
+@id	ui.support.cobra.gives	失業後18か月間、以前の勤務先の団体医療保険に加入し続ける権利です。保険料は全額ご自身で支払い、保険にかかる費用の102%が上限です。
+@id	ui.support.cobra.how	従業員20人以上の雇用主の保険が対象です。選択する期限は60日で、最初の支払いはそのあと45日以内です。決める前にMarketplaceの保険と比べてください。
+@id	ui.support.eitc.name	Earned Income Tax Credit (EITC)
+@id	ui.support.eitc.gives	働いていて収入が低いか中程度の方のための税額控除です。納める税金がない場合でも支給されます。表示の金額は、お子さんの人数に応じた1年あたりの最大の控除額です。表示の上限は、年間の収入上限を月額に直したものです。
+@id	ui.support.eitc.how	労働による収入があり、投資収入が年12,200以下であることが条件です。上限は調整後総所得(adjusted gross income)で判定され、手取りとは異なります。連邦税の申告書で請求してください。
+@id	ui.support.eldercare_locator.name	Eldercare Locator(高齢者向け支援の案内)
+@id	ui.support.eldercare_locator.gives	高齢の方のための地域の支援を案内する無料の公共サービスです。食事、移動手段、在宅ケア、介護者への支援です。
+@id	ui.support.eldercare_locator.how	1-800-677-1116に電話するかテキストメッセージを送る、またはウェブサイトで検索してください。Administration for Community Livingが運営しています。
+@id	ui.support.elderly_credit.name	高齢者または障害者のための税額控除
+@id	ui.support.elderly_credit.gives	基礎額の15%の連邦税額控除です。納める税額が上限です。
+@id	ui.support.elderly_credit.how	65歳以上の方、または永久的かつ全面的な障害により退職した方で、調整後総所得(adjusted gross income)が17,500未満(2人とも対象となる夫婦は25,000未満)、かつ非課税のSocial Securityが少ない方が対象です。収入上限はIRS Publication 524の2023年版によります。Form 1040のSchedule Rで請求してください。
+@id	ui.support.extra_help.name	Extra Help(Medicareの薬剤費の支援)
+@id	ui.support.extra_help.gives	Medicareの薬剤保険の保険料と免責額がなくなり、薬ごとに低い定額の料金になります。表示の上限は1か月あたりの収入上限です。
+@id	ui.support.extra_help.how	Medicareの薬剤保険に加入していて、年収が23,940以下(夫婦は32,460以下)、資産が18,090以下(36,100以下)の方が対象です。Medicaidの全面的な適用を受けている方、Medicare Savings Programを受けている方、SSIを受けている方は自動的に対象になります。それ以外の方はSocial Securityを通じて申請してください。State Health Insurance Assistance Program (SHIP)が無料で手助けします。
+@id	ui.support.lifeline.name	Lifeline(電話またはインターネットの割引)
+@id	ui.support.lifeline.gives	電話またはインターネットの料金が月に最大9.25安くなります。先住民部族の土地では最大34.25です。表示の金額は1か月あたりです。
+@id	ui.support.lifeline.how	収入が連邦貧困ガイドラインの135%以下(本土48州の1人世帯で年21,546)の世帯、またはMedicaid、SNAP、SSI、連邦の公営住宅支援、Veterans Pensionのいずれかを利用している世帯が対象です。オンライン、郵送、または制度に参加している電話会社やインターネット会社を通じて申請してください。
+@id	ui.support.liheap.name	LIHEAP(光熱費の支援)
+@id	ui.support.liheap.gives	暖房費や冷房費の支援と、エネルギーの危機のときの緊急支援です。
+@id	ui.support.liheap.how	収入に基づきます。規則は州と準州がそれぞれ決めます。お住まいの州のLIHEAP窓口を通じて申請してください。オンラインの地域もあれば、対面の地域もあります。
+@id	ui.support.marketplace_job_loss.name	失業後のMarketplaceの医療保険
+@id	ui.support.marketplace_job_loss.gives	勤務先の医療保険を失うとSpecial Enrollment Periodが始まり、年1回の加入期間以外でもMarketplaceの保険を購入できます。保障は、勤務先の保険が終わった月の翌月1日から始まります。
+@id	ui.support.marketplace_job_loss.how	保険を失ってから60日以内に、HealthCare.govまたはお住まいの州のMarketplaceで申請してください。COBRAの保険の終了も対象になります。自分の意思でCOBRAをやめた場合は対象になりません。
+@id	ui.support.medicaid_long_term_care.name	長期介護のためのMedicaid
+@id	ui.support.medicaid_long_term_care.gives	Medicaidは、この国で長期介護の費用を最も多く負担している制度です。介護施設でのケアと、自宅や地域でのケアが対象です。Medicareは長期の入所の費用を支払いません。
+@id	ui.support.medicaid_long_term_care.how	州のMedicaidプログラムが判断し、収入と資産に上限があります。夫婦の収入と資産の一部は、自宅にいる配偶者のために保護されます。州は55歳以上の方の遺産から返還を求めなければなりません。ただし、配偶者、21歳未満の子、または視覚障害やその他の障害のある子が存命の間は求めません。お住まいの州のMedicaid機関に申請してください。
+@id	ui.support.medicare_savings.name	Medicare Savings Programs(Medicareの保険料などの支援)
+@id	ui.support.medicare_savings.gives	州がMedicare Part Bの保険料を支払います。最も低い収入区分(QMB)では、免責額、定率の自己負担、定額の自己負担も支払います。表示の金額は1か月あたりのPart Bの標準保険料です。表示の上限は、あなたの収入が当てはまる区分の上限です。
+@id	ui.support.medicare_savings.how	Medicareに加入していて、月収が上限を下回り、資産が1人で9,950以下、夫婦で14,910以下の方が対象です。受給すると、申請しなくても薬剤費のExtra Helpも受けられます。運営は州です。申請はお住まいの州にお問い合わせください。
+@id	ui.support.senior_deduction.name	65歳以上の方の控除
+@id	ui.support.senior_deduction.gives	2025年から2028年の課税年度に、65歳以上の方1人につき6,000の追加の控除があります。表示の金額は1人あたりの控除額で、節税額ではありません。
+@id	ui.support.senior_deduction.how	課税年度の終わりまでに65歳になる方が対象で、項目別控除を使うかどうかは問いません。結婚している方は夫婦合算で申告する必要があります。修正調整後総所得(modified adjusted gross income)が75,000(夫婦合算申告は150,000)を超えると控除は少なくなります。連邦税の申告書で請求してください。
+@id	ui.support.senior_food.name	60歳以上の方の食料支援プログラム
+@id	ui.support.senior_food.gives	ファーマーズマーケットで新鮮な果物、野菜、はちみつ、ハーブに使えるクーポン(Senior Farmers Market Nutrition Program)と、毎月の食料パッケージ(Commodity Supplemental Food Program)です。
+@id	ui.support.senior_food.how	制度に参加している州に住み、収入が連邦貧困ガイドラインの185%以下の60歳以上の方が対象です。お住まいの州のプログラムを通じて申請してください。
+@id	ui.support.snap.name	SNAP(食料支援)
+@id	ui.support.snap.gives	毎月、食料のためのお金がElectronic Benefits Transfer (EBT)カードに入ります。
+@id	ui.support.snap.how	収入が少ない世帯が対象です。要件は州ごとに決められ、収入と銀行にあるお金が算入されます。州または地域のSNAP窓口に申請してください。
+@id	ui.support.ssdi.name	Social Security Disability Insurance (SSDI)
+@id	ui.support.ssdi.gives	障害のために働けなくなり、Social Security税を納めて十分な期間働いた方への月ごとの給付です。給付を24か月受けたあと、Medicareが適用されます。
+@id	ui.support.ssdi.how	年齢、障害、働いた期間によって決まります。支給は5か月の待機期間のあとに始まります。Social Security Administrationにオンライン、電話、または対面で申請してください。
+@id	ui.support.ssi.name	Supplemental Security Income (SSI)
+@id	ui.support.ssi.gives	収入がほとんどないかまったくない、65歳以上の方または障害のある方への連邦の月ごとの給付です。職歴は必要ありません。表示の上限は1か月あたりの連邦給付の満額です。一部の州は上乗せします。
+@id	ui.support.ssi.how	収入と資産の両方が算入されます。資産は1人で2,000以下、夫婦で3,000以下です。Social Security Administrationにオンライン、電話、または対面で申請してください。
+@id	ui.support.unemployment_insurance.name	失業保険
+@id	ui.support.unemployment_insurance.gives	自分に落ち度がなく失業したあとの週ごとの給付で、ほとんどの州で最長26週間です。金額と週数は州によって大きく異なります。課税対象の収入です。
+@id	ui.support.unemployment_insurance.how	働いていた州のプログラムに、仕事が終わったあとできるだけ早く、オンラインまたは電話で申請してください。以前の勤務先の住所と勤務した日付を用意してください。州は、仕事を探すことと、それを定期的に確認することを求めます。
+@id	ui.support.weatherization.name	Weatherization Assistance Program(住宅の省エネ改修の支援)
+@id	ui.support.weatherization.gives	住宅の省エネ改修で、光熱費がずっと下がります。
+@id	ui.support.weatherization.how	収入が少ない世帯が対象です。お住まいの州のWeatherization Assistance Program窓口にお問い合わせください。
+@id	ui.support.us.medicare	Medicareに加入しています
+@id	ui.support.us.care	世帯に長期介護が必要な人がいます
+@id	ui.support.us.income_hint	世帯が1か月に受け取る税引き後の額を、Social Securityも含めて数えてください。
+@id	ui.support.us.scope	連邦のプログラムと連邦の枠組みのみを扱い、数値は2026年のものです。これらのプログラムの多くは州が運営し、州が独自の上限と金額を定めていますが、ここでは扱っていません。

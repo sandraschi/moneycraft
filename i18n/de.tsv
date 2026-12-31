@@ -1310,3 +1310,127 @@
 @id	ui.plan.uk.income.scotland	Ich wohne in Schottland
 @id	ui.plan.uk.income.scotland_note	Schottische Einkommensteuer: sechs Sätze von 19 % bis 48 %. Steuerfreibetrag und National Insurance sind gleich wie im übrigen Vereinigten Königreich. Die Seite der schottischen Regierung nennt diese Stufen noch vorgeschlagen; GOV.UK zeigt sie als geltende Sätze.
 @id	ui.support.scope	Einträge für Städte gelten nur für Wien. Andere Städte und die anderen Bundesländer haben eigene Unterstützungen, die noch nicht aufgelistet sind.
+@id	ui.support.attendance_allowance.name	Attendance Allowance (Zahlung bei Hilfebedarf im Pensionsalter)
+@id	ui.support.attendance_allowance.gives	Eine wöchentliche Zahlung für Personen über dem Pensionsalter der State Pension, die wegen Krankheit oder Behinderung Hilfe oder Aufsicht brauchen. Einkommen und Ersparnisse zählen nicht. Der angezeigte Betrag ist der niedrigere Satz pro Monat.
+@id	ui.support.attendance_allowance.how	Die Hilfe muss seit mindestens sechs Monaten nötig sein. Eine Pflegeperson zu haben ist keine Voraussetzung. Antrag online oder per Post. Sie kann Pension Credit und Council Tax Reduction erhöhen. In Schottland beantragen Sie stattdessen Pension Age Disability Payment.
+@id	ui.support.blue_badge.name	Blue Badge (Parkausweis für Menschen mit Behinderung)
+@id	ui.support.blue_badge.gives	Parken nahe am Ziel, für Menschen mit einer Behinderung oder einer Erkrankung, die das Gehen beeinträchtigt. Meist drei Jahre gültig.
+@id	ui.support.blue_badge.how	Automatisch mit manchen Leistungen, etwa PIP mit 8 Punkten oder mehr für Fortbewegung. Sonst entscheidet die Gemeindeverwaltung (Council). Antrag online. Er kostet bis zu 10 in England und 20 in Schottland und ist in Wales kostenlos.
+@id	ui.support.carers_allowance.name	Carer's Allowance (Zahlung für Pflegende)
+@id	ui.support.carers_allowance.gives	Eine wöchentliche Zahlung für Personen, die jemanden mindestens 35 Stunden pro Woche pflegen. Der angezeigte Betrag gilt pro Monat.
+@id	ui.support.carers_allowance.how	Die gepflegte Person muss eine Leistung wegen Behinderung beziehen, etwa Attendance Allowance oder PIP. Ihr eigener Verdienst darf nach Steuern und Ausgaben höchstens 204 pro Woche betragen, und eine State Pension in gleicher Höhe oder mehr schließt sie aus. Antrag online. Sie kann drei Monate rückwirkend gewährt werden. In Schottland beantragen Sie stattdessen Carer Support Payment.
+@id	ui.support.cold_weather.name	Cold Weather Payment (Zahlung bei Kälte)
+@id	ui.support.cold_weather.gives	25 für jede Folge von sieben Tagen mit null Grad oder darunter zwischen 1. November und 31. März. In Schottland kommt stattdessen einmal pro Winter das Winter Heating Payment von 62, unabhängig vom Wetter.
+@id	ui.support.cold_weather.how	Automatisch für Personen mit Pension Credit und für Personen mit Universal Credit, die nicht arbeiten und eine Erkrankung oder ein Kind unter 5 haben. Melden Sie der Stelle ein neues Baby oder ein Kind unter 5, sonst kommt keine Zahlung.
+@id	ui.support.crisis_fund.name	Hilfe Ihrer Gemeindeverwaltung (Council) in einer Notlage
+@id	ui.support.crisis_fund.gives	Hilfe bei Energie- und Wasserrechnungen, Lebensmitteln und notwendigen Dingen, wenn das Geld ausgeht. Sie senkt keine andere Leistung.
+@id	ui.support.crisis_fund.how	In England zahlen die Councils sie aus dem Crisis and Resilience Fund, der im April 2026 den Household Support Fund ersetzt hat. Sie müssen keine Leistungen beziehen, und jeder Council legt seine Regeln fest. In Schottland ist es der Scottish Welfare Fund mit Crisis Grant und Community Care Grant, in Wales der Discretionary Assistance Fund. Fragen Sie bei Ihrer Gemeindeverwaltung (Council).
+@id	ui.support.healthy_start.name	Healthy Start (Guthabenkarte für gesunde Lebensmittel)
+@id	ui.support.healthy_start.gives	Eine Guthabenkarte für Milch, Obst und Gemüse sowie kostenlose Vitamine, für Schwangere und Kinder unter 4. Der angezeigte Betrag gilt für ein Kind von 1 bis 4 Jahren pro Monat. Ein Baby unter 1 bekommt das Doppelte.
+@id	ui.support.healthy_start.how	Für Familien mit Universal Credit und einem Nettolohn von höchstens 408 pro Monat, und bei einigen anderen Leistungen. Antrag online. In Schottland tritt Best Start Foods an die Stelle.
+@id	ui.support.marriage_allowance.name	Marriage Allowance (Übertragung des Steuerfreibetrags in der Ehe)
+@id	ui.support.marriage_allowance.gives	Ein Partner mit einem Einkommen unter der Personal Allowance überträgt 1.260 davon auf den anderen, was dessen Steuer senkt. Der angezeigte Betrag ist die höchste Ersparnis pro Jahr.
+@id	ui.support.marriage_allowance.how	Für Ehepaare und eingetragene Partnerschaften, wenn der empfangende Partner Steuer zum Basissatz zahlt (in Schottland zum Eingangs-, Basis- oder mittleren Satz). Antrag online. Sie verlängert sich von selbst und kann bis 6. April 2022 rückwirkend beantragt werden.
+@id	ui.support.new_style_jsa.name	New Style Jobseeker's Allowance (Arbeitslosengeld aus Beiträgen)
+@id	ui.support.new_style_jsa.gives	Eine Zahlung alle zwei Wochen für bis zu 182 Tage nach dem Verlust der Arbeit. Ersparnisse und das Einkommen eines Partners zählen nicht. Der angezeigte Betrag ist der Satz für Ihr Alter pro Monat.
+@id	ui.support.new_style_jsa.how	Für Personen, die als Beschäftigte gearbeitet und National Insurance gezahlt haben, meist in den letzten zwei vollen Steuerjahren, und die weniger als 16 Stunden pro Woche arbeiten. Antrag online. Jobcentre Plus lädt Sie dann zu einem Gespräch ein, in dem Sie vereinbaren, was Sie für die Arbeitssuche tun. Sie kann zusammen mit Universal Credit bezogen werden.
+@id	ui.support.nhs_low_income.name	NHS Low Income Scheme (Hilfe bei Gesundheitskosten)
+@id	ui.support.nhs_low_income.gives	Volle oder teilweise Hilfe bei Rezepten, Zahnbehandlung, Sehtests, Brillen und Fahrten zur Behandlung. Ein Partner ist mit abgedeckt.
+@id	ui.support.nhs_low_income.how	Für Personen mit niedrigem Einkommen und Ersparnissen von höchstens 16.000. Der Bezug einer Leistung ist keine Voraussetzung. Antrag online oder mit dem Formular HC1. Bereits bezahltes Geld kann binnen drei Monaten zurückgefordert werden.
+@id	ui.support.pension_credit.name	Pension Credit (Aufstockung einer niedrigen Pension)
+@id	ui.support.pension_credit.gives	Stockt ein niedriges Einkommen ab dem Pensionsalter der State Pension auf ein wöchentliches Minimum auf. Der angezeigte Betrag ist die Aufstockung pro Monat. Der Bezug öffnet auch andere Hilfen: Council Tax Reduction, Hilfe bei NHS-Kosten, den Warm Home Discount und ab 75 eine kostenlose Fernsehlizenz.
+@id	ui.support.pension_credit.how	Für Personen über dem Pensionsalter der State Pension in England, Schottland oder Wales, deren Wocheneinkommen unter dem Niveau des Guarantee Credit liegt. Bei einem Paar müssen beide Partner das Pensionsalter der State Pension erreicht haben. Die ersten 10.000 an Ersparnissen bleiben außer Betracht. Je 500 darüber zählen als 1 pro Woche Einkommen. Antrag online, telefonisch oder per Post beim Pension Service.
+@id	ui.support.pip.name	Personal Independence Payment (PIP)
+@id	ui.support.pip.gives	Eine Zahlung alle vier Wochen für Personen von 16 Jahren bis zum Pensionsalter der State Pension mit einer langfristigen Erkrankung oder Behinderung, mit einem Teil für das tägliche Leben und einem Teil für Mobilität. Einkommen und Ersparnisse zählen nicht. Der angezeigte Betrag ist der niedrigere Satz für das tägliche Leben pro Monat.
+@id	ui.support.pip.how	Die Schwierigkeiten müssen voraussichtlich mindestens 12 Monate dauern. Beginnen Sie den Antrag telefonisch und schicken Sie dann das Formular binnen eines Monats zurück. Eine Begutachtung folgt. In Schottland beantragen Sie stattdessen Adult Disability Payment.
+@id	ui.support.uk_bus_pass.name	Kostenloser Buspass
+@id	ui.support.uk_bus_pass.gives	Kostenlose Fahrten in lokalen Bussen.
+@id	ui.support.uk_bus_pass.how	In England ab dem Pensionsalter der State Pension, in London, Wales, Schottland und Nordirland ab 60. Menschen mit Behinderung können in jedem Alter einen Pass bekommen. Antrag bei Ihrer Gemeindeverwaltung (Council). In Schottland ist es die National Entitlement Card.
+@id	ui.support.uk_council_reduction.name	Council Tax Reduction (Ermäßigung der Gemeindesteuer)
+@id	ui.support.uk_council_reduction.gives	Senkt die Rechnung für die Council Tax für Personen mit niedrigem Einkommen oder mit Leistungsbezug, bis zur ganzen Rechnung.
+@id	ui.support.uk_council_reduction.how	Jeder Council führt sein eigenes Modell mit eigenen Regeln und Einkommensgrenzen. Antrag bei Ihrer Gemeindeverwaltung (Council).
+@id	ui.support.uk_council_single.name	Council Tax: Ermäßigung für Alleinlebende
+@id	ui.support.uk_council_single.gives	25 % weniger Council Tax für eine erwachsene Person, die allein lebt, oder wenn alle anderen in der Wohnung nicht gezählt werden, etwa Vollzeitstudierende.
+@id	ui.support.uk_council_single.how	Nicht automatisch: Stellen Sie den Antrag bei Ihrer Gemeindeverwaltung (Council). Eine Wohnung, in der niemand gezählt wird, bekommt 50 % Ermäßigung. Eine Wohnung, die für eine Person mit Behinderung angepasst wurde, kann eine Stufe niedriger verrechnet werden.
+@id	ui.support.uk_prepay.name	Vorauszahlungsbescheinigung für Rezepte
+@id	ui.support.uk_prepay.gives	Alle Rezepte für 12 Monate um 114,50 oder für 3 Monate um 32,05. Lohnt sich ab 12 Rezeptposten im Jahr.
+@id	ui.support.uk_prepay.how	Für Personen in England, die für Rezepte zahlen und sie oft brauchen. Erhältlich online, telefonisch oder in manchen Apotheken.
+@id	ui.support.uk_prescriptions.name	Kostenlose NHS-Rezepte
+@id	ui.support.uk_prescriptions.gives	Keine Gebühr pro Rezeptposten. Die Gebühr in England beträgt 9,90 pro Posten.
+@id	ui.support.uk_prescriptions.how	In England kostenlos unter 16, ab 60, mit dem Guarantee-Teil von Pension Credit und mit Universal Credit, wenn der Nettolohn niedrig genug ist. New Style Jobseeker's Allowance allein macht sie nicht kostenlos. Wenn Sie in der Apotheke unsicher sind, zahlen Sie und verlangen Sie das Formular FP57, um das Geld zurückzufordern. In Wales sind Rezepte kostenlos. Die offizielle Seite für Schottland konnte nicht gelesen werden.
+@id	ui.support.uk_tv_licence.name	Kostenlose Fernsehlizenz
+@id	ui.support.uk_tv_licence.gives	Eine kostenlose Fernsehlizenz für alle an der Adresse.
+@id	ui.support.uk_tv_licence.how	Für Personen ab 75, die Pension Credit beziehen oder deren Partner an der Adresse es bezieht. Antrag online oder telefonisch. Ab 74 können Sie im Voraus beantragen. Als blind registrierte Personen zahlen die Hälfte.
+@id	ui.support.universal_credit.name	Universal Credit (Grundsicherung im Erwerbsalter)
+@id	ui.support.universal_credit.gives	Eine monatliche Zahlung für Personen im erwerbsfähigen Alter mit niedrigem Einkommen oder ohne Arbeit. Der angezeigte Betrag ist der Standardbetrag samt Kinderbeträgen, abzüglich 55 Pence je Pfund Nettolohn, vor jeder Hilfe zur Miete. Die angezeigte Grenze ist der Punkt, an dem das null erreicht. Mit Hilfe zur Miete liegt sie höher.
+@id	ui.support.universal_credit.how	Für Personen ab 18 und unter dem Pensionsalter der State Pension mit Ersparnissen von höchstens 16.000. Ersparnisse über 6.000 senken die Zahlung. Antrag online. Die erste Zahlung kommt etwa fünf Wochen später, und ein Vorschuss kann beantragt werden. Andere Leistungen wie Jobseeker's Allowance werden von der Zahlung abgezogen. In Schottland kann sie zweimal im Monat ausgezahlt werden.
+@id	ui.support.warm_home_discount.name	Warm Home Discount (Rabatt auf die Stromrechnung)
+@id	ui.support.warm_home_discount.gives	150 weniger auf der Stromrechnung einmal pro Winter, als Gutschrift auf der Rechnung. Der angezeigte Betrag gilt pro Jahr.
+@id	ui.support.warm_home_discount.how	In England und Wales kommt er automatisch, wenn Sie eine einkommensabhängige Leistung wie Universal Credit oder Pension Credit beziehen, Ihr Name auf der Rechnung steht und Ihr Anbieter teilnimmt. Ein Brief kommt zwischen Ende Oktober und Anfang Jänner. In Schottland müssen manche Gruppen den Antrag bei ihrem Anbieter stellen, und die Zahl der Rabatte ist begrenzt. In Nordirland nicht verfügbar.
+@id	ui.support.winter_fuel.name	Winter Fuel Payment (Heizkostenzuschuss im Pensionsalter)
+@id	ui.support.winter_fuel.gives	Zwischen 100 und 300 für das Heizen, einmal pro Winter, für Personen, die am oder vor dem 27. Juni 1960 geboren sind. Der angezeigte Betrag gilt für eine allein lebende Person.
+@id	ui.support.winter_fuel.how	Wird den meisten im November oder Dezember automatisch ausgezahlt. Stellen Sie bis 31. März 2027 einen Antrag, wenn Sie keine der aufgelisteten Leistungen beziehen und es noch nie bekommen haben. Bei einem Einkommen über 35.000 im Jahr holt das Finanzamt es zurück. In Schottland tritt das Pension Age Winter Heating Payment an die Stelle, mit derselben Einkommensschwelle.
+@id	ui.support.uk.children	Kinder, die bei Ihnen leben
+@id	ui.support.uk.savings	Ersparnisse und Veranlagungen des Haushalts
+@id	ui.support.uk.pensioner	Ich beziehe eine State Pension
+@id	ui.support.uk.jobless	Ich bin ohne Arbeit
+@id	ui.support.uk.care	Ich brauche wegen Krankheit oder Behinderung Hilfe oder Aufsicht
+@id	ui.support.uk.disability	Ich habe eine langfristige Erkrankung oder Behinderung
+@id	ui.support.uk.carer	Ich pflege jemanden mindestens 35 Stunden pro Woche
+@id	ui.support.uk.income_hint	Zählen Sie Nettolohn, Pensionen und Leistungen des Haushalts pro Monat.
+@id	ui.support.uk.scope	Es gelten die Regeln von England für das Steuerjahr 2026 bis 2027, mit den schottischen Entsprechungen, die im jeweiligen Eintrag genannt sind. Wales und Nordirland weichen an Stellen ab, die hier nicht ausgearbeitet sind.
+@id	ui.support.cobra.name	COBRA (Verbleib in der Krankenversicherung des Arbeitgebers)
+@id	ui.support.cobra.gives	Das Recht, nach dem Verlust der Arbeit 18 Monate in der Gruppenkrankenversicherung des früheren Arbeitgebers zu bleiben. Sie zahlen die ganze Prämie, bis zu 102 % der Kosten, die dem Plan entstehen.
+@id	ui.support.cobra.how	Für Pläne von Arbeitgebern mit 20 oder mehr Beschäftigten. Sie haben 60 Tage Zeit, sich dafür zu entscheiden, und danach 45 Tage für die erste Zahlung. Vergleichen Sie es mit einem Marketplace-Plan, bevor Sie entscheiden.
+@id	ui.support.eitc.name	Earned Income Tax Credit (EITC)
+@id	ui.support.eitc.gives	Eine Steuergutschrift für Personen, die arbeiten und ein niedriges oder mittleres Einkommen haben. Sie wird auch ausgezahlt, wenn keine Steuer geschuldet ist. Der angezeigte Betrag ist die höchste Gutschrift pro Jahr für Ihre Zahl an Kindern. Die angezeigte Grenze ist die jährliche Einkommensgrenze als Monatswert.
+@id	ui.support.eitc.how	Setzt Einkommen aus Arbeit voraus und Kapitalerträge von höchstens 12.200 im Jahr. Die Grenzen gelten für das bereinigte Bruttoeinkommen (adjusted gross income), das sich vom Nettolohn unterscheidet. Beantragen Sie sie in Ihrer Bundessteuererklärung.
+@id	ui.support.eldercare_locator.name	Eldercare Locator (Auskunft über Hilfe für ältere Menschen)
+@id	ui.support.eldercare_locator.gives	Ein kostenloser öffentlicher Dienst, der Sie an lokale Hilfe für ältere Menschen verweist: Mahlzeiten, Transport, Pflege zu Hause, Unterstützung für Pflegende.
+@id	ui.support.eldercare_locator.how	Rufen Sie 1-800-677-1116 an oder schicken Sie eine SMS an diese Nummer, oder suchen Sie auf der Website. Betrieben wird er von der Administration for Community Living.
+@id	ui.support.elderly_credit.name	Steuergutschrift für ältere Menschen oder Menschen mit Behinderung
+@id	ui.support.elderly_credit.gives	Eine Steuergutschrift des Bundes von 15 % eines Grundbetrags, begrenzt auf die Steuer, die Sie schulden.
+@id	ui.support.elderly_credit.how	Für Personen ab 65 oder Personen, die wegen dauerhafter und vollständiger Behinderung im Ruhestand sind, mit einem bereinigten Bruttoeinkommen (adjusted gross income) unter 17.500 (25.000 für ein Paar, bei dem beide die Voraussetzungen erfüllen) und niedrigen steuerfreien Leistungen aus Social Security. Die Einkommensgrenzen stammen aus der Ausgabe 2023 der IRS Publication 524. Beantragen Sie sie mit Schedule R zum Form 1040.
+@id	ui.support.extra_help.name	Extra Help (Hilfe bei den Medikamentenkosten von Medicare)
+@id	ui.support.extra_help.gives	Keine Prämie und kein Selbstbehalt für den Medikamentenplan von Medicare, und niedrige feste Preise pro Medikament. Die angezeigte Grenze ist die Einkommensgrenze pro Monat.
+@id	ui.support.extra_help.how	Für Personen mit Medikamentenversicherung von Medicare, deren Jahreseinkommen höchstens 23.940 (32.460 für ein Paar) und deren Vermögen höchstens 18.090 (36.100) beträgt. Personen mit vollem Medicaid, einem Medicare Savings Program oder SSI bekommen sie automatisch. Andere stellen den Antrag über Social Security. Ein State Health Insurance Assistance Program (SHIP) hilft kostenlos.
+@id	ui.support.lifeline.name	Lifeline (Rabatt auf Telefon oder Internet)
+@id	ui.support.lifeline.gives	Bis zu 9,25 pro Monat weniger für Telefon oder Internet, und bis zu 34,25 auf Stammesgebieten (Tribal lands). Der angezeigte Betrag gilt pro Monat.
+@id	ui.support.lifeline.how	Für Haushalte mit einem Einkommen von höchstens 135 % der Armutsrichtlinien des Bundes (21.546 im Jahr für eine Person in den 48 zusammenhängenden Bundesstaaten), oder die an Medicaid, SNAP, SSI, der Bundeshilfe für öffentlichen Wohnbau oder der Veterans Pension teilnehmen. Antrag online, per Post oder über einen teilnehmenden Telefon- oder Internetanbieter.
+@id	ui.support.liheap.name	LIHEAP (Hilfe bei Energierechnungen)
+@id	ui.support.liheap.gives	Hilfe bei Rechnungen für Heizung oder Kühlung, und Nothilfe in einer Energiekrise.
+@id	ui.support.liheap.how	Abhängig vom Einkommen. Jeder Bundesstaat und jedes Territorium legt eigene Regeln fest. Antrag über die LIHEAP-Stelle Ihres Bundesstaats, mancherorts online und anderswo persönlich.
+@id	ui.support.marketplace_job_loss.name	Marketplace-Krankenversicherung nach dem Verlust der Arbeit
+@id	ui.support.marketplace_job_loss.gives	Der Verlust der Krankenversicherung über die Arbeit öffnet eine Special Enrollment Period: Sie können einen Marketplace-Plan außerhalb der jährlichen Anmeldezeit kaufen. Der Schutz beginnt am ersten Tag des Monats, nachdem der Schutz über die Arbeit endet.
+@id	ui.support.marketplace_job_loss.how	Antrag bei HealthCare.gov oder beim Marketplace Ihres Bundesstaats binnen 60 Tagen nach dem Verlust des Schutzes. Das Ende des COBRA-Schutzes zählt auch, ein freiwilliger Ausstieg aus COBRA nicht.
+@id	ui.support.medicaid_long_term_care.name	Medicaid für Langzeitpflege
+@id	ui.support.medicaid_long_term_care.gives	Medicaid ist der wichtigste Zahler für Langzeitpflege im Land: Pflege in einem Pflegeheim und Pflege zu Hause oder im Wohnumfeld. Medicare zahlt nicht für lange Aufenthalte.
+@id	ui.support.medicaid_long_term_care.how	Die Medicaid-Programme der Bundesstaaten entscheiden, mit Grenzen für das Einkommen und für das, was Sie besitzen. Ein Teil des Einkommens und Vermögens eines Paares ist für den Ehepartner zu Hause geschützt. Die Bundesstaaten müssen bei Personen ab 55 die Rückzahlung aus dem Nachlass verlangen, jedoch nicht, solange ein Ehepartner, ein Kind unter 21 oder ein blindes oder behindertes Kind lebt. Antrag bei der Medicaid-Behörde Ihres Bundesstaats.
+@id	ui.support.medicare_savings.name	Medicare Savings Programs (der Bundesstaat übernimmt Medicare-Kosten)
+@id	ui.support.medicare_savings.gives	Ihr Bundesstaat zahlt die Prämie für Medicare Part B, auf der niedrigsten Einkommensstufe (QMB) auch Selbstbehalte, prozentuale Kostenanteile und feste Zuzahlungen. Der angezeigte Betrag ist die Standardprämie für Part B pro Monat. Die angezeigte Grenze ist die der Stufe, in die Ihr Einkommen fällt.
+@id	ui.support.medicare_savings.how	Für Personen mit Medicare, deren Monatseinkommen unter der Grenze liegt und deren Vermögen höchstens 9.950 für eine Person oder 14.910 für ein Paar beträgt. Der Bezug bringt auch Extra Help bei den Medikamentenkosten, ohne Antrag. Die Bundesstaaten führen es durch: Wenden Sie sich für den Antrag an Ihren Bundesstaat.
+@id	ui.support.senior_deduction.name	Freibetrag für Personen ab 65
+@id	ui.support.senior_deduction.gives	Ein zusätzlicher Freibetrag von 6.000 pro Person ab 65 in den Steuerjahren 2025 bis 2028. Der angezeigte Betrag ist der Freibetrag pro Person, nicht die Steuer, die er spart.
+@id	ui.support.senior_deduction.how	Für Personen, die am Ende des Steuerjahres 65 sind, ob sie Abzüge einzeln ansetzen oder nicht. Verheiratete müssen die Steuererklärung gemeinsam abgeben. Er sinkt ab einem modifizierten bereinigten Bruttoeinkommen (modified adjusted gross income) über 75.000 (150.000 bei gemeinsamer Erklärung). Beantragen Sie ihn in Ihrer Bundessteuererklärung.
+@id	ui.support.senior_food.name	Lebensmittelprogramme für Personen ab 60
+@id	ui.support.senior_food.gives	Gutscheine für frisches Obst, Gemüse, Honig und Kräuter auf Bauernmärkten (Senior Farmers Market Nutrition Program) und ein monatliches Lebensmittelpaket (Commodity Supplemental Food Program).
+@id	ui.support.senior_food.how	Für Personen ab 60 mit einem Einkommen von höchstens 185 % der Armutsrichtlinien des Bundes, in den Bundesstaaten, die teilnehmen. Antrag über das Programm Ihres Bundesstaats.
+@id	ui.support.snap.name	SNAP (Lebensmittelhilfe)
+@id	ui.support.snap.gives	Jeden Monat Geld für Lebensmittel auf einer Karte für Electronic Benefits Transfer (EBT).
+@id	ui.support.snap.how	Für Haushalte mit niedrigem Einkommen. Jeder Bundesstaat legt seine Voraussetzungen fest, und Einkommen und Geld auf der Bank zählen. Antrag bei der SNAP-Stelle Ihres Bundesstaats oder vor Ort.
+@id	ui.support.ssdi.name	Social Security Disability Insurance (SSDI)
+@id	ui.support.ssdi.gives	Eine monatliche Zahlung für Personen, die wegen einer Behinderung nicht mehr arbeiten können und die lange genug gearbeitet und dabei Steuer für Social Security gezahlt haben. Medicare folgt nach 24 Monaten Leistungsbezug.
+@id	ui.support.ssdi.how	Es hängt von Ihrem Alter, der Behinderung und davon ab, wie lange Sie gearbeitet haben. Die Zahlungen beginnen nach einer Wartezeit von fünf Monaten. Antrag online, telefonisch oder persönlich bei der Social Security Administration.
+@id	ui.support.ssi.name	Supplemental Security Income (SSI)
+@id	ui.support.ssi.gives	Eine monatliche Zahlung des Bundes für Personen ab 65 oder mit einer Behinderung, die wenig oder kein Einkommen haben. Frühere Erwerbsarbeit ist nicht nötig. Die angezeigte Grenze ist die volle Zahlung des Bundes pro Monat. Manche Bundesstaaten zahlen etwas dazu.
+@id	ui.support.ssi.how	Einkommen und das, was Sie besitzen, zählen beide: Vermögen von höchstens 2.000 für eine Person und 3.000 für ein Paar. Antrag online, telefonisch oder persönlich bei der Social Security Administration.
+@id	ui.support.unemployment_insurance.name	Arbeitslosenversicherung
+@id	ui.support.unemployment_insurance.gives	Eine wöchentliche Zahlung nach unverschuldetem Verlust der Arbeit, in den meisten Bundesstaaten für bis zu 26 Wochen. Beträge und Wochen unterscheiden sich stark zwischen den Bundesstaaten. Sie ist steuerpflichtiges Einkommen.
+@id	ui.support.unemployment_insurance.how	Stellen Sie den Antrag beim Programm des Bundesstaats, in dem Sie gearbeitet haben, so bald wie möglich nach dem Ende der Arbeit, online oder telefonisch. Halten Sie Adressen und Daten Ihrer früheren Arbeitsstellen bereit. Die Bundesstaaten verlangen, dass Sie Arbeit suchen und das regelmäßig bestätigen.
+@id	ui.support.weatherization.name	Weatherization Assistance Program (energiesparende Verbesserungen am Zuhause)
+@id	ui.support.weatherization.gives	Energiesparende Verbesserungen an Ihrem Zuhause, die die Rechnungen dauerhaft senken.
+@id	ui.support.weatherization.how	Für Haushalte mit niedrigem Einkommen. Wenden Sie sich an die Stelle des Weatherization Assistance Program Ihres Bundesstaats.
+@id	ui.support.us.medicare	Ich habe Medicare
+@id	ui.support.us.care	Jemand im Haushalt braucht Langzeitpflege
+@id	ui.support.us.income_hint	Zählen Sie, was der Haushalt pro Monat nach Steuern bekommt, Social Security eingeschlossen.
+@id	ui.support.us.scope	Nur Bundesprogramme und der Rahmen des Bundes, mit den für 2026 abgelesenen Werten. Die Bundesstaaten führen viele dieser Programme durch und legen eigene Grenzen und Beträge fest, die hier nicht ausgearbeitet sind.

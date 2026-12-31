@@ -1310,3 +1310,127 @@
 @id	ui.plan.uk.income.scotland	J'habite en Écosse
 @id	ui.plan.uk.income.scotland_note	Impôt écossais sur le revenu : six taux de 19 % à 48 %. L'abattement personnel et la National Insurance sont les mêmes que dans le reste du Royaume-Uni. La page du gouvernement écossais présente encore ces tranches comme proposées ; GOV.UK les donne comme taux en vigueur.
 @id	ui.support.scope	Les entrées de ville ne concernent que Vienne. Les autres villes et les autres Länder ont leurs propres aides, qui ne sont pas encore répertoriées.
+@id	ui.support.attendance_allowance.name	Attendance Allowance (allocation pour besoin d'aide après l'âge de la pension)
+@id	ui.support.attendance_allowance.gives	Un versement hebdomadaire pour les personnes qui ont dépassé l'âge de la State Pension et qui ont besoin d'aide ou de surveillance à cause d'une maladie ou d'un handicap. Le revenu et l'épargne ne comptent pas. Le montant affiché est le taux inférieur par mois.
+@id	ui.support.attendance_allowance.how	L'aide doit être nécessaire depuis au moins six mois. Avoir un aidant n'est pas une condition. Faites la demande en ligne ou par courrier. Elle peut augmenter le Pension Credit et la Council Tax Reduction. En Écosse, demandez à la place le Pension Age Disability Payment.
+@id	ui.support.blue_badge.name	Blue Badge (carte de stationnement pour personnes handicapées)
+@id	ui.support.blue_badge.gives	Stationnement près de votre destination, pour les personnes qui ont un handicap ou un problème de santé qui gêne la marche. Valable trois ans en général.
+@id	ui.support.blue_badge.how	Automatique avec certaines prestations, par exemple le PIP avec 8 points ou plus pour les déplacements. Sinon, la collectivité locale (council) décide. Faites la demande en ligne. Il coûte jusqu'à 10 en Angleterre et 20 en Écosse, et il est gratuit au pays de Galles.
+@id	ui.support.carers_allowance.name	Carer's Allowance (allocation pour les aidants)
+@id	ui.support.carers_allowance.gives	Un versement hebdomadaire pour les personnes qui s'occupent de quelqu'un au moins 35 heures par semaine. Le montant affiché est par mois.
+@id	ui.support.carers_allowance.how	La personne aidée doit toucher une prestation de handicap, par exemple l'Attendance Allowance ou le PIP. Vos propres revenus du travail ne doivent pas dépasser 204 par semaine après impôt et frais, et une State Pension du même montant ou plus l'exclut. Faites la demande en ligne. Elle peut être versée avec un effet rétroactif de trois mois. En Écosse, demandez à la place le Carer Support Payment.
+@id	ui.support.cold_weather.name	Cold Weather Payment (versement en cas de grand froid)
+@id	ui.support.cold_weather.gives	25 pour chaque série de sept jours à zéro degré ou moins entre le 1er novembre et le 31 mars. En Écosse, le Winter Heating Payment de 62 est versé à la place une fois par hiver, quel que soit le temps.
+@id	ui.support.cold_weather.how	Automatique pour les personnes qui touchent le Pension Credit, et pour celles qui touchent l'Universal Credit, ne travaillent pas et ont un problème de santé ou un enfant de moins de 5 ans. Signalez au service une naissance ou un enfant de moins de 5 ans, sinon aucun versement n'arrive.
+@id	ui.support.crisis_fund.name	Aide de votre collectivité locale (council) en cas de crise
+@id	ui.support.crisis_fund.gives	Une aide pour les factures d'énergie et d'eau, la nourriture et les articles essentiels quand l'argent manque. Elle ne réduit aucune prestation.
+@id	ui.support.crisis_fund.how	En Angleterre, les councils la versent à partir du Crisis and Resilience Fund, qui a remplacé le Household Support Fund en avril 2026. Vous n'avez pas besoin de toucher des prestations, et chaque council fixe ses règles. En Écosse, c'est le Scottish Welfare Fund avec son Crisis Grant et son Community Care Grant, au pays de Galles le Discretionary Assistance Fund. Renseignez-vous auprès de votre collectivité locale (council).
+@id	ui.support.healthy_start.name	Healthy Start (carte prépayée pour une alimentation saine)
+@id	ui.support.healthy_start.gives	Une carte prépayée pour le lait, les fruits et les légumes, et des vitamines gratuites, pour les femmes enceintes et les enfants de moins de 4 ans. Le montant affiché est pour un enfant de 1 à 4 ans par mois. Un bébé de moins de 1 an reçoit le double.
+@id	ui.support.healthy_start.how	Pour les familles qui touchent l'Universal Credit avec un salaire net de 408 par mois ou moins, et avec certaines autres prestations. Faites la demande en ligne. En Écosse, Best Start Foods le remplace.
+@id	ui.support.marriage_allowance.name	Marriage Allowance (transfert d'abattement fiscal entre conjoints)
+@id	ui.support.marriage_allowance.gives	Un partenaire dont le revenu est inférieur à la Personal Allowance en transfère 1 260 à l'autre, ce qui réduit l'impôt de ce dernier. Le montant affiché est l'économie maximale par an.
+@id	ui.support.marriage_allowance.how	Pour les couples mariés et les partenaires civils, quand le partenaire qui reçoit paie l'impôt au taux de base (en Écosse au taux de départ, de base ou intermédiaire). Faites la demande en ligne. Elle se renouvelle toute seule et peut avoir un effet rétroactif jusqu'au 6 avril 2022.
+@id	ui.support.new_style_jsa.name	New Style Jobseeker's Allowance (allocation de chômage fondée sur les cotisations)
+@id	ui.support.new_style_jsa.gives	Un versement toutes les deux semaines pendant 182 jours au maximum après la perte d'un emploi. L'épargne et le revenu d'un partenaire ne comptent pas. Le montant affiché est le taux pour votre âge par mois.
+@id	ui.support.new_style_jsa.how	Pour les personnes qui ont travaillé comme salariées et payé la National Insurance, en général pendant les deux dernières années fiscales complètes, et qui travaillent moins de 16 heures par semaine. Faites la demande en ligne. Jobcentre Plus vous invite ensuite à un entretien où vous convenez de ce que vous ferez pour trouver du travail. Elle peut être demandée en même temps que l'Universal Credit.
+@id	ui.support.nhs_low_income.name	NHS Low Income Scheme (aide pour les frais de santé)
+@id	ui.support.nhs_low_income.gives	Une aide totale ou partielle pour les ordonnances, les soins dentaires, les examens de la vue, les lunettes et les trajets pour les soins. Le partenaire est couvert aussi.
+@id	ui.support.nhs_low_income.how	Pour les personnes qui ont un faible revenu et 16 000 ou moins d'épargne. Il ne dépend pas d'une prestation. Faites la demande en ligne ou avec le formulaire HC1. L'argent déjà payé peut être réclamé dans un délai de trois mois.
+@id	ui.support.pension_credit.name	Pension Credit (complément à une petite pension)
+@id	ui.support.pension_credit.gives	Complète un faible revenu jusqu'à un minimum hebdomadaire à partir de l'âge de la State Pension. Le montant affiché est le complément par mois. Le toucher ouvre aussi d'autres aides : la Council Tax Reduction, une aide pour les frais du NHS, le Warm Home Discount et une redevance télé gratuite à partir de 75 ans.
+@id	ui.support.pension_credit.how	Pour les personnes qui ont dépassé l'âge de la State Pension en Angleterre, en Écosse ou au pays de Galles et dont le revenu hebdomadaire est inférieur au niveau du Guarantee Credit. Dans un couple, les deux partenaires doivent avoir atteint l'âge de la State Pension. Les premiers 10 000 d'épargne ne comptent pas. Chaque tranche de 500 au-dessus compte comme 1 de revenu par semaine. Faites la demande en ligne, par téléphone ou par courrier auprès du Pension Service.
+@id	ui.support.pip.name	Personal Independence Payment (PIP)
+@id	ui.support.pip.gives	Un versement toutes les quatre semaines pour les personnes de 16 ans jusqu'à l'âge de la State Pension qui ont une maladie de longue durée ou un handicap, avec une part vie quotidienne et une part mobilité. Le revenu et l'épargne ne comptent pas. Le montant affiché est le taux inférieur de la part vie quotidienne par mois.
+@id	ui.support.pip.how	Les difficultés doivent être appelées à durer au moins 12 mois. Commencez la demande par téléphone, puis renvoyez le formulaire dans un délai d'un mois. Une évaluation suit. En Écosse, demandez à la place l'Adult Disability Payment.
+@id	ui.support.uk_bus_pass.name	Carte de bus gratuite
+@id	ui.support.uk_bus_pass.gives	Trajets gratuits dans les bus locaux.
+@id	ui.support.uk_bus_pass.how	En Angleterre à partir de l'âge de la State Pension, à Londres, au pays de Galles, en Écosse et en Irlande du Nord à partir de 60 ans. Les personnes handicapées peuvent obtenir une carte à tout âge. Faites la demande auprès de votre collectivité locale (council). En Écosse, c'est la National Entitlement Card.
+@id	ui.support.uk_council_reduction.name	Council Tax Reduction (réduction de la taxe locale)
+@id	ui.support.uk_council_reduction.gives	Réduit la facture de Council Tax pour les personnes qui ont un faible revenu ou qui touchent des prestations, jusqu'à la totalité de la facture.
+@id	ui.support.uk_council_reduction.how	Chaque council a son propre dispositif, avec ses règles et ses plafonds de revenu. Faites la demande auprès de votre collectivité locale (council).
+@id	ui.support.uk_council_single.name	Council Tax : réduction pour personne seule
+@id	ui.support.uk_council_single.gives	25 % de moins sur la facture de Council Tax pour un adulte qui vit seul, ou quand toutes les autres personnes du logement ne sont pas comptées, par exemple les étudiants à temps plein.
+@id	ui.support.uk_council_single.how	Pas automatique : faites la demande auprès de votre collectivité locale (council). Un logement où personne n'est compté obtient 50 % de moins. Un logement adapté pour une personne handicapée peut être facturé une tranche plus bas.
+@id	ui.support.uk_prepay.name	Certificat de prépaiement des ordonnances
+@id	ui.support.uk_prepay.gives	Toutes les ordonnances pendant 12 mois pour 114,50, ou pendant 3 mois pour 32,05. Rentable à partir de 12 articles par an.
+@id	ui.support.uk_prepay.how	Pour les personnes en Angleterre qui paient leurs ordonnances et en ont souvent besoin. En vente en ligne, par téléphone ou dans certaines pharmacies.
+@id	ui.support.uk_prescriptions.name	Ordonnances NHS gratuites
+@id	ui.support.uk_prescriptions.gives	Pas de frais par article d'ordonnance. En Angleterre, les frais sont de 9,90 par article.
+@id	ui.support.uk_prescriptions.how	En Angleterre, gratuites avant 16 ans, à partir de 60 ans, avec la part Guarantee du Pension Credit, et avec l'Universal Credit quand le salaire net est assez bas. La New Style Jobseeker's Allowance seule ne les rend pas gratuites. En cas de doute à la pharmacie, payez et demandez le formulaire FP57 pour réclamer le remboursement. Au pays de Galles, les ordonnances sont gratuites. La page officielle pour l'Écosse n'a pas pu être lue.
+@id	ui.support.uk_tv_licence.name	Redevance télé gratuite
+@id	ui.support.uk_tv_licence.gives	Une redevance télé gratuite pour toutes les personnes à l'adresse.
+@id	ui.support.uk_tv_licence.how	Pour les personnes de 75 ans ou plus qui touchent le Pension Credit, ou dont le partenaire à la même adresse le touche. Faites la demande en ligne ou par téléphone. À partir de 74 ans, vous pouvez la faire à l'avance. Les personnes enregistrées comme aveugles paient la moitié.
+@id	ui.support.universal_credit.name	Universal Credit (revenu minimum pour les personnes en âge de travailler)
+@id	ui.support.universal_credit.gives	Un versement mensuel pour les personnes en âge de travailler qui ont un faible revenu ou sont sans emploi. Le montant affiché est l'allocation standard et les montants pour enfants, moins 55 pence pour chaque livre de salaire net, avant toute aide au loyer. Le plafond affiché est le point où ce montant atteint zéro. Avec une aide au loyer, il est plus élevé.
+@id	ui.support.universal_credit.how	Pour les personnes de 18 ans ou plus qui n'ont pas atteint l'âge de la State Pension et qui ont 16 000 ou moins d'épargne. L'épargne au-dessus de 6 000 réduit le versement. Faites la demande en ligne. Le premier versement arrive environ cinq semaines plus tard, et une avance peut être demandée. Les autres prestations, comme la Jobseeker's Allowance, sont déduites du versement. En Écosse, il peut être versé deux fois par mois.
+@id	ui.support.warm_home_discount.name	Warm Home Discount (réduction sur la facture d'électricité)
+@id	ui.support.warm_home_discount.gives	150 de moins sur la facture d'électricité une fois par hiver, sous forme de crédit sur la facture. Le montant affiché est par an.
+@id	ui.support.warm_home_discount.how	En Angleterre et au pays de Galles, il arrive automatiquement si vous touchez une prestation sous condition de ressources comme l'Universal Credit ou le Pension Credit, si votre nom figure sur la facture et si votre fournisseur participe. Une lettre arrive entre fin octobre et début janvier. En Écosse, certains groupes doivent faire la demande auprès de leur fournisseur, et le nombre de réductions est limité. Non disponible en Irlande du Nord.
+@id	ui.support.winter_fuel.name	Winter Fuel Payment (aide au chauffage après l'âge de la pension)
+@id	ui.support.winter_fuel.gives	Entre 100 et 300 pour le chauffage, une fois par hiver, pour les personnes nées le 27 juin 1960 ou avant. Le montant affiché est pour une personne qui vit seule.
+@id	ui.support.winter_fuel.how	Versé automatiquement en novembre ou en décembre à la plupart des personnes. Faites la demande au plus tard le 31 mars 2027 si vous ne touchez aucune des prestations de la liste et ne l'avez jamais reçu. Avec un revenu supérieur à 35 000 par an, le fisc le reprend. En Écosse, le Pension Age Winter Heating Payment le remplace, avec le même seuil de revenu.
+@id	ui.support.uk.children	Enfants qui vivent avec vous
+@id	ui.support.uk.savings	Épargne et placements du ménage
+@id	ui.support.uk.pensioner	Je touche une State Pension
+@id	ui.support.uk.jobless	Je suis sans emploi
+@id	ui.support.uk.care	J'ai besoin d'aide ou de surveillance à cause d'une maladie ou d'un handicap
+@id	ui.support.uk.disability	J'ai une maladie de longue durée ou un handicap
+@id	ui.support.uk.carer	Je m'occupe de quelqu'un au moins 35 heures par semaine
+@id	ui.support.uk.income_hint	Comptez le salaire net, les pensions et les prestations du ménage par mois.
+@id	ui.support.uk.scope	Les règles sont celles de l'Angleterre pour l'année fiscale 2026 à 2027, avec les équivalents écossais indiqués dans chaque entrée. Le pays de Galles et l'Irlande du Nord diffèrent sur des points qui ne sont pas traités ici.
+@id	ui.support.cobra.name	COBRA (maintien de l'assurance santé de l'employeur)
+@id	ui.support.cobra.gives	Le droit de rester dans l'assurance santé de groupe de l'ancien employeur pendant 18 mois après la perte d'un emploi. Vous payez toute la prime, jusqu'à 102 % du coût pour le régime.
+@id	ui.support.cobra.how	Pour les régimes des employeurs de 20 salariés ou plus. Vous avez 60 jours pour le choisir, puis 45 jours pour le premier paiement. Comparez-le avec un plan du Marketplace avant de décider.
+@id	ui.support.eitc.name	Earned Income Tax Credit (EITC)
+@id	ui.support.eitc.gives	Un crédit d'impôt pour les personnes qui travaillent et ont un revenu faible ou modéré. Il est versé même quand aucun impôt n'est dû. Le montant affiché est le crédit maximal par an pour votre nombre d'enfants. Le plafond affiché est le plafond de revenu annuel, exprimé par mois.
+@id	ui.support.eitc.how	Il faut un revenu du travail, et des revenus de placements de 12 200 par an au plus. Les plafonds portent sur le revenu brut ajusté (adjusted gross income), qui diffère du salaire net. Demandez-le dans votre déclaration d'impôt fédérale.
+@id	ui.support.eldercare_locator.name	Eldercare Locator (orientation vers l'aide aux personnes âgées)
+@id	ui.support.eldercare_locator.gives	Un service public gratuit qui vous oriente vers l'aide locale pour les personnes âgées : repas, transport, soins à domicile, soutien aux aidants.
+@id	ui.support.eldercare_locator.how	Appelez le 1-800-677-1116 ou envoyez un SMS à ce numéro, ou cherchez sur le site web. Il est géré par l'Administration for Community Living.
+@id	ui.support.elderly_credit.name	Crédit d'impôt pour les personnes âgées ou handicapées
+@id	ui.support.elderly_credit.gives	Un crédit d'impôt fédéral de 15 % d'un montant de base, limité à l'impôt que vous devez.
+@id	ui.support.elderly_credit.how	Pour les personnes de 65 ans ou plus, ou à la retraite pour invalidité permanente et totale, avec un revenu brut ajusté (adjusted gross income) inférieur à 17 500 (25 000 pour un couple dont les deux membres remplissent les conditions) et de faibles prestations Social Security non imposables. Les plafonds de revenu viennent de l'édition 2023 de l'IRS Publication 524. Demandez-le avec le Schedule R du Form 1040.
+@id	ui.support.extra_help.name	Extra Help (aide pour les frais de médicaments de Medicare)
+@id	ui.support.extra_help.gives	Pas de prime ni de franchise pour le plan médicaments de Medicare, et des prix fixes et bas par médicament. Le plafond affiché est le plafond de revenu par mois.
+@id	ui.support.extra_help.how	Pour les personnes qui ont une couverture médicaments de Medicare, dont le revenu annuel est de 23 940 au plus (32 460 pour un couple) et dont les ressources sont de 18 090 au plus (36 100). Les personnes qui ont Medicaid complet, un Medicare Savings Program ou le SSI l'obtiennent automatiquement. Les autres font la demande auprès de Social Security. Un State Health Insurance Assistance Program (SHIP) aide gratuitement.
+@id	ui.support.lifeline.name	Lifeline (réduction sur le téléphone ou Internet)
+@id	ui.support.lifeline.gives	Jusqu'à 9,25 de moins par mois sur le téléphone ou Internet, et jusqu'à 34,25 sur les terres tribales (Tribal lands). Le montant affiché est par mois.
+@id	ui.support.lifeline.how	Pour les ménages dont le revenu ne dépasse pas 135 % des seuils de pauvreté fédéraux (21 546 par an pour une personne dans les 48 États contigus), ou qui participent à Medicaid, à SNAP, au SSI, à l'aide fédérale au logement public ou à la Veterans Pension. Faites la demande en ligne, par courrier ou auprès d'un opérateur de téléphone ou d'Internet qui participe.
+@id	ui.support.liheap.name	LIHEAP (aide pour les factures d'énergie)
+@id	ui.support.liheap.gives	Une aide pour les factures de chauffage ou de climatisation, et une aide d'urgence en cas de crise énergétique.
+@id	ui.support.liheap.how	Selon le revenu. Chaque État et chaque territoire fixe ses propres règles. Faites la demande auprès du bureau LIHEAP de votre État, en ligne à certains endroits et sur place à d'autres.
+@id	ui.support.marketplace_job_loss.name	Assurance santé du Marketplace après la perte d'un emploi
+@id	ui.support.marketplace_job_loss.gives	La perte de la couverture santé liée à un emploi ouvre une Special Enrollment Period : vous pouvez acheter un plan du Marketplace en dehors de la période annuelle d'inscription. La couverture commence le premier jour du mois qui suit la fin de la couverture liée à l'emploi.
+@id	ui.support.marketplace_job_loss.how	Faites la demande sur HealthCare.gov ou auprès du Marketplace de votre État dans les 60 jours après la perte de la couverture. La fin de la couverture COBRA compte aussi, mais pas l'abandon volontaire de COBRA.
+@id	ui.support.medicaid_long_term_care.name	Medicaid pour les soins de longue durée
+@id	ui.support.medicaid_long_term_care.gives	Medicaid est le principal payeur des soins de longue durée dans le pays : soins en établissement et soins à domicile ou de proximité. Medicare ne paie pas les longs séjours.
+@id	ui.support.medicaid_long_term_care.how	Les programmes Medicaid des États décident, avec des plafonds sur le revenu et sur ce que vous possédez. Une part du revenu et des ressources d'un couple est protégée pour le conjoint resté à domicile. Les États doivent demander le remboursement sur la succession des personnes de 55 ans ou plus, mais pas tant qu'un conjoint, un enfant de moins de 21 ans ou un enfant aveugle ou handicapé est en vie. Faites la demande auprès de l'agence Medicaid de votre État.
+@id	ui.support.medicare_savings.name	Medicare Savings Programs (l'État prend en charge des frais de Medicare)
+@id	ui.support.medicare_savings.gives	Votre État paie la prime de Medicare Part B, et au niveau de revenu le plus bas (QMB) aussi les franchises, la coassurance et les tickets modérateurs. Le montant affiché est la prime standard de Part B par mois. Le plafond affiché est celui du niveau dans lequel se situe votre revenu.
+@id	ui.support.medicare_savings.how	Pour les personnes qui ont Medicare, dont le revenu mensuel est inférieur au plafond et dont les ressources sont de 9 950 au plus pour une personne ou de 14 910 pour un couple. L'obtenir donne aussi Extra Help pour les frais de médicaments, sans demande. Les États le gèrent : contactez votre État pour faire la demande.
+@id	ui.support.senior_deduction.name	Déduction pour les personnes de 65 ans ou plus
+@id	ui.support.senior_deduction.gives	Une déduction supplémentaire de 6 000 par personne de 65 ans ou plus pour les années fiscales 2025 à 2028. Le montant affiché est la déduction par personne, pas l'impôt qu'elle économise.
+@id	ui.support.senior_deduction.how	Pour les personnes qui ont 65 ans à la fin de l'année fiscale, qu'elles détaillent leurs déductions ou non. Les personnes mariées doivent faire une déclaration commune. Elle diminue au-dessus d'un revenu brut ajusté modifié (modified adjusted gross income) de 75 000 (150 000 pour une déclaration commune). Demandez-la dans votre déclaration d'impôt fédérale.
+@id	ui.support.senior_food.name	Programmes alimentaires pour les personnes de 60 ans ou plus
+@id	ui.support.senior_food.gives	Des coupons pour des fruits frais, des légumes, du miel et des herbes sur les marchés de producteurs (Senior Farmers Market Nutrition Program), et un colis alimentaire mensuel (Commodity Supplemental Food Program).
+@id	ui.support.senior_food.how	Pour les personnes de 60 ans ou plus dont le revenu ne dépasse pas 185 % des seuils de pauvreté fédéraux, dans les États qui participent. Faites la demande auprès du programme de votre État.
+@id	ui.support.snap.name	SNAP (aide alimentaire)
+@id	ui.support.snap.gives	De l'argent pour la nourriture chaque mois sur une carte Electronic Benefits Transfer (EBT).
+@id	ui.support.snap.how	Pour les ménages à faible revenu. Chaque État fixe ses conditions, et le revenu et l'argent en banque comptent. Faites la demande auprès du bureau SNAP de votre État ou de votre localité.
+@id	ui.support.ssdi.name	Social Security Disability Insurance (SSDI)
+@id	ui.support.ssdi.gives	Un versement mensuel pour les personnes qui ne peuvent plus travailler à cause d'un handicap et qui ont travaillé assez longtemps en payant l'impôt Social Security. Medicare suit après 24 mois de prestations.
+@id	ui.support.ssdi.how	Cela dépend de votre âge, du handicap et de la durée de votre travail. Les versements commencent après un délai d'attente de cinq mois. Faites la demande en ligne, par téléphone ou sur place auprès de la Social Security Administration.
+@id	ui.support.ssi.name	Supplemental Security Income (SSI)
+@id	ui.support.ssi.gives	Un versement fédéral mensuel pour les personnes de 65 ans ou plus, ou qui ont un handicap, et qui ont peu ou pas de revenu. Aucun passé professionnel n'est nécessaire. Le plafond affiché est le versement fédéral complet par mois. Certains États y ajoutent un complément.
+@id	ui.support.ssi.how	Le revenu et ce que vous possédez comptent tous les deux : des ressources de 2 000 au plus pour une personne et de 3 000 pour un couple. Faites la demande en ligne, par téléphone ou sur place auprès de la Social Security Administration.
+@id	ui.support.unemployment_insurance.name	Assurance chômage
+@id	ui.support.unemployment_insurance.gives	Un versement hebdomadaire après la perte d'un emploi sans faute de votre part, dans la plupart des États pendant 26 semaines au maximum. Les montants et le nombre de semaines varient beaucoup d'un État à l'autre. C'est un revenu imposable.
+@id	ui.support.unemployment_insurance.how	Faites la demande auprès du programme de l'État où vous avez travaillé, le plus tôt possible après la fin de l'emploi, en ligne ou par téléphone. Préparez les adresses et les dates de vos anciens emplois. Les États vous demandent de chercher du travail et de le confirmer régulièrement.
+@id	ui.support.weatherization.name	Weatherization Assistance Program (travaux d'économie d'énergie dans le logement)
+@id	ui.support.weatherization.gives	Des travaux d'économie d'énergie dans votre logement, qui réduisent les factures durablement.
+@id	ui.support.weatherization.how	Pour les ménages à faible revenu. Contactez le bureau du Weatherization Assistance Program de votre État.
+@id	ui.support.us.medicare	J'ai Medicare
+@id	ui.support.us.care	Une personne du ménage a besoin de soins de longue durée
+@id	ui.support.us.income_hint	Comptez ce que le ménage reçoit par mois après impôt, Social Security comprise.
+@id	ui.support.us.scope	Programmes fédéraux et cadre fédéral uniquement, avec les chiffres relevés pour 2026. Les États gèrent beaucoup de ces programmes et fixent leurs propres plafonds et montants, qui ne sont pas traités ici.

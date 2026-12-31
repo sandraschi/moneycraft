@@ -1311,3 +1311,127 @@
 @id	ui.plan.uk.income.scotland	스코틀랜드에 거주합니다
 @id	ui.plan.uk.income.scotland_note	스코틀랜드 소득세: 19%에서 48%까지 6단계입니다. 기본 공제와 국민보험료는 영국의 다른 지역과 같습니다. 스코틀랜드 정부 페이지는 이 구간을 아직 제안으로 표시하고, GOV.UK는 현행 세율로 안내합니다.
 @id	ui.support.scope	도시별 항목은 빈만 해당합니다. 다른 도시와 다른 주에도 자체 지원이 있지만 아직 목록에 없습니다.
+@id	ui.support.attendance_allowance.name	Attendance Allowance(돌봄이 필요한 고령자 수당)
+@id	ui.support.attendance_allowance.gives	질병이나 장애로 도움이나 보살핌이 필요한, State Pension 수급 연령을 넘은 분에게 매주 지급됩니다. 소득과 저축은 따지지 않습니다. 표시된 금액은 낮은 요율의 월 금액입니다.
+@id	ui.support.attendance_allowance.how	도움이 필요한 상태가 6개월 이상 이어졌어야 합니다. 간병인이 있는지는 조건이 아닙니다. 온라인 또는 우편으로 청구하세요. Pension Credit과 Council Tax Reduction이 늘어날 수 있습니다. 스코틀랜드에서는 대신 Pension Age Disability Payment를 신청하세요.
+@id	ui.support.blue_badge.name	Blue Badge(장애인 주차 허가증)
+@id	ui.support.blue_badge.gives	장애가 있거나 보행에 영향을 주는 건강 문제가 있는 분이 목적지 가까이에 주차할 수 있습니다. 보통 3년간 유효합니다.
+@id	ui.support.blue_badge.how	PIP의 이동 항목에서 8점 이상을 받는 경우 등 일부 급여를 받으면 자동으로 해당됩니다. 그 밖의 경우에는 지방 의회가 결정합니다. 온라인으로 신청하세요. 비용은 잉글랜드에서 최대 10, 스코틀랜드에서 최대 20이며 웨일스에서는 무료입니다.
+@id	ui.support.carers_allowance.name	Carer's Allowance(간병인 수당)
+@id	ui.support.carers_allowance.gives	누군가를 주 35시간 이상 돌보는 분에게 매주 지급됩니다. 표시된 금액은 월 금액입니다.
+@id	ui.support.carers_allowance.how	돌봄을 받는 분이 Attendance Allowance나 PIP 같은 장애 급여를 받고 있어야 합니다. 본인의 근로 소득은 세금과 경비를 뺀 뒤 주 204 이하여야 합니다. 같은 금액 이상의 State Pension을 받으면 대상에서 제외됩니다. 온라인으로 청구하세요. 3개월 전까지 소급할 수 있습니다. 스코틀랜드에서는 대신 Carer Support Payment를 신청하세요.
+@id	ui.support.cold_weather.name	Cold Weather Payment(한파 지원금)
+@id	ui.support.cold_weather.gives	11월 1일부터 3월 31일 사이에 0도 이하인 날이 7일 연속될 때마다 25가 지급됩니다. 스코틀랜드에서는 대신 Winter Heating Payment 62가 날씨와 관계없이 겨울에 한 번 지급됩니다.
+@id	ui.support.cold_weather.how	Pension Credit을 받는 분, 그리고 Universal Credit을 받으면서 일하지 않고 건강 문제가 있거나 5세 미만 자녀가 있는 분에게 자동으로 지급됩니다. 아기가 태어났거나 5세 미만 자녀가 있으면 담당 기관에 알리세요. 알리지 않으면 지급되지 않습니다.
+@id	ui.support.crisis_fund.name	위기 상황에서 지방 의회가 주는 지원
+@id	ui.support.crisis_fund.gives	돈이 떨어졌을 때 에너지 요금과 수도 요금, 식료품, 생활필수품에 대한 지원을 받습니다. 다른 급여가 줄어들지 않습니다.
+@id	ui.support.crisis_fund.how	잉글랜드에서는 지방 의회가 Crisis and Resilience Fund에서 지급합니다. 이 기금은 2026년 4월에 Household Support Fund를 대체했습니다. 급여를 받고 있지 않아도 되며, 규칙은 지방 의회마다 정합니다. 스코틀랜드에서는 Scottish Welfare Fund의 Crisis Grant와 Community Care Grant, 웨일스에서는 Discretionary Assistance Fund입니다. 거주지의 지방 의회에 문의하세요.
+@id	ui.support.healthy_start.name	Healthy Start(임산부와 영유아 식품 지원)
+@id	ui.support.healthy_start.gives	임신한 여성과 4세 미만 자녀를 위한 우유, 과일, 채소용 선불카드와 무료 비타민입니다. 표시된 금액은 1세에서 4세 자녀 한 명의 월 금액입니다. 1세 미만 아기는 그 두 배를 받습니다.
+@id	ui.support.healthy_start.how	Universal Credit을 받으면서 실수령 급여가 월 408 이하인 가정, 그리고 일부 다른 급여를 받는 가정이 대상입니다. 온라인으로 신청하세요. 스코틀랜드에서는 Best Start Foods가 이를 대신합니다.
+@id	ui.support.marriage_allowance.name	Marriage Allowance(부부 간 공제 이전)
+@id	ui.support.marriage_allowance.gives	소득이 Personal Allowance보다 낮은 배우자가 그중 1,260을 상대방에게 넘기며, 그만큼 상대방의 세금이 줄어듭니다. 표시된 금액은 연간 최대 절세액입니다.
+@id	ui.support.marriage_allowance.how	결혼한 부부와 시민 동반자 중 넘겨받는 쪽이 기본 세율(스코틀랜드에서는 스타터, 기본 또는 중간 세율)로 세금을 내는 경우가 대상입니다. 온라인으로 신청하세요. 자동으로 갱신되며 2022년 4월 6일까지 소급할 수 있습니다.
+@id	ui.support.new_style_jsa.name	New Style Jobseeker's Allowance(구직자 수당)
+@id	ui.support.new_style_jsa.gives	실직 후 최대 182일 동안 2주마다 지급됩니다. 저축과 배우자의 소득은 따지지 않습니다. 표시된 금액은 귀하의 나이에 해당하는 요율의 월 금액입니다.
+@id	ui.support.new_style_jsa.how	근로자로 일하면서 보통 최근 두 개의 전체 과세 연도에 National Insurance를 납부했고, 주 16시간 미만으로 일하는 분이 대상입니다. 온라인으로 청구하세요. 그 뒤 Jobcentre Plus가 면담에 초대하며, 면담에서 일자리를 찾기 위해 무엇을 할지 합의합니다. Universal Credit과 함께 청구할 수 있습니다.
+@id	ui.support.nhs_low_income.name	NHS Low Income Scheme(저소득층 의료비 지원)
+@id	ui.support.nhs_low_income.gives	처방약, 치과 치료, 시력 검사, 안경, 치료를 위한 교통비를 전액 또는 일부 지원합니다. 배우자도 포함됩니다.
+@id	ui.support.nhs_low_income.how	소득이 낮고 저축이 16,000 이하인 분이 대상입니다. 급여를 받는지와는 관계가 없습니다. 온라인으로 또는 HC1 양식으로 신청하세요. 이미 낸 돈은 3개월 안에 환급을 청구할 수 있습니다.
+@id	ui.support.pension_credit.name	Pension Credit(연금 수급 연령층 저소득 보충 급여)
+@id	ui.support.pension_credit.gives	State Pension 수급 연령부터 낮은 소득을 주간 최저액까지 보충합니다. 표시된 금액은 월 보충액입니다. 이 급여를 받으면 다른 지원도 받을 수 있습니다. Council Tax Reduction, NHS 비용 지원, Warm Home Discount, 75세부터의 무료 TV 수신 허가입니다.
+@id	ui.support.pension_credit.how	잉글랜드, 스코틀랜드 또는 웨일스에 거주하고 State Pension 수급 연령을 넘었으며 주간 소득이 Guarantee Credit 수준보다 낮은 분이 대상입니다. 커플인 경우 두 사람 모두 State Pension 수급 연령에 도달했어야 합니다. 저축 중 처음 10,000은 계산하지 않습니다. 그 이상은 500마다 주 1의 소득으로 계산합니다. Pension Service에 온라인, 전화 또는 우편으로 청구하세요.
+@id	ui.support.pip.name	Personal Independence Payment (PIP)
+@id	ui.support.pip.gives	장기 질환이나 장애가 있는 16세부터 State Pension 수급 연령까지의 분에게 4주마다 지급됩니다. 일상생활 부분과 이동 부분으로 나뉩니다. 소득과 저축은 따지지 않습니다. 표시된 금액은 일상생활 부분의 낮은 요율의 월 금액입니다.
+@id	ui.support.pip.how	어려움이 12개월 이상 이어질 것으로 예상되어야 합니다. 전화로 청구를 시작한 뒤 한 달 안에 양식을 돌려보내세요. 그 뒤 평가가 이어집니다. 스코틀랜드에서는 대신 Adult Disability Payment를 신청하세요.
+@id	ui.support.uk_bus_pass.name	무료 버스 승차권
+@id	ui.support.uk_bus_pass.gives	지역 버스를 무료로 이용합니다.
+@id	ui.support.uk_bus_pass.how	잉글랜드에서는 State Pension 수급 연령부터, 런던, 웨일스, 스코틀랜드, 북아일랜드에서는 60세부터 이용할 수 있습니다. 장애가 있는 분은 나이와 관계없이 승차권을 받을 수 있습니다. 거주지의 지방 의회에 신청하세요. 스코틀랜드에서는 National Entitlement Card입니다.
+@id	ui.support.uk_council_reduction.name	Council Tax Reduction(지방세 감면)
+@id	ui.support.uk_council_reduction.gives	소득이 낮거나 급여를 받는 분의 Council Tax 고지액을 낮춥니다. 최대 고지액 전액까지 감면됩니다.
+@id	ui.support.uk_council_reduction.how	지방 의회마다 자체 규칙과 소득 한도를 둔 제도를 운영합니다. 거주지의 지방 의회에 신청하세요.
+@id	ui.support.uk_council_single.name	Council Tax: 1인 가구 할인
+@id	ui.support.uk_council_single.gives	성인이 혼자 살거나, 함께 사는 다른 사람이 모두 전일제 학생처럼 계산에서 제외되는 경우 Council Tax 고지액이 25% 할인됩니다.
+@id	ui.support.uk_council_single.how	자동으로 적용되지 않습니다. 거주지의 지방 의회에 신청하세요. 계산에 포함되는 사람이 아무도 없는 집은 50% 할인됩니다. 장애인을 위해 개조한 집은 한 단계 낮은 등급(밴드)으로 고지될 수 있습니다.
+@id	ui.support.uk_prepay.name	처방약 선납 증명서
+@id	ui.support.uk_prepay.gives	12개월 동안의 모든 처방약이 114.50, 3개월 동안은 32.05입니다. 1년에 12개 품목부터 이득입니다.
+@id	ui.support.uk_prepay.how	잉글랜드에 살면서 처방약 요금을 내고 처방약이 자주 필요한 분이 대상입니다. 온라인, 전화 또는 일부 약국에서 구입하세요.
+@id	ui.support.uk_prescriptions.name	NHS 처방약 무료
+@id	ui.support.uk_prescriptions.gives	처방 품목당 요금을 내지 않습니다. 잉글랜드의 요금은 품목당 9.90입니다.
+@id	ui.support.uk_prescriptions.how	잉글랜드에서는 16세 미만, 60세 이상, Pension Credit의 Guarantee Credit을 받는 분, 그리고 Universal Credit을 받으면서 실수령 급여가 충분히 낮은 분은 무료입니다. New Style Jobseeker's Allowance만으로는 무료가 되지 않습니다. 약국에서 확실하지 않으면 요금을 내고, 환급을 청구할 수 있도록 FP57 양식을 요청하세요. 웨일스에서는 처방약이 무료입니다. 스코틀랜드의 공식 페이지는 읽을 수 없었습니다.
+@id	ui.support.uk_tv_licence.name	무료 TV 수신 허가
+@id	ui.support.uk_tv_licence.gives	그 주소에 사는 모든 사람의 TV 수신 허가가 무료입니다.
+@id	ui.support.uk_tv_licence.how	75세 이상이면서 Pension Credit을 받는 분, 또는 같은 주소의 배우자가 받는 분이 대상입니다. 온라인 또는 전화로 신청하세요. 74세부터 미리 신청할 수 있습니다. 시각장애인으로 등록된 분은 반값입니다.
+@id	ui.support.universal_credit.name	Universal Credit(저소득자와 실직자 급여)
+@id	ui.support.universal_credit.gives	소득이 낮거나 일자리가 없는 근로 연령의 분에게 매월 지급됩니다. 표시된 금액은 기본 수당과 자녀 금액에서 실수령 급여 1파운드당 55펜스를 뺀 금액이며, 임차료 지원은 포함하지 않습니다. 표시된 한도는 그 금액이 0이 되는 소득입니다. 임차료 지원이 있으면 한도는 더 높습니다.
+@id	ui.support.universal_credit.how	18세 이상이고 State Pension 수급 연령 미만이며 저축이 16,000 이하인 분이 대상입니다. 저축이 6,000을 넘으면 지급액이 줄어듭니다. 온라인으로 청구하세요. 첫 지급은 약 5주 뒤에 나오며 선지급을 요청할 수 있습니다. Jobseeker's Allowance 같은 다른 급여는 지급액에서 차감됩니다. 스코틀랜드에서는 한 달에 두 번으로 나누어 받을 수 있습니다.
+@id	ui.support.warm_home_discount.name	Warm Home Discount(겨울 전기 요금 할인)
+@id	ui.support.warm_home_discount.gives	겨울에 한 번 전기 요금에서 150이 할인되며, 고지서에 차감액으로 반영됩니다. 표시된 금액은 연간 금액입니다.
+@id	ui.support.warm_home_discount.how	잉글랜드와 웨일스에서는 Universal Credit이나 Pension Credit 같은 자산 조사 급여를 받고, 고지서에 본인 이름이 있으며, 공급 회사가 제도에 참여하면 자동으로 적용됩니다. 10월 말에서 1월 초 사이에 편지가 옵니다. 스코틀랜드에서는 일부 대상자가 공급 회사에 신청해야 하며, 할인 건수가 제한되어 있습니다. 북아일랜드에서는 이용할 수 없습니다.
+@id	ui.support.winter_fuel.name	Winter Fuel Payment(겨울 난방비 지원금)
+@id	ui.support.winter_fuel.gives	1960년 6월 27일 또는 그 이전에 태어난 분에게 난방비로 100에서 300이 겨울에 한 번 지급됩니다. 표시된 금액은 혼자 사는 분의 금액입니다.
+@id	ui.support.winter_fuel.how	대부분의 분에게 11월 또는 12월에 자동으로 지급됩니다. 해당 급여를 받고 있지 않고 지금까지 받은 적이 없다면 2027년 3월 31일까지 청구하세요. 연 소득이 35,000을 넘으면 세무 당국이 회수합니다. 스코틀랜드에서는 Pension Age Winter Heating Payment가 이를 대신하며, 소득 기준액은 같습니다.
+@id	ui.support.uk.children	함께 사는 자녀 수
+@id	ui.support.uk.savings	가구의 저축과 투자
+@id	ui.support.uk.pensioner	State Pension을 받고 있습니다
+@id	ui.support.uk.jobless	일자리가 없습니다
+@id	ui.support.uk.care	질병이나 장애로 도움이나 보살핌이 필요합니다
+@id	ui.support.uk.disability	장기적인 건강 문제나 장애가 있습니다
+@id	ui.support.uk.carer	누군가를 주 35시간 이상 돌보고 있습니다
+@id	ui.support.uk.income_hint	가구의 월 실수령 급여, 연금, 급여성 지원금을 합산하세요.
+@id	ui.support.uk.scope	규칙은 2026년에서 2027년 과세 연도의 잉글랜드 기준이며, 스코틀랜드에서 이를 대신하는 제도는 각 항목에 적혀 있습니다. 웨일스와 북아일랜드는 일부 다르지만 여기서는 다루지 않습니다.
+@id	ui.support.cobra.name	COBRA(직장 건강보험 유지)
+@id	ui.support.cobra.gives	실직 후 18개월 동안 이전 직장의 단체 건강보험에 남을 수 있는 권리입니다. 보험료 전액을 본인이 내며, 보험에 드는 비용의 최대 102%까지입니다.
+@id	ui.support.cobra.how	직원이 20명 이상인 고용주의 보험이 대상입니다. 선택 기한은 60일이며, 첫 납부는 그 뒤 45일 안에 합니다. 결정하기 전에 Marketplace 보험과 비교하세요.
+@id	ui.support.eitc.name	Earned Income Tax Credit (EITC)
+@id	ui.support.eitc.gives	일을 하면서 소득이 낮거나 중간 수준인 분을 위한 세액 공제입니다. 낼 세금이 없어도 지급됩니다. 표시된 금액은 자녀 수에 따른 연간 최대 공제액입니다. 표시된 한도는 연간 소득 한도를 월 금액으로 바꾼 것입니다.
+@id	ui.support.eitc.how	근로 소득이 있어야 하며, 투자 소득은 연 12,200 이하여야 합니다. 한도는 조정 총소득(adjusted gross income) 기준이며, 실수령 급여와는 다릅니다. 연방 세금 신고서에서 청구하세요.
+@id	ui.support.eldercare_locator.name	Eldercare Locator(고령자 지원 안내)
+@id	ui.support.eldercare_locator.gives	고령자를 위한 지역의 도움을 안내하는 무료 공공 서비스입니다. 식사, 교통, 재가 돌봄, 돌봄 제공자 지원입니다.
+@id	ui.support.eldercare_locator.how	1-800-677-1116으로 전화하거나 문자를 보내거나, 웹사이트에서 검색하세요. Administration for Community Living이 운영합니다.
+@id	ui.support.elderly_credit.name	고령자 또는 장애인을 위한 세액 공제
+@id	ui.support.elderly_credit.gives	기준 금액의 15%인 연방 세액 공제이며, 내야 할 세금까지만 공제됩니다.
+@id	ui.support.elderly_credit.how	65세 이상이거나 영구적이고 전면적인 장애로 은퇴한 분으로, 조정 총소득(adjusted gross income)이 17,500 미만(두 사람 모두 해당하는 부부는 25,000 미만)이고 비과세 Social Security가 적은 분이 대상입니다. 소득 한도는 IRS Publication 524의 2023년판에 따른 것입니다. Form 1040의 Schedule R로 청구하세요.
+@id	ui.support.extra_help.name	Extra Help(Medicare 약제비 지원)
+@id	ui.support.extra_help.gives	Medicare 약제 보험의 보험료와 공제액이 없고, 약마다 낮은 정액 요금을 냅니다. 표시된 한도는 월 소득 한도입니다.
+@id	ui.support.extra_help.how	Medicare 약제 보험에 가입되어 있고 연 소득이 23,940 이하(부부는 32,460 이하)이며 자산이 18,090 이하(36,100 이하)인 분이 대상입니다. Medicaid 전체 적용을 받는 분, Medicare Savings Program을 받는 분, SSI를 받는 분은 자동으로 받습니다. 그 밖의 분은 Social Security를 통해 신청하세요. State Health Insurance Assistance Program (SHIP)이 무료로 도와줍니다.
+@id	ui.support.lifeline.name	Lifeline(전화 또는 인터넷 할인)
+@id	ui.support.lifeline.gives	전화 또는 인터넷 요금이 월 최대 9.25 할인되며, 원주민 부족 지역에서는 최대 34.25입니다. 표시된 금액은 월 금액입니다.
+@id	ui.support.lifeline.how	소득이 연방 빈곤 기준의 135% 이하(본토 48개 주의 1인 가구는 연 21,546)인 가구, 또는 Medicaid, SNAP, SSI, 연방 공공 주택 지원, Veterans Pension 중 하나를 이용하는 가구가 대상입니다. 온라인, 우편, 또는 제도에 참여하는 전화 회사나 인터넷 회사를 통해 신청하세요.
+@id	ui.support.liheap.name	LIHEAP(에너지 요금 지원)
+@id	ui.support.liheap.gives	난방비 또는 냉방비 지원과, 에너지 위기 때의 긴급 지원입니다.
+@id	ui.support.liheap.how	소득을 기준으로 하며, 규칙은 주와 준주마다 따로 정합니다. 거주하는 주의 LIHEAP 사무소를 통해 신청하세요. 온라인으로 하는 곳도 있고 직접 방문하는 곳도 있습니다.
+@id	ui.support.marketplace_job_loss.name	실직 후 Marketplace 건강보험
+@id	ui.support.marketplace_job_loss.gives	직장 건강보험을 잃으면 Special Enrollment Period가 열려, 연례 가입 기간이 아니어도 Marketplace 보험에 가입할 수 있습니다. 보장은 직장 보험이 끝난 달의 다음 달 1일에 시작됩니다.
+@id	ui.support.marketplace_job_loss.how	보험을 잃은 날부터 60일 안에 HealthCare.gov 또는 거주하는 주의 Marketplace에서 신청하세요. COBRA 보험이 끝나는 것도 해당됩니다. 스스로 COBRA를 그만두는 것은 해당되지 않습니다.
+@id	ui.support.medicaid_long_term_care.name	장기 요양을 위한 Medicaid
+@id	ui.support.medicaid_long_term_care.gives	Medicaid는 이 나라에서 장기 요양 비용을 가장 많이 부담하는 제도입니다. 요양 시설에서의 돌봄과 집이나 지역 사회에서의 돌봄이 해당됩니다. Medicare는 장기 입소 비용을 내지 않습니다.
+@id	ui.support.medicaid_long_term_care.how	주의 Medicaid 프로그램이 결정하며, 소득과 보유 자산에 한도가 있습니다. 부부의 소득과 자산 중 일부는 집에 남은 배우자를 위해 보호됩니다. 주는 55세 이상인 분의 유산에서 상환을 청구해야 합니다. 다만 배우자, 21세 미만 자녀, 또는 시각장애나 그 밖의 장애가 있는 자녀가 생존해 있는 동안에는 청구하지 않습니다. 거주하는 주의 Medicaid 기관에 신청하세요.
+@id	ui.support.medicare_savings.name	Medicare Savings Programs(Medicare 보험료 등 지원)
+@id	ui.support.medicare_savings.gives	주가 Medicare Part B 보험료를 냅니다. 가장 낮은 소득 단계(QMB)에서는 공제액, 정률 본인 부담금, 정액 본인 부담금도 냅니다. 표시된 금액은 월 Part B 표준 보험료입니다. 표시된 한도는 귀하의 소득이 속하는 단계의 한도입니다.
+@id	ui.support.medicare_savings.how	Medicare에 가입되어 있고 월 소득이 한도보다 낮으며 자산이 1인 9,950 이하 또는 부부 14,910 이하인 분이 대상입니다. 이 지원을 받으면 신청하지 않아도 약제비 Extra Help도 받습니다. 주가 운영합니다. 신청하려면 거주하는 주에 문의하세요.
+@id	ui.support.senior_deduction.name	65세 이상인 분을 위한 공제
+@id	ui.support.senior_deduction.gives	2025년에서 2028년 과세 연도에 65세 이상인 사람 1인당 6,000의 추가 공제가 있습니다. 표시된 금액은 1인당 공제액이며, 줄어드는 세금이 아닙니다.
+@id	ui.support.senior_deduction.how	과세 연도 말까지 65세가 되는 분이 대상이며, 항목별 공제를 하는지와는 관계가 없습니다. 결혼한 분은 부부 공동으로 신고해야 합니다. 수정 조정 총소득(modified adjusted gross income)이 75,000(부부 공동 신고는 150,000)을 넘으면 공제가 줄어듭니다. 연방 세금 신고서에서 청구하세요.
+@id	ui.support.senior_food.name	60세 이상인 분을 위한 식품 프로그램
+@id	ui.support.senior_food.gives	농산물 직거래 장터에서 신선한 과일, 채소, 꿀, 허브에 쓸 수 있는 쿠폰(Senior Farmers Market Nutrition Program)과 매월 받는 식품 꾸러미(Commodity Supplemental Food Program)입니다.
+@id	ui.support.senior_food.how	제도에 참여하는 주에 살고 소득이 연방 빈곤 기준의 185% 이하인 60세 이상인 분이 대상입니다. 거주하는 주의 프로그램을 통해 신청하세요.
+@id	ui.support.snap.name	SNAP(식품 지원)
+@id	ui.support.snap.gives	매월 식품 구입비가 Electronic Benefits Transfer (EBT) 카드로 들어옵니다.
+@id	ui.support.snap.how	소득이 낮은 가구가 대상입니다. 요건은 주마다 정하며, 소득과 은행에 있는 돈이 계산에 들어갑니다. 주 또는 지역의 SNAP 사무소에 신청하세요.
+@id	ui.support.ssdi.name	Social Security Disability Insurance (SSDI)
+@id	ui.support.ssdi.gives	장애 때문에 더 이상 일할 수 없고, Social Security 세금을 내면서 충분히 오래 일한 분에게 매월 지급됩니다. 급여를 24개월 받은 뒤 Medicare가 적용됩니다.
+@id	ui.support.ssdi.how	나이, 장애, 일한 기간에 따라 달라집니다. 지급은 5개월의 대기 기간 뒤에 시작됩니다. Social Security Administration에 온라인, 전화 또는 직접 방문으로 신청하세요.
+@id	ui.support.ssi.name	Supplemental Security Income (SSI)
+@id	ui.support.ssi.gives	소득이 거의 없거나 전혀 없는 65세 이상인 분 또는 장애가 있는 분에게 매월 지급되는 연방 급여입니다. 근로 이력은 필요하지 않습니다. 표시된 한도는 월 연방 급여 전액입니다. 일부 주는 여기에 더 지급합니다.
+@id	ui.support.ssi.how	소득과 보유 자산을 모두 따집니다. 자산은 1인 2,000 이하, 부부 3,000 이하입니다. Social Security Administration에 온라인, 전화 또는 직접 방문으로 신청하세요.
+@id	ui.support.unemployment_insurance.name	실업 보험
+@id	ui.support.unemployment_insurance.gives	본인의 잘못 없이 일자리를 잃은 뒤 매주 지급되며, 대부분의 주에서 최대 26주입니다. 금액과 주 수는 주마다 크게 다릅니다. 과세 대상 소득입니다.
+@id	ui.support.unemployment_insurance.how	일했던 주의 프로그램에, 일이 끝난 뒤 가능한 한 빨리 온라인 또는 전화로 신청하세요. 이전 직장들의 주소와 근무 날짜를 준비해 두세요. 주는 일자리를 찾을 것과 이를 정기적으로 확인할 것을 요구합니다.
+@id	ui.support.weatherization.name	Weatherization Assistance Program(주택 에너지 절약 개선 지원)
+@id	ui.support.weatherization.gives	집의 에너지 절약 개선 공사로, 요금이 계속 낮아집니다.
+@id	ui.support.weatherization.how	소득이 낮은 가구가 대상입니다. 거주하는 주의 Weatherization Assistance Program 사무소에 문의하세요.
+@id	ui.support.us.medicare	Medicare에 가입되어 있습니다
+@id	ui.support.us.care	가구에 장기 요양이 필요한 사람이 있습니다
+@id	ui.support.us.income_hint	가구가 한 달에 세후로 받는 금액을 Social Security를 포함해 합산하세요.
+@id	ui.support.us.scope	연방 프로그램과 연방의 틀만 다루며, 수치는 2026년 기준입니다. 이 프로그램 중 다수는 주가 운영하고 주마다 한도와 금액을 따로 정하지만, 여기서는 다루지 않습니다.

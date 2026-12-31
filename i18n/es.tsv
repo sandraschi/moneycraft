@@ -1311,3 +1311,127 @@
 @id	ui.plan.uk.income.scotland	Vivo en Escocia
 @id	ui.plan.uk.income.scotland_note	Impuesto escocés sobre la renta: seis tipos del 19 % al 48 %. El mínimo exento y la National Insurance son los mismos que en el resto del Reino Unido. La página del Gobierno escocés aún presenta estos tramos como propuestos; GOV.UK los muestra como tipos vigentes.
 @id	ui.support.scope	Las entradas de ciudad son solo para Viena. Otras ciudades y los demás Länder tienen ayudas propias, que aún no están en la lista.
+@id	ui.support.attendance_allowance.name	Attendance Allowance (prestación por necesidad de ayuda)
+@id	ui.support.attendance_allowance.gives	Un pago semanal para personas que han superado la edad de la State Pension y necesitan ayuda o supervisión por enfermedad o discapacidad. Los ingresos y los ahorros no cuentan. El importe indicado es la tarifa más baja al mes.
+@id	ui.support.attendance_allowance.how	La ayuda debe haberse necesitado durante al menos seis meses; tener un cuidador no es una condición. Solicítela en línea o por correo. Puede aumentar el Pension Credit y la Council Tax Reduction. En Escocia solicite en su lugar el Pension Age Disability Payment.
+@id	ui.support.blue_badge.name	Blue Badge (tarjeta de estacionamiento)
+@id	ui.support.blue_badge.gives	Estacionar cerca de su destino, para personas con una discapacidad o un problema de salud que afecta a la marcha. Suele ser válida tres años.
+@id	ui.support.blue_badge.how	Automática con algunas prestaciones, como el PIP con 8 puntos o más en desplazamiento; en otro caso decide el ayuntamiento. Solicítela en línea. Cuesta hasta 10 en Inglaterra y 20 en Escocia y es gratuita en Gales.
+@id	ui.support.carers_allowance.name	Carer's Allowance (prestación para cuidadores)
+@id	ui.support.carers_allowance.gives	Un pago semanal para personas que cuidan de alguien al menos 35 horas a la semana. El importe indicado es al mes.
+@id	ui.support.carers_allowance.how	La persona cuidada debe cobrar una prestación por discapacidad, como la Attendance Allowance o el PIP. Sus propios ingresos del trabajo no deben superar 204 a la semana después de impuestos y gastos, y una State Pension de ese mismo importe o más la excluye. Solicítela en línea; puede concederse con tres meses de efecto retroactivo. En Escocia solicite en su lugar el Carer Support Payment.
+@id	ui.support.cold_weather.name	Cold Weather Payment (pago por frío)
+@id	ui.support.cold_weather.gives	25 por cada periodo de siete días seguidos a cero grados o menos entre el 1 de noviembre y el 31 de marzo. En Escocia llega en su lugar el Winter Heating Payment de 62, una vez por invierno, haga el tiempo que haga.
+@id	ui.support.cold_weather.how	Automático para quienes cobran el Pension Credit, y para quienes cobran el Universal Credit, no trabajan y tienen un problema de salud o un hijo menor de 5 años. Comunique a la oficina un nuevo bebé o un hijo menor de 5 años; si no, no llega ningún pago.
+@id	ui.support.crisis_fund.name	Ayuda de su ayuntamiento en una crisis
+@id	ui.support.crisis_fund.gives	Ayuda con las facturas de energía y agua, alimentos y artículos esenciales cuando se acaba el dinero. No reduce ninguna prestación.
+@id	ui.support.crisis_fund.how	En Inglaterra los ayuntamientos la pagan con el Crisis and Resilience Fund, que sustituyó al Household Support Fund en abril de 2026; no hace falta cobrar prestaciones, y cada ayuntamiento fija sus normas. En Escocia es el Scottish Welfare Fund con su Crisis Grant y su Community Care Grant, en Gales el Discretionary Assistance Fund. Pregunte en su ayuntamiento.
+@id	ui.support.healthy_start.name	Healthy Start (tarjeta para alimentos sanos)
+@id	ui.support.healthy_start.gives	Una tarjeta de prepago para leche, fruta y verdura, y vitaminas gratuitas, para embarazadas y niños menores de 4 años. El importe indicado es para un niño de 1 a 4 años al mes; un bebé menor de 1 año recibe el doble.
+@id	ui.support.healthy_start.how	Para familias que cobran el Universal Credit con un salario neto de 408 al mes o menos, y con algunas otras prestaciones. Solicítela en línea. En Escocia la sustituye Best Start Foods.
+@id	ui.support.marriage_allowance.name	Marriage Allowance (cesión de mínimo exento entre cónyuges)
+@id	ui.support.marriage_allowance.gives	El miembro de la pareja con ingresos por debajo de la Personal Allowance cede 1,260 de ella al otro, lo que reduce el impuesto de este. El importe indicado es el ahorro máximo al año.
+@id	ui.support.marriage_allowance.how	Para matrimonios y parejas civiles registradas en los que quien la recibe paga impuestos al tipo básico (en Escocia, al tipo inicial, básico o intermedio). Solicítela en línea; se renueva sola y puede aplicarse con efecto retroactivo hasta el 6 de abril de 2022.
+@id	ui.support.new_style_jsa.name	New Style Jobseeker's Allowance (prestación por desempleo contributiva)
+@id	ui.support.new_style_jsa.gives	Un pago cada dos semanas durante un máximo de 182 días tras perder un empleo. Los ahorros y los ingresos de la pareja no cuentan. El importe indicado es la tarifa que corresponde a su edad, al mes.
+@id	ui.support.new_style_jsa.how	Para personas que trabajaron por cuenta ajena y pagaron National Insurance, normalmente en los dos últimos ejercicios fiscales completos, y que trabajan menos de 16 horas a la semana. Solicítela en línea; después Jobcentre Plus le cita a una entrevista en la que usted acuerda qué hará para encontrar trabajo. Se puede solicitar junto con el Universal Credit.
+@id	ui.support.nhs_low_income.name	NHS Low Income Scheme (ayuda con costes sanitarios por ingresos bajos)
+@id	ui.support.nhs_low_income.gives	Ayuda total o parcial con recetas, tratamiento dental, revisiones de la vista, gafas y desplazamientos para recibir tratamiento. La pareja también queda cubierta.
+@id	ui.support.nhs_low_income.how	Para personas con ingresos bajos y 16,000 o menos en ahorros; no depende de cobrar una prestación. Solicítela en línea o con el formulario HC1. El dinero ya pagado se puede reclamar en un plazo de tres meses.
+@id	ui.support.pension_credit.name	Pension Credit (complemento para pensionistas con ingresos bajos)
+@id	ui.support.pension_credit.gives	Completa unos ingresos bajos hasta un mínimo semanal a partir de la edad de la State Pension. El importe indicado es el complemento al mes. Cobrarlo también abre otras ayudas: la Council Tax Reduction, ayuda con los costes del NHS, el Warm Home Discount y una licencia de televisión gratuita a partir de los 75 años.
+@id	ui.support.pension_credit.how	Para personas que han superado la edad de la State Pension en Inglaterra, Escocia o Gales y cuyos ingresos semanales están por debajo del nivel del Guarantee Credit. En una pareja, ambos deben haber alcanzado la edad de la State Pension. Los primeros 10,000 de ahorros no se tienen en cuenta; cada 500 por encima cuentan como 1 a la semana de ingresos. Solicítelo en línea, por teléfono o por correo al Pension Service.
+@id	ui.support.pip.name	Personal Independence Payment (PIP)
+@id	ui.support.pip.gives	Un pago cada cuatro semanas para personas desde los 16 años hasta la edad de la State Pension con una enfermedad de larga duración o una discapacidad, con una parte de vida diaria y una parte de movilidad. Los ingresos y los ahorros no cuentan. El importe indicado es la tarifa más baja de vida diaria al mes.
+@id	ui.support.pip.how	Se debe prever que las dificultades duren al menos 12 meses. Inicie la solicitud por teléfono y devuelva el formulario en el plazo de un mes; después hay una valoración. En Escocia solicite en su lugar el Adult Disability Payment.
+@id	ui.support.uk_bus_pass.name	Pase de autobús gratuito
+@id	ui.support.uk_bus_pass.gives	Viajes gratuitos en los autobuses locales.
+@id	ui.support.uk_bus_pass.how	En Inglaterra a partir de la edad de la State Pension; en Londres, Gales, Escocia e Irlanda del Norte a partir de los 60 años. Las personas con discapacidad pueden obtener un pase a cualquier edad. Solicítelo en su ayuntamiento; en Escocia es la National Entitlement Card.
+@id	ui.support.uk_council_reduction.name	Council Tax Reduction (reducción del impuesto municipal)
+@id	ui.support.uk_council_reduction.gives	Reduce la factura del Council Tax para personas con ingresos bajos o que cobran prestaciones, hasta la totalidad de la factura.
+@id	ui.support.uk_council_reduction.how	Cada ayuntamiento tiene su propio sistema, con sus propias normas y límites de ingresos. Solicítela en su ayuntamiento.
+@id	ui.support.uk_council_single.name	Council Tax: descuento para persona sola
+@id	ui.support.uk_council_single.gives	25 % menos en la factura del Council Tax para un adulto que vive solo, o cuando las demás personas de la vivienda no se cuentan, como los estudiantes a tiempo completo.
+@id	ui.support.uk_council_single.how	No es automático: solicítelo en su ayuntamiento. Una vivienda en la que no se cuenta a nadie obtiene un 50 % menos. Una vivienda adaptada para una persona con discapacidad puede facturarse un tramo más abajo.
+@id	ui.support.uk_prepay.name	Certificado de prepago de recetas
+@id	ui.support.uk_prepay.gives	Todas las recetas durante 12 meses por 114.50, o durante 3 meses por 32.05. Compensa a partir de 12 artículos al año.
+@id	ui.support.uk_prepay.how	Para personas de Inglaterra que pagan sus recetas y las necesitan a menudo. Cómprelo en línea, por teléfono o en algunas farmacias.
+@id	ui.support.uk_prescriptions.name	Recetas del NHS gratuitas
+@id	ui.support.uk_prescriptions.gives	Sin cargo por artículo recetado; el cargo en Inglaterra es de 9.90 por artículo.
+@id	ui.support.uk_prescriptions.how	En Inglaterra son gratuitas para menores de 16 años, a partir de los 60, con la parte Guarantee del Pension Credit y con el Universal Credit cuando el salario neto es lo bastante bajo. La New Style Jobseeker's Allowance por sí sola no las hace gratuitas. Si tiene dudas en la farmacia, pague y pida el formulario FP57 para reclamar el dinero. En Gales las recetas son gratuitas; la página oficial de Escocia no se pudo leer.
+@id	ui.support.uk_tv_licence.name	Licencia de televisión gratuita
+@id	ui.support.uk_tv_licence.gives	Una licencia de televisión gratuita para todas las personas del domicilio.
+@id	ui.support.uk_tv_licence.how	Para personas de 75 años o más que cobran el Pension Credit, o cuya pareja en el mismo domicilio lo cobra. Solicítela en línea o por teléfono; a partir de los 74 años puede solicitarla por adelantado. Las personas registradas como ciegas pagan la mitad.
+@id	ui.support.universal_credit.name	Universal Credit (prestación para ingresos bajos en edad de trabajar)
+@id	ui.support.universal_credit.gives	Un pago mensual para personas en edad de trabajar con ingresos bajos o sin trabajo. El importe indicado es la asignación estándar más los importes por hijos, menos 55 peniques por cada libra de salario neto, antes de cualquier ayuda para el alquiler. El límite indicado es el punto en que eso llega a cero; con ayuda para el alquiler es más alto.
+@id	ui.support.universal_credit.how	Para personas de 18 años o más y por debajo de la edad de la State Pension con 16,000 o menos en ahorros. Los ahorros por encima de 6,000 reducen el pago. Solicítelo en línea; el primer pago llega unas cinco semanas después y se puede pedir un anticipo. Otras prestaciones, como la Jobseeker's Allowance, se descuentan del pago. En Escocia se puede pagar dos veces al mes.
+@id	ui.support.warm_home_discount.name	Warm Home Discount (descuento en la factura de electricidad)
+@id	ui.support.warm_home_discount.gives	150 menos en la factura de electricidad una vez por invierno, como abono en la factura. El importe indicado es al año.
+@id	ui.support.warm_home_discount.how	En Inglaterra y Gales llega de forma automática si usted cobra una prestación sujeta a comprobación de recursos, como el Universal Credit o el Pension Credit, su nombre figura en la factura y su compañía participa; llega una carta entre finales de octubre y principios de enero. En Escocia algunos grupos deben solicitarlo a su compañía, y el número de descuentos es limitado. No está disponible en Irlanda del Norte.
+@id	ui.support.winter_fuel.name	Winter Fuel Payment (ayuda de invierno para calefacción)
+@id	ui.support.winter_fuel.gives	Entre 100 y 300 para la calefacción, una vez por invierno, para personas nacidas el 27 de junio de 1960 o antes. El importe indicado es para una persona que vive sola.
+@id	ui.support.winter_fuel.how	Se paga de forma automática en noviembre o diciembre a la mayoría de las personas; solicítelo hasta el 31 de marzo de 2027 si no cobra ninguna de las prestaciones de la lista y nunca lo ha recibido. Con ingresos superiores a 35,000 al año, la agencia tributaria lo recupera. En Escocia lo sustituye el Pension Age Winter Heating Payment, con el mismo umbral de ingresos.
+@id	ui.support.uk.children	Niños que viven con usted
+@id	ui.support.uk.savings	Ahorros e inversiones del hogar
+@id	ui.support.uk.pensioner	Cobro una State Pension
+@id	ui.support.uk.jobless	Estoy sin trabajo
+@id	ui.support.uk.care	Necesito ayuda o supervisión por enfermedad o discapacidad
+@id	ui.support.uk.disability	Tengo un problema de salud de larga duración o una discapacidad
+@id	ui.support.uk.carer	Cuido de alguien al menos 35 horas a la semana
+@id	ui.support.uk.income_hint	Cuente el salario neto, las pensiones y las prestaciones del hogar al mes.
+@id	ui.support.uk.scope	Las normas son las de Inglaterra para el ejercicio fiscal de 2026 a 2027, con las sustituciones escocesas indicadas en cada entrada. Gales e Irlanda del Norte difieren en puntos que aquí no se han desarrollado.
+@id	ui.support.cobra.name	COBRA (mantener el seguro médico de la empresa)
+@id	ui.support.cobra.gives	El derecho a seguir en el seguro médico colectivo del antiguo empleador durante 18 meses tras perder el empleo. Usted paga la prima íntegra, hasta el 102 % del coste para el plan.
+@id	ui.support.cobra.how	Para planes de empleadores con 20 empleados o más. Tiene 60 días para elegirlo y 45 días después de eso para el primer pago. Compárelo con un plan del Marketplace antes de decidir.
+@id	ui.support.eitc.name	Earned Income Tax Credit (EITC)
+@id	ui.support.eitc.gives	Un crédito fiscal para personas que trabajan y tienen ingresos bajos o moderados; se paga incluso cuando no se debe ningún impuesto. El importe indicado es el crédito máximo al año para su número de hijos. El límite indicado es el límite anual de ingresos expresado como cifra mensual.
+@id	ui.support.eitc.how	Requiere ingresos del trabajo, e ingresos de inversiones de 12,200 al año como máximo. Los límites se refieren al ingreso bruto ajustado (adjusted gross income), que es distinto del salario neto. Solicítelo en su declaración federal de impuestos.
+@id	ui.support.eldercare_locator.name	Eldercare Locator (buscador de ayuda para personas mayores)
+@id	ui.support.eldercare_locator.gives	Un servicio público gratuito que le indica la ayuda local para personas mayores: comidas, transporte, cuidados en casa, apoyo a cuidadores.
+@id	ui.support.eldercare_locator.how	Llame o envíe un mensaje de texto al 1-800-677-1116, o busque en el sitio web. Lo gestiona la Administration for Community Living.
+@id	ui.support.elderly_credit.name	Crédito para personas mayores o con discapacidad
+@id	ui.support.elderly_credit.gives	Un crédito fiscal federal del 15 % de un importe base, limitado al impuesto que usted debe.
+@id	ui.support.elderly_credit.how	Para personas de 65 años o más, o jubiladas por discapacidad permanente y total, con un ingreso bruto ajustado (adjusted gross income) inferior a 17,500 (25,000 para una pareja en la que ambos cumplen los requisitos) y un Social Security no sujeto a impuestos bajo. Los límites de ingresos proceden de la edición de 2023 de la IRS Publication 524. Solicítelo con el Schedule R del Form 1040.
+@id	ui.support.extra_help.name	Extra Help con los costes de medicamentos de Medicare
+@id	ui.support.extra_help.gives	Sin prima y sin deducible en el plan de medicamentos de Medicare, y precios fijos bajos por medicamento. El límite indicado es el límite de ingresos al mes.
+@id	ui.support.extra_help.how	Para personas con cobertura de medicamentos de Medicare cuyos ingresos anuales no superan 23,940 (32,460 para una pareja) y cuyos recursos no superan 18,090 (36,100). Las personas con Medicaid completo, un Medicare Savings Program o SSI lo reciben de forma automática; las demás lo solicitan a través de Social Security. Un State Health Insurance Assistance Program (SHIP) ayuda de forma gratuita.
+@id	ui.support.lifeline.name	Lifeline (descuento en teléfono o internet)
+@id	ui.support.lifeline.gives	Hasta 9.25 menos al mes en el servicio de teléfono o internet, y hasta 34.25 en tierras tribales. El importe indicado es al mes.
+@id	ui.support.lifeline.how	Para hogares con ingresos iguales o inferiores al 135 % de las pautas federales de pobreza (21,546 al año para una persona en los 48 estados contiguos), o que participan en Medicaid, SNAP, SSI, la ayuda federal de vivienda pública o la Veterans Pension. Solicítelo en línea, por correo o a través de una compañía de teléfono o internet que participe.
+@id	ui.support.liheap.name	LIHEAP (ayuda con las facturas de energía)
+@id	ui.support.liheap.gives	Ayuda con las facturas de calefacción o refrigeración, y ayuda de emergencia en una crisis energética.
+@id	ui.support.liheap.how	Depende de los ingresos; cada estado y territorio fija sus propias normas. Solicítela a través de la oficina de LIHEAP de su estado, en línea en algunos lugares y en persona en otros.
+@id	ui.support.marketplace_job_loss.name	Seguro médico del Marketplace tras perder el empleo
+@id	ui.support.marketplace_job_loss.gives	Perder la cobertura médica de un empleo abre un Special Enrollment Period: puede comprar un plan del Marketplace fuera del periodo anual de inscripción. La cobertura empieza el primer día del mes siguiente al fin de la cobertura del empleo.
+@id	ui.support.marketplace_job_loss.how	Solicítelo en HealthCare.gov o en el Marketplace de su estado en un plazo de 60 días desde la pérdida de la cobertura. El fin de la cobertura de COBRA también cuenta; dejar COBRA por decisión propia no.
+@id	ui.support.medicaid_long_term_care.name	Medicaid para cuidados de larga duración
+@id	ui.support.medicaid_long_term_care.gives	Medicaid es el principal pagador de los cuidados de larga duración en el país: cuidados en una residencia con atención de enfermería y cuidados en casa o en la comunidad. Medicare no paga las estancias largas.
+@id	ui.support.medicaid_long_term_care.how	Deciden los programas estatales de Medicaid, con límites de ingresos y de patrimonio; una parte de los ingresos y recursos de una pareja queda protegida para el cónyuge que sigue en casa. Los estados deben reclamar el reembolso a la herencia de las personas de 55 años o más, aunque no mientras viva un cónyuge, un hijo menor de 21 años o un hijo ciego o con discapacidad. Solicítelo en la agencia de Medicaid de su estado.
+@id	ui.support.medicare_savings.name	Medicare Savings Programs (ayuda del estado con los costes de Medicare)
+@id	ui.support.medicare_savings.gives	Su estado paga la prima de Medicare Part B; en el nivel de ingresos más bajo (QMB) también deducibles, coseguros y copagos. El importe indicado es la prima estándar de Part B al mes. El límite indicado es el del nivel en el que se sitúan sus ingresos.
+@id	ui.support.medicare_savings.how	Para personas con Medicare cuyos ingresos mensuales están por debajo del límite y cuyos recursos no superan 9,950 para una persona o 14,910 para una pareja. Recibirlo también da derecho a Extra Help con los costes de medicamentos sin solicitarlo. Lo gestionan los estados: póngase en contacto con su estado para solicitarlo.
+@id	ui.support.senior_deduction.name	Deducción para personas de 65 años o más
+@id	ui.support.senior_deduction.gives	Una deducción adicional de 6,000 por persona de 65 años o más en los ejercicios fiscales de 2025 a 2028. El importe indicado es la deducción por persona, no el impuesto que ahorra.
+@id	ui.support.senior_deduction.how	Para personas que tienen 65 años al final del ejercicio fiscal, detallen o no sus deducciones; las personas casadas deben presentar una declaración conjunta. Se reduce por encima de un ingreso bruto ajustado modificado (modified adjusted gross income) de 75,000 (150,000 en declaraciones conjuntas). Solicítela en su declaración federal de impuestos.
+@id	ui.support.senior_food.name	Programas de alimentos para personas de 60 años o más
+@id	ui.support.senior_food.gives	Cupones para fruta fresca, verdura, miel y hierbas en mercados de agricultores (Senior Farmers Market Nutrition Program), y un paquete mensual de alimentos (Commodity Supplemental Food Program).
+@id	ui.support.senior_food.how	Para personas de 60 años o más con ingresos iguales o inferiores al 185 % de las pautas federales de pobreza, en los estados que participan. Solicítelo a través del programa de su estado.
+@id	ui.support.snap.name	SNAP (ayuda alimentaria)
+@id	ui.support.snap.gives	Dinero para alimentos cada mes en una tarjeta Electronic Benefits Transfer (EBT).
+@id	ui.support.snap.how	Para hogares con ingresos bajos; cada estado fija sus requisitos, y cuentan los ingresos y el dinero en el banco. Solicítelo en la oficina estatal o local de SNAP.
+@id	ui.support.ssdi.name	Social Security Disability Insurance (SSDI)
+@id	ui.support.ssdi.gives	Un pago mensual para personas que ya no pueden trabajar por una discapacidad y que trabajaron el tiempo suficiente pagando el impuesto de Social Security. Medicare llega después de 24 meses de prestación.
+@id	ui.support.ssdi.how	Depende de su edad, de la discapacidad y de cuánto tiempo trabajó. Los pagos empiezan tras un periodo de espera de cinco meses. Solicítelo en línea, por teléfono o en persona ante la Social Security Administration.
+@id	ui.support.ssi.name	Supplemental Security Income (SSI)
+@id	ui.support.ssi.gives	Un pago federal mensual para personas de 65 años o más, o con una discapacidad, que tienen pocos ingresos o ninguno. No hace falta historial laboral. El límite indicado es el pago federal completo al mes; algunos estados lo complementan.
+@id	ui.support.ssi.how	Cuentan tanto los ingresos como el patrimonio: recursos de 2,000 como máximo para una persona y de 3,000 para una pareja. Solicítelo en línea, por teléfono o en persona ante la Social Security Administration.
+@id	ui.support.unemployment_insurance.name	Seguro de desempleo
+@id	ui.support.unemployment_insurance.gives	Un pago semanal tras perder un empleo por causas ajenas a su voluntad, en la mayoría de los estados durante un máximo de 26 semanas. Los importes y las semanas varían mucho de un estado a otro. Es un ingreso sujeto a impuestos.
+@id	ui.support.unemployment_insurance.how	Presente la solicitud en el programa del estado donde trabajó, lo antes posible tras el fin del empleo, en línea o por teléfono. Tenga a mano las direcciones y las fechas de sus empleos anteriores. Los estados le piden que busque trabajo y que lo confirme con regularidad.
+@id	ui.support.weatherization.name	Weatherization Assistance Program (mejoras de ahorro energético en la vivienda)
+@id	ui.support.weatherization.gives	Mejoras de ahorro energético en su vivienda, que reducen las facturas de forma duradera.
+@id	ui.support.weatherization.how	Para hogares con ingresos bajos. Póngase en contacto con la oficina del Weatherization Assistance Program de su estado.
+@id	ui.support.us.medicare	Tengo Medicare
+@id	ui.support.us.care	Alguien del hogar necesita cuidados de larga duración
+@id	ui.support.us.income_hint	Cuente lo que el hogar recibe al mes después de impuestos, incluido Social Security.
+@id	ui.support.us.scope	Solo los programas federales y el marco federal, con las cifras consultadas para 2026. Los estados gestionan muchos de estos programas y fijan sus propios límites e importes, que aquí no se han desarrollado.
