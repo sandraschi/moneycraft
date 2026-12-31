@@ -1,0 +1,55 @@
+ui.support.cobra.name	COBRA (keeping the employer's health plan)
+ui.support.cobra.gives	The right to stay in the former employer's group health plan for 18 months after a job loss. You pay the whole premium, up to 102 % of the cost to the plan.
+ui.support.cobra.how	For plans of employers with 20 or more employees. You have 60 days to choose it and 45 days after that for the first payment. Compare it with a Marketplace plan before you decide.
+ui.support.eitc.name	Earned Income Tax Credit (EITC)
+ui.support.eitc.gives	A tax credit for people who work and earn a low or moderate income; it is paid out even when no tax is owed. The amount shown is the largest credit per year for your number of children. The limit shown is the yearly income limit as a monthly figure.
+ui.support.eitc.how	Needs income from work, and investment income of at most 12,200 a year. The limits are in adjusted gross income, which differs from take-home pay. Claim it in your federal tax return.
+ui.support.eldercare_locator.name	Eldercare Locator
+ui.support.eldercare_locator.gives	A free public service that points you to local help for older people: meals, transport, care at home, support for carers.
+ui.support.eldercare_locator.how	Phone or text 1-800-677-1116, or search on the website. It is run by the Administration for Community Living.
+ui.support.elderly_credit.name	Credit for the elderly or the disabled
+ui.support.elderly_credit.gives	A federal tax credit of 15 % of a base amount, limited to the tax you owe.
+ui.support.elderly_credit.how	For people aged 65 or over, or retired on permanent and total disability, with an adjusted gross income under 17,500 (25,000 for a couple where both qualify) and low nontaxable Social Security. The income limits are from the 2023 edition of IRS Publication 524. Claim it with Schedule R of Form 1040.
+ui.support.extra_help.name	Extra Help with Medicare drug costs
+ui.support.extra_help.gives	No premium and no deductible for the Medicare drug plan, and low fixed prices per drug. The limit shown is the income limit per month.
+ui.support.extra_help.how	For people with Medicare drug coverage whose yearly income is at most 23,940 (32,460 for a couple) and whose resources are at most 18,090 (36,100). People with full Medicaid, a Medicare Savings Program or SSI get it automatically; others apply through Social Security. A State Health Insurance Assistance Program (SHIP) helps for free.
+ui.support.lifeline.name	Lifeline (phone or internet discount)
+ui.support.lifeline.gives	Up to 9.25 a month off phone or internet service, and up to 34.25 on Tribal lands. The amount shown is per month.
+ui.support.lifeline.how	For households with an income at or below 135 % of the federal poverty guidelines (21,546 a year for one person in the 48 contiguous states), or that take part in Medicaid, SNAP, SSI, federal public housing assistance or the Veterans Pension. Apply online, by mail, or through a phone or internet company that takes part.
+ui.support.liheap.name	LIHEAP (help with energy bills)
+ui.support.liheap.gives	Help with heating or cooling bills, and emergency help in an energy crisis.
+ui.support.liheap.how	Based on income; each state and territory sets its own rules. Apply through the LIHEAP office of your state, online in some places and in person in others.
+ui.support.marketplace_job_loss.name	Marketplace health plan after a job loss
+ui.support.marketplace_job_loss.gives	Losing health cover from a job opens a Special Enrollment Period: you can buy a Marketplace plan outside the yearly enrollment time. Cover starts on the first day of the month after the job-based cover ends.
+ui.support.marketplace_job_loss.how	Apply at HealthCare.gov or your state's Marketplace within 60 days of losing the cover. The end of COBRA cover counts too; dropping COBRA by choice does not.
+ui.support.medicaid_long_term_care.name	Medicaid for long-term care
+ui.support.medicaid_long_term_care.gives	Medicaid is the main payer of long-term care in the country: care in a nursing facility and care at home or in the community. Medicare does not pay for long stays.
+ui.support.medicaid_long_term_care.how	The state Medicaid programs decide, with limits on income and on what you own; part of a couple's income and resources is protected for the spouse at home. States must seek repayment from the estate of people aged 55 or over, though not while a spouse, a child under 21 or a blind or disabled child survives. Apply with your state Medicaid agency.
+ui.support.medicare_savings.name	Medicare Savings Programs
+ui.support.medicare_savings.gives	Your state pays the Medicare Part B premium; at the lowest income level (QMB) also deductibles, coinsurance and copayments. The amount shown is the standard Part B premium per month. The limit shown is that of the level your income falls in.
+ui.support.medicare_savings.how	For people with Medicare whose monthly income is below the limit and whose resources are at most 9,950 for one person or 14,910 for a couple. Getting it also brings Extra Help with drug costs without applying. The states run it: contact your state to apply.
+ui.support.senior_deduction.name	Deduction for people aged 65 or over
+ui.support.senior_deduction.gives	An extra deduction of 6,000 per person aged 65 or over in the tax years 2025 to 2028. The amount shown is the deduction per person, not the tax it saves.
+ui.support.senior_deduction.how	For people who are 65 by the end of the tax year, whether they itemize or not; married people must file jointly. It shrinks above a modified adjusted gross income of 75,000 (150,000 for joint filers). Claim it in your federal tax return.
+ui.support.senior_food.name	Food programs for people aged 60 or over
+ui.support.senior_food.gives	Coupons for fresh fruit, vegetables, honey and herbs at farmers markets (Senior Farmers Market Nutrition Program), and a monthly package of food (Commodity Supplemental Food Program).
+ui.support.senior_food.how	For people aged 60 or over with an income at or below 185 % of the federal poverty guidelines, in the states that take part. Apply through your state's program.
+ui.support.snap.name	SNAP (food assistance)
+ui.support.snap.gives	Money for food each month on an Electronic Benefits Transfer (EBT) card.
+ui.support.snap.how	For households with a low income; each state sets its requirements, and income and money in the bank count. Apply with your state or local SNAP office.
+ui.support.ssdi.name	Social Security Disability Insurance (SSDI)
+ui.support.ssdi.gives	A monthly payment for people who can no longer work because of a disability and who worked long enough with Social Security tax paid. Medicare follows after 24 months of benefits.
+ui.support.ssdi.how	It depends on your age, the disability and how long you worked. Payments start after a waiting period of five months. Apply online, by phone or in person with the Social Security Administration.
+ui.support.ssi.name	Supplemental Security Income (SSI)
+ui.support.ssi.gives	A monthly federal payment for people aged 65 or over, or with a disability, who have little or no income. No work history is needed. The limit shown is the full federal payment per month; some states add to it.
+ui.support.ssi.how	Income and what you own both count: resources of at most 2,000 for one person and 3,000 for a couple. Apply online, by phone or in person with the Social Security Administration.
+ui.support.unemployment_insurance.name	Unemployment insurance
+ui.support.unemployment_insurance.gives	A weekly payment after losing a job through no fault of your own, in most states for up to 26 weeks. Amounts and weeks differ widely between the states. It is taxable income.
+ui.support.unemployment_insurance.how	File with the program of the state where you worked, as soon as possible after the job ends, online or by phone. Have the addresses and dates of your former jobs ready. States ask you to look for work and to confirm that regularly.
+ui.support.weatherization.name	Weatherization Assistance Program
+ui.support.weatherization.gives	Energy-saving improvements to your home, which lower the bills for good.
+ui.support.weatherization.how	For households with a low income. Contact the Weatherization Assistance Program office of your state.
+ui.support.us.medicare	I have Medicare
+ui.support.us.care	Someone in the household needs long-term care
+ui.support.us.income_hint	Count what the household gets per month after tax, Social Security included.
+ui.support.us.scope	Federal programs and the federal frame only, with the figures read for 2026. The states run many of these programs and set their own limits and amounts, which are not worked out here.

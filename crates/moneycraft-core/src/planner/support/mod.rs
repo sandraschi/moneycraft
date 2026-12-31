@@ -3,12 +3,16 @@
 //! means the published conditions look met by the answers given. The office
 //! named in the entry decides.
 //!
-//! Austria (with Vienna) is built. The United Kingdom and the USA are later
-//! parts of the same slice (see `docs/UK_AND_SOCIAL_PLAN.md`).
+//! Austria (with Vienna), the United Kingdom and the United States are built
+//! (see `docs/UK_AND_SOCIAL_PLAN.md`).
 
 pub mod at;
+pub mod uk;
+pub mod us;
 
 pub use at::{at_support, AT_SUPPORT_YEARS};
+pub use uk::{uk_support, UK_SUPPORT_YEARS};
+pub use us::{us_support, US_SUPPORT_YEARS};
 
 use crate::planner::rules::Source;
 use serde::{Deserialize, Serialize};
@@ -27,16 +31,23 @@ pub struct SupportInput {
     pub children: u32,
     /// Main residence in Vienna.
     pub vienna: bool,
-    /// Draws a pension.
+    /// Draws a pension. USA: has Medicare.
     pub pensioner: bool,
     /// Years with contributions from work, for the pension bonus.
     pub contribution_years: u32,
-    /// Draws unemployment benefit or Notstandshilfe.
+    /// Out of work. Austria: draws unemployment benefit or Notstandshilfe.
     pub jobless: bool,
     /// Someone in the household needs care for more than 65 hours a month.
     pub care_need: bool,
     /// A degree of disability of at least 50 %.
     pub disability: bool,
+    /// United Kingdom: lives in Scotland.
+    pub scotland: bool,
+    /// United Kingdom and USA: money, savings and investments of the
+    /// household.
+    pub savings: f64,
+    /// United Kingdom: cares for someone at least 35 hours a week.
+    pub carer: bool,
 }
 
 impl Default for SupportInput {
@@ -52,6 +63,9 @@ impl Default for SupportInput {
             jobless: false,
             care_need: false,
             disability: false,
+            scotland: false,
+            savings: 0.0,
+            carer: false,
         }
     }
 }

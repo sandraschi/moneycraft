@@ -285,11 +285,25 @@ fn run_inner(
                 let sources: Vec<_> = report.entries.iter().map(|entry| entry.source).collect();
                 with_rules(topic, Country::At, year, report, sources)
             }
-            Country::Us | Country::Uk => {
-                return Err(fail(
-                    "The support topic covers Austria so far.".to_string(),
-                    "Use country \"at\". The sources read for the United Kingdom and the USA are in docs/SOCIAL_SOURCES_UK.md and docs/SOCIAL_SOURCES_US.md.",
-                ))
+            Country::Uk => {
+                let year = pick_year(year, &super::support::UK_SUPPORT_YEARS)?;
+                let input = read(
+                    input,
+                    r#"{"age": 72, "net_income": 900, "adults": 1, "children": 0, "pensioner": true, "savings": 4000}"#,
+                )?;
+                let report = super::support::uk_support(&input, year).ok_or_else(|| missing(year))?;
+                let sources: Vec<_> = report.entries.iter().map(|entry| entry.source).collect();
+                with_rules(topic, Country::Uk, year, report, sources)
+            }
+            Country::Us => {
+                let year = pick_year(year, &super::support::US_SUPPORT_YEARS)?;
+                let input = read(
+                    input,
+                    r#"{"age": 70, "net_income": 1200, "adults": 1, "children": 0, "savings": 3000}"#,
+                )?;
+                let report = super::support::us_support(&input, year).ok_or_else(|| missing(year))?;
+                let sources: Vec<_> = report.entries.iter().map(|entry| entry.source).collect();
+                with_rules(topic, Country::Us, year, report, sources)
             }
         },
         "rules" => match parse_country(country)? {
