@@ -44,6 +44,7 @@ mod planner_housing;
 mod planner_loans;
 pub mod planner_report;
 pub mod planner_state;
+mod planner_support;
 mod planner_tabs;
 mod planner_ui;
 mod planner_uk;

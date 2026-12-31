@@ -28,10 +28,12 @@ pub enum PlanTab {
     Goals,
     Savings,
     Retirement,
+    /// Public support the household could claim. Austria only so far.
+    Support,
 }
 
 impl PlanTab {
-    pub const ALL: [Self; 11] = [
+    pub const ALL: [Self; 12] = [
         Self::Overview,
         Self::Income,
         Self::Budget,
@@ -43,10 +45,11 @@ impl PlanTab {
         Self::Goals,
         Self::Savings,
         Self::Retirement,
+        Self::Support,
     ];
 
     /// Command-line names, in the order of [`PlanTab::ALL`].
-    pub const KEYS: [&'static str; 11] = [
+    pub const KEYS: [&'static str; 12] = [
         "overview",
         "income",
         "budget",
@@ -58,6 +61,7 @@ impl PlanTab {
         "goals",
         "savings",
         "retirement",
+        "support",
     ];
 
     /// The tab for a command-line name such as `budget`.
@@ -69,7 +73,11 @@ impl PlanTab {
     /// Whether the tab exists for a country. In Austria health insurance is
     /// part of the social insurance on the Income tab.
     pub fn shown_for(self, country: Country) -> bool {
-        !matches!(self, Self::Health | Self::Loans) || country == Country::Us
+        match self {
+            Self::Health | Self::Loans => country == Country::Us,
+            Self::Support => country == Country::At,
+            _ => true,
+        }
     }
 
     /// Catalog id of the tab's name.
@@ -86,6 +94,7 @@ impl PlanTab {
             Self::Goals => "ui.plan.tab.goals",
             Self::Savings => "ui.plan.tab.savings",
             Self::Retirement => "ui.plan.tab.retirement",
+            Self::Support => "ui.plan.tab.support",
         }
     }
 }
@@ -284,6 +293,8 @@ pub struct PlannerState {
     pub guide_hidden: bool,
     /// The Housing tab: living situation, plans and monthly cost.
     pub housing: crate::housing_state::HousingState,
+    /// Answers of the Support tab.
+    pub support: moneycraft_core::planner::support::SupportInput,
 }
 
 impl Default for PlannerState {
@@ -356,6 +367,10 @@ impl Default for PlannerState {
             us_health_in_pay: true,
             guide_hidden: false,
             housing: crate::housing_state::HousingState::default(),
+            support: moneycraft_core::planner::support::SupportInput {
+                net_income: CountryPlan::example(Country::At).budget.net_income,
+                ..Default::default()
+            },
             us_loan: UsStudentLoanInput {
                 balance: 30_000.0,
                 rate: 0.0652,

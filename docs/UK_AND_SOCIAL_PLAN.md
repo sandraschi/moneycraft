@@ -137,3 +137,25 @@ Hiring and career paths as advice are not planned: there is no official source f
 2. Support finder: Vienna only for city entries, or other Austrian cities too?
 3. W1: is linking to published occupation studies enough, or should figures from one
    named study be shown inside the app?
+
+## 8. Status, 2026-12-31
+
+- U1 and U2 are built and pushed: `--country uk` for `salary`, `retirement` and `rules`,
+  and the United Kingdom in the Planner with its own Income and Retirement tabs, example
+  plan, report sections and welcome button. Built as decided in section 3, with England,
+  Wales and Northern Ireland only, until question 1 is answered.
+- S1, first part, is built: the support finder for Austria with Vienna
+  (`crates/moneycraft-core/src/planner/support/`, Planner > Support, topic `support`).
+  15 entries. Found while building:
+  - One income figure is compared with every limit. The offices count income differently
+    (the Ausgleichszulage counts the gross pension, the Kulturpass counts transfers, the
+    OBS deducts rent). The tab says what to count; the entries say "likely", never "yes".
+  - Figures read for 2026 only (Mindestsicherung, Kulturpass, prescription fee cap, ticket
+    prices) are used for 2027 too and the entry shows "Figures of 2026".
+  - The ORF limit for 2026 is worked out as the Ausgleichszulage standard plus 12 %, the
+    rule the OBS page states; the 2027 result matches the published table to the cent.
+  - The pension bonus for a couple with 30 to 39 contribution years has no figure in the
+    sources; such a household gets "worth checking" without a limit.
+  - Children are taken as under 14 for the Kulturpass factor (0.3); a child over 14 counts
+    0.5 there and is not asked for.
+- Not built yet: S1 for the United Kingdom and the USA, S2 to S5, W1.

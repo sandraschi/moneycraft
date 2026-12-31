@@ -133,10 +133,10 @@ Differences from the CLI worth knowing:
 moneycraft-cli plan <topic> [--country at|us|uk] [--year N] [--json '{...}']
 ```
 
-Twelve topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
-`salary`, `retirement`, `health`, `student_loan`, `rules`. The first seven need no country and no year. `salary`,
+Thirteen topics: `budget`, `housing_cost`, `emergency`, `net_worth`, `goal`, `debt`, `savings`,
+`salary`, `retirement`, `health`, `student_loan`, `support`, `rules`. The first seven need no country and no year. `salary`,
 `retirement` and `rules` need `--country` (`at`, `austria`, `aut`, `us`, `usa`, `uk`, `gb`) and use a
-tax-year table. `health` and `student_loan` are for `--country us` only. The United Kingdom has
+tax-year table. `health` and `student_loan` are for `--country us` only, `support` is for `--country at` only so far. The United Kingdom has
 one table: 2026, which is the tax year 6 April 2026 to 5 April 2027.
 
 **Estimates, not advice.** Results of `salary`, `retirement`, `health`, `student_loan` and `rules` are estimates for
@@ -540,6 +540,49 @@ Extended plans, Public Service Loan Forgiveness, deferment, forbearance, default
 tax on a forgiven balance, and the higher poverty guidelines of Alaska and Hawaii. The income
 bands of RAP and the poverty guideline are held at their 2026 values for every later year.
 
+### support
+
+Austria only so far (`--country at`, years 2026 and 2027). Public support a household could
+claim, from a few answers. 15 entries, among them the Ausgleichszulage, the pension bonus,
+the prescription fee exemption and cap, the ORF fee exemption with the social tariff for
+electricity, Pflegegeld, and for Vienna the Mindestsicherung, the Kulturpass and the Mobilpass.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `age` | integer | Age (default 40) |
+| `net_income` | number | Household net income per month; for a pension the monthly pension before tax plus other net income |
+| `adults` | integer | Adults in the household, at least 1 |
+| `children` | integer | Children under 14 |
+| `vienna` | boolean | Main residence in Vienna |
+| `pensioner` | boolean | Draws a pension |
+| `contribution_years` | integer | Years with contributions from work, for the pension bonus |
+| `jobless` | boolean | Draws unemployment benefit or Notstandshilfe |
+| `care_need` | boolean | Someone needs care for more than 65 hours a month |
+| `disability` | boolean | Degree of disability of at least 50 % |
+
+`moneycraft-cli plan support --country at --year 2026 --json '{"age": 70, "net_income": 1100, "vienna": true, "pensioner": true}'`
+
+```json
+{ "tax_year": 2026, "currency": "EUR", "estimate": true,
+  "report": { "likely": 9, "check": 2, "entries": [
+    { "key": "ausgleichszulage", "fit": "likely", "income_limit": 1308.39, "amount": 208.39,
+      "little_known": false, "vienna_only": false, "group": "income", "figures_year": 2026,
+      "name": "Ausgleichszulage (top-up to a low pension)", "gives": "...", "how": "...",
+      "source": { "label": "oesterreich.gv.at: Ausgleichszulage", "url": "https://..." } },
+    { "key": "kulturpass", "fit": "likely", "income_limit": 1827.0, "amount": null,
+      "little_known": true, "vienna_only": true, "group": "culture", "figures_year": 2026 } ] } }
+```
+
+`fit` is `likely` (the conditions that can be checked from the answers look met), `check`
+(possible, depends on something the answers do not show) or `no`. Entries come likely first.
+`amount` is per month or per year as the entry's `gives` text says. The list decides nothing:
+the office named in each entry does. Limits: an entry with `figures_year` 2026 under
+`--year 2027` uses figures read for 2026 only; the comparison uses one income figure, while
+each office has its own rules for what counts as income; other Laender than Vienna have
+support of their own that is not listed. Every figure is in
+`docs/SOCIAL_SOURCES_AT_SUPPORT.md` with its page and quote; that file was written from
+official pages and has not been checked by a second reader.
+
 ### rules
 
 No input. Prints the whole rule table of one country and year, with its sources.
@@ -570,7 +613,7 @@ Example: `moneycraft-cli plan salary --country at --json '{"gross_monthly": "a l
 |---|---|---|
 | No country for salary, retirement, rules | `This topic needs a country.` | `Add country "at" (Austria), "us" (USA) or "uk" (United Kingdom).` |
 | `--year 2020` | `No rule table for tax year 2020.` | `Available years: [2026, 2027]. Leave year out for 2027.` |
-| `plan pension` | `Unknown planner topic 'pension'.` | Lists the ten topics |
+| `plan pension` | `Unknown planner topic 'pension'.` | Lists the topics |
 | `plan health --country at` | `The health topic covers the USA only.` | Points to `salary` with country `at` |
 | `--json 'not json'` | `--json is not valid JSON: ...` | An example `--json` value |
 

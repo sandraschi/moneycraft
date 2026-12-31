@@ -51,6 +51,15 @@ Work of 2026-12-29, in the source but not in a download yet.
   `housing_cost` (`moneycraft-cli plan housing_cost`, `finance_plan`), as a tile on the
   Overview, a fourth step in the first-run guide and a section in the report. The other
   slices of `docs/HOUSING_PLAN.md` are not built.
+- Support finder, 2026-12-31, first part: Planner > Support for Austria with Vienna. A few
+  answers about the household give a list of public support that looks likely or is worth
+  checking: Ausgleichszulage, pension bonus, Wiener Mindestsicherung, prescription fee
+  exemption and cap, ORF fee exemption with the social tariff for electricity, Kulturpass,
+  Mobilpass, Pflegegeld, Behindertenpass, the refund of social insurance contributions and
+  senior tickets. Each entry has its income limit, an amount where one can be worked out,
+  where to apply and its official page; little-used ones are marked. Also as the topic
+  `support` (`moneycraft-cli plan support --country at`, `finance_plan`) and as a section
+  of the report. Not built: the United Kingdom, the USA, other Laender.
 - United Kingdom, 2026-12-31: a third country in the Planner, in pounds, for the tax year
   6 April 2026 to 5 April 2027. Income: income tax (England, Wales, Northern Ireland),
   National Insurance and the workplace pension contribution. Retirement: State Pension age

@@ -529,6 +529,13 @@ pub fn build(state: &PlannerState) -> PlanReport {
         sections.push(s);
     }
 
+    // Support: only once the person has answered the questions of the tab.
+    if country == Country::At {
+        if let Some(section) = crate::planner_support::report_section(state, sym) {
+            sections.push(section);
+        }
+    }
+
     let date = today().unwrap_or_else(|| "UNKNOWN-DATE".to_string());
     PlanReport {
         title: tlf!(
